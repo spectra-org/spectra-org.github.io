@@ -1,0 +1,11 @@
+# The docs' versions (147): per shell minor, the tags it documents. Written by
+# the Pages workflow (tools/site/versions record): a row per new shell minor,
+# updated by its patch releases.
+
+["v0.7"]
+shell = "v0.7.5"
+music = "v0.4.2"
+calendar = "v0.3.2"
+home = "v0.3.2"
+vault = "v0.4.4"
+theming = "v0.5.3"

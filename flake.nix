@@ -14,7 +14,7 @@
         };
         # The other Spectra repos, at their tags (tools/workspace overrides them).
         shell = {
-            url = "git+https://github.com/spectra-org/shell?ref=refs/tags/v0.7.4";
+            url = "git+https://github.com/spectra-org/shell?ref=refs/tags/v0.7.5";
             inputs = {
                 nixpkgs.follows = "nixpkgs";
                 flake-parts.follows = "flake-parts";
