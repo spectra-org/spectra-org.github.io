@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en" data-spectra-docs>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theme and look · Spectra</title>
+<meta name="description" content="A context-aware desktop shell for Hyprland: every setting, generated from the code.">
+<link rel="stylesheet" href="https://spectra-org.github.io/main.css?h=1c6279dd07a7132ad18b">
+<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"catppuccin-latte",dark:"catppuccin-macchiato"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
+</head>
+<body><input type="checkbox" id="menu" class="menu-toggle" aria-hidden="true" hidden>
+<header class="top">
+  <a class="logo" href="https://spectra-org.github.io"><svg class="mark" viewBox="0 0 128 128" width="28" height="28" aria-hidden="true">
+  <rect x="8" y="8" width="112" height="112" rx="28" class="m-tile"/>
+  <g transform="translate(64 64) scale(0.64) translate(-64 -64)">
+    <path d="M57.3 63.0 A23 23 0 1 1 83.9 29.5" class="accent" fill="none" stroke-width="22"/>
+    <circle cx="83.9" cy="29.5" r="11" class="accent-f"/>
+    <path d="M70.7 65.0 A23 23 0 1 1 44.1 98.5" class="ink" fill="none" stroke-width="22"/>
+    <circle cx="44.1" cy="98.5" r="11" class="ink-f"/>
+  </g>
+</svg>
+Spectra</a>
+  <nav class="parts" aria-label="Sections">
+    <a href="https://spectra-org.github.io">Overview</a>
+    <a href="https://spectra-org.github.io/start">Get started</a>
+    <a href="https://spectra-org.github.io/configure" class="on" aria-current="page">Configure</a>
+    <a href="https://spectra-org.github.io/apps">Apps</a>
+    <a href="https://spectra-org.github.io/reference">Reference</a>
+  </nav>
+  <div class="search" role="search">
+    <span class="ms" aria-hidden="true">search</span>
+    <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+    <kbd>/</kbd>
+    <div class="hits" id="hits" hidden></div>
+  </div>
+  
+<div class="vp" data-version="v0.7" data-base="https://spectra-org.github.io" hidden>
+  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version v0.7" title="Docs version">v0.7<span class="ms" aria-hidden="true">expand_more</span></button>
+  <div class="vm" id="vmenu" role="menu" aria-label="Docs version" hidden></div>
+  <template id="vitem"><a role="menuitemradio" tabindex="-1"><span class="vl"></span><span class="ms" aria-hidden="true">check</span></a></template>
+</div>
+
+  
+<div class="sw" role="radiogroup" aria-label="Colours" data-light="catppuccin-latte" data-dark="catppuccin-macchiato">
+  <button type="button" role="radio" data-t="light" title="Light" aria-label="Light"><span class="ms" aria-hidden="true">light_mode</span><span>Light</span></button>
+  <button type="button" role="radio" data-t="dark" title="Dark" aria-label="Dark"><span class="ms" aria-hidden="true">dark_mode</span><span>Dark</span></button>
+  <button type="button" role="radio" data-t="auto" title="Follow the system" aria-label="Auto: follow the system"><span class="ms" aria-hidden="true">contrast</span><span>Auto</span></button>
+</div>
+
+  <a class="src" href="https://github.com/spectra-org/shell" title="Source code" aria-label="Source code"><span class="ms" aria-hidden="true">code</span></a>
+  <label class="menu" for="menu" title="Menu" aria-label="Menu"><span class="ms" aria-hidden="true">menu</span></label>
+</header>
+<nav class="drawer" aria-label="Menu">
+  <a class="sec" href="https://spectra-org.github.io"><span class="ms" aria-hidden="true">home</span>Overview</a>
+  <a class="sec" href="https://spectra-org.github.io/start"><span class="ms" aria-hidden="true">rocket_launch</span>Get started</a>
+  <a class="sec on" href="https://spectra-org.github.io/configure"><span class="ms f" aria-hidden="true">tune</span>Configure</a>
+  <div class="nest">
+<a href="https://spectra-org.github.io/configure"><span class="ms" aria-hidden="true">tune</span>All features</a>
+<h5>On your desktop</h5><a href="https://spectra-org.github.io/configure/bar"><span class="ms" aria-hidden="true">side_navigation</span>Bar</a><a href="https://spectra-org.github.io/configure/launcher"><span class="ms" aria-hidden="true">search</span>Launcher</a><a href="https://spectra-org.github.io/configure/lock"><span class="ms" aria-hidden="true">lock</span>Lock screen</a><a href="https://spectra-org.github.io/configure/notifications"><span class="ms" aria-hidden="true">notifications</span>Notifications</a><a href="https://spectra-org.github.io/configure/media"><span class="ms" aria-hidden="true">album</span>Media</a><a href="https://spectra-org.github.io/configure/weather"><span class="ms" aria-hidden="true">partly_cloudy_day</span>Weather</a><a href="https://spectra-org.github.io/configure/osd"><span class="ms" aria-hidden="true">volume_up</span>On-screen display</a>
+<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/configure/theme" class="on" aria-current="page"><span class="ms f" aria-hidden="true">palette</span>Theme and look</a>
+<h5>Modes: games, sharing, away</h5><a href="https://spectra-org.github.io/configure/rules"><span class="ms" aria-hidden="true">contrast</span>Modes and rules</a><a href="https://spectra-org.github.io/configure/sharing"><span class="ms" aria-hidden="true">screen_share</span>Screen sharing</a><a href="https://spectra-org.github.io/configure/gaming"><span class="ms" aria-hidden="true">sports_esports</span>Gaming</a><a href="https://spectra-org.github.io/configure/stats"><span class="ms" aria-hidden="true">monitoring</span>System stats</a><a href="https://spectra-org.github.io/configure/idle"><span class="ms" aria-hidden="true">bedtime</span>Idle</a>
+<h5>Screens and devices</h5><a href="https://spectra-org.github.io/configure/brightness"><span class="ms" aria-hidden="true">brightness_6</span>Brightness</a><a href="https://spectra-org.github.io/configure/monitors"><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</a><a href="https://spectra-org.github.io/configure/capture"><span class="ms" aria-hidden="true">screenshot_region</span>Screenshots and recording</a>
+<h5>More</h5><a href="https://spectra-org.github.io/configure/other"><span class="ms" aria-hidden="true">more_horiz</span>Other settings</a>
+</div>
+  <a class="sec" href="https://spectra-org.github.io/apps"><span class="ms" aria-hidden="true">apps</span>Apps</a>
+  <a class="sec" href="https://spectra-org.github.io/reference"><span class="ms" aria-hidden="true">menu_book</span>Reference</a>
+</nav>
+
+<div class="doc"><aside class="side" aria-label="Pages">
+<a href="https://spectra-org.github.io/configure"><span class="ms" aria-hidden="true">tune</span>All features</a>
+<h5>On your desktop</h5><a href="https://spectra-org.github.io/configure/bar"><span class="ms" aria-hidden="true">side_navigation</span>Bar</a><a href="https://spectra-org.github.io/configure/launcher"><span class="ms" aria-hidden="true">search</span>Launcher</a><a href="https://spectra-org.github.io/configure/lock"><span class="ms" aria-hidden="true">lock</span>Lock screen</a><a href="https://spectra-org.github.io/configure/notifications"><span class="ms" aria-hidden="true">notifications</span>Notifications</a><a href="https://spectra-org.github.io/configure/media"><span class="ms" aria-hidden="true">album</span>Media</a><a href="https://spectra-org.github.io/configure/weather"><span class="ms" aria-hidden="true">partly_cloudy_day</span>Weather</a><a href="https://spectra-org.github.io/configure/osd"><span class="ms" aria-hidden="true">volume_up</span>On-screen display</a>
+<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/configure/theme" class="on" aria-current="page"><span class="ms f" aria-hidden="true">palette</span>Theme and look</a>
+<h5>Modes: games, sharing, away</h5><a href="https://spectra-org.github.io/configure/rules"><span class="ms" aria-hidden="true">contrast</span>Modes and rules</a><a href="https://spectra-org.github.io/configure/sharing"><span class="ms" aria-hidden="true">screen_share</span>Screen sharing</a><a href="https://spectra-org.github.io/configure/gaming"><span class="ms" aria-hidden="true">sports_esports</span>Gaming</a><a href="https://spectra-org.github.io/configure/stats"><span class="ms" aria-hidden="true">monitoring</span>System stats</a><a href="https://spectra-org.github.io/configure/idle"><span class="ms" aria-hidden="true">bedtime</span>Idle</a>
+<h5>Screens and devices</h5><a href="https://spectra-org.github.io/configure/brightness"><span class="ms" aria-hidden="true">brightness_6</span>Brightness</a><a href="https://spectra-org.github.io/configure/monitors"><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</a><a href="https://spectra-org.github.io/configure/capture"><span class="ms" aria-hidden="true">screenshot_region</span>Screenshots and recording</a>
+<h5>More</h5><a href="https://spectra-org.github.io/configure/other"><span class="ms" aria-hidden="true">more_horiz</span>Other settings</a>
+</aside>
+  <main class="page" id="top">
+    <p class="vbanner" id="vbanner" role="note" hidden></p>
+    <div class="hello">
+  <h1>Theme and look</h1>
+  <p>The colours come from a scheme file (Catppuccin Macchiato by default, Latte
+for light) or from your wallpaper, light or dark. The look (filled, outlined or
+flat) and the font apply to the shell and every Spectra app, and with the
+theming app other programs follow too.</p>
+  <div class="where">
+    <span>Settings in</span><span class="pill">config.toml</span><code>[theme]</code><code>[look]</code>
+  </div>
+</div>
+<div id="looks" class="parts-list"><section class="part" id="part-every-surface" data-part>
+<h3 class="sub-sect"><span class="ms" aria-hidden="true">style</span>Every surface</h3>
+<div class="try">
+  <div class="big">
+    <div class="stack">
+      <div class="view on" data-view="0">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneLauncher-filled.webp" alt="Style: filled" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneLauncher-filled.webp" alt="Style: filled" loading="lazy">
+      </div>
+      <div class="view" data-view="1">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneLauncher-outlined.webp" alt="Style: outlined" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneLauncher-outlined.webp" alt="Style: outlined" loading="lazy">
+      </div>
+      <div class="view" data-view="2">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneLauncher-flat.webp" alt="Style: flat" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneLauncher-flat.webp" alt="Style: flat" loading="lazy">
+      </div>
+    </div>
+    <div class="caps">
+      <p class="cap view on" data-view="0">Surfaces filled with the scheme's containers.</p>
+      <p class="cap view" data-view="1">Surfaces drawn as outlines.</p>
+      <p class="cap view" data-view="2">Flat surfaces with smaller corners.</p>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="knob" data-header="[look]" data-name="style" data-nix="programs.spectra.shell.settings.look.style">
+      <span class="name" title="The minimal design&#39;s style.">Style <code>style</code></span>
+      <div class="chips">
+        <input type="radio" name="p1-1" id="p1-1-0" value="&quot;filled&quot;" data-nixv="&quot;filled&quot;" data-view="0" data-default checked>
+        <label for="p1-1-0">filled <small>default</small></label>
+        <input type="radio" name="p1-1" id="p1-1-1" value="&quot;outlined&quot;" data-nixv="&quot;outlined&quot;" data-view="1">
+        <label for="p1-1-1">outlined</label>
+        <input type="radio" name="p1-1" id="p1-1-2" value="&quot;flat&quot;" data-nixv="&quot;flat&quot;" data-view="2">
+        <label for="p1-1-2">flat</label>
+      </div>
+    </div>
+    <div class="knob" data-header="[look]" data-name="font" data-nix="programs.spectra.shell.settings.look.font">
+      <span class="name" title="The shell&#39;s font; all ship with Spectra.">Font <code>font</code><span class="nopic">no picture, changes only the lines</span></span>
+      <div class="chips">
+        <input type="radio" name="p1-2" id="p1-2-0" value="&quot;rubik&quot;" data-nixv="&quot;rubik&quot;" data-view="-1" data-default checked>
+        <label for="p1-2-0">rubik <small>default</small></label>
+        <input type="radio" name="p1-2" id="p1-2-1" value="&quot;inter&quot;" data-nixv="&quot;inter&quot;" data-view="-1">
+        <label for="p1-2-1">inter</label>
+        <input type="radio" name="p1-2" id="p1-2-2" value="&quot;geist&quot;" data-nixv="&quot;geist&quot;" data-view="-1">
+        <label for="p1-2-2">geist</label>
+      </div>
+    </div>
+    <div class="knob" data-header="[theme]" data-name="mode" data-nix="programs.spectra.shell.settings.theme.mode">
+      <span class="name" title="Dark or light; `Auto` follows the wallpaper&#39;s brightness (caelestia-cli).">Dark or light <code>mode</code><span class="nopic">no picture, changes only the lines</span></span>
+      <div class="chips">
+        <input type="radio" name="p1-3" id="p1-3-0" value="&quot;auto&quot;" data-nixv="&quot;auto&quot;" data-view="-1" data-default checked>
+        <label for="p1-3-0">auto <small>default</small></label>
+        <input type="radio" name="p1-3" id="p1-3-1" value="&quot;dark&quot;" data-nixv="&quot;dark&quot;" data-view="-1">
+        <label for="p1-3-1">dark</label>
+        <input type="radio" name="p1-3" id="p1-3-2" value="&quot;light&quot;" data-nixv="&quot;light&quot;" data-view="-1">
+        <label for="p1-3-2">light</label>
+      </div>
+    </div>
+    <div class="knob" data-header="[theme]" data-name="variant" data-nix="programs.spectra.shell.settings.theme.variant">
+      <span class="name" title="The Material scheme variant; `Auto` picks by how colourful the wallpaper
+is, as caelestia-cli&#39;s smart mode does.">Variant <code>variant</code><span class="nopic">no picture, changes only the lines</span></span>
+      <div class="chips">
+        <input type="radio" name="p1-4" id="p1-4-0" value="&quot;auto&quot;" data-nixv="&quot;auto&quot;" data-view="-1" data-default checked>
+        <label for="p1-4-0">auto <small>default</small></label>
+        <input type="radio" name="p1-4" id="p1-4-1" value="&quot;tonalspot&quot;" data-nixv="&quot;tonalspot&quot;" data-view="-1">
+        <label for="p1-4-1">tonalspot</label>
+        <input type="radio" name="p1-4" id="p1-4-2" value="&quot;vibrant&quot;" data-nixv="&quot;vibrant&quot;" data-view="-1">
+        <label for="p1-4-2">vibrant</label>
+        <input type="radio" name="p1-4" id="p1-4-3" value="&quot;expressive&quot;" data-nixv="&quot;expressive&quot;" data-view="-1">
+        <label for="p1-4-3">expressive</label>
+        <input type="radio" name="p1-4" id="p1-4-4" value="&quot;fidelity&quot;" data-nixv="&quot;fidelity&quot;" data-view="-1">
+        <label for="p1-4-4">fidelity</label>
+        <input type="radio" name="p1-4" id="p1-4-5" value="&quot;content&quot;" data-nixv="&quot;content&quot;" data-view="-1">
+        <label for="p1-4-5">content</label>
+        <input type="radio" name="p1-4" id="p1-4-6" value="&quot;neutral&quot;" data-nixv="&quot;neutral&quot;" data-view="-1">
+        <label for="p1-4-6">neutral</label>
+        <input type="radio" name="p1-4" id="p1-4-7" value="&quot;monochrome&quot;" data-nixv="&quot;monochrome&quot;" data-view="-1">
+        <label for="p1-4-7">monochrome</label>
+        <input type="radio" name="p1-4" id="p1-4-8" value="&quot;rainbow&quot;" data-nixv="&quot;rainbow&quot;" data-view="-1">
+        <label for="p1-4-8">rainbow</label>
+        <input type="radio" name="p1-4" id="p1-4-9" value="&quot;fruitsalad&quot;" data-nixv="&quot;fruitsalad&quot;" data-view="-1">
+        <label for="p1-4-9">fruitsalad</label>
+      </div>
+    </div>
+    <div class="changes tabs" style="--lines: 7">
+      <div class="head">
+        <b>Your changes</b>
+        <div class="chips">
+          <input type="radio" name="ch-1" id="ch-1-a" class="t1" checked><label for="ch-1-a">config.toml</label>
+          <input type="radio" name="ch-1" id="ch-1-b" class="t2"><label for="ch-1-b">Nix</label>
+        </div>
+        <button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button>
+      </div>
+      <pre class="pane p1"><code data-out="toml"># Nothing changed: the defaults apply.</code></pre>
+      <pre class="pane p2"><code data-out="nix"># Nothing changed: the defaults apply.</code></pre>
+    </div>
+  </div>
+</div>
+</section>
+</div>
+
+<h2 class="sect" id="settings">Other settings</h2>
+<div class="others" data-others>
+  <div class="others-head">
+    <label class="find"><span class="ms" aria-hidden="true">search</span><input type="search" placeholder="Find a setting on this page" aria-label="Find a setting on this page" data-find></label>
+    <p class="muted">Each goes into <code>config.toml</code>; in Nix under <code class="nixpath">programs.spectra.shell.settings</code>.</p>
+  </div>
+  <details class="grp" id="grp-where-the-colours-come-from" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>Where the colours come from<span class="pill">6</span></summary>
+    <div class="klist">
+      <details class="k" id="s-theme-follow-preview" data-q="follow_preview follow the wallpaper picker&#39;s preview (on any monitor; with
+`wallpapers = &quot;main&quot;` only on that one).">
+        <summary><code class="key">follow_preview</code><span class="def">true</span><span class="one">Follow the wallpaper picker's preview (on any monitor; with <code>wallpapers = "main"</code> only on that one).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Follow the wallpaper picker's preview (on any monitor; with
+<code>wallpapers = "main"</code> only on that one).</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[theme]
+follow_preview = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.theme.follow_preview = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-theme-monitor" data-q="monitor the main wallpaper&#39;s monitor, a role or monitor spec: the only one
+with `wallpapers = &quot;main&quot;`, the base with `&quot;nudge&quot;`, the tie-break with
+`&quot;pick&quot;`.">
+        <summary><code class="key">monitor</code><span class="def">&quot;main&quot;</span><span class="one">The main wallpaper's monitor, a role or monitor spec: the only one with <code>wallpapers = "main"</code>, the base with <code>"nudge"</code>, the tie-break with <code>"pick"</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The main wallpaper's monitor, a role or monitor spec: the only one
+with <code>wallpapers = "main"</code>, the base with <code>"nudge"</code>, the tie-break with
+<code>"pick"</code>.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[theme]
+monitor = &quot;main&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.theme.monitor = &quot;main&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-theme-scheme" data-q="scheme the scheme: a name (shipped, or `~/.config/spectra/schemes/&lt;name&gt;.json`)
+or an absolute or `~/` path to a base16 yaml (the file stylix is
+seeded with; light or dark from its `variant`). with
+`source = &quot;wallpaper&quot;` the colours until the first wallpaper is read,
+and when it can&#39;t be. a bad file warns and falls back to the default.">
+        <summary><code class="key">scheme</code><span class="def">&quot;catppuccin-macchiato&quot;</span><span class="one">The scheme: a name (shipped, or <code>~/.config/spectra/schemes/&lt;name&gt;.json</code>) or an absolute or <code>~/</code> path to a base16 YAML (the file Stylix is seeded with; light or dark from its <code>variant</code>).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The scheme: a name (shipped, or <code>~/.config/spectra/schemes/&lt;name&gt;.json</code>)
+or an absolute or <code>~/</code> path to a base16 YAML (the file Stylix is
+seeded with; light or dark from its <code>variant</code>). With
+<code>source = "wallpaper"</code> the colours until the first wallpaper is read,
+and when it can't be. A bad file warns and falls back to the default.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[theme]
+scheme = &quot;catppuccin-macchiato&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.theme.scheme = &quot;catppuccin-macchiato&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-theme-source" data-q="source where the colours come from.">
+        <summary><code class="key">source</code><span class="def">&quot;scheme&quot;</span><span class="one">Where the colours come from.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Where the colours come from.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">scheme</span><span class="pill">wallpaper</span>
+          </div>
+          <ul class="valdocs"><li><code>scheme</code> A scheme file (<code>scheme</code>).</li><li><code>wallpaper</code> Generated from the wallpaper of <code>monitor</code>.</li></ul>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[theme]
+source = &quot;scheme&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.theme.source = &quot;scheme&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-theme-wallpapers" data-q="wallpapers which monitors&#39; wallpapers make the colours.">
+        <summary><code class="key">wallpapers</code><span class="def">&quot;main&quot;</span><span class="one">Which monitors' wallpapers make the colours.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Which monitors' wallpapers make the colours.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill">all</span><span class="pill on">main</span><span class="pill">nudge</span><span class="pill">pick</span>
+          </div>
+          <ul class="valdocs"><li><code>all</code> Every monitor's: their quantized colours merged, then the seed scored
+from them (a colour of one picture, steered by what they share).</li><li><code>main</code> Only the <code>monitor</code> one's.</li><li><code>nudge</code> The <code>monitor</code> one's hue and tone, its chroma the mean of all seeds'.</li><li><code>pick</code> One monitor's seed: the one whose hue the most colourful pixels of
+all wallpapers share.</li></ul>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[theme]
+wallpapers = &quot;main&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.theme.wallpapers = &quot;main&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-theme-weight" data-q="weight how much each wallpaper counts (`wallpapers` other than `&quot;main&quot;`).">
+        <summary><code class="key">weight</code><span class="def">&quot;equal&quot;</span><span class="one">How much each wallpaper counts (<code>wallpapers</code> other than <code>"main"</code>).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>How much each wallpaper counts (<code>wallpapers</code> other than <code>"main"</code>).</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">equal</span><span class="pill">area</span>
+          </div>
+          <ul class="valdocs"><li><code>equal</code> The same for every monitor.</li><li><code>area</code> By the monitor's pixels.</li></ul>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[theme]
+weight = &quot;equal&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.theme.weight = &quot;equal&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-colours" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>Colours<span class="pill">2</span></summary>
+    <div class="klist">
+      <details class="k" id="s-theme-contrast" data-q="contrast material&#39;s contrast level, -1 (less) to 1 (more).">
+        <summary><code class="key">contrast</code><span class="def">0.0</span><span class="one">Material's contrast level, -1 (less) to 1 (more).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Material's contrast level, -1 (less) to 1 (more).</p>
+
+          <div class="vals"><span class="pill">number -1.0–1.0</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[theme]
+contrast = 0.0</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.theme.contrast = 0.0;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-theme-transition" data-q="transition cross-fade the colours when they change.">
+        <summary><code class="key">transition</code><span class="def">true</span><span class="one">Cross-fade the colours when they change.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Cross-fade the colours when they change.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[theme]
+transition = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.theme.transition = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <p class="muted none" hidden>No setting on this page matches.</p>
+</div>
+
+
+<h2 class="sect" id="defaults">All defaults</h2>
+<div class="c">
+  <div class="tabs">
+  <div class="chips">
+    <input type="radio" name="defaults-tabs" id="defaults-tabs-a" class="t1" checked><label for="defaults-tabs-a">config.toml</label>
+    <input type="radio" name="defaults-tabs" id="defaults-tabs-b" class="t2"><label for="defaults-tabs-b">Nix (home-manager)</label>
+  </div>
+  <div class="pane p1"><pre class="giallo z-code" ><code data-lang="toml"><span class="giallo-l"><span class="z-5 z-i"># config.toml</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>theme</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>contrast</span><span class="z-3"> =</span><span class="z-15"> 0.0</span></span>
+<span class="giallo-l"><span>follow_preview</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>mode</span><span class="z-3"> =</span><span class="z-7"> &quot;auto&quot;</span></span>
+<span class="giallo-l"><span>monitor</span><span class="z-3"> =</span><span class="z-7"> &quot;main&quot;</span></span>
+<span class="giallo-l"><span>scheme</span><span class="z-3"> =</span><span class="z-7"> &quot;catppuccin-macchiato&quot;</span></span>
+<span class="giallo-l"><span>source</span><span class="z-3"> =</span><span class="z-7"> &quot;scheme&quot;</span></span>
+<span class="giallo-l"><span>transition</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>variant</span><span class="z-3"> =</span><span class="z-7"> &quot;auto&quot;</span></span>
+<span class="giallo-l"><span>wallpapers</span><span class="z-3"> =</span><span class="z-7"> &quot;main&quot;</span></span>
+<span class="giallo-l"><span>weight</span><span class="z-3"> =</span><span class="z-7"> &quot;equal&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>look</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>font</span><span class="z-3"> =</span><span class="z-7"> &quot;rubik&quot;</span></span>
+<span class="giallo-l"><span>style</span><span class="z-3"> =</span><span class="z-7"> &quot;filled&quot;</span></span></code></pre></div>
+  <div class="pane p2"><pre class="giallo z-code" ><code data-lang="nix"><span class="giallo-l"><span>programs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>shell</span><span class="z-3">.</span><span>settings</span><span class="z-3">.</span><span>theme =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">  contrast</span><span class="z-3"> =</span><span class="z-15"> 0</span><span class="z-3">.</span><span class="z-15">0</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  follow_preview</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  mode</span><span class="z-3"> =</span><span class="z-7"> &quot;auto&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  monitor</span><span class="z-3"> =</span><span class="z-7"> &quot;main&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  scheme</span><span class="z-3"> =</span><span class="z-7"> &quot;catppuccin-macchiato&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  source</span><span class="z-3"> =</span><span class="z-7"> &quot;scheme&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  transition</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  variant</span><span class="z-3"> =</span><span class="z-7"> &quot;auto&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  wallpapers</span><span class="z-3"> =</span><span class="z-7"> &quot;main&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  weight</span><span class="z-3"> =</span><span class="z-7"> &quot;equal&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-5">}</span><span>;</span></span>
+<span class="giallo-l"><span>programs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>shell</span><span class="z-3">.</span><span>settings</span><span class="z-3">.</span><span>look =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">  font</span><span class="z-3"> =</span><span class="z-7"> &quot;rubik&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  style</span><span class="z-3"> =</span><span class="z-7"> &quot;filled&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-5">}</span><span>;</span></span></code></pre></div>
+</div>
+</div>
+  </main><nav class="toc" aria-label="On this page">
+  <b>On this page</b><a href="#part-every-surface">Every surface</a>
+  <a href="#settings">Other settings</a><a class="in" href="#grp-where-the-colours-come-from">Where the colours come from</a><a class="in" href="#grp-colours">Colours</a>
+  <a href="#defaults">All defaults</a>
+</nav>
+</div>
+<footer class="foot">
+  <span>GPL-3.0 · generated from the code at shell v0.7.5</span>
+  <a href="https://github.com/spectra-org">github.com/spectra-org</a>
+</footer>
+
+<script src="https://spectra-org.github.io/js/theme.js" defer></script>
+<script src="https://spectra-org.github.io/js/settings.js" defer></script>
+<script src="https://spectra-org.github.io/js/versions.js" defer></script>
+<script src="https://spectra-org.github.io/js/search.js" data-index="https://spectra-org.github.io/search_index.en.js" data-lunr="https://spectra-org.github.io/elasticlunr.min.js" defer></script>
+</body>
+</html>

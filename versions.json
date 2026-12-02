@@ -1,0 +1,23 @@
+{
+  "latest": "v0.7",
+  "versions": [
+    {
+      "id": "master",
+      "label": "master (unreleased)",
+      "path": "master/"
+    },
+    {
+      "id": "v0.7",
+      "label": "v0.7 (latest)",
+      "path": "",
+      "tags": {
+        "shell": "v0.7.5",
+        "music": "v0.4.2",
+        "calendar": "v0.3.2",
+        "home": "v0.3.2",
+        "vault": "v0.4.4",
+        "theming": "v0.5.3"
+      }
+    }
+  ]
+}

@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en" data-spectra-docs>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reference · Spectra</title>
+<meta name="description" content="A context-aware desktop shell for Hyprland: every setting, generated from the code.">
+<link rel="stylesheet" href="https://spectra-org.github.io/v0.7/main.css?h=1c6279dd07a7132ad18b">
+<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"catppuccin-latte",dark:"catppuccin-macchiato"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
+</head>
+<body><input type="checkbox" id="menu" class="menu-toggle" aria-hidden="true" hidden>
+<header class="top">
+  <a class="logo" href="https://spectra-org.github.io/v0.7"><svg class="mark" viewBox="0 0 128 128" width="28" height="28" aria-hidden="true">
+  <rect x="8" y="8" width="112" height="112" rx="28" class="m-tile"/>
+  <g transform="translate(64 64) scale(0.64) translate(-64 -64)">
+    <path d="M57.3 63.0 A23 23 0 1 1 83.9 29.5" class="accent" fill="none" stroke-width="22"/>
+    <circle cx="83.9" cy="29.5" r="11" class="accent-f"/>
+    <path d="M70.7 65.0 A23 23 0 1 1 44.1 98.5" class="ink" fill="none" stroke-width="22"/>
+    <circle cx="44.1" cy="98.5" r="11" class="ink-f"/>
+  </g>
+</svg>
+Spectra</a>
+  <nav class="parts" aria-label="Sections">
+    <a href="https://spectra-org.github.io/v0.7">Overview</a>
+    <a href="https://spectra-org.github.io/v0.7/start">Get started</a>
+    <a href="https://spectra-org.github.io/v0.7/configure">Configure</a>
+    <a href="https://spectra-org.github.io/v0.7/apps">Apps</a>
+    <a href="https://spectra-org.github.io/v0.7/reference" class="on" aria-current="page">Reference</a>
+  </nav>
+  <div class="search" role="search">
+    <span class="ms" aria-hidden="true">search</span>
+    <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+    <kbd>/</kbd>
+    <div class="hits" id="hits" hidden></div>
+  </div>
+  
+<div class="vp" data-version="v0.7" data-base="https://spectra-org.github.io/v0.7" hidden>
+  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version v0.7" title="Docs version">v0.7<span class="ms" aria-hidden="true">expand_more</span></button>
+  <div class="vm" id="vmenu" role="menu" aria-label="Docs version" hidden></div>
+  <template id="vitem"><a role="menuitemradio" tabindex="-1"><span class="vl"></span><span class="ms" aria-hidden="true">check</span></a></template>
+</div>
+
+  
+<div class="sw" role="radiogroup" aria-label="Colours" data-light="catppuccin-latte" data-dark="catppuccin-macchiato">
+  <button type="button" role="radio" data-t="light" title="Light" aria-label="Light"><span class="ms" aria-hidden="true">light_mode</span><span>Light</span></button>
+  <button type="button" role="radio" data-t="dark" title="Dark" aria-label="Dark"><span class="ms" aria-hidden="true">dark_mode</span><span>Dark</span></button>
+  <button type="button" role="radio" data-t="auto" title="Follow the system" aria-label="Auto: follow the system"><span class="ms" aria-hidden="true">contrast</span><span>Auto</span></button>
+</div>
+
+  <a class="src" href="https://github.com/spectra-org/shell" title="Source code" aria-label="Source code"><span class="ms" aria-hidden="true">code</span></a>
+  <label class="menu" for="menu" title="Menu" aria-label="Menu"><span class="ms" aria-hidden="true">menu</span></label>
+</header>
+<nav class="drawer" aria-label="Menu">
+  <a class="sec" href="https://spectra-org.github.io/v0.7"><span class="ms" aria-hidden="true">home</span>Overview</a>
+  <a class="sec" href="https://spectra-org.github.io/v0.7/start"><span class="ms" aria-hidden="true">rocket_launch</span>Get started</a>
+  <a class="sec" href="https://spectra-org.github.io/v0.7/configure"><span class="ms" aria-hidden="true">tune</span>Configure</a>
+  <a class="sec" href="https://spectra-org.github.io/v0.7/apps"><span class="ms" aria-hidden="true">apps</span>Apps</a>
+  <a class="sec on" href="https://spectra-org.github.io/v0.7/reference"><span class="ms f" aria-hidden="true">menu_book</span>Reference</a>
+</nav>
+
+<div class="doc wide">
+  <main class="page" id="top">
+    <p class="vbanner" id="vbanner" role="note" hidden></p>
+    <div class="hello">
+  <h1>Reference</h1>
+  <p>Every setting of every file on one page, and the <code>spectra</code> command line.</p>
+
+</div>
+<section class="c ref">
+  <h3><a href="https://spectra-org.github.io/v0.7/apps/music">Music</a> <span class="pill">music.toml</span></h3>
+  <table class="opts">
+    <thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>audio_rate</code></td><td>int</td><td><code>0</code></td></tr>
+      <tr><td><code>autoplay.enable</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>autoplay.history</code></td><td>int 0–1000</td><td><code>50</code></td></tr>
+      <tr><td><code>autoplay.source</code></td><td>enum</td><td><code>&quot;subsonic&quot;</code></td></tr>
+      <tr><td><code>close</code></td><td>enum</td><td><code>&quot;hide&quot;</code></td></tr>
+      <tr><td><code>cover_cache_mb</code></td><td>int 20–100000</td><td><code>500</code></td></tr>
+      <tr><td><code>enable</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>explicit</code></td><td>enum</td><td><code>&quot;hide&quot;</code></td></tr>
+      <tr><td><code>home</code></td><td>list of enum</td><td><code>[&quot;recent&quot;, &quot;newest&quot;, &quot;starred&quot;, &quot;random&quot;]</code></td></tr>
+      <tr><td><code>home_look</code></td><td>enum</td><td><code>&quot;shelves&quot;</code></td></tr>
+      <tr><td><code>layout.discs</code></td><td>enum</td><td><code>&quot;headers&quot;</code></td></tr>
+      <tr><td><code>layout.edit</code></td><td>enum</td><td><code>&quot;inplace&quot;</code></td></tr>
+      <tr><td><code>layout.library_switch</code></td><td>enum</td><td><code>&quot;header&quot;</code></td></tr>
+      <tr><td><code>layout.nav</code></td><td>enum</td><td><code>&quot;sidebar&quot;</code></td></tr>
+      <tr><td><code>layout.now_playing</code></td><td>enum</td><td><code>&quot;panel&quot;</code></td></tr>
+      <tr><td><code>layout.pages</code></td><td>list of enum</td><td><code>unset</code></td></tr>
+      <tr><td><code>layout.panel_head</code></td><td>enum</td><td><code>&quot;none&quot;</code></td></tr>
+      <tr><td><code>layout.spoken_panel</code></td><td>enum</td><td><code>&quot;chapters&quot;</code></td></tr>
+      <tr><td><code>look.font</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>look.style</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>lyrics.enable</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>lyrics.look</code></td><td>enum</td><td><code>&quot;cover&quot;</code></td></tr>
+      <tr><td><code>lyrics.offset_ms</code></td><td>int -60000–60000</td><td><code>0</code></td></tr>
+      <tr><td><code>lyrics.online</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>modes.sharing</code></td><td>enum</td><td><code>&quot;hidden&quot;</code></td></tr>
+      <tr><td><code>monitor</code></td><td>string</td><td><code>&quot;main&quot;</code></td></tr>
+      <tr><td><code>place</code></td><td>enum</td><td><code>&quot;window&quot;</code></td></tr>
+      <tr><td><code>player_handover</code></td><td>enum</td><td><code>&quot;link&quot;</code></td></tr>
+      <tr><td><code>podcasts.order</code></td><td>enum</td><td><code>&quot;oldest&quot;</code></td></tr>
+      <tr><td><code>podcasts.play_next</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>position</code></td><td>enum</td><td><code>&quot;right&quot;</code></td></tr>
+      <tr><td><code>refresh_min</code></td><td>int 5–1440</td><td><code>60</code></td></tr>
+      <tr><td><code>search.history</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>shuffle_button</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>spoken.progress_refresh_s</code></td><td>int 0–3600</td><td><code>60</code></td></tr>
+      <tr><td><code>spoken.rewind_max_s</code></td><td>int 0–300</td><td><code>30</code></td></tr>
+      <tr><td><code>spoken.smart_rewind</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>theme.scheme</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>window</code></td><td>enum</td><td><code>&quot;float&quot;</code></td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="c ref">
+  <h3><a href="https://spectra-org.github.io/v0.7/apps/calendar">Calendar</a> <span class="pill">calendar.toml</span></h3>
+  <table class="opts">
+    <thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>default_calendar</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>edit</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>enable</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>lock.empty</code></td><td>enum</td><td><code>&quot;hidden&quot;</code></td></tr>
+      <tr><td><code>lock.look</code></td><td>enum</td><td><code>&quot;line+count&quot;</code></td></tr>
+      <tr><td><code>modes.sharing</code></td><td>enum</td><td><code>&quot;busy&quot;</code></td></tr>
+      <tr><td><code>refresh_min</code></td><td>int 5–240</td><td><code>15</code></td></tr>
+      <tr><td><code>time_format</code></td><td>enum</td><td><code>&quot;24h&quot;</code></td></tr>
+      <tr><td><code>undo_sec</code></td><td>int 0–30</td><td><code>6</code></td></tr>
+      <tr><td><code>week_start</code></td><td>enum</td><td><code>&quot;monday&quot;</code></td></tr>
+      <tr><td><code>widget.dock</code></td><td>enum</td><td><code>&quot;panel&quot;</code></td></tr>
+      <tr><td><code>widget.enable</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>widget.expand</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>widget.follow</code></td><td>enum</td><td><code>&quot;covered&quot;</code></td></tr>
+      <tr><td><code>widget.follow_monitors</code></td><td>list of string</td><td><code>[]</code></td></tr>
+      <tr><td><code>widget.height</code></td><td>int 240–2000</td><td><code>unset</code></td></tr>
+      <tr><td><code>widget.look</code></td><td>enum</td><td><code>&quot;quiet&quot;</code></td></tr>
+      <tr><td><code>widget.monitor</code></td><td>string</td><td><code>&quot;main&quot;</code></td></tr>
+      <tr><td><code>widget.month</code></td><td>enum</td><td><code>&quot;split&quot;</code></td></tr>
+      <tr><td><code>widget.place</code></td><td>enum</td><td><code>&quot;float&quot;</code></td></tr>
+      <tr><td><code>widget.position</code></td><td>enum</td><td><code>&quot;top-left&quot;</code></td></tr>
+      <tr><td><code>widget.shared_mark</code></td><td>enum</td><td><code>&quot;end&quot;</code></td></tr>
+      <tr><td><code>widget.size</code></td><td>enum</td><td><code>&quot;m&quot;</code></td></tr>
+      <tr><td><code>widget.toggles</code></td><td>enum</td><td><code>&quot;sheet&quot;</code></td></tr>
+      <tr><td><code>widget.view</code></td><td>enum</td><td><code>&quot;agenda&quot;</code></td></tr>
+      <tr><td><code>window.close</code></td><td>enum</td><td><code>&quot;hide&quot;</code></td></tr>
+      <tr><td><code>window.sidebar</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>window.view</code></td><td>enum</td><td><code>&quot;week&quot;</code></td></tr>
+      <tr><td><code>window.window</code></td><td>enum</td><td><code>&quot;float&quot;</code></td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="c ref">
+  <h3><a href="https://spectra-org.github.io/v0.7/apps/home">Home</a> <span class="pill">home.toml</span></h3>
+  <table class="opts">
+    <thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>area</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>bar.icon</code></td><td>string</td><td><code>&quot;home&quot;</code></td></tr>
+      <tr><td><code>bar.look</code></td><td>enum</td><td><code>&quot;chip&quot;</code></td></tr>
+      <tr><td><code>bar.open</code></td><td>enum</td><td><code>&quot;hover&quot;</code></td></tr>
+      <tr><td><code>dashboards.enable</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>dashboards.hide</code></td><td>list of string</td><td><code>[]</code></td></tr>
+      <tr><td><code>dashboards.show</code></td><td>list of string</td><td><code>[]</code></td></tr>
+      <tr><td><code>enable</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>entities.hide</code></td><td>list of string</td><td><code>[]</code></td></tr>
+      <tr><td><code>entities.order</code></td><td>list of string</td><td><code>[]</code></td></tr>
+      <tr><td><code>entities.pin</code></td><td>list of string</td><td><code>[]</code></td></tr>
+      <tr><td><code>entities.rename</code></td><td>table</td><td><code>{}</code></td></tr>
+      <tr><td><code>entities.show_unavailable</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>facts.house_power</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>facts.power</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>modes.gaming</code></td><td>enum</td><td><code>&quot;shown&quot;</code></td></tr>
+      <tr><td><code>modes.sharing</code></td><td>enum</td><td><code>&quot;shown&quot;</code></td></tr>
+      <tr><td><code>name</code></td><td>string</td><td><code>&quot;default&quot;</code></td></tr>
+      <tr><td><code>overview.place</code></td><td>enum</td><td><code>&quot;window&quot;</code></td></tr>
+      <tr><td><code>overview.scrim</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>overview.window</code></td><td>enum</td><td><code>&quot;float&quot;</code></td></tr>
+      <tr><td><code>react.gaming.off</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>react.gaming.on</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>react.lock.off</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>react.lock.on</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>react.sharing.off</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>react.sharing.on</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>token_command</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>token_file</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>url</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>widget.dock</code></td><td>enum</td><td><code>&quot;panel&quot;</code></td></tr>
+      <tr><td><code>widget.enable</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>widget.follow</code></td><td>enum</td><td><code>&quot;covered&quot;</code></td></tr>
+      <tr><td><code>widget.follow_monitors</code></td><td>list of string</td><td><code>[]</code></td></tr>
+      <tr><td><code>widget.look</code></td><td>enum</td><td><code>&quot;compact&quot;</code></td></tr>
+      <tr><td><code>widget.monitor</code></td><td>string</td><td><code>&quot;main&quot;</code></td></tr>
+      <tr><td><code>widget.place</code></td><td>enum</td><td><code>&quot;float&quot;</code></td></tr>
+      <tr><td><code>widget.position</code></td><td>enum</td><td><code>&quot;bottom-left&quot;</code></td></tr>
+      <tr><td><code>widget.size</code></td><td>int 200–800</td><td><code>360</code></td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="c ref">
+  <h3><a href="https://spectra-org.github.io/v0.7/apps/vault">Passwords</a> <span class="pill">vault.toml</span></h3>
+  <table class="opts">
+    <thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>autofill.accessibility</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>autofill.code_s</code></td><td>int 0–600</td><td><code>120</code></td></tr>
+      <tr><td><code>autofill.enable</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>autofill.fallback</code></td><td>enum</td><td><code>&quot;none&quot;</code></td></tr>
+      <tr><td><code>autofill.hint_key</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>autofill.match</code></td><td>enum</td><td><code>&quot;host&quot;</code></td></tr>
+      <tr><td><code>autofill.others</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>autofill.show</code></td><td>enum</td><td><code>&quot;focus&quot;</code></td></tr>
+      <tr><td><code>autofill.submit</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>autofill.suggest</code></td><td>enum</td><td><code>&quot;app&quot;</code></td></tr>
+      <tr><td><code>autofill.suggest_after</code></td><td>int 0–100</td><td><code>3</code></td></tr>
+      <tr><td><code>autofill.totp</code></td><td>enum</td><td><code>&quot;auto&quot;</code></td></tr>
+      <tr><td><code>autofill.trigger</code></td><td>enum</td><td><code>&quot;focus&quot;</code></td></tr>
+      <tr><td><code>browser.save</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>clipboard.clear_s</code></td><td>int 0–600</td><td><code>30</code></td></tr>
+      <tr><td><code>enable</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>fill.atspi</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>fill.enable</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>lock.idle_min</code></td><td>int 0–1440</td><td><code>15</code></td></tr>
+      <tr><td><code>lock.on_screen_lock</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>lock.on_suspend</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>modes.sharing</code></td><td>enum</td><td><code>&quot;hidden&quot;</code></td></tr>
+      <tr><td><code>passkeys.debug</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>passkeys.enable</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>passkeys.socket</code></td><td>string</td><td><code>&quot;/run/spectra-fido/helper.sock&quot;</code></td></tr>
+      <tr><td><code>passkeys.verify</code></td><td>enum</td><td><code>&quot;unlock&quot;</code></td></tr>
+      <tr><td><code>ssh.ask</code></td><td>enum</td><td><code>&quot;sheet&quot;</code></td></tr>
+      <tr><td><code>ssh.confirm</code></td><td>enum</td><td><code>&quot;always&quot;</code></td></tr>
+      <tr><td><code>ssh.enable</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>sync.refresh_min</code></td><td>int 5–1440</td><td><code>30</code></td></tr>
+      <tr><td><code>type.delay_ms</code></td><td>int 100–5000</td><td><code>300</code></td></tr>
+      <tr><td><code>type.enable</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>type.enter</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>unlock.keyring</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>window.close</code></td><td>enum</td><td><code>&quot;hide&quot;</code></td></tr>
+      <tr><td><code>window.window</code></td><td>enum</td><td><code>&quot;float&quot;</code></td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="c ref">
+  <h3><a href="https://spectra-org.github.io/v0.7/apps/theming">Theming</a> <span class="pill">theming.toml</span></h3>
+  <table class="opts">
+    <thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>dconf.command</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>enable</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>fallback</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>icons.style</code></td><td>enum</td><td><code>&quot;primary&quot;</code></td></tr>
+      <tr><td><code>icons.variants.dark</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>icons.variants.light</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>kvantum.dir</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>obsidian.vaults</code></td><td>list of string</td><td><code>[]</code></td></tr>
+      <tr><td><code>preview</code></td><td>enum</td><td><code>&quot;all&quot;</code></td></tr>
+      <tr><td><code>preview_delay_ms</code></td><td>int 0–5000</td><td><code>unset</code></td></tr>
+      <tr><td><code>prism.themes</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>theme</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>vesktop.themes</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>web.accent</code></td><td>string</td><td><code>&quot;blue&quot;</code></td></tr>
+      <tr><td><code>web.lessc</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>web.mail</code></td><td>enum</td><td><code>&quot;theme&quot;</code></td></tr>
+      <tr><td><code>web.options</code></td><td>table</td><td><code>{}</code></td></tr>
+      <tr><td><code>web.styles</code></td><td>list of string</td><td><code>[]</code></td></tr>
+      <tr><td><code>web.userstyles</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>zen.light_frames</code></td><td>list of string</td><td><code>[]</code></td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="c ref">
+  <h3><a href="https://spectra-org.github.io/v0.7/configure/bar">Bar</a> <span class="pill">config.toml</span></h3>
+  <table class="opts">
+    <thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>[bar] audio.click</code></td><td>enum</td><td><code>&quot;next-output&quot;</code></td></tr>
+      <tr><td><code>[bar] audio.icons</code></td><td>table</td><td><code>{}</code></td></tr>
+      <tr><td><code>[bar] audio.look</code></td><td>enum</td><td><code>&quot;ring&quot;</code></td></tr>
+      <tr><td><code>[bar] audio.max</code></td><td>number</td><td><code>1.0</code></td></tr>
+      <tr><td><code>[bar] audio.middle_click</code></td><td>enum</td><td><code>&quot;mute&quot;</code></td></tr>
+      <tr><td><code>[bar] audio.popout.enable</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>[bar] audio.popout.open</code></td><td>enum</td><td><code>&quot;hover&quot;</code></td></tr>
+      <tr><td><code>[bar] audio.popout.sections</code></td><td>list of enum</td><td><code>[&quot;outputs&quot;, &quot;volume&quot;, &quot;inputs&quot;, &quot;mic&quot;]</code></td></tr>
+      <tr><td><code>[bar] audio.right_click</code></td><td>enum</td><td><code>&quot;popout&quot;</code></td></tr>
+      <tr><td><code>[bar] audio.scroll</code></td><td>enum</td><td><code>&quot;volume&quot;</code></td></tr>
+      <tr><td><code>[bar] audio.skip</code></td><td>list of string</td><td><code>[]</code></td></tr>
+      <tr><td><code>[bar] audio.skip_inputs</code></td><td>list of string</td><td><code>[]</code></td></tr>
+      <tr><td><code>[bar] audio.step</code></td><td>number</td><td><code>0.05</code></td></tr>
+      <tr><td><code>[bar] clock.format</code></td><td>string</td><td><code>&quot;hh\nmm&quot;</code></td></tr>
+      <tr><td><code>[bar] corners</code></td><td>enum</td><td><code>&quot;all&quot;</code></td></tr>
+      <tr><td><code>[bar] enable</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>[bar] entries</code></td><td>list of string</td><td><code>[&quot;workspaces&quot;, &quot;spacer&quot;, &quot;tray&quot;, &quot;clock&quot;, &quot;audio…</code></td></tr>
+      <tr><td><code>[bar] position</code></td><td>enum</td><td><code>&quot;left&quot;</code></td></tr>
+      <tr><td><code>[bar] privacy.show</code></td><td>enum</td><td><code>&quot;used&quot;</code></td></tr>
+      <tr><td><code>[bar] tray.look</code></td><td>enum</td><td><code>&quot;pills&quot;</code></td></tr>
+      <tr><td><code>[bar] tray.menu_icons</code></td><td>enum</td><td><code>&quot;glyphs&quot;</code></td></tr>
+      <tr><td><code>[bar] tray.move_menu</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>[bar] tray.recolour</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>[bar] tray.rest_collapsed</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>[bar] tray.spread_by</code></td><td>enum</td><td><code>&quot;hue&quot;</code></td></tr>
+      <tr><td><code>[bar] tray.submenu</code></td><td>enum</td><td><code>&quot;title&quot;</code></td></tr>
+      <tr><td><code>[bar] tray.tint</code></td><td>enum</td><td><code>&quot;spread&quot;</code></td></tr>
+      <tr><td><code>[bar] tray.tint_strength</code></td><td>number 0.0–1.0</td><td><code>0.6</code></td></tr>
+      <tr><td><code>[bar] workspaces.look</code></td><td>enum</td><td><code>&quot;dots&quot;</code></td></tr>
+      <tr><td><code>[bar] workspaces.per_monitor</code></td><td>int</td><td><code>10</code></td></tr>
+      <tr><td><code>[bar] workspaces.shown</code></td><td>int 1–30</td><td><code>5</code></td></tr>
+      <tr><td><code>[bar] workspaces.special.icons</code></td><td>table</td><td><code>{}</code></td></tr>
+      <tr><td><code>[bar] workspaces.special.name</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>[bar] workspaces.special.place</code></td><td>enum</td><td><code>&quot;pill&quot;</code></td></tr>
+      <tr><td><code>[bar] workspaces.special.show</code></td><td>enum</td><td><code>&quot;all&quot;</code></td></tr>
+      <tr><td><code>[bar] workspaces.special.when</code></td><td>enum</td><td><code>&quot;open&quot;</code></td></tr>
+      <tr><td><code>[bar] workspaces.special.windows</code></td><td>bool</td><td><code>false</code></td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="c ref">
+  <h3><a href="https://spectra-org.github.io/v0.7/configure/launcher">Launcher</a> <span class="pill">config.toml</span></h3>
+  <table class="opts">
+    <thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>[launcher] favourites</code></td><td>list of string</td><td><code>[]</code></td></tr>
+      <tr><td><code>[launcher] hidden</code></td><td>list of string</td><td><code>[]</code></td></tr>
+      <tr><td><code>[launcher] look</code></td><td>enum</td><td><code>&quot;tint&quot;</code></td></tr>
+      <tr><td><code>[launcher] position</code></td><td>enum</td><td><code>&quot;bottom&quot;</code></td></tr>
+      <tr><td><code>[launcher] power.actions</code></td><td>list of enum</td><td><code>unset</code></td></tr>
+      <tr><td><code>[launcher] power.commands.firmware</code></td><td>list of string</td><td><code>unset</code></td></tr>
+      <tr><td><code>[launcher] power.commands.hibernate</code></td><td>list of string</td><td><code>unset</code></td></tr>
+      <tr><td><code>[launcher] power.commands.lock</code></td><td>list of string</td><td><code>unset</code></td></tr>
+      <tr><td><code>[launcher] power.commands.logout</code></td><td>list of string</td><td><code>unset</code></td></tr>
+      <tr><td><code>[launcher] power.commands.reboot</code></td><td>list of string</td><td><code>unset</code></td></tr>
+      <tr><td><code>[launcher] power.commands.shutdown</code></td><td>list of string</td><td><code>unset</code></td></tr>
+      <tr><td><code>[launcher] power.commands.suspend</code></td><td>list of string</td><td><code>unset</code></td></tr>
+      <tr><td><code>[launcher] power.confirm</code></td><td>list of enum</td><td><code>unset</code></td></tr>
+      <tr><td><code>[launcher] power.countdown_s</code></td><td>int 1–30</td><td><code>5</code></td></tr>
+      <tr><td><code>[launcher] prefix</code></td><td>string</td><td><code>&quot;&gt;&quot;</code></td></tr>
+      <tr><td><code>[launcher] super_tap.hold_ms</code></td><td>int 50–2000</td><td><code>400</code></td></tr>
+      <tr><td><code>[launcher] super_tap.when</code></td><td>enum</td><td><code>&quot;not_fullscreen&quot;</code></td></tr>
+      <tr><td><code>[launcher] terminal</code></td><td>list of string</td><td><code>[&quot;kitty&quot;]</code></td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="c ref">
+  <h3><a href="https://spectra-org.github.io/v0.7/configure/lock">Lock screen</a> <span class="pill">config.toml</span></h3>
+  <table class="opts">
+    <thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>[lock] animation</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>[lock] animation_look</code></td><td>enum</td><td><code>&quot;blur&quot;</code></td></tr>
+      <tr><td><code>[lock] at_start</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>[lock] background</code></td><td>string</td><td><code>&quot;wallpaper&quot;</code></td></tr>
+      <tr><td><code>[lock] before_sleep</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>[lock] blur</code></td><td>int</td><td><code>32</code></td></tr>
+      <tr><td><code>[lock] color</code></td><td>string</td><td><code>&quot;#000000&quot;</code></td></tr>
+      <tr><td><code>[lock] debug</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>[lock] enable</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>[lock] entries</code></td><td>list of string</td><td><code>[&quot;clock&quot;, &quot;date&quot;, &quot;password&quot;]</code></td></tr>
+      <tr><td><code>[lock] input</code></td><td>string</td><td><code>&quot;main&quot;</code></td></tr>
+      <tr><td><code>[lock] layout</code></td><td>enum</td><td><code>&quot;split&quot;</code></td></tr>
+      <tr><td><code>[lock] lock_from</code></td><td>enum</td><td><code>&quot;desktop&quot;</code></td></tr>
+      <tr><td><code>[lock] on_lock</code></td><td>list of list of string</td><td><code>[]</code></td></tr>
+      <tr><td><code>[lock] on_unlock</code></td><td>list of list of string</td><td><code>[]</code></td></tr>
+      <tr><td><code>[lock] pam_dir</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>[lock] privacy</code></td><td>table</td><td><code>{}</code></td></tr>
+      <tr><td><code>[lock] sleep_wait_ms</code></td><td>int</td><td><code>2000</code></td></tr>
+      <tr><td><code>[lock] unlock_to</code></td><td>enum</td><td><code>&quot;desktop&quot;</code></td></tr>
+      <tr><td><code>[lock] widgets</code></td><td>enum</td><td><code>&quot;cards&quot;</code></td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="c ref">
+  <h3><a href="https://spectra-org.github.io/v0.7/configure/notifications">Notifications</a> <span class="pill">config.toml</span></h3>
+  <table class="opts">
+    <thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>[notifications] default_timeout_ms</code></td><td>int</td><td><code>5000</code></td></tr>
+      <tr><td><code>[notifications] enable</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>[notifications] focus</code></td><td>enum</td><td><code>&quot;switch&quot;</code></td></tr>
+      <tr><td><code>[notifications] history.keep_clicked</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>[notifications] history.keep_dismissed</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>[notifications] history.look</code></td><td>enum</td><td><code>&quot;stacks&quot;</code></td></tr>
+      <tr><td><code>[notifications] history.no_split</code></td><td>list of string</td><td><code>[]</code></td></tr>
+      <tr><td><code>[notifications] history.place</code></td><td>enum</td><td><code>&quot;drawer&quot;</code></td></tr>
+      <tr><td><code>[notifications] history.split_by_image</code></td><td>list of string</td><td><code>[]</code></td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="c ref">
+  <h3><a href="https://spectra-org.github.io/v0.7/configure/media">Media</a> <span class="pill">config.toml</span></h3>
+  <table class="opts">
+    <thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>[media] enable</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>[media] modes</code></td><td>table</td><td><code>unset</code></td></tr>
+      <tr><td><code>[media] pause_on_idle</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>[media] pause_on_lock</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>[media] player</code></td><td>enum</td><td><code>&quot;follow&quot;</code></td></tr>
+      <tr><td><code>[media] prefer</code></td><td>list of string</td><td><code>[]</code></td></tr>
+      <tr><td><code>[media] widget.dock</code></td><td>enum</td><td><code>&quot;panel&quot;</code></td></tr>
+      <tr><td><code>[media] widget.enable</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>[media] widget.follow</code></td><td>enum</td><td><code>&quot;covered&quot;</code></td></tr>
+      <tr><td><code>[media] widget.follow_monitors</code></td><td>list of string</td><td><code>[]</code></td></tr>
+      <tr><td><code>[media] widget.look</code></td><td>enum</td><td><code>&quot;app&quot;</code></td></tr>
+      <tr><td><code>[media] widget.lyrics</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>[media] widget.monitor</code></td><td>string</td><td><code>&quot;media&quot;</code></td></tr>
+      <tr><td><code>[media] widget.place</code></td><td>enum</td><td><code>&quot;float&quot;</code></td></tr>
+      <tr><td><code>[media] widget.position</code></td><td>enum</td><td><code>&quot;bottom-right&quot;</code></td></tr>
+      <tr><td><code>[media] widget.show_idle</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>[media] widget.shuffle</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>[media] widget.size</code></td><td>int 160–1200</td><td><code>360</code></td></tr>
+      <tr><td><code>[media] widget.spoken_bar</code></td><td>enum</td><td><code>&quot;chapter&quot;</code></td></tr>
+      <tr><td><code>[media] widget.switcher</code></td><td>enum</td><td><code>&quot;bubbles&quot;</code></td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="c ref">
+  <h3><a href="https://spectra-org.github.io/v0.7/configure/weather">Weather</a> <span class="pill">config.toml</span></h3>
+  <table class="opts">
+    <thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>[weather] enable</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>[weather] ip_lookup</code></td><td>enum</td><td><code>&quot;ip-api&quot;</code></td></tr>
+      <tr><td><code>[weather] location</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>[weather] modes</code></td><td>table</td><td><code>unset</code></td></tr>
+      <tr><td><code>[weather] name</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>[weather] provider</code></td><td>enum</td><td><code>unset</code></td></tr>
+      <tr><td><code>[weather] refresh_min</code></td><td>int 15–360</td><td><code>30</code></td></tr>
+      <tr><td><code>[weather] units</code></td><td>enum</td><td><code>&quot;metric&quot;</code></td></tr>
+      <tr><td><code>[weather] widget.dock</code></td><td>enum</td><td><code>&quot;panel&quot;</code></td></tr>
+      <tr><td><code>[weather] widget.enable</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>[weather] widget.follow</code></td><td>enum</td><td><code>&quot;covered&quot;</code></td></tr>
+      <tr><td><code>[weather] widget.follow_monitors</code></td><td>list of string</td><td><code>[]</code></td></tr>
+      <tr><td><code>[weather] widget.hours</code></td><td>enum</td><td><code>&quot;curve&quot;</code></td></tr>
+      <tr><td><code>[weather] widget.look</code></td><td>enum</td><td><code>&quot;tiles&quot;</code></td></tr>
+      <tr><td><code>[weather] widget.monitor</code></td><td>string</td><td><code>&quot;main&quot;</code></td></tr>
+      <tr><td><code>[weather] widget.place</code></td><td>enum</td><td><code>&quot;float&quot;</code></td></tr>
+      <tr><td><code>[weather] widget.position</code></td><td>enum</td><td><code>&quot;top-right&quot;</code></td></tr>
+      <tr><td><code>[weather] widget.size</code></td><td>int 160–1200</td><td><code>360</code></td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="c ref">
+  <h3><a href="https://spectra-org.github.io/v0.7/configure/osd">On-screen display</a> <span class="pill">config.toml</span></h3>
+  <table class="opts">
+    <thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>[osd] enable</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>[osd] entries</code></td><td>list of string</td><td><code>[&quot;volume&quot;, &quot;brightness&quot;]</code></td></tr>
+      <tr><td><code>[osd] hide_delay_ms</code></td><td>int 200–30000</td><td><code>2000</code></td></tr>
+      <tr><td><code>[osd] hover</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>[osd] look</code></td><td>enum</td><td><code>&quot;drawer&quot;</code></td></tr>
+      <tr><td><code>[osd] modes</code></td><td>table</td><td><code>unset</code></td></tr>
+      <tr><td><code>[osd] monitor</code></td><td>string</td><td><code>&quot;focused&quot;</code></td></tr>
+      <tr><td><code>[osd] orientation</code></td><td>enum</td><td><code>&quot;auto&quot;</code></td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="c ref">
+  <h3><a href="https://spectra-org.github.io/v0.7/configure/wallpaper">Wallpaper</a> <span class="pill">config.toml</span></h3>
+  <table class="opts">
+    <thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>[wallpaper] default</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>[wallpaper] dir</code></td><td>string</td><td><code>&quot;~/Pictures/Wallpapers&quot;</code></td></tr>
+      <tr><td><code>[wallpaper] enable</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>[wallpaper] fit</code></td><td>enum</td><td><code>&quot;cover&quot;</code></td></tr>
+      <tr><td><code>[wallpaper] modes</code></td><td>table</td><td><code>{}</code></td></tr>
+      <tr><td><code>[wallpaper] picker_choices</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>[wallpaper] private</code></td><td>list of string</td><td><code>[]</code></td></tr>
+      <tr><td><code>[wallpaper] rotation.enable</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>[wallpaper] rotation.folder</code></td><td>string</td><td><code>&quot;&quot;</code></td></tr>
+      <tr><td><code>[wallpaper] rotation.minutes</code></td><td>int 1–1440</td><td><code>30</code></td></tr>
+      <tr><td><code>[wallpaper] share_linger_s</code></td><td>int</td><td><code>0</code></td></tr>
+      <tr><td><code>[wallpaper] thumbnails</code></td><td>bool</td><td><code>true</code></td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="c ref">
+  <h3><a href="https://spectra-org.github.io/v0.7/configure/theme">Theme and look</a> <span class="pill">config.toml</span></h3>
+  <table class="opts">
+    <thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>[theme] contrast</code></td><td>number -1.0–1.0</td><td><code>0.0</code></td></tr>
+      <tr><td><code>[theme] follow_preview</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>[theme] mode</code></td><td>enum</td><td><code>&quot;auto&quot;</code></td></tr>
+      <tr><td><code>[theme] monitor</code></td><td>string</td><td><code>&quot;main&quot;</code></td></tr>
+      <tr><td><code>[theme] scheme</code></td><td>string</td><td><code>&quot;catppuccin-macchiato&quot;</code></td></tr>
+      <tr><td><code>[theme] source</code></td><td>enum</td><td><code>&quot;scheme&quot;</code></td></tr>
+      <tr><td><code>[theme] transition</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>[theme] variant</code></td><td>enum</td><td><code>&quot;auto&quot;</code></td></tr>
+      <tr><td><code>[theme] wallpapers</code></td><td>enum</td><td><code>&quot;main&quot;</code></td></tr>
+      <tr><td><code>[theme] weight</code></td><td>enum</td><td><code>&quot;equal&quot;</code></td></tr>
+      <tr><td><code>[look] font</code></td><td>enum</td><td><code>&quot;rubik&quot;</code></td></tr>
+      <tr><td><code>[look] style</code></td><td>enum</td><td><code>&quot;filled&quot;</code></td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="c ref">
+  <h3><a href="https://spectra-org.github.io/v0.7/configure/rules">Modes and rules</a> <span class="pill">config.toml</span></h3>
+  <table class="opts">
+    <thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>[reactions] location</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>[reactions] presets</code></td><td>list of string</td><td><code>[&quot;gaming&quot;, &quot;sharing&quot;, &quot;locked&quot;]</code></td></tr>
+      <tr><td><code>[rules] [].cooldown_ms</code></td><td>int 0–86400000</td><td><code>0</code></td></tr>
+      <tr><td><code>[rules] [].debounce_ms</code></td><td>int 0–3600000</td><td><code>0</code></td></tr>
+      <tr><td><code>[rules] [].enable</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>[rules] [].name</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>[rules] [].on</code></td><td>any</td><td><code>unset</code></td></tr>
+      <tr><td><code>[rules] [].then</code></td><td>list of any</td><td><code>unset</code></td></tr>
+      <tr><td><code>[rules] [].when</code></td><td>list of any</td><td><code>[]</code></td></tr>
+      <tr><td><code>[privacy] share.hide</code></td><td>list of enum</td><td><code>[&quot;notifications&quot;, &quot;music&quot;, &quot;calendar&quot;, &quot;wallpape…</code></td></tr>
+      <tr><td><code>[privacy] share.hide_for_window</code></td><td>list of enum</td><td><code>[&quot;passwords&quot;]</code></td></tr>
+      <tr><td><code>[privacy] share.live</code></td><td>list of enum</td><td><code>[&quot;notifications&quot;, &quot;music&quot;, &quot;calendar&quot;, &quot;wallpape…</code></td></tr>
+      <tr><td><code>[privacy] share.window_shares</code></td><td>enum</td><td><code>&quot;same&quot;</code></td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="c ref">
+  <h3><a href="https://spectra-org.github.io/v0.7/configure/sharing">Screen sharing</a> <span class="pill">config.toml</span></h3>
+  <table class="opts">
+    <thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>[sharing] hide_delay_ms</code></td><td>int</td><td><code>2000</code></td></tr>
+      <tr><td><code>[sharing] indicator.frame</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>[sharing] indicator.frame_monitors</code></td><td>enum</td><td><code>&quot;shared&quot;</code></td></tr>
+      <tr><td><code>[sharing] indicator.look</code></td><td>enum</td><td><code>&quot;chip&quot;</code></td></tr>
+      <tr><td><code>[sharing] indicator.monitors</code></td><td>enum or list of string</td><td><code>&quot;all&quot;</code></td></tr>
+      <tr><td><code>[sharing] indicator.workspace_mark</code></td><td>enum</td><td><code>&quot;encase&quot;</code></td></tr>
+      <tr><td><code>[sharing] picker.fallback</code></td><td>enum</td><td><code>unset</code></td></tr>
+      <tr><td><code>[sharing] picker.refresh</code></td><td>int 0–60</td><td><code>0</code></td></tr>
+      <tr><td><code>[sharing] picker.restore</code></td><td>enum</td><td><code>unset</code></td></tr>
+      <tr><td><code>[sharing] picker.section</code></td><td>enum</td><td><code>&quot;screens&quot;</code></td></tr>
+      <tr><td><code>[sharing] picker.timeout</code></td><td>int 10–3600</td><td><code>120</code></td></tr>
+      <tr><td><code>[sharing] show_delay_ms</code></td><td>int</td><td><code>2000</code></td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="c ref">
+  <h3><a href="https://spectra-org.github.io/v0.7/configure/gaming">Gaming</a> <span class="pill">config.toml</span></h3>
+  <table class="opts">
+    <thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>[gaming] clips.dir</code></td><td>string</td><td><code>&quot;/Videos/Clips&quot;</code></td></tr>
+      <tr><td><code>[gaming] clips.enable</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>[gaming] clips.length_s</code></td><td>int 5–300</td><td><code>30</code></td></tr>
+      <tr><td><code>[gaming] dock</code></td><td>enum</td><td><code>&quot;replace&quot;</code></td></tr>
+      <tr><td><code>[gaming] games</code></td><td>list of string</td><td><code>[&quot;^steam_app_\\d+$&quot;, &quot;^gamescope$&quot;]</code></td></tr>
+      <tr><td><code>[gaming] launchers</code></td><td>list of string</td><td><code>[&quot;gamescope&quot;, &quot;wine&quot;, &quot;wine64&quot;, &quot;wine-preloader&quot;…</code></td></tr>
+      <tr><td><code>[gaming] mixer.voice</code></td><td>list of string</td><td><code>[&quot;vesktop&quot;, &quot;discord&quot;, &quot;webcord&quot;, &quot;teamspeak&quot;, &quot;…</code></td></tr>
+      <tr><td><code>[gaming] not_games</code></td><td>list of string</td><td><code>[&quot;(?i)^steam$&quot;, &quot;(?i)^heroic$&quot;, &quot;(?i)lutris&quot;, &quot;(…</code></td></tr>
+      <tr><td><code>[gaming] overlay.place</code></td><td>enum</td><td><code>&quot;panel&quot;</code></td></tr>
+      <tr><td><code>[gaming] overlay.strip_edge</code></td><td>enum</td><td><code>&quot;top&quot;</code></td></tr>
+      <tr><td><code>[gaming] session_grace_s</code></td><td>int 0–86400</td><td><code>300</code></td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="c ref">
+  <h3><a href="https://spectra-org.github.io/v0.7/configure/stats">System stats</a> <span class="pill">config.toml</span></h3>
+  <table class="opts">
+    <thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>[stats] gpu</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>[stats] monitor</code></td><td>string</td><td><code>unset</code></td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="c ref">
+  <h3><a href="https://spectra-org.github.io/v0.7/configure/idle">Idle</a> <span class="pill">config.toml</span></h3>
+  <table class="opts">
+    <thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>[idle] except_modes</code></td><td>list of string</td><td><code>[&quot;gaming&quot;, &quot;sharing&quot;]</code></td></tr>
+      <tr><td><code>[idle] lock_after_min</code></td><td>int</td><td><code>10</code></td></tr>
+      <tr><td><code>[idle] mode</code></td><td>enum</td><td><code>&quot;off&quot;</code></td></tr>
+      <tr><td><code>[idle] respect_inhibitors</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>[idle] screens_off_after_min</code></td><td>int</td><td><code>15</code></td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="c ref">
+  <h3><a href="https://spectra-org.github.io/v0.7/configure/brightness">Brightness</a> <span class="pill">config.toml</span></h3>
+  <table class="opts">
+    <thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>[brightness] enable</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>[brightness] ignore</code></td><td>list of string</td><td><code>[]</code></td></tr>
+      <tr><td><code>[brightness] step_percent</code></td><td>int 1–50</td><td><code>5</code></td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="c ref">
+  <h3><a href="https://spectra-org.github.io/v0.7/configure/monitors">Monitors</a> <span class="pill">config.toml</span></h3>
+  <table class="opts">
+    <thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>[monitors] comms</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>[monitors] main</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>[monitors] media</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>[monitors] widget_menu</code></td><td>bool</td><td><code>false</code></td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="c ref">
+  <h3><a href="https://spectra-org.github.io/v0.7/configure/capture">Screenshots and recording</a> <span class="pill">config.toml</span></h3>
+  <table class="opts">
+    <thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>[screenshot] after</code></td><td>list of enum</td><td><code>[&quot;clipboard&quot;]</code></td></tr>
+      <tr><td><code>[screenshot] dir</code></td><td>string</td><td><code>&quot;/Pictures/Screenshots&quot;</code></td></tr>
+      <tr><td><code>[screenshot] enable</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>[record] dir</code></td><td>string</td><td><code>&quot;/Videos/Recordings&quot;</code></td></tr>
+      <tr><td><code>[record] enable</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>[record] extra_args</code></td><td>list of string</td><td><code>[]</code></td></tr>
+      <tr><td><code>[record] recorder</code></td><td>string</td><td><code>&quot;gpu-screen-recorder&quot;</code></td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="c ref">
+  <h3><a href="https://spectra-org.github.io/v0.7/configure/other">Other settings</a> <span class="pill">config.toml</span></h3>
+  <table class="opts">
+    <thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>[compat] caelestia_shortcuts</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>[dock] separate</code></td><td>enum</td><td><code>&quot;spaced&quot;</code></td></tr>
+      <tr><td><code>[shell] renderer</code></td><td>enum</td><td><code>&quot;gl&quot;</code></td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="c ref">
+  <h3><span class="ms" aria-hidden="true">terminal</span><code>spectra --help</code></h3>
+  <pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>Usage: spectra &lt;COMMAND&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>Commands:</span></span>
+<span class="giallo-l"><span>  daemon      Run the daemon</span></span>
+<span class="giallo-l"><span>  shell       Run the daemon and the Quickshell shell together (058)</span></span>
+<span class="giallo-l"><span>  status      Print the daemon&#39;s current state as JSON</span></span>
+<span class="giallo-l"><span>  mode        Set a mode: gaming, sharing or one of your `[modes.&lt;name&gt;]`</span></span>
+<span class="giallo-l"><span>  history     List notification history, newest first</span></span>
+<span class="giallo-l"><span>  clear       Clear popups and notification history</span></span>
+<span class="giallo-l"><span>  dnd         Do not disturb (061): no popups but critical ones. Without a setting: print on or off</span></span>
+<span class="giallo-l"><span>  delete      Delete one notification history entry</span></span>
+<span class="giallo-l"><span>  lock        Lock the screen</span></span>
+<span class="giallo-l"><span>  record      Start or stop a screen recording (the focused monitor by default)</span></span>
+<span class="giallo-l"><span>  wallpaper   Show, set or randomize the wallpaper</span></span>
+<span class="giallo-l"><span>  brightness  Change monitor brightness (all controllable monitors unless --monitor)</span></span>
+<span class="giallo-l"><span>  game        Game detection (057). Without a subcommand: the interactive window list</span></span>
+<span class="giallo-l"><span>  music       The music app (083): runs `spectra-music` with these arguments (`spectra music --help`)</span></span>
+<span class="giallo-l"><span>  home        The Home Assistant app (088): runs `spectra-home` with these arguments (`spectra home --help`)</span></span>
+<span class="giallo-l"><span>  calendar    The calendar app (067, 090): runs `spectra-calendar` with these arguments (app, login, logout, list, sync, status, show, hide, quit; `spectra calendar --help`)</span></span>
+<span class="giallo-l"><span>  config      The config files&#39; schema (107)</span></span>
+<span class="giallo-l"><span>  rules       Modes and rules (127): list, check, explain</span></span>
+<span class="giallo-l"><span>  privacy     What a screen share hides (130): without a subcommand, what is hidden now and why; show/hide/reset change it for this share only</span></span>
+<span class="giallo-l"><span>  help        Print this message or the help of the given subcommand(s)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>Options:</span></span>
+<span class="giallo-l"><span>  -h, --help     Print help</span></span>
+<span class="giallo-l"><span>  -V, --version  Print version</span></span></code></pre>
+</section>
+  </main>
+</div>
+<footer class="foot">
+  <span>GPL-3.0 · generated from the code at shell v0.7.5</span>
+  <a href="https://github.com/spectra-org">github.com/spectra-org</a>
+</footer>
+
+<script src="https://spectra-org.github.io/v0.7/js/theme.js" defer></script>
+<script src="https://spectra-org.github.io/v0.7/js/settings.js" defer></script>
+<script src="https://spectra-org.github.io/v0.7/js/versions.js" defer></script>
+<script src="https://spectra-org.github.io/v0.7/js/search.js" data-index="https://spectra-org.github.io/v0.7/search_index.en.js" data-lunr="https://spectra-org.github.io/v0.7/elasticlunr.min.js" defer></script>
+</body>
+</html>

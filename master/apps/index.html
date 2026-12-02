@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-spectra-docs>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apps · Spectra</title>
+<meta name="description" content="A context-aware desktop shell for Hyprland: every setting, generated from the code.">
+<link rel="stylesheet" href="https://spectra-org.github.io/master/main.css?h=1c6279dd07a7132ad18b">
+<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"catppuccin-latte",dark:"catppuccin-macchiato"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
+</head>
+<body><input type="checkbox" id="menu" class="menu-toggle" aria-hidden="true" hidden>
+<header class="top">
+  <a class="logo" href="https://spectra-org.github.io/master"><svg class="mark" viewBox="0 0 128 128" width="28" height="28" aria-hidden="true">
+  <rect x="8" y="8" width="112" height="112" rx="28" class="m-tile"/>
+  <g transform="translate(64 64) scale(0.64) translate(-64 -64)">
+    <path d="M57.3 63.0 A23 23 0 1 1 83.9 29.5" class="accent" fill="none" stroke-width="22"/>
+    <circle cx="83.9" cy="29.5" r="11" class="accent-f"/>
+    <path d="M70.7 65.0 A23 23 0 1 1 44.1 98.5" class="ink" fill="none" stroke-width="22"/>
+    <circle cx="44.1" cy="98.5" r="11" class="ink-f"/>
+  </g>
+</svg>
+Spectra</a>
+  <nav class="parts" aria-label="Sections">
+    <a href="https://spectra-org.github.io/master">Overview</a>
+    <a href="https://spectra-org.github.io/master/start">Get started</a>
+    <a href="https://spectra-org.github.io/master/configure">Configure</a>
+    <a href="https://spectra-org.github.io/master/apps" class="on" aria-current="page">Apps</a>
+    <a href="https://spectra-org.github.io/master/reference">Reference</a>
+  </nav>
+  <div class="search" role="search">
+    <span class="ms" aria-hidden="true">search</span>
+    <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+    <kbd>/</kbd>
+    <div class="hits" id="hits" hidden></div>
+  </div>
+  
+<div class="vp" data-version="master" data-base="https://spectra-org.github.io/master" hidden>
+  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version master" title="Docs version">master<span class="ms" aria-hidden="true">expand_more</span></button>
+  <div class="vm" id="vmenu" role="menu" aria-label="Docs version" hidden></div>
+  <template id="vitem"><a role="menuitemradio" tabindex="-1"><span class="vl"></span><span class="ms" aria-hidden="true">check</span></a></template>
+</div>
+
+  
+<div class="sw" role="radiogroup" aria-label="Colours" data-light="catppuccin-latte" data-dark="catppuccin-macchiato">
+  <button type="button" role="radio" data-t="light" title="Light" aria-label="Light"><span class="ms" aria-hidden="true">light_mode</span><span>Light</span></button>
+  <button type="button" role="radio" data-t="dark" title="Dark" aria-label="Dark"><span class="ms" aria-hidden="true">dark_mode</span><span>Dark</span></button>
+  <button type="button" role="radio" data-t="auto" title="Follow the system" aria-label="Auto: follow the system"><span class="ms" aria-hidden="true">contrast</span><span>Auto</span></button>
+</div>
+
+  <a class="src" href="https://github.com/spectra-org/shell" title="Source code" aria-label="Source code"><span class="ms" aria-hidden="true">code</span></a>
+  <label class="menu" for="menu" title="Menu" aria-label="Menu"><span class="ms" aria-hidden="true">menu</span></label>
+</header>
+<nav class="drawer" aria-label="Menu">
+  <a class="sec" href="https://spectra-org.github.io/master"><span class="ms" aria-hidden="true">home</span>Overview</a>
+  <a class="sec" href="https://spectra-org.github.io/master/start"><span class="ms" aria-hidden="true">rocket_launch</span>Get started</a>
+  <a class="sec" href="https://spectra-org.github.io/master/configure"><span class="ms" aria-hidden="true">tune</span>Configure</a>
+  <a class="sec on" href="https://spectra-org.github.io/master/apps"><span class="ms f" aria-hidden="true">apps</span>Apps</a>
+  <div class="nest">
+<a href="https://spectra-org.github.io/master/apps" class="on" aria-current="page"><span class="ms f" aria-hidden="true">apps</span>All apps</a><a href="https://spectra-org.github.io/master/apps/music"><span class="ms" aria-hidden="true">music_note</span>Music</a><a href="https://spectra-org.github.io/master/apps/calendar"><span class="ms" aria-hidden="true">calendar_month</span>Calendar</a><a href="https://spectra-org.github.io/master/apps/home"><span class="ms" aria-hidden="true">home</span>Home</a><a href="https://spectra-org.github.io/master/apps/vault"><span class="ms" aria-hidden="true">key</span>Passwords</a><a href="https://spectra-org.github.io/master/apps/theming"><span class="ms" aria-hidden="true">format_paint</span>Theming</a>
+</div>
+  <a class="sec" href="https://spectra-org.github.io/master/reference"><span class="ms" aria-hidden="true">menu_book</span>Reference</a>
+</nav>
+
+<div class="doc"><aside class="side" aria-label="Pages">
+<a href="https://spectra-org.github.io/master/apps" class="on" aria-current="page"><span class="ms f" aria-hidden="true">apps</span>All apps</a><a href="https://spectra-org.github.io/master/apps/music"><span class="ms" aria-hidden="true">music_note</span>Music</a><a href="https://spectra-org.github.io/master/apps/calendar"><span class="ms" aria-hidden="true">calendar_month</span>Calendar</a><a href="https://spectra-org.github.io/master/apps/home"><span class="ms" aria-hidden="true">home</span>Home</a><a href="https://spectra-org.github.io/master/apps/vault"><span class="ms" aria-hidden="true">key</span>Passwords</a><a href="https://spectra-org.github.io/master/apps/theming"><span class="ms" aria-hidden="true">format_paint</span>Theming</a>
+</aside>
+  <main class="page" id="top">
+    <p class="vbanner" id="vbanner" role="note" hidden></p>
+    <div class="hello">
+  <h1>Apps</h1>
+  <p>Apps that share the shell's look. Each one is its own package with its own
+Home Manager module, window and background service, so it works <strong>without the
+Spectra shell</strong> too; with the shell it adds widgets, bar entries and lock screen
+cards. Each has its own settings file (<code>music.toml</code>, …).</p>
+
+</div>
+
+<div class="c">
+  <h3><span class="ms" aria-hidden="true">table_view</span>On their own or with the shell</h3>
+  <div class="scroll">
+  <table class="opts matrix">
+    <thead><tr><th>App</th><th>What it is</th><th>On its own</th><th>The shell adds</th><th>Home Manager module</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><a href="https://spectra-org.github.io/master/apps/music"><span class="ms" aria-hidden="true">music_note</span> Music</a></td>
+        <td>An app of its own for your Navidrome (or any Subsonic) and Audiobookshelf servers: albums, playlists, lyrics, podcasts and audiobooks, with a service that keeps playing when the window is closed.</td>
+        <td>The window, the player and the CLI</td>
+        <td>Opens as a drawer, dock panel or widget; the media card</td>
+        <td><code>spectra-music</code></td>
+      </tr>
+      <tr>
+        <td><a href="https://spectra-org.github.io/master/apps/calendar"><span class="ms" aria-hidden="true">calendar_month</span> Calendar</a></td>
+        <td>Your CalDAV calendars (Nextcloud and others) in a window with week, month and year views, a widget on the desktop and your next events on the lock screen.</td>
+        <td>The window (week, month, year, agenda) and the CLI</td>
+        <td>A desktop widget, events on the lock screen</td>
+        <td><code>spectra-calendar</code></td>
+      </tr>
+      <tr>
+        <td><a href="https://spectra-org.github.io/master/apps/home"><span class="ms" aria-hidden="true">home</span> Home</a></td>
+        <td>The room this computer is in, from Home Assistant: lights and climate in the bar, a widget and an overview of every room.</td>
+        <td>Only the service and the CLI: no window of its own yet</td>
+        <td>Everything you see: bar entry, popout, widget, overview</td>
+        <td><code>spectra-home</code></td>
+      </tr>
+      <tr>
+        <td><a href="https://spectra-org.github.io/master/apps/vault"><span class="ms" aria-hidden="true">key</span> Passwords</a></td>
+        <td>A password manager for your Bitwarden or Vaultwarden account: the Passwords app, a fill hotkey, a bubble at login fields, one-time codes, an SSH agent and passkeys.</td>
+        <td>Everything: the app, fill, the bubble, SSH agent, passkeys; the Firefox/Zen extension is <code>spectra-browser</code></td>
+        <td>Shortcuts, locks with the session, hides names while sharing</td>
+        <td><code>spectra-vault</code></td>
+      </tr>
+      <tr>
+        <td><a href="https://spectra-org.github.io/master/apps/theming"><span class="ms" aria-hidden="true">format_paint</span> Theming</a></td>
+        <td>Other programs follow Spectra's colours live: kitty, btop, tmux, Hyprland, GTK, Zen and its web pages, Signal, Discord and more.</td>
+        <td>Follows a theme.json of your own (<code>theme</code>)</td>
+        <td>Follows the shell's colours and wallpaper live</td>
+        <td><code>spectra-theming</code></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="muted"><code>homeManagerModules.default</code> holds the shell's and every app's module, each off until you set its <code>enable</code>; the modules above hold one app alone.</p>
+</div>
+<div class="c prose"><h2 id="accounts">Accounts</h2>
+<p>Music, Calendar, Home and Passwords sign in to your servers. Accounts are not
+part of the config: you add them in the app (its <strong>Accounts</strong> page) or with
+the app's <code>login</code> command, and the app keeps them in its state folder
+(<code>~/.local/state/spectra/&lt;app&gt;/accounts.json</code>). Passwords and tokens go to your
+keyring, or, for Music, Calendar and Home, come from a file or a command you
+name (<code>password_file</code>, <code>password_command</code>). Accounts written into the config
+still work; the app shows them locked, as "managed by config".</p>
+</div>
+  </main>
+</div>
+<footer class="foot">
+  <span>GPL-3.0 · generated from the code at shell v0.7.5</span>
+  <a href="https://github.com/spectra-org">github.com/spectra-org</a>
+</footer>
+
+<script src="https://spectra-org.github.io/master/js/theme.js" defer></script>
+<script src="https://spectra-org.github.io/master/js/settings.js" defer></script>
+<script src="https://spectra-org.github.io/master/js/versions.js" defer></script>
+<script src="https://spectra-org.github.io/master/js/search.js" data-index="https://spectra-org.github.io/master/search_index.en.js" data-lunr="https://spectra-org.github.io/master/elasticlunr.min.js" defer></script>
+</body>
+</html>

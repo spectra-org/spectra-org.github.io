@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="en" data-spectra-docs>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passwords · Spectra</title>
+<meta name="description" content="A context-aware desktop shell for Hyprland: every setting, generated from the code.">
+<link rel="stylesheet" href="https://spectra-org.github.io/v0.7/main.css?h=1c6279dd07a7132ad18b">
+<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"catppuccin-latte",dark:"catppuccin-macchiato"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
+</head>
+<body><input type="checkbox" id="menu" class="menu-toggle" aria-hidden="true" hidden>
+<header class="top">
+  <a class="logo" href="https://spectra-org.github.io/v0.7"><svg class="mark" viewBox="0 0 128 128" width="28" height="28" aria-hidden="true">
+  <rect x="8" y="8" width="112" height="112" rx="28" class="m-tile"/>
+  <g transform="translate(64 64) scale(0.64) translate(-64 -64)">
+    <path d="M57.3 63.0 A23 23 0 1 1 83.9 29.5" class="accent" fill="none" stroke-width="22"/>
+    <circle cx="83.9" cy="29.5" r="11" class="accent-f"/>
+    <path d="M70.7 65.0 A23 23 0 1 1 44.1 98.5" class="ink" fill="none" stroke-width="22"/>
+    <circle cx="44.1" cy="98.5" r="11" class="ink-f"/>
+  </g>
+</svg>
+Spectra</a>
+  <nav class="parts" aria-label="Sections">
+    <a href="https://spectra-org.github.io/v0.7">Overview</a>
+    <a href="https://spectra-org.github.io/v0.7/start">Get started</a>
+    <a href="https://spectra-org.github.io/v0.7/configure">Configure</a>
+    <a href="https://spectra-org.github.io/v0.7/apps" class="on" aria-current="page">Apps</a>
+    <a href="https://spectra-org.github.io/v0.7/reference">Reference</a>
+  </nav>
+  <div class="search" role="search">
+    <span class="ms" aria-hidden="true">search</span>
+    <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+    <kbd>/</kbd>
+    <div class="hits" id="hits" hidden></div>
+  </div>
+  
+<div class="vp" data-version="v0.7" data-base="https://spectra-org.github.io/v0.7" hidden>
+  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version v0.7" title="Docs version">v0.7<span class="ms" aria-hidden="true">expand_more</span></button>
+  <div class="vm" id="vmenu" role="menu" aria-label="Docs version" hidden></div>
+  <template id="vitem"><a role="menuitemradio" tabindex="-1"><span class="vl"></span><span class="ms" aria-hidden="true">check</span></a></template>
+</div>
+
+  
+<div class="sw" role="radiogroup" aria-label="Colours" data-light="catppuccin-latte" data-dark="catppuccin-macchiato">
+  <button type="button" role="radio" data-t="light" title="Light" aria-label="Light"><span class="ms" aria-hidden="true">light_mode</span><span>Light</span></button>
+  <button type="button" role="radio" data-t="dark" title="Dark" aria-label="Dark"><span class="ms" aria-hidden="true">dark_mode</span><span>Dark</span></button>
+  <button type="button" role="radio" data-t="auto" title="Follow the system" aria-label="Auto: follow the system"><span class="ms" aria-hidden="true">contrast</span><span>Auto</span></button>
+</div>
+
+  <a class="src" href="https://github.com/spectra-org/shell" title="Source code" aria-label="Source code"><span class="ms" aria-hidden="true">code</span></a>
+  <label class="menu" for="menu" title="Menu" aria-label="Menu"><span class="ms" aria-hidden="true">menu</span></label>
+</header>
+<nav class="drawer" aria-label="Menu">
+  <a class="sec" href="https://spectra-org.github.io/v0.7"><span class="ms" aria-hidden="true">home</span>Overview</a>
+  <a class="sec" href="https://spectra-org.github.io/v0.7/start"><span class="ms" aria-hidden="true">rocket_launch</span>Get started</a>
+  <a class="sec" href="https://spectra-org.github.io/v0.7/configure"><span class="ms" aria-hidden="true">tune</span>Configure</a>
+  <a class="sec on" href="https://spectra-org.github.io/v0.7/apps"><span class="ms f" aria-hidden="true">apps</span>Apps</a>
+  <div class="nest">
+<a href="https://spectra-org.github.io/v0.7/apps"><span class="ms" aria-hidden="true">apps</span>All apps</a><a href="https://spectra-org.github.io/v0.7/apps/music"><span class="ms" aria-hidden="true">music_note</span>Music</a><a href="https://spectra-org.github.io/v0.7/apps/calendar"><span class="ms" aria-hidden="true">calendar_month</span>Calendar</a><a href="https://spectra-org.github.io/v0.7/apps/home"><span class="ms" aria-hidden="true">home</span>Home</a><a href="https://spectra-org.github.io/v0.7/apps/vault" class="on" aria-current="page"><span class="ms f" aria-hidden="true">key</span>Passwords</a><a href="https://spectra-org.github.io/v0.7/apps/theming"><span class="ms" aria-hidden="true">format_paint</span>Theming</a>
+</div>
+  <a class="sec" href="https://spectra-org.github.io/v0.7/reference"><span class="ms" aria-hidden="true">menu_book</span>Reference</a>
+</nav>
+
+<div class="doc"><aside class="side" aria-label="Pages">
+<a href="https://spectra-org.github.io/v0.7/apps"><span class="ms" aria-hidden="true">apps</span>All apps</a><a href="https://spectra-org.github.io/v0.7/apps/music"><span class="ms" aria-hidden="true">music_note</span>Music</a><a href="https://spectra-org.github.io/v0.7/apps/calendar"><span class="ms" aria-hidden="true">calendar_month</span>Calendar</a><a href="https://spectra-org.github.io/v0.7/apps/home"><span class="ms" aria-hidden="true">home</span>Home</a><a href="https://spectra-org.github.io/v0.7/apps/vault" class="on" aria-current="page"><span class="ms f" aria-hidden="true">key</span>Passwords</a><a href="https://spectra-org.github.io/v0.7/apps/theming"><span class="ms" aria-hidden="true">format_paint</span>Theming</a>
+</aside>
+  <main class="page" id="top">
+    <p class="vbanner" id="vbanner" role="note" hidden></p>
+    <div class="hello">
+  <h1>Passwords</h1>
+  <p>A password manager for your Bitwarden or Vaultwarden account: the Passwords
+app, a fill hotkey, a bubble at login fields, one-time codes, an SSH agent and
+passkeys. Secrets stay in the vault's own processes.</p>
+  <div class="where">
+    <span>Settings in</span><span class="pill">vault.toml</span>
+  </div>
+</div>
+<div class="scene"><img class="pic pic-d " src="https://spectra-org.github.io/v0.7/shots/catppuccin-macchiato/ScenePasswords-filled.webp" alt="Passwords" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.7/shots/catppuccin-latte/ScenePasswords-filled.webp" alt="Passwords" loading="lazy"></div><div class="bento">
+  <div class="c w6" id="alone">
+    <h3><span class="ms" aria-hidden="true">deployed_code</span>On its own</h3>
+    <ul class="list"><li>The Passwords window (<code>spectra-vault app</code>, the launcher entry Spectra Passwords) and a service that holds the unlocked vault.</li><li>Fill a login with <code>spectra-vault fill</code> (bind it yourself): types it with <code>wtype</code> (<code>[type] enable</code>) or copies it; the clipboard clears itself after 30 s.</li><li>A bubble at login fields of other apps (<code>[autofill]</code>, off by default), an SSH agent and passkeys.</li><li>Passkeys need the NixOS module too (<code>nixosModules.spectra-vault-fido</code>) for its virtual security key.</li></ul>
+    <pre class="giallo z-code" ><code data-lang="nix"><span class="giallo-l"><span class="z-5 z-i"># alone, or beside the shell (the flake input as in Get started)</span></span>
+<span class="giallo-l"><span>home-manager</span><span class="z-3">.</span><span>sharedModules =</span><span class="z-5"> [</span></span>
+<span class="giallo-l"><span>  inputs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>homeManagerModules</span><span class="z-3">.</span><span>spectra-vault</span></span>
+<span class="giallo-l"><span class="z-5">]</span><span>;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5 z-i"># in your home-manager config</span></span>
+<span class="giallo-l"><span>programs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>vault</span><span class="z-3">.</span><span>enable =</span><span class="z-10"> true</span><span>;</span></span></code></pre>
+  </div>
+  <div class="c w6" id="shell">
+    <h3><span class="ms" aria-hidden="true">dashboard</span>With the Spectra shell</h3>
+    <ul class="list"><li>Global shortcuts <code>spectra:passwords</code>, <code>spectra:vault_fill</code> and <code>spectra:passwords_fill</code> (fill from the bubble or the best match).</li><li>The vault locks when the session locks; while a screen is shared only item names show.</li><li>An SSH confirmation card in the shell (<code>[ssh] ask = "shell"</code>).</li></ul>
+    <p class="muted">Both modules together: <code>homeManagerModules.default</code>, or this one next to <code>spectra-shell</code>.</p>
+  </div>
+  <div class="c w6" id="accounts">
+    <h3><span class="ms" aria-hidden="true">account_circle</span>Accounts</h3>
+    <ul class="list"><li>Add an account on the app's <strong>Accounts</strong> page or with <code>spectra-vault login &lt;server&gt; &lt;email&gt;</code>; it asks for the master password and a second factor if the account has one.</li><li>Unlocking is local, also offline: master password, a PIN (<code>spectra-vault pin set</code>) or the keyring (<code>[unlock] keyring</code>). The encrypted vault is cached per account.</li><li>No <code>password_file</code> here: a master password never sits in a file.</li></ul>
+    <p class="muted">How accounts work in every app: <a href="https://spectra-org.github.io/v0.7/apps#accounts">Apps › Accounts</a>.</p>
+  </div>
+  <div class="c w6" id="supported">
+    <h3><span class="ms" aria-hidden="true">checklist</span>Supported</h3>
+    <div class="scroll">
+    <table class="opts matrix">
+      <thead><tr><th>What</th><th>Supported</th><th>Not supported</th></tr></thead>
+      <tbody>
+        <tr><td>Servers</td><td>Bitwarden (US and EU) and self-hosted Bitwarden or Vaultwarden, over https</td><td>SSO and Key Connector accounts, API-key login</td></tr>
+        <tr><td>Second factor</td><td>Authenticator (TOTP) code, email code, new-device code; YubiKey OTP in the CLI</td><td>Duo, WebAuthn/FIDO2 as a second factor</td></tr>
+        <tr><td>Items</td><td>Logins, notes, cards, identities, SSH keys (read); logins and notes (create); edit, trash, restore</td><td>Creating cards, identities and SSH keys</td></tr>
+        <tr><td>One-time codes</td><td>TOTP codes of your logins</td><td></td></tr>
+        <tr><td>Passkeys</td><td>A virtual USB security key (FIDO2) for any browser or app that takes one</td><td>PIN on the key, hmac-secret, phone (hybrid), U2F</td></tr>
+        <tr><td>SSH agent</td><td>Ed25519, RSA (SHA-2), ECDSA keys from the vault; asks before each use</td><td></td></tr>
+        <tr><td>Bubble at login fields</td><td>GTK 3/4, Qt 6, Firefox and Zen, Chromium and Electron apps (accessibility turned on), qutebrowser</td><td>Terminals</td></tr>
+        <tr><td>Browser extension</td><td>Firefox and Zen: fills by the page and offers to save logins (<code>homeManagerModules.spectra-browser</code>)</td><td>Chromium (uses the bubble instead), passkeys in the extension</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>
+
+
+<h2 class="sect" id="settings">Settings</h2>
+<div class="others" data-others>
+  <div class="others-head">
+    <label class="find"><span class="ms" aria-hidden="true">search</span><input type="search" placeholder="Find a setting on this page" aria-label="Find a setting on this page" data-find></label>
+    <p class="muted">Each goes into <code>vault.toml</code>; in Nix under <code class="nixpath">programs.spectra.vault.settings</code>.</p>
+  </div>
+  <details class="grp" id="grp-general" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>General<span class="pill">2</span></summary>
+    <div class="klist">
+      <details class="k" id="s-accounts" data-q="accounts declared accounts: locked in the app, signed in there.">
+        <summary><code class="key">accounts</code><span class="def">list of tables</span><span class="one">Declared accounts: locked in the app, signed in there.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Declared accounts: locked in the app, signed in there.</p>
+
+          <div class="vals"><span class="pill">list of tables</span>
+          </div>
+          <ul class="valdocs"><li><code>[].email</code> <span class="pill">string</span> The account's email.</li><li><code>[].name</code> <span class="pill">string</span> The account's name in the app (letters, digits, - _ ., up to 40).</li><li><code>[].server</code> <span class="pill">string</span> <code>bitwarden.com</code>, <code>bitwarden.eu</code> or a self-hosted address.</li></ul>
+        </div>
+      </details>
+      <details class="k" id="s-enable" data-q="enable the vault on (in vault.toml on unless set; the service keeps running
+while on).">
+        <summary><code class="key">enable</code><span class="def">true</span><span class="one">The vault on (in vault.toml on unless set; the service keeps running while on).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The vault on (in vault.toml on unless set; the service keeps running
+while on).</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>enable = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-autofill">
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[autofill]</code><span class="pill">13</span></summary>
+    <div class="klist">
+      <details class="k" id="s-autofill-accessibility" data-q="autofill.accessibility turn the session&#39;s accessibility on (`org.a11y.status isenabled`)
+while autofill is on, so apps expose their fields without a screen
+reader; set back when autofill is turned off. apps read it at their
+start.">
+        <summary><code class="key">autofill.accessibility</code><span class="def">true</span><span class="one">Turn the session's accessibility on (<code>org.a11y.Status IsEnabled</code>) while autofill is on, so apps expose their fields without a screen reader; set back when autofill is turned off.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Turn the session's accessibility on (<code>org.a11y.Status IsEnabled</code>)
+while autofill is on, so apps expose their fields without a screen
+reader; set back when autofill is turned off. Apps read it at their
+start.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[autofill]
+accessibility = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.autofill.accessibility = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-autofill-code-s" data-q="autofill.code_s after a fill, offer the item&#39;s code on the next short field of the
+same window for this long (seconds; 0: never).">
+        <summary><code class="key">autofill.code_s</code><span class="def">120</span><span class="one">After a fill, offer the item's code on the next short field of the same window for this long (seconds; 0: never).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>After a fill, offer the item's code on the next short field of the
+same window for this long (seconds; 0: never).</p>
+
+          <div class="vals"><span class="pill">int 0–600</span>
+          </div>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[autofill]
+code_s = 120</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.autofill.code_s = 120;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-autofill-enable" data-q="autofill.enable autofill at the focused field. off by default: it needs the
+session&#39;s accessibility on (every app then exposes its fields).
+off, nothing of it runs: no accessibility listener, the switch is
+never turned on, no bubble.">
+        <summary><code class="key">autofill.enable</code><span class="def">false</span><span class="one">Autofill at the focused field.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Autofill at the focused field. Off by default: it needs the
+session's accessibility on (every app then exposes its fields).
+Off, nothing of it runs: no accessibility listener, the switch is
+never turned on, no bubble.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[autofill]
+enable = false</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.autofill.enable = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-autofill-fallback" data-q="autofill.fallback the fill key where the focused window has no login field and no
+login of its own: nothing, a short hint, the picker over every
+login, or the passwords app with its search.">
+        <summary><code class="key">autofill.fallback</code><span class="def">&quot;none&quot;</span><span class="one">The fill key where the focused window has no login field and no login of its own: nothing, a short hint, the picker over every login, or the Passwords app with its search.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The fill key where the focused window has no login field and no
+login of its own: nothing, a short hint, the picker over every
+login, or the Passwords app with its search.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">none</span><span class="pill">hint</span><span class="pill">picker</span><span class="pill">passwords</span>
+          </div>
+          <ul class="valdocs"><li><code>none</code> Nothing visible.</li><li><code>hint</code> A short "No login field here" and nothing else.</li><li><code>picker</code> The "Fill a login in <app>" picker over every login (WL1).</li><li><code>passwords</code> The Passwords app, its search focused.</li></ul>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[autofill]
+fallback = &quot;none&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.autofill.fallback = &quot;none&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-autofill-hint-key" data-q="autofill.hint_key the key shown on the bubble&#39;s first row. unset: the key bound to
+`spectra:passwords_fill`, read from hyprland (a lua bind needs
+`description = &quot;spectra:passwords_fill&quot;` in its options). a value
+(e.g. &quot;super shift p&quot;) overrides it; &quot;&quot; shows none.">
+        <summary><code class="key">autofill.hint_key</code><span class="def">unset</span><span class="one">The key shown on the bubble's first row.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The key shown on the bubble's first row. Unset: the key bound to
+<code>spectra:passwords_fill</code>, read from Hyprland (a Lua bind needs
+<code>description = "spectra:passwords_fill"</code> in its options). A value
+(e.g. "SUPER SHIFT P") overrides it; "" shows none.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[autofill]
+hint_key = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.autofill.hint_key = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-autofill-match" data-q="autofill.match how a login&#39;s uri matches the page when the uri has no rule of its
+own (bitwarden&#39;s &quot;default&quot;). `host`, not bitwarden&#39;s `domain`, so
+one site&#39;s many subdomains don&#39;t all match each other.">
+        <summary><code class="key">autofill.match</code><span class="def">&quot;host&quot;</span><span class="one">How a login's URI matches the page when the URI has no rule of its own (Bitwarden's "default").</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>How a login's URI matches the page when the URI has no rule of its
+own (Bitwarden's "default"). <code>host</code>, not Bitwarden's <code>domain</code>, so
+one site's many subdomains don't all match each other.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill">domain</span><span class="pill on">host</span><span class="pill">starts_with</span><span class="pill">exact</span><span class="pill">regex</span><span class="pill">never</span>
+          </div>
+          <ul class="valdocs"><li><code>domain</code> The same site (base domain): every <code>*.example.org</code> login.</li><li><code>host</code> The same host (<code>auth.example.org</code>); another port or path ranks lower.</li><li><code>starts_with</code> The page's address starts with the URI.</li><li><code>exact</code> The page's address is the URI.</li><li><code>regex</code> The URI is a regular expression for the page's address.</li><li><code>never</code> Never offered.</li></ul>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[autofill]
+match = &quot;host&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.autofill.match = &quot;host&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-autofill-others" data-q="autofill.others a login field with no login for its page or app still gets the
+bubble with &quot;other logins…&quot; (the search over every login this app
+may see, a pick for another site asked first), and the fill key
+there opens that search. false: no bubble without a match.">
+        <summary><code class="key">autofill.others</code><span class="def">true</span><span class="one">A login field with no login for its page or app still gets the bubble with "Other logins…" (the search over every login this app may see, a pick for another site asked first), and the fill key there opens that search.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>A login field with no login for its page or app still gets the
+bubble with "Other logins…" (the search over every login this app
+may see, a pick for another site asked first), and the fill key
+there opens that search. False: no bubble without a match.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[autofill]
+others = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.autofill.others = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-autofill-show" data-q="autofill.show when the bubble shows.">
+        <summary><code class="key">autofill.show</code><span class="def">&quot;focus&quot;</span><span class="one">When the bubble shows.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>When the bubble shows.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">focus</span><span class="pill">key</span>
+          </div>
+          <ul class="valdocs"><li><code>focus</code> On every login field that gets the focus.</li><li><code>key</code> Only on <code>spectra:passwords_fill</code> (the key).</li></ul>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[autofill]
+show = &quot;focus&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.autofill.show = &quot;focus&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-autofill-submit" data-q="autofill.submit press enter after the password is filled.">
+        <summary><code class="key">autofill.submit</code><span class="def">false</span><span class="one">Press Enter after the password is filled.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Press Enter after the password is filled.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[autofill]
+submit = false</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.autofill.submit = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-autofill-suggest" data-q="autofill.suggest where that suggestion shows: a banner on the account&#39;s page in the
+passwords app until answered (`app`), or once as a line in the next
+bubble in that app (`bubble`).">
+        <summary><code class="key">autofill.suggest</code><span class="def">&quot;app&quot;</span><span class="one">Where that suggestion shows: a banner on the account's page in the Passwords app until answered (<code>app</code>), or once as a line in the next bubble in that app (<code>bubble</code>).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Where that suggestion shows: a banner on the account's page in the
+Passwords app until answered (<code>app</code>), or once as a line in the next
+bubble in that app (<code>bubble</code>).</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">app</span><span class="pill">bubble</span>
+          </div>
+          <ul class="valdocs"><li><code>app</code> A banner on the account's page in the Passwords app.</li><li><code>bubble</code> A line in the next autofill bubble in that app, once.</li></ul>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[autofill]
+suggest = &quot;app&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.autofill.suggest = &quot;app&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-autofill-suggest-after" data-q="autofill.suggest_after after this many fills from one account in an app (and none from
+another there), suggest &quot;only &lt;account&gt; there?&quot; (114). 0: never.">
+        <summary><code class="key">autofill.suggest_after</code><span class="def">3</span><span class="one">After this many fills from one account in an app (and none from another there), suggest "Only <account> there?" (114).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>After this many fills from one account in an app (and none from
+another there), suggest "Only <account> there?" (114). 0: never.</p>
+
+          <div class="vals"><span class="pill">int 0–100</span>
+          </div>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[autofill]
+suggest_after = 3</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.autofill.suggest_after = 3;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-autofill-totp" data-q="autofill.totp the item&#39;s code after a fill: typed into the next code field by
+itself (`auto`), offered there in the bubble, copied, or not at all.">
+        <summary><code class="key">autofill.totp</code><span class="def">&quot;auto&quot;</span><span class="one">The item's code after a fill: typed into the next code field by itself (<code>auto</code>), offered there in the bubble, copied, or not at all.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The item's code after a fill: typed into the next code field by
+itself (<code>auto</code>), offered there in the bubble, copied, or not at all.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">auto</span><span class="pill">bubble</span><span class="pill">clipboard</span><span class="pill">off</span>
+          </div>
+          <ul class="valdocs"><li><code>auto</code> Copied right after the fill (for a code page the vault does not
+see) and typed into the next code field of the same page by itself.</li><li><code>bubble</code> Offered in the bubble on the next code field.</li><li><code>clipboard</code> Copied right after the login is filled (as Bitwarden does).</li><li><code>off</code> Not offered.</li></ul>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[autofill]
+totp = &quot;auto&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.autofill.totp = &quot;auto&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-autofill-trigger" data-q="autofill.trigger what starts it: the focus (`focus`, the bubble) or only the fill
+key (`key`: no listener at all).">
+        <summary><code class="key">autofill.trigger</code><span class="def">&quot;focus&quot;</span><span class="one">What starts it: the focus (<code>focus</code>, the bubble) or only the fill key (<code>key</code>: no listener at all).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>What starts it: the focus (<code>focus</code>, the bubble) or only the fill
+key (<code>key</code>: no listener at all).</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">focus</span><span class="pill">key</span>
+          </div>
+          <ul class="valdocs"><li><code>focus</code> The vault follows the keyboard focus on the accessibility bus and
+offers logins at a login field (the bubble).</li><li><code>key</code> Nothing is watched: the focused field is asked for only when
+<code>spectra:passwords_fill</code> is pressed (the picker then).</li></ul>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[autofill]
+trigger = &quot;focus&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.autofill.trigger = &quot;focus&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-browser" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[browser]</code><span class="pill">1</span></summary>
+    <div class="klist">
+      <details class="k" id="s-browser-save" data-q="browser.save offer &quot;save login?&quot; / &quot;update password?&quot; after a sign-in the
+extension saw (nothing is saved without your click).">
+        <summary><code class="key">browser.save</code><span class="def">true</span><span class="one">Offer "Save login?" / "Update password?" after a sign-in the extension saw (nothing is saved without your click).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Offer "Save login?" / "Update password?" after a sign-in the
+extension saw (nothing is saved without your click).</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[browser]
+save = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.browser.save = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-clipboard" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[clipboard]</code><span class="pill">1</span></summary>
+    <div class="klist">
+      <details class="k" id="s-clipboard-clear-s" data-q="clipboard.clear_s seconds until a copied secret is cleared (if still ours); 0 never.">
+        <summary><code class="key">clipboard.clear_s</code><span class="def">30</span><span class="one">Seconds until a copied secret is cleared (if still ours); 0 never.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Seconds until a copied secret is cleared (if still ours); 0 never.</p>
+
+          <div class="vals"><span class="pill">int 0–600</span>
+          </div>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[clipboard]
+clear_s = 30</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.clipboard.clear_s = 30;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-fill" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[fill]</code><span class="pill">2</span></summary>
+    <div class="klist">
+      <details class="k" id="s-fill-atspi" data-q="fill.atspi ask the accessibility bus (at-spi) about the focused field.">
+        <summary><code class="key">fill.atspi</code><span class="def">true</span><span class="one">Ask the accessibility bus (AT-SPI) about the focused field.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Ask the accessibility bus (AT-SPI) about the focused field.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[fill]
+atspi = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.fill.atspi = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-fill-enable" data-q="fill.enable the fill hotkey (`spectra:vault_fill`).">
+        <summary><code class="key">fill.enable</code><span class="def">true</span><span class="one">The Fill hotkey (<code>spectra:vault_fill</code>).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The Fill hotkey (<code>spectra:vault_fill</code>).</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[fill]
+enable = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.fill.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-lock" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[lock]</code><span class="pill">3</span></summary>
+    <div class="klist">
+      <details class="k" id="s-lock-idle-min" data-q="lock.idle_min minutes without use until every account locks; 0 never.">
+        <summary><code class="key">lock.idle_min</code><span class="def">15</span><span class="one">Minutes without use until every account locks; 0 never.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Minutes without use until every account locks; 0 never.</p>
+
+          <div class="vals"><span class="pill">int 0–1440</span>
+          </div>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[lock]
+idle_min = 15</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.lock.idle_min = 15;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-lock-on-screen-lock" data-q="lock.on_screen_lock lock when spectra&#39;s screen lock engages (the shell tells the service).">
+        <summary><code class="key">lock.on_screen_lock</code><span class="def">true</span><span class="one">Lock when Spectra's screen lock engages (the shell tells the service).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Lock when Spectra's screen lock engages (the shell tells the service).</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[lock]
+on_screen_lock = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.lock.on_screen_lock = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-lock-on-suspend" data-q="lock.on_suspend lock before suspend and hibernate (logind).">
+        <summary><code class="key">lock.on_suspend</code><span class="def">true</span><span class="one">Lock before suspend and hibernate (logind).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Lock before suspend and hibernate (logind).</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[lock]
+on_suspend = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.lock.on_suspend = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-modes" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[modes]</code><span class="pill">1</span></summary>
+    <div class="klist">
+      <details class="k" id="s-modes-sharing" data-q="modes.sharing what the vault shows while the screen is shared.">
+        <summary><code class="key">modes.sharing</code><span class="def">&quot;hidden&quot;</span><span class="one">What the vault shows while the screen is shared.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>What the vault shows while the screen is shared.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill">shown</span><span class="pill on">hidden</span>
+          </div>
+          <ul class="valdocs"><li><code>hidden</code> Names only: no usernames, hosts or codes; Show refuses.</li></ul>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[modes]
+sharing = &quot;hidden&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.modes.sharing = &quot;hidden&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-passkeys" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[passkeys]</code><span class="pill">4</span></summary>
+    <div class="klist">
+      <details class="k" id="s-passkeys-debug" data-q="passkeys.debug log one line per passkey request to the service log: rp id, how many
+credentials the rp allowed, the chosen credential&#39;s id prefix and
+account, the flags and counter sent, whether a user handle went out.
+never keys, user handles, names or e-mail addresses. also
+`spectra_vault_debug=1`.">
+        <summary><code class="key">passkeys.debug</code><span class="def">false</span><span class="one">Log one line per passkey request to the service log: RP id, how many credentials the RP allowed, the chosen credential's id prefix and account, the flags and counter sent, whether a user handle went out.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Log one line per passkey request to the service log: RP id, how many
+credentials the RP allowed, the chosen credential's id prefix and
+account, the flags and counter sent, whether a user handle went out.
+Never keys, user handles, names or e-mail addresses. Also
+<code>SPECTRA_VAULT_DEBUG=1</code>.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[passkeys]
+debug = false</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.passkeys.debug = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-passkeys-enable" data-q="passkeys.enable serve the vault&#39;s passkeys (off by default; needs the helper).">
+        <summary><code class="key">passkeys.enable</code><span class="def">false</span><span class="one">Serve the vault's passkeys (off by default; needs the helper).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Serve the vault's passkeys (off by default; needs the helper).</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[passkeys]
+enable = false</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.passkeys.enable = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-passkeys-socket" data-q="passkeys.socket the helper&#39;s socket.">
+        <summary><code class="key">passkeys.socket</code><span class="def">&quot;/run/spectra-fido/helper.sock&quot;</span><span class="one">The helper's socket.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The helper's socket.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[passkeys]
+socket = &quot;/run/spectra-fido/helper.sock&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.passkeys.socket = &quot;/run/spectra-fido/helper.sock&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-passkeys-verify" data-q="passkeys.verify how a passkey request verifies the user.">
+        <summary><code class="key">passkeys.verify</code><span class="def">&quot;unlock&quot;</span><span class="one">How a passkey request verifies the user.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>How a passkey request verifies the user.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">unlock</span><span class="pill">always</span>
+          </div>
+          <ul class="valdocs"><li><code>unlock</code> An unlocked vault and Continue in the sheet count (like Bitwarden's
+browser extension).</li><li><code>always</code> The PIN or master password in the sheet, every time.</li></ul>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[passkeys]
+verify = &quot;unlock&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.passkeys.verify = &quot;unlock&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-ssh" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[ssh]</code><span class="pill">3</span></summary>
+    <div class="klist">
+      <details class="k" id="s-ssh-ask" data-q="ssh.ask where the question shows.">
+        <summary><code class="key">ssh.ask</code><span class="def">&quot;sheet&quot;</span><span class="one">Where the question shows.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Where the question shows.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">sheet</span><span class="pill">shell</span>
+          </div>
+          <ul class="valdocs"><li><code>sheet</code> The vault's own sheet (the sheets app) on the focused monitor;
+"Allow for this session" lasts until the vault locks.</li><li><code>shell</code> A card in Spectra's shell; "10 min" remembers a key that long.</li></ul>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[ssh]
+ask = &quot;sheet&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.ssh.ask = &quot;sheet&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-ssh-confirm" data-q="ssh.confirm when the agent asks before a key signs.">
+        <summary><code class="key">ssh.confirm</code><span class="def">&quot;always&quot;</span><span class="one">When the agent asks before a key signs.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>When the agent asks before a key signs.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">always</span><span class="pill">session</span><span class="pill">never</span>
+          </div>
+          <ul class="valdocs"><li><code>always</code> Every signature (a card in the shell).</li><li><code>session</code> Once per key until the vault locks.</li><li><code>never</code> Never asks.</li></ul>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[ssh]
+confirm = &quot;always&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.ssh.confirm = &quot;always&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-ssh-enable" data-q="ssh.enable the ssh agent (ssh_auth_sock is yours to point at it).">
+        <summary><code class="key">ssh.enable</code><span class="def">false</span><span class="one">The SSH agent (SSH_AUTH_SOCK is yours to point at it).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The SSH agent (SSH_AUTH_SOCK is yours to point at it).</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[ssh]
+enable = false</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.ssh.enable = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-sync" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[sync]</code><span class="pill">1</span></summary>
+    <div class="klist">
+      <details class="k" id="s-sync-refresh-min" data-q="sync.refresh_min minutes between syncs while unlocked.">
+        <summary><code class="key">sync.refresh_min</code><span class="def">30</span><span class="one">Minutes between syncs while unlocked.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Minutes between syncs while unlocked.</p>
+
+          <div class="vals"><span class="pill">int 5–1440</span>
+          </div>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[sync]
+refresh_min = 30</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.sync.refresh_min = 30;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-type" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[type]</code><span class="pill">3</span></summary>
+    <div class="klist">
+      <details class="k" id="s-type-delay-ms" data-q="type.delay_ms the wait before typing; the focused window must still be the one asked for.">
+        <summary><code class="key">type.delay_ms</code><span class="def">300</span><span class="one">The wait before typing; the focused window must still be the one asked for.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The wait before typing; the focused window must still be the one asked for.</p>
+
+          <div class="vals"><span class="pill">int 100–5000</span>
+          </div>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[type]
+delay_ms = 300</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.type.delay_ms = 300;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-type-enable" data-q="type.enable typing into the focused window at all (off by default).">
+        <summary><code class="key">type.enable</code><span class="def">false</span><span class="one">Typing into the focused window at all (off by default).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Typing into the focused window at all (off by default).</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[type]
+enable = false</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.type.enable = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-type-enter" data-q="type.enter press enter after the password (&quot;type login&quot;).">
+        <summary><code class="key">type.enter</code><span class="def">false</span><span class="one">Press Enter after the password ("type login").</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Press Enter after the password ("type login").</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[type]
+enter = false</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.type.enter = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-unlock" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[unlock]</code><span class="pill">1</span></summary>
+    <div class="klist">
+      <details class="k" id="s-unlock-keyring" data-q="unlock.keyring keep each account&#39;s user key in the session keyring and unlock from it.">
+        <summary><code class="key">unlock.keyring</code><span class="def">false</span><span class="one">Keep each account's user key in the session keyring and unlock from it.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Keep each account's user key in the session keyring and unlock from it.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[unlock]
+keyring = false</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.unlock.keyring = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-window" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[window]</code><span class="pill">2</span></summary>
+    <div class="klist">
+      <details class="k" id="s-window-close" data-q="window.close what closing it does.">
+        <summary><code class="key">window.close</code><span class="def">&quot;hide&quot;</span><span class="one">What closing it does.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>What closing it does.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">hide</span><span class="pill">quit</span>
+          </div>
+          <ul class="valdocs"><li><code>hide</code> Hides it: the process stays, reopening is instant.</li><li><code>quit</code> Ends the app process.</li></ul>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[window]
+close = &quot;hide&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.window.close = &quot;hide&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-window-window" data-q="window.window how it opens (it reopens as left per monitor, except with &quot;rules&quot;).">
+        <summary><code class="key">window.window</code><span class="def">&quot;float&quot;</span><span class="one">How it opens (it reopens as left per monitor, except with "rules").</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>How it opens (it reopens as left per monitor, except with "rules").</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">float</span><span class="pill">tile</span><span class="pill">rules</span>
+          </div>
+          <ul class="valdocs"><li><code>float</code> Floating, centred, about 1760x1040 (at most 80 % of the monitor).</li><li><code>tile</code> Hyprland places it.</li><li><code>rules</code> Spectra adds nothing (your window rules).</li></ul>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[window]
+window = &quot;float&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.window.window = &quot;float&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <p class="muted none" hidden>No setting on this page matches.</p>
+</div>
+
+
+<h2 class="sect" id="defaults">All defaults</h2>
+<div class="c">
+  <div class="tabs">
+  <div class="chips">
+    <input type="radio" name="defaults-tabs" id="defaults-tabs-a" class="t1" checked><label for="defaults-tabs-a">vault.toml</label>
+    <input type="radio" name="defaults-tabs" id="defaults-tabs-b" class="t2"><label for="defaults-tabs-b">Nix (home-manager)</label>
+  </div>
+  <div class="pane p1"><pre class="giallo z-code" ><code data-lang="toml"><span class="giallo-l"><span class="z-5 z-i"># vault.toml</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>autofill</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>accessibility</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>code_s</span><span class="z-3"> =</span><span class="z-15"> 120</span></span>
+<span class="giallo-l"><span>enable</span><span class="z-3"> =</span><span class="z-15"> false</span></span>
+<span class="giallo-l"><span>fallback</span><span class="z-3"> =</span><span class="z-7"> &quot;none&quot;</span></span>
+<span class="giallo-l"><span>match</span><span class="z-3"> =</span><span class="z-7"> &quot;host&quot;</span></span>
+<span class="giallo-l"><span>others</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>show</span><span class="z-3"> =</span><span class="z-7"> &quot;focus&quot;</span></span>
+<span class="giallo-l"><span>submit</span><span class="z-3"> =</span><span class="z-15"> false</span></span>
+<span class="giallo-l"><span>suggest</span><span class="z-3"> =</span><span class="z-7"> &quot;app&quot;</span></span>
+<span class="giallo-l"><span>suggest_after</span><span class="z-3"> =</span><span class="z-15"> 3</span></span>
+<span class="giallo-l"><span>totp</span><span class="z-3"> =</span><span class="z-7"> &quot;auto&quot;</span></span>
+<span class="giallo-l"><span>trigger</span><span class="z-3"> =</span><span class="z-7"> &quot;focus&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>browser</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>save</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>clipboard</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>clear_s</span><span class="z-3"> =</span><span class="z-15"> 30</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>enable</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>fill</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>atspi</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>enable</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>lock</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>idle_min</span><span class="z-3"> =</span><span class="z-15"> 15</span></span>
+<span class="giallo-l"><span>on_screen_lock</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>on_suspend</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>modes</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>sharing</span><span class="z-3"> =</span><span class="z-7"> &quot;hidden&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>passkeys</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>debug</span><span class="z-3"> =</span><span class="z-15"> false</span></span>
+<span class="giallo-l"><span>enable</span><span class="z-3"> =</span><span class="z-15"> false</span></span>
+<span class="giallo-l"><span>socket</span><span class="z-3"> =</span><span class="z-7"> &quot;/run/spectra-fido/helper.sock&quot;</span></span>
+<span class="giallo-l"><span>verify</span><span class="z-3"> =</span><span class="z-7"> &quot;unlock&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>ssh</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>ask</span><span class="z-3"> =</span><span class="z-7"> &quot;sheet&quot;</span></span>
+<span class="giallo-l"><span>confirm</span><span class="z-3"> =</span><span class="z-7"> &quot;always&quot;</span></span>
+<span class="giallo-l"><span>enable</span><span class="z-3"> =</span><span class="z-15"> false</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>sync</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>refresh_min</span><span class="z-3"> =</span><span class="z-15"> 30</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>type</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>delay_ms</span><span class="z-3"> =</span><span class="z-15"> 300</span></span>
+<span class="giallo-l"><span>enable</span><span class="z-3"> =</span><span class="z-15"> false</span></span>
+<span class="giallo-l"><span>enter</span><span class="z-3"> =</span><span class="z-15"> false</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>unlock</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>keyring</span><span class="z-3"> =</span><span class="z-15"> false</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>window</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>close</span><span class="z-3"> =</span><span class="z-7"> &quot;hide&quot;</span></span>
+<span class="giallo-l"><span>window</span><span class="z-3"> =</span><span class="z-7"> &quot;float&quot;</span></span></code></pre></div>
+  <div class="pane p2"><pre class="giallo z-code" ><code data-lang="nix"><span class="giallo-l"><span>programs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>vault</span><span class="z-3">.</span><span>settings =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">  autofill</span><span>.</span><span class="z-2">accessibility</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  autofill</span><span>.</span><span class="z-2">code_s</span><span class="z-3"> =</span><span class="z-15"> 120</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  autofill</span><span>.</span><span class="z-2">enable</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  autofill</span><span>.</span><span class="z-2">fallback</span><span class="z-3"> =</span><span class="z-7"> &quot;none&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  autofill</span><span>.</span><span class="z-2">match</span><span class="z-3"> =</span><span class="z-7"> &quot;host&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  autofill</span><span>.</span><span class="z-2">others</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  autofill</span><span>.</span><span class="z-2">show</span><span class="z-3"> =</span><span class="z-7"> &quot;focus&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  autofill</span><span>.</span><span class="z-2">submit</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  autofill</span><span>.</span><span class="z-2">suggest</span><span class="z-3"> =</span><span class="z-7"> &quot;app&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  autofill</span><span>.</span><span class="z-2">suggest_after</span><span class="z-3"> =</span><span class="z-15"> 3</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  autofill</span><span>.</span><span class="z-2">totp</span><span class="z-3"> =</span><span class="z-7"> &quot;auto&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  autofill</span><span>.</span><span class="z-2">trigger</span><span class="z-3"> =</span><span class="z-7"> &quot;focus&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  browser</span><span>.</span><span class="z-2">save</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  clipboard</span><span>.</span><span class="z-2">clear_s</span><span class="z-3"> =</span><span class="z-15"> 30</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  enable</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  fill</span><span>.</span><span class="z-2">atspi</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  fill</span><span>.</span><span class="z-2">enable</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  lock</span><span>.</span><span class="z-2">idle_min</span><span class="z-3"> =</span><span class="z-15"> 15</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  lock</span><span>.</span><span class="z-2">on_screen_lock</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  lock</span><span>.</span><span class="z-2">on_suspend</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  modes</span><span>.</span><span class="z-2">sharing</span><span class="z-3"> =</span><span class="z-7"> &quot;hidden&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  passkeys</span><span>.</span><span class="z-2">debug</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  passkeys</span><span>.</span><span class="z-2">enable</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  passkeys</span><span>.</span><span class="z-2">socket</span><span class="z-3"> =</span><span class="z-7"> &quot;/run/spectra-fido/helper.sock&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  passkeys</span><span>.</span><span class="z-2">verify</span><span class="z-3"> =</span><span class="z-7"> &quot;unlock&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  ssh</span><span>.</span><span class="z-2">ask</span><span class="z-3"> =</span><span class="z-7"> &quot;sheet&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  ssh</span><span>.</span><span class="z-2">confirm</span><span class="z-3"> =</span><span class="z-7"> &quot;always&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  ssh</span><span>.</span><span class="z-2">enable</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  sync</span><span>.</span><span class="z-2">refresh_min</span><span class="z-3"> =</span><span class="z-15"> 30</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  type</span><span>.</span><span class="z-2">delay_ms</span><span class="z-3"> =</span><span class="z-15"> 300</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  type</span><span>.</span><span class="z-2">enable</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  type</span><span>.</span><span class="z-2">enter</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  unlock</span><span>.</span><span class="z-2">keyring</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  window</span><span>.</span><span class="z-2">close</span><span class="z-3"> =</span><span class="z-7"> &quot;hide&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  window</span><span>.</span><span class="z-2">window</span><span class="z-3"> =</span><span class="z-7"> &quot;float&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-5">}</span><span>;</span></span></code></pre></div>
+</div>
+</div>
+  </main><nav class="toc" aria-label="On this page">
+  <b>On this page</b>
+  <a href="#alone">On its own</a><a href="#shell">With the shell</a><a href="#accounts">Accounts</a>
+  <a href="#supported">Supported</a>
+  <a href="#settings">Settings</a><a class="in" href="#grp-general">General</a><a class="in" href="#grp-autofill">[autofill]</a><a class="in" href="#grp-browser">[browser]</a><a class="in" href="#grp-clipboard">[clipboard]</a><a class="in" href="#grp-fill">[fill]</a><a class="in" href="#grp-lock">[lock]</a><a class="in" href="#grp-modes">[modes]</a><a class="in" href="#grp-passkeys">[passkeys]</a><a class="in" href="#grp-ssh">[ssh]</a><a class="in" href="#grp-sync">[sync]</a><a class="in" href="#grp-type">[type]</a><a class="in" href="#grp-unlock">[unlock]</a><a class="in" href="#grp-window">[window]</a>
+  <a href="#defaults">All defaults</a>
+</nav>
+</div>
+<footer class="foot">
+  <span>GPL-3.0 · generated from the code at shell v0.7.5</span>
+  <a href="https://github.com/spectra-org">github.com/spectra-org</a>
+</footer>
+
+<script src="https://spectra-org.github.io/v0.7/js/theme.js" defer></script>
+<script src="https://spectra-org.github.io/v0.7/js/settings.js" defer></script>
+<script src="https://spectra-org.github.io/v0.7/js/versions.js" defer></script>
+<script src="https://spectra-org.github.io/v0.7/js/search.js" data-index="https://spectra-org.github.io/v0.7/search_index.en.js" data-lunr="https://spectra-org.github.io/v0.7/elasticlunr.min.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en" data-spectra-docs>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media · Spectra</title>
+<meta name="description" content="A context-aware desktop shell for Hyprland: every setting, generated from the code.">
+<link rel="stylesheet" href="https://spectra-org.github.io/main.css?h=1c6279dd07a7132ad18b">
+<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"catppuccin-latte",dark:"catppuccin-macchiato"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
+</head>
+<body><input type="checkbox" id="menu" class="menu-toggle" aria-hidden="true" hidden>
+<header class="top">
+  <a class="logo" href="https://spectra-org.github.io"><svg class="mark" viewBox="0 0 128 128" width="28" height="28" aria-hidden="true">
+  <rect x="8" y="8" width="112" height="112" rx="28" class="m-tile"/>
+  <g transform="translate(64 64) scale(0.64) translate(-64 -64)">
+    <path d="M57.3 63.0 A23 23 0 1 1 83.9 29.5" class="accent" fill="none" stroke-width="22"/>
+    <circle cx="83.9" cy="29.5" r="11" class="accent-f"/>
+    <path d="M70.7 65.0 A23 23 0 1 1 44.1 98.5" class="ink" fill="none" stroke-width="22"/>
+    <circle cx="44.1" cy="98.5" r="11" class="ink-f"/>
+  </g>
+</svg>
+Spectra</a>
+  <nav class="parts" aria-label="Sections">
+    <a href="https://spectra-org.github.io">Overview</a>
+    <a href="https://spectra-org.github.io/start">Get started</a>
+    <a href="https://spectra-org.github.io/configure" class="on" aria-current="page">Configure</a>
+    <a href="https://spectra-org.github.io/apps">Apps</a>
+    <a href="https://spectra-org.github.io/reference">Reference</a>
+  </nav>
+  <div class="search" role="search">
+    <span class="ms" aria-hidden="true">search</span>
+    <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+    <kbd>/</kbd>
+    <div class="hits" id="hits" hidden></div>
+  </div>
+  
+<div class="vp" data-version="v0.7" data-base="https://spectra-org.github.io" hidden>
+  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version v0.7" title="Docs version">v0.7<span class="ms" aria-hidden="true">expand_more</span></button>
+  <div class="vm" id="vmenu" role="menu" aria-label="Docs version" hidden></div>
+  <template id="vitem"><a role="menuitemradio" tabindex="-1"><span class="vl"></span><span class="ms" aria-hidden="true">check</span></a></template>
+</div>
+
+  
+<div class="sw" role="radiogroup" aria-label="Colours" data-light="catppuccin-latte" data-dark="catppuccin-macchiato">
+  <button type="button" role="radio" data-t="light" title="Light" aria-label="Light"><span class="ms" aria-hidden="true">light_mode</span><span>Light</span></button>
+  <button type="button" role="radio" data-t="dark" title="Dark" aria-label="Dark"><span class="ms" aria-hidden="true">dark_mode</span><span>Dark</span></button>
+  <button type="button" role="radio" data-t="auto" title="Follow the system" aria-label="Auto: follow the system"><span class="ms" aria-hidden="true">contrast</span><span>Auto</span></button>
+</div>
+
+  <a class="src" href="https://github.com/spectra-org/shell" title="Source code" aria-label="Source code"><span class="ms" aria-hidden="true">code</span></a>
+  <label class="menu" for="menu" title="Menu" aria-label="Menu"><span class="ms" aria-hidden="true">menu</span></label>
+</header>
+<nav class="drawer" aria-label="Menu">
+  <a class="sec" href="https://spectra-org.github.io"><span class="ms" aria-hidden="true">home</span>Overview</a>
+  <a class="sec" href="https://spectra-org.github.io/start"><span class="ms" aria-hidden="true">rocket_launch</span>Get started</a>
+  <a class="sec on" href="https://spectra-org.github.io/configure"><span class="ms f" aria-hidden="true">tune</span>Configure</a>
+  <div class="nest">
+<a href="https://spectra-org.github.io/configure"><span class="ms" aria-hidden="true">tune</span>All features</a>
+<h5>On your desktop</h5><a href="https://spectra-org.github.io/configure/bar"><span class="ms" aria-hidden="true">side_navigation</span>Bar</a><a href="https://spectra-org.github.io/configure/launcher"><span class="ms" aria-hidden="true">search</span>Launcher</a><a href="https://spectra-org.github.io/configure/lock"><span class="ms" aria-hidden="true">lock</span>Lock screen</a><a href="https://spectra-org.github.io/configure/notifications"><span class="ms" aria-hidden="true">notifications</span>Notifications</a><a href="https://spectra-org.github.io/configure/media" class="on" aria-current="page"><span class="ms f" aria-hidden="true">album</span>Media</a><a href="https://spectra-org.github.io/configure/weather"><span class="ms" aria-hidden="true">partly_cloudy_day</span>Weather</a><a href="https://spectra-org.github.io/configure/osd"><span class="ms" aria-hidden="true">volume_up</span>On-screen display</a>
+<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a>
+<h5>Modes: games, sharing, away</h5><a href="https://spectra-org.github.io/configure/rules"><span class="ms" aria-hidden="true">contrast</span>Modes and rules</a><a href="https://spectra-org.github.io/configure/sharing"><span class="ms" aria-hidden="true">screen_share</span>Screen sharing</a><a href="https://spectra-org.github.io/configure/gaming"><span class="ms" aria-hidden="true">sports_esports</span>Gaming</a><a href="https://spectra-org.github.io/configure/stats"><span class="ms" aria-hidden="true">monitoring</span>System stats</a><a href="https://spectra-org.github.io/configure/idle"><span class="ms" aria-hidden="true">bedtime</span>Idle</a>
+<h5>Screens and devices</h5><a href="https://spectra-org.github.io/configure/brightness"><span class="ms" aria-hidden="true">brightness_6</span>Brightness</a><a href="https://spectra-org.github.io/configure/monitors"><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</a><a href="https://spectra-org.github.io/configure/capture"><span class="ms" aria-hidden="true">screenshot_region</span>Screenshots and recording</a>
+<h5>More</h5><a href="https://spectra-org.github.io/configure/other"><span class="ms" aria-hidden="true">more_horiz</span>Other settings</a>
+</div>
+  <a class="sec" href="https://spectra-org.github.io/apps"><span class="ms" aria-hidden="true">apps</span>Apps</a>
+  <a class="sec" href="https://spectra-org.github.io/reference"><span class="ms" aria-hidden="true">menu_book</span>Reference</a>
+</nav>
+
+<div class="doc"><aside class="side" aria-label="Pages">
+<a href="https://spectra-org.github.io/configure"><span class="ms" aria-hidden="true">tune</span>All features</a>
+<h5>On your desktop</h5><a href="https://spectra-org.github.io/configure/bar"><span class="ms" aria-hidden="true">side_navigation</span>Bar</a><a href="https://spectra-org.github.io/configure/launcher"><span class="ms" aria-hidden="true">search</span>Launcher</a><a href="https://spectra-org.github.io/configure/lock"><span class="ms" aria-hidden="true">lock</span>Lock screen</a><a href="https://spectra-org.github.io/configure/notifications"><span class="ms" aria-hidden="true">notifications</span>Notifications</a><a href="https://spectra-org.github.io/configure/media" class="on" aria-current="page"><span class="ms f" aria-hidden="true">album</span>Media</a><a href="https://spectra-org.github.io/configure/weather"><span class="ms" aria-hidden="true">partly_cloudy_day</span>Weather</a><a href="https://spectra-org.github.io/configure/osd"><span class="ms" aria-hidden="true">volume_up</span>On-screen display</a>
+<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a>
+<h5>Modes: games, sharing, away</h5><a href="https://spectra-org.github.io/configure/rules"><span class="ms" aria-hidden="true">contrast</span>Modes and rules</a><a href="https://spectra-org.github.io/configure/sharing"><span class="ms" aria-hidden="true">screen_share</span>Screen sharing</a><a href="https://spectra-org.github.io/configure/gaming"><span class="ms" aria-hidden="true">sports_esports</span>Gaming</a><a href="https://spectra-org.github.io/configure/stats"><span class="ms" aria-hidden="true">monitoring</span>System stats</a><a href="https://spectra-org.github.io/configure/idle"><span class="ms" aria-hidden="true">bedtime</span>Idle</a>
+<h5>Screens and devices</h5><a href="https://spectra-org.github.io/configure/brightness"><span class="ms" aria-hidden="true">brightness_6</span>Brightness</a><a href="https://spectra-org.github.io/configure/monitors"><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</a><a href="https://spectra-org.github.io/configure/capture"><span class="ms" aria-hidden="true">screenshot_region</span>Screenshots and recording</a>
+<h5>More</h5><a href="https://spectra-org.github.io/configure/other"><span class="ms" aria-hidden="true">more_horiz</span>Other settings</a>
+</aside>
+  <main class="page" id="top">
+    <p class="vbanner" id="vbanner" role="note" hidden></p>
+    <div class="hello">
+  <h1>Media</h1>
+  <p>One card for whatever plays: Spectra's own music app, Spotify, a browser tab,
+any MPRIS player. It floats on the desktop or sits in the dock, switches
+between players, and shows lyrics when the player has them. The media keys
+work everywhere.</p>
+  <div class="where">
+    <span>Settings in</span><span class="pill">config.toml</span><code>[media]</code>
+  </div>
+</div>
+<div id="looks" class="parts-list"><section class="part" id="part-the-widget" data-part>
+<h3 class="sub-sect"><span class="ms" aria-hidden="true">album</span>The widget</h3>
+<div class="try">
+  <div class="big">
+    <div class="stack">
+      <div class="view on" data-view="0">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneDockClose-filled--media.webp" alt="The widget: Docked" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneDockClose-filled--media.webp" alt="The widget: Docked" loading="lazy">
+      </div>
+    </div>
+    <div class="caps">
+      <p class="cap view on" data-view="0">The player docked at the right edge (<code>place = "dock"</code>), in its default look.</p>
+    </div>
+  </div>
+  <div class="panel"><p class="nopic">No picture per value yet: the chips change only the lines below.</p>
+    <div class="knob" data-header="[media.widget]" data-name="look" data-nix="programs.spectra.shell.settings.media.widget.look">
+      <span class="name" title="The look.">Look <code>widget.look</code></span>
+      <div class="chips">
+        <input type="radio" name="p1-1" id="p1-1-0" value="&quot;cover&quot;" data-nixv="&quot;cover&quot;" data-view="-1">
+        <label for="p1-1-0">cover</label>
+        <input type="radio" name="p1-1" id="p1-1-1" value="&quot;app&quot;" data-nixv="&quot;app&quot;" data-view="-1" data-default checked>
+        <label for="p1-1-1">app <small>default</small></label>
+        <input type="radio" name="p1-1" id="p1-1-2" value="&quot;lyrics&quot;" data-nixv="&quot;lyrics&quot;" data-view="-1">
+        <label for="p1-1-2">lyrics</label>
+      </div>
+    </div>
+    <div class="knob" data-header="[media.widget]" data-name="switcher" data-nix="programs.spectra.shell.settings.media.widget.switcher">
+      <span class="name" title="The player switcher.">Player switcher <code>widget.switcher</code></span>
+      <div class="chips">
+        <input type="radio" name="p1-2" id="p1-2-0" value="&quot;header&quot;" data-nixv="&quot;header&quot;" data-view="-1">
+        <label for="p1-2-0">header</label>
+        <input type="radio" name="p1-2" id="p1-2-1" value="&quot;tabs&quot;" data-nixv="&quot;tabs&quot;" data-view="-1">
+        <label for="p1-2-1">tabs</label>
+        <input type="radio" name="p1-2" id="p1-2-2" value="&quot;bubbles&quot;" data-nixv="&quot;bubbles&quot;" data-view="-1" data-default checked>
+        <label for="p1-2-2">bubbles <small>default</small></label>
+        <input type="radio" name="p1-2" id="p1-2-3" value="&quot;chips&quot;" data-nixv="&quot;chips&quot;" data-view="-1">
+        <label for="p1-2-3">chips</label>
+        <input type="radio" name="p1-2" id="p1-2-4" value="&quot;dots&quot;" data-nixv="&quot;dots&quot;" data-view="-1">
+        <label for="p1-2-4">dots</label>
+        <input type="radio" name="p1-2" id="p1-2-5" value="&quot;below&quot;" data-nixv="&quot;below&quot;" data-view="-1">
+        <label for="p1-2-5">below</label>
+        <input type="radio" name="p1-2" id="p1-2-6" value="&quot;pill&quot;" data-nixv="&quot;pill&quot;" data-view="-1">
+        <label for="p1-2-6">pill</label>
+      </div>
+    </div>
+    <div class="knob" data-header="[media.widget]" data-name="place" data-nix="programs.spectra.shell.settings.media.widget.place">
+      <span class="name" title="On the desktop or docked to the edge of `position`.">Place <code>widget.place</code></span>
+      <div class="chips">
+        <input type="radio" name="p1-3" id="p1-3-0" value="&quot;float&quot;" data-nixv="&quot;float&quot;" data-view="-1" data-default checked>
+        <label for="p1-3-0">float <small>default</small></label>
+        <input type="radio" name="p1-3" id="p1-3-1" value="&quot;dock&quot;" data-nixv="&quot;dock&quot;" data-view="-1">
+        <label for="p1-3-1">dock</label>
+      </div>
+    </div>
+    <div class="knob" data-header="[media.widget]" data-name="position" data-nix="programs.spectra.shell.settings.media.widget.position">
+      <span class="name" title="Widget corner on a monitor (media, weather).">Corner <code>widget.position</code></span>
+      <div class="chips">
+        <input type="radio" name="p1-4" id="p1-4-0" value="&quot;top-left&quot;" data-nixv="&quot;top-left&quot;" data-view="-1">
+        <label for="p1-4-0">top-left</label>
+        <input type="radio" name="p1-4" id="p1-4-1" value="&quot;top-right&quot;" data-nixv="&quot;top-right&quot;" data-view="-1">
+        <label for="p1-4-1">top-right</label>
+        <input type="radio" name="p1-4" id="p1-4-2" value="&quot;bottom-left&quot;" data-nixv="&quot;bottom-left&quot;" data-view="-1">
+        <label for="p1-4-2">bottom-left</label>
+        <input type="radio" name="p1-4" id="p1-4-3" value="&quot;bottom-right&quot;" data-nixv="&quot;bottom-right&quot;" data-view="-1" data-default checked>
+        <label for="p1-4-3">bottom-right <small>default</small></label>
+        <input type="radio" name="p1-4" id="p1-4-4" value="&quot;center&quot;" data-nixv="&quot;center&quot;" data-view="-1">
+        <label for="p1-4-4">center</label>
+      </div>
+    </div>
+    <div class="knob" data-header="[media.widget]" data-name="dock" data-nix="programs.spectra.shell.settings.media.widget.dock">
+      <span class="name" title="The docked shape.">Docked shape <code>widget.dock</code></span>
+      <div class="chips">
+        <input type="radio" name="p1-5" id="p1-5-0" value="&quot;panel&quot;" data-nixv="&quot;panel&quot;" data-view="-1" data-default checked>
+        <label for="p1-5-0">panel <small>default</small></label>
+        <input type="radio" name="p1-5" id="p1-5-1" value="&quot;card&quot;" data-nixv="&quot;card&quot;" data-view="-1">
+        <label for="p1-5-1">card</label>
+      </div>
+    </div>
+    <div class="knob" data-header="[media.widget]" data-name="spoken_bar" data-nix="programs.spectra.shell.settings.media.widget.spoken_bar">
+      <span class="name" title="The seek bar for a book with chapters.">Book seek bar <code>widget.spoken_bar</code></span>
+      <div class="chips">
+        <input type="radio" name="p1-6" id="p1-6-0" value="&quot;chapter&quot;" data-nixv="&quot;chapter&quot;" data-view="-1" data-default checked>
+        <label for="p1-6-0">chapter <small>default</small></label>
+        <input type="radio" name="p1-6" id="p1-6-1" value="&quot;book&quot;" data-nixv="&quot;book&quot;" data-view="-1">
+        <label for="p1-6-1">book</label>
+        <input type="radio" name="p1-6" id="p1-6-2" value="&quot;plain&quot;" data-nixv="&quot;plain&quot;" data-view="-1">
+        <label for="p1-6-2">plain</label>
+        <input type="radio" name="p1-6" id="p1-6-3" value="&quot;auto&quot;" data-nixv="&quot;auto&quot;" data-view="-1">
+        <label for="p1-6-3">auto</label>
+        <input type="radio" name="p1-6" id="p1-6-4" value="&quot;marked&quot;" data-nixv="&quot;marked&quot;" data-view="-1">
+        <label for="p1-6-4">marked</label>
+      </div>
+    </div>
+    <div class="changes tabs" style="--lines: 7">
+      <div class="head">
+        <b>Your changes</b>
+        <div class="chips">
+          <input type="radio" name="ch-1" id="ch-1-a" class="t1" checked><label for="ch-1-a">config.toml</label>
+          <input type="radio" name="ch-1" id="ch-1-b" class="t2"><label for="ch-1-b">Nix</label>
+        </div>
+        <button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button>
+      </div>
+      <pre class="pane p1"><code data-out="toml"># Nothing changed: the defaults apply.</code></pre>
+      <pre class="pane p2"><code data-out="nix"># Nothing changed: the defaults apply.</code></pre>
+    </div>
+  </div>
+</div>
+</section>
+</div>
+
+<h2 class="sect" id="settings">Other settings</h2>
+<div class="others" data-others>
+  <div class="others-head">
+    <label class="find"><span class="ms" aria-hidden="true">search</span><input type="search" placeholder="Find a setting on this page" aria-label="Find a setting on this page" data-find></label>
+    <p class="muted">Each goes into <code>config.toml</code>; in Nix under <code class="nixpath">programs.spectra.shell.settings</code>.</p>
+  </div>
+  <details class="grp" id="grp-players" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>Players<span class="pill">6</span></summary>
+    <div class="klist">
+      <details class="k" id="s-media-enable" data-q="enable off: no media widget or media key actions.">
+        <summary><code class="key">enable</code><span class="def">true</span><span class="one">Off: no media widget or media key actions.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Off: no media widget or media key actions.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[media]
+enable = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.media.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-media-modes" data-q="modes per mode (`gaming`, `sharing`, `locked` or one of `[modes.&lt;name&gt;]`):
+`&quot;normal&quot;` or `&quot;hidden&quot;`.">
+        <summary><code class="key">modes</code><span class="def">unset</span><span class="one">Per mode (<code>gaming</code>, <code>sharing</code>, <code>locked</code> or one of <code>[modes.&lt;name&gt;]</code>): <code>"normal"</code> or <code>"hidden"</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Per mode (<code>gaming</code>, <code>sharing</code>, <code>locked</code> or one of <code>[modes.&lt;name&gt;]</code>):
+<code>"normal"</code> or <code>"hidden"</code>.</p>
+
+          <div class="vals"><span class="pill">table</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[media]
+modes = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.media.modes = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-media-pause-on-idle" data-q="pause_on_idle pause while idle has the screens off; resumes on wake.">
+        <summary><code class="key">pause_on_idle</code><span class="def">false</span><span class="one">Pause while idle has the screens off; resumes on wake.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Pause while idle has the screens off; resumes on wake.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[media]
+pause_on_idle = false</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.media.pause_on_idle = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-media-pause-on-lock" data-q="pause_on_lock pause while locked; on unlock only what spectra paused resumes.">
+        <summary><code class="key">pause_on_lock</code><span class="def">false</span><span class="one">Pause while locked; on unlock only what Spectra paused resumes.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Pause while locked; on unlock only what Spectra paused resumes.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[media]
+pause_on_lock = false</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.media.pause_on_lock = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-media-player" data-q="player which player the media widget shows.">
+        <summary><code class="key">player</code><span class="def">&quot;follow&quot;</span><span class="one">Which player the media widget shows.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Which player the media widget shows.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">follow</span><span class="pill">prefer</span>
+          </div>
+          <ul class="valdocs"><li><code>follow</code> The one playing now; if none plays, the one that played last.</li><li><code>prefer</code> The first open player in <code>prefer</code>, else as <code>follow</code>.</li></ul>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[media]
+player = &quot;follow&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.media.player = &quot;follow&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-media-prefer" data-q="prefer mpris identities (e.g. `&quot;yt music&quot;`) for `player = &quot;prefer&quot;`; the
+first open one wins.">
+        <summary><code class="key">prefer</code><span class="def">[]</span><span class="one">MPRIS identities (e.g.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>MPRIS identities (e.g. <code>"YT Music"</code>) for <code>player = "prefer"</code>; the
+first open one wins.</p>
+
+          <div class="vals"><span class="pill">list of string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[media]
+prefer = []</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.media.prefer = [ ];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-the-widget" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>The widget<span class="pill">8</span></summary>
+    <div class="klist">
+      <details class="k" id="s-media-widget-enable" data-q="widget.enable off: no media widget.">
+        <summary><code class="key">widget.enable</code><span class="def">true</span><span class="one">Off: no media widget.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Off: no media widget.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[media.widget]
+enable = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.media.widget.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-media-widget-follow" data-q="widget.follow whether a desktop widget moves away when its spot is covered.">
+        <summary><code class="key">widget.follow</code><span class="def">&quot;covered&quot;</span><span class="one">Whether a desktop widget moves away when its spot is covered.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Whether a desktop widget moves away when its spot is covered.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">covered</span><span class="pill">busy</span><span class="pill">off</span>
+          </div>
+          <ul class="valdocs"><li><code>covered</code> A window overlaps the widget's area on that monitor's workspace.</li><li><code>busy</code> Any window on that monitor's workspace.</li><li><code>off</code> It stays put.</li></ul>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[media.widget]
+follow = &quot;covered&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.media.widget.follow = &quot;covered&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-media-widget-follow-monitors" data-q="widget.follow_monitors monitors (roles, ports or `desc:`) it may move to, in order; empty:
+home, then every monitor left to right.">
+        <summary><code class="key">widget.follow_monitors</code><span class="def">[]</span><span class="one">Monitors (roles, ports or <code>desc:</code>) it may move to, in order; empty: home, then every monitor left to right.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Monitors (roles, ports or <code>desc:</code>) it may move to, in order; empty:
+home, then every monitor left to right.</p>
+
+          <div class="vals"><span class="pill">list of string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[media.widget]
+follow_monitors = []</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.media.widget.follow_monitors = [ ];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-media-widget-lyrics" data-q="widget.lyrics show spectra&#39;s own player&#39;s current synced lyric line.">
+        <summary><code class="key">widget.lyrics</code><span class="def">true</span><span class="one">Show Spectra's own player's current synced lyric line.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Show Spectra's own player's current synced lyric line.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[media.widget]
+lyrics = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.media.widget.lyrics = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-media-widget-monitor" data-q="widget.monitor its home monitor: a role (`main`, `secondary`, `left-of-main` ...), a
+`model:`/`serial:`/`make:`/`desc:` spec or a connector; falls back to
+the main monitor. a default: &quot;show on&quot; (right-click) is remembered.">
+        <summary><code class="key">widget.monitor</code><span class="def">&quot;media&quot;</span><span class="one">Its home monitor: a role (<code>main</code>, <code>secondary</code>, <code>left-of-main</code> ...), a <code>model:</code>/<code>serial:</code>/<code>make:</code>/<code>desc:</code> spec or a connector; falls back to the main monitor.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Its home monitor: a role (<code>main</code>, <code>secondary</code>, <code>left-of-main</code> ...), a
+<code>model:</code>/<code>serial:</code>/<code>make:</code>/<code>desc:</code> spec or a connector; falls back to
+the main monitor. A default: "Show on" (right-click) is remembered.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[media.widget]
+monitor = &quot;media&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.media.widget.monitor = &quot;media&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-media-widget-show-idle" data-q="widget.show_idle also shown while no player exists (otherwise hidden).">
+        <summary><code class="key">widget.show_idle</code><span class="def">false</span><span class="one">Also shown while no player exists (otherwise hidden).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Also shown while no player exists (otherwise hidden).</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[media.widget]
+show_idle = false</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.media.widget.show_idle = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-media-widget-shuffle" data-q="widget.shuffle a shuffle button for spectra&#39;s own player (off by default).">
+        <summary><code class="key">widget.shuffle</code><span class="def">false</span><span class="one">A shuffle button for Spectra's own player (off by default).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>A shuffle button for Spectra's own player (off by default).</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[media.widget]
+shuffle = false</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.media.widget.shuffle = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-media-widget-size" data-q="widget.size card width in px, 160-1200.">
+        <summary><code class="key">widget.size</code><span class="def">360</span><span class="one">Card width in px, 160-1200.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Card width in px, 160-1200.</p>
+
+          <div class="vals"><span class="pill">int 160–1200</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[media.widget]
+size = 360</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.media.widget.size = 360;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <p class="muted none" hidden>No setting on this page matches.</p>
+</div>
+
+
+<h2 class="sect" id="defaults">All defaults</h2>
+<div class="c">
+  <div class="tabs">
+  <div class="chips">
+    <input type="radio" name="defaults-tabs" id="defaults-tabs-a" class="t1" checked><label for="defaults-tabs-a">config.toml</label>
+    <input type="radio" name="defaults-tabs" id="defaults-tabs-b" class="t2"><label for="defaults-tabs-b">Nix (home-manager)</label>
+  </div>
+  <div class="pane p1"><pre class="giallo z-code" ><code data-lang="toml"><span class="giallo-l"><span class="z-5 z-i"># config.toml</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>media</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>enable</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>pause_on_idle</span><span class="z-3"> =</span><span class="z-15"> false</span></span>
+<span class="giallo-l"><span>pause_on_lock</span><span class="z-3"> =</span><span class="z-15"> false</span></span>
+<span class="giallo-l"><span>player</span><span class="z-3"> =</span><span class="z-7"> &quot;follow&quot;</span></span>
+<span class="giallo-l"><span>prefer</span><span class="z-3"> =</span><span class="z-5"> []</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>media.widget</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>dock</span><span class="z-3"> =</span><span class="z-7"> &quot;panel&quot;</span></span>
+<span class="giallo-l"><span>enable</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>follow</span><span class="z-3"> =</span><span class="z-7"> &quot;covered&quot;</span></span>
+<span class="giallo-l"><span>follow_monitors</span><span class="z-3"> =</span><span class="z-5"> []</span></span>
+<span class="giallo-l"><span>look</span><span class="z-3"> =</span><span class="z-7"> &quot;app&quot;</span></span>
+<span class="giallo-l"><span>lyrics</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>monitor</span><span class="z-3"> =</span><span class="z-7"> &quot;media&quot;</span></span>
+<span class="giallo-l"><span>place</span><span class="z-3"> =</span><span class="z-7"> &quot;float&quot;</span></span>
+<span class="giallo-l"><span>position</span><span class="z-3"> =</span><span class="z-7"> &quot;bottom-right&quot;</span></span>
+<span class="giallo-l"><span>show_idle</span><span class="z-3"> =</span><span class="z-15"> false</span></span>
+<span class="giallo-l"><span>shuffle</span><span class="z-3"> =</span><span class="z-15"> false</span></span>
+<span class="giallo-l"><span>size</span><span class="z-3"> =</span><span class="z-15"> 360</span></span>
+<span class="giallo-l"><span>spoken_bar</span><span class="z-3"> =</span><span class="z-7"> &quot;chapter&quot;</span></span>
+<span class="giallo-l"><span>switcher</span><span class="z-3"> =</span><span class="z-7"> &quot;bubbles&quot;</span></span></code></pre></div>
+  <div class="pane p2"><pre class="giallo z-code" ><code data-lang="nix"><span class="giallo-l"><span>programs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>shell</span><span class="z-3">.</span><span>settings</span><span class="z-3">.</span><span>media =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">  enable</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  pause_on_idle</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  pause_on_lock</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  player</span><span class="z-3"> =</span><span class="z-7"> &quot;follow&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  prefer</span><span class="z-3"> =</span><span class="z-5"> [ ];</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">dock</span><span class="z-3"> =</span><span class="z-7"> &quot;panel&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">enable</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">follow</span><span class="z-3"> =</span><span class="z-7"> &quot;covered&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">follow_monitors</span><span class="z-3"> =</span><span class="z-5"> [ ];</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">look</span><span class="z-3"> =</span><span class="z-7"> &quot;app&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">lyrics</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">monitor</span><span class="z-3"> =</span><span class="z-7"> &quot;media&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">place</span><span class="z-3"> =</span><span class="z-7"> &quot;float&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">position</span><span class="z-3"> =</span><span class="z-7"> &quot;bottom-right&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">show_idle</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">shuffle</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">size</span><span class="z-3"> =</span><span class="z-15"> 360</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">spoken_bar</span><span class="z-3"> =</span><span class="z-7"> &quot;chapter&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">switcher</span><span class="z-3"> =</span><span class="z-7"> &quot;bubbles&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-5">}</span><span>;</span></span></code></pre></div>
+</div>
+</div>
+  </main><nav class="toc" aria-label="On this page">
+  <b>On this page</b><a href="#part-the-widget">The widget</a>
+  <a href="#settings">Other settings</a><a class="in" href="#grp-players">Players</a><a class="in" href="#grp-the-widget">The widget</a>
+  <a href="#defaults">All defaults</a>
+</nav>
+</div>
+<footer class="foot">
+  <span>GPL-3.0 · generated from the code at shell v0.7.5</span>
+  <a href="https://github.com/spectra-org">github.com/spectra-org</a>
+</footer>
+
+<script src="https://spectra-org.github.io/js/theme.js" defer></script>
+<script src="https://spectra-org.github.io/js/settings.js" defer></script>
+<script src="https://spectra-org.github.io/js/versions.js" defer></script>
+<script src="https://spectra-org.github.io/js/search.js" data-index="https://spectra-org.github.io/search_index.en.js" data-lunr="https://spectra-org.github.io/elasticlunr.min.js" defer></script>
+</body>
+</html>

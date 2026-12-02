@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" data-spectra-docs>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idle · Spectra</title>
+<meta name="description" content="A context-aware desktop shell for Hyprland: every setting, generated from the code.">
+<link rel="stylesheet" href="https://spectra-org.github.io/master/main.css?h=1c6279dd07a7132ad18b">
+<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"catppuccin-latte",dark:"catppuccin-macchiato"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
+</head>
+<body><input type="checkbox" id="menu" class="menu-toggle" aria-hidden="true" hidden>
+<header class="top">
+  <a class="logo" href="https://spectra-org.github.io/master"><svg class="mark" viewBox="0 0 128 128" width="28" height="28" aria-hidden="true">
+  <rect x="8" y="8" width="112" height="112" rx="28" class="m-tile"/>
+  <g transform="translate(64 64) scale(0.64) translate(-64 -64)">
+    <path d="M57.3 63.0 A23 23 0 1 1 83.9 29.5" class="accent" fill="none" stroke-width="22"/>
+    <circle cx="83.9" cy="29.5" r="11" class="accent-f"/>
+    <path d="M70.7 65.0 A23 23 0 1 1 44.1 98.5" class="ink" fill="none" stroke-width="22"/>
+    <circle cx="44.1" cy="98.5" r="11" class="ink-f"/>
+  </g>
+</svg>
+Spectra</a>
+  <nav class="parts" aria-label="Sections">
+    <a href="https://spectra-org.github.io/master">Overview</a>
+    <a href="https://spectra-org.github.io/master/start">Get started</a>
+    <a href="https://spectra-org.github.io/master/configure" class="on" aria-current="page">Configure</a>
+    <a href="https://spectra-org.github.io/master/apps">Apps</a>
+    <a href="https://spectra-org.github.io/master/reference">Reference</a>
+  </nav>
+  <div class="search" role="search">
+    <span class="ms" aria-hidden="true">search</span>
+    <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+    <kbd>/</kbd>
+    <div class="hits" id="hits" hidden></div>
+  </div>
+  
+<div class="vp" data-version="master" data-base="https://spectra-org.github.io/master" hidden>
+  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version master" title="Docs version">master<span class="ms" aria-hidden="true">expand_more</span></button>
+  <div class="vm" id="vmenu" role="menu" aria-label="Docs version" hidden></div>
+  <template id="vitem"><a role="menuitemradio" tabindex="-1"><span class="vl"></span><span class="ms" aria-hidden="true">check</span></a></template>
+</div>
+
+  
+<div class="sw" role="radiogroup" aria-label="Colours" data-light="catppuccin-latte" data-dark="catppuccin-macchiato">
+  <button type="button" role="radio" data-t="light" title="Light" aria-label="Light"><span class="ms" aria-hidden="true">light_mode</span><span>Light</span></button>
+  <button type="button" role="radio" data-t="dark" title="Dark" aria-label="Dark"><span class="ms" aria-hidden="true">dark_mode</span><span>Dark</span></button>
+  <button type="button" role="radio" data-t="auto" title="Follow the system" aria-label="Auto: follow the system"><span class="ms" aria-hidden="true">contrast</span><span>Auto</span></button>
+</div>
+
+  <a class="src" href="https://github.com/spectra-org/shell" title="Source code" aria-label="Source code"><span class="ms" aria-hidden="true">code</span></a>
+  <label class="menu" for="menu" title="Menu" aria-label="Menu"><span class="ms" aria-hidden="true">menu</span></label>
+</header>
+<nav class="drawer" aria-label="Menu">
+  <a class="sec" href="https://spectra-org.github.io/master"><span class="ms" aria-hidden="true">home</span>Overview</a>
+  <a class="sec" href="https://spectra-org.github.io/master/start"><span class="ms" aria-hidden="true">rocket_launch</span>Get started</a>
+  <a class="sec on" href="https://spectra-org.github.io/master/configure"><span class="ms f" aria-hidden="true">tune</span>Configure</a>
+  <div class="nest">
+<a href="https://spectra-org.github.io/master/configure"><span class="ms" aria-hidden="true">tune</span>All features</a>
+<h5>On your desktop</h5><a href="https://spectra-org.github.io/master/configure/bar"><span class="ms" aria-hidden="true">side_navigation</span>Bar</a><a href="https://spectra-org.github.io/master/configure/launcher"><span class="ms" aria-hidden="true">search</span>Launcher</a><a href="https://spectra-org.github.io/master/configure/lock"><span class="ms" aria-hidden="true">lock</span>Lock screen</a><a href="https://spectra-org.github.io/master/configure/notifications"><span class="ms" aria-hidden="true">notifications</span>Notifications</a><a href="https://spectra-org.github.io/master/configure/media"><span class="ms" aria-hidden="true">album</span>Media</a><a href="https://spectra-org.github.io/master/configure/weather"><span class="ms" aria-hidden="true">partly_cloudy_day</span>Weather</a><a href="https://spectra-org.github.io/master/configure/osd"><span class="ms" aria-hidden="true">volume_up</span>On-screen display</a>
+<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/master/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/master/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a>
+<h5>Modes: games, sharing, away</h5><a href="https://spectra-org.github.io/master/configure/rules"><span class="ms" aria-hidden="true">contrast</span>Modes and rules</a><a href="https://spectra-org.github.io/master/configure/sharing"><span class="ms" aria-hidden="true">screen_share</span>Screen sharing</a><a href="https://spectra-org.github.io/master/configure/gaming"><span class="ms" aria-hidden="true">sports_esports</span>Gaming</a><a href="https://spectra-org.github.io/master/configure/stats"><span class="ms" aria-hidden="true">monitoring</span>System stats</a><a href="https://spectra-org.github.io/master/configure/idle" class="on" aria-current="page"><span class="ms f" aria-hidden="true">bedtime</span>Idle</a>
+<h5>Screens and devices</h5><a href="https://spectra-org.github.io/master/configure/brightness"><span class="ms" aria-hidden="true">brightness_6</span>Brightness</a><a href="https://spectra-org.github.io/master/configure/monitors"><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</a><a href="https://spectra-org.github.io/master/configure/capture"><span class="ms" aria-hidden="true">screenshot_region</span>Screenshots and recording</a>
+<h5>More</h5><a href="https://spectra-org.github.io/master/configure/other"><span class="ms" aria-hidden="true">more_horiz</span>Other settings</a>
+</div>
+  <a class="sec" href="https://spectra-org.github.io/master/apps"><span class="ms" aria-hidden="true">apps</span>Apps</a>
+  <a class="sec" href="https://spectra-org.github.io/master/reference"><span class="ms" aria-hidden="true">menu_book</span>Reference</a>
+</nav>
+
+<div class="doc"><aside class="side" aria-label="Pages">
+<a href="https://spectra-org.github.io/master/configure"><span class="ms" aria-hidden="true">tune</span>All features</a>
+<h5>On your desktop</h5><a href="https://spectra-org.github.io/master/configure/bar"><span class="ms" aria-hidden="true">side_navigation</span>Bar</a><a href="https://spectra-org.github.io/master/configure/launcher"><span class="ms" aria-hidden="true">search</span>Launcher</a><a href="https://spectra-org.github.io/master/configure/lock"><span class="ms" aria-hidden="true">lock</span>Lock screen</a><a href="https://spectra-org.github.io/master/configure/notifications"><span class="ms" aria-hidden="true">notifications</span>Notifications</a><a href="https://spectra-org.github.io/master/configure/media"><span class="ms" aria-hidden="true">album</span>Media</a><a href="https://spectra-org.github.io/master/configure/weather"><span class="ms" aria-hidden="true">partly_cloudy_day</span>Weather</a><a href="https://spectra-org.github.io/master/configure/osd"><span class="ms" aria-hidden="true">volume_up</span>On-screen display</a>
+<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/master/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/master/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a>
+<h5>Modes: games, sharing, away</h5><a href="https://spectra-org.github.io/master/configure/rules"><span class="ms" aria-hidden="true">contrast</span>Modes and rules</a><a href="https://spectra-org.github.io/master/configure/sharing"><span class="ms" aria-hidden="true">screen_share</span>Screen sharing</a><a href="https://spectra-org.github.io/master/configure/gaming"><span class="ms" aria-hidden="true">sports_esports</span>Gaming</a><a href="https://spectra-org.github.io/master/configure/stats"><span class="ms" aria-hidden="true">monitoring</span>System stats</a><a href="https://spectra-org.github.io/master/configure/idle" class="on" aria-current="page"><span class="ms f" aria-hidden="true">bedtime</span>Idle</a>
+<h5>Screens and devices</h5><a href="https://spectra-org.github.io/master/configure/brightness"><span class="ms" aria-hidden="true">brightness_6</span>Brightness</a><a href="https://spectra-org.github.io/master/configure/monitors"><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</a><a href="https://spectra-org.github.io/master/configure/capture"><span class="ms" aria-hidden="true">screenshot_region</span>Screenshots and recording</a>
+<h5>More</h5><a href="https://spectra-org.github.io/master/configure/other"><span class="ms" aria-hidden="true">more_horiz</span>Other settings</a>
+</aside>
+  <main class="page" id="top">
+    <p class="vbanner" id="vbanner" role="note" hidden></p>
+    <div class="hello">
+  <h1>Idle</h1>
+  <p>What happens when you step away: lock and turn the screens off after a while,
+or not while a game runs or you share your screen. Off until you turn it on.</p>
+  <div class="where">
+    <span>Settings in</span><span class="pill">config.toml</span><code>[idle]</code>
+  </div>
+</div>
+
+<h2 class="sect" id="settings">Settings</h2>
+<div class="others" data-others>
+  <div class="others-head">
+    <label class="find"><span class="ms" aria-hidden="true">search</span><input type="search" placeholder="Find a setting on this page" aria-label="Find a setting on this page" data-find></label>
+    <p class="muted">Each goes into <code>config.toml</code>; in Nix under <code class="nixpath">programs.spectra.shell.settings</code>.</p>
+  </div>
+  <details class="grp" id="grp-idle" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[idle]</code><span class="pill">5</span></summary>
+    <div class="klist">
+      <details class="k" id="s-idle-except-modes" data-q="except_modes with `mode = &quot;context&quot;`: no idle actions while one of these modes is on.">
+        <summary><code class="key">except_modes</code><span class="def">[&quot;gaming&quot;, &quot;sharing&quot;]</span><span class="one">With <code>mode = "context"</code>: no idle actions while one of these modes is on.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>With <code>mode = "context"</code>: no idle actions while one of these modes is on.</p>
+
+          <div class="vals"><span class="pill">list of string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[idle]
+except_modes = [&quot;gaming&quot;, &quot;sharing&quot;]</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.idle.except_modes = [ &quot;gaming&quot; &quot;sharing&quot; ];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-idle-lock-after-min" data-q="lock_after_min minutes idle before the session locks (0-1440, 0 = never).">
+        <summary><code class="key">lock_after_min</code><span class="def">10</span><span class="one">Minutes idle before the session locks (0-1440, 0 = never).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Minutes idle before the session locks (0-1440, 0 = never).</p>
+
+          <div class="vals"><span class="pill">int</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[idle]
+lock_after_min = 10</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.idle.lock_after_min = 10;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-idle-mode" data-q="mode when idle actions run.">
+        <summary><code class="key">mode</code><span class="def">&quot;off&quot;</span><span class="one">When idle actions run.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>When idle actions run.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">off</span><span class="pill">timer</span><span class="pill">context</span>
+          </div>
+          <ul class="valdocs"><li><code>off</code> No idle actions.</li><li><code>timer</code> Lock and screens off after the timeouts, always.</li><li><code>context</code> The timer, but not while one of <code>except_modes</code> is on.</li></ul>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[idle]
+mode = &quot;off&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.idle.mode = &quot;off&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-idle-respect-inhibitors" data-q="respect_inhibitors apps that ask to stay awake (a playing video, a call) hold the idle actions off.">
+        <summary><code class="key">respect_inhibitors</code><span class="def">true</span><span class="one">Apps that ask to stay awake (a playing video, a call) hold the idle actions off.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Apps that ask to stay awake (a playing video, a call) hold the idle actions off.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[idle]
+respect_inhibitors = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.idle.respect_inhibitors = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-idle-screens-off-after-min" data-q="screens_off_after_min minutes idle before the screens turn off (0-1440, 0 = never).">
+        <summary><code class="key">screens_off_after_min</code><span class="def">15</span><span class="one">Minutes idle before the screens turn off (0-1440, 0 = never).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Minutes idle before the screens turn off (0-1440, 0 = never).</p>
+
+          <div class="vals"><span class="pill">int</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[idle]
+screens_off_after_min = 15</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.idle.screens_off_after_min = 15;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <p class="muted none" hidden>No setting on this page matches.</p>
+</div>
+
+
+<h2 class="sect" id="defaults">All defaults</h2>
+<div class="c">
+  <div class="tabs">
+  <div class="chips">
+    <input type="radio" name="defaults-tabs" id="defaults-tabs-a" class="t1" checked><label for="defaults-tabs-a">config.toml</label>
+    <input type="radio" name="defaults-tabs" id="defaults-tabs-b" class="t2"><label for="defaults-tabs-b">Nix (home-manager)</label>
+  </div>
+  <div class="pane p1"><pre class="giallo z-code" ><code data-lang="toml"><span class="giallo-l"><span class="z-5 z-i"># config.toml</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>idle</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>except_modes</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7">&quot;gaming&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;sharing&quot;</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>lock_after_min</span><span class="z-3"> =</span><span class="z-15"> 10</span></span>
+<span class="giallo-l"><span>mode</span><span class="z-3"> =</span><span class="z-7"> &quot;off&quot;</span></span>
+<span class="giallo-l"><span>respect_inhibitors</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>screens_off_after_min</span><span class="z-3"> =</span><span class="z-15"> 15</span></span></code></pre></div>
+  <div class="pane p2"><pre class="giallo z-code" ><code data-lang="nix"><span class="giallo-l"><span>programs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>shell</span><span class="z-3">.</span><span>settings</span><span class="z-3">.</span><span>idle =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">  except_modes</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7"> &quot;gaming&quot; &quot;sharing&quot;</span><span class="z-5"> ];</span></span>
+<span class="giallo-l"><span class="z-2">  lock_after_min</span><span class="z-3"> =</span><span class="z-15"> 10</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  mode</span><span class="z-3"> =</span><span class="z-7"> &quot;off&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  respect_inhibitors</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  screens_off_after_min</span><span class="z-3"> =</span><span class="z-15"> 15</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-5">}</span><span>;</span></span></code></pre></div>
+</div>
+</div>
+  </main><nav class="toc" aria-label="On this page">
+  <b>On this page</b>
+  <a href="#settings">Settings</a>
+  <a href="#defaults">All defaults</a>
+</nav>
+</div>
+<footer class="foot">
+  <span>GPL-3.0 · generated from the code at shell v0.7.5</span>
+  <a href="https://github.com/spectra-org">github.com/spectra-org</a>
+</footer>
+
+<script src="https://spectra-org.github.io/master/js/theme.js" defer></script>
+<script src="https://spectra-org.github.io/master/js/settings.js" defer></script>
+<script src="https://spectra-org.github.io/master/js/versions.js" defer></script>
+<script src="https://spectra-org.github.io/master/js/search.js" data-index="https://spectra-org.github.io/master/search_index.en.js" data-lunr="https://spectra-org.github.io/master/elasticlunr.min.js" defer></script>
+</body>
+</html>

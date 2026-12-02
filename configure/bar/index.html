@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="en" data-spectra-docs>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bar · Spectra</title>
+<meta name="description" content="A context-aware desktop shell for Hyprland: every setting, generated from the code.">
+<link rel="stylesheet" href="https://spectra-org.github.io/main.css?h=1c6279dd07a7132ad18b">
+<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"catppuccin-latte",dark:"catppuccin-macchiato"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
+</head>
+<body><input type="checkbox" id="menu" class="menu-toggle" aria-hidden="true" hidden>
+<header class="top">
+  <a class="logo" href="https://spectra-org.github.io"><svg class="mark" viewBox="0 0 128 128" width="28" height="28" aria-hidden="true">
+  <rect x="8" y="8" width="112" height="112" rx="28" class="m-tile"/>
+  <g transform="translate(64 64) scale(0.64) translate(-64 -64)">
+    <path d="M57.3 63.0 A23 23 0 1 1 83.9 29.5" class="accent" fill="none" stroke-width="22"/>
+    <circle cx="83.9" cy="29.5" r="11" class="accent-f"/>
+    <path d="M70.7 65.0 A23 23 0 1 1 44.1 98.5" class="ink" fill="none" stroke-width="22"/>
+    <circle cx="44.1" cy="98.5" r="11" class="ink-f"/>
+  </g>
+</svg>
+Spectra</a>
+  <nav class="parts" aria-label="Sections">
+    <a href="https://spectra-org.github.io">Overview</a>
+    <a href="https://spectra-org.github.io/start">Get started</a>
+    <a href="https://spectra-org.github.io/configure" class="on" aria-current="page">Configure</a>
+    <a href="https://spectra-org.github.io/apps">Apps</a>
+    <a href="https://spectra-org.github.io/reference">Reference</a>
+  </nav>
+  <div class="search" role="search">
+    <span class="ms" aria-hidden="true">search</span>
+    <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+    <kbd>/</kbd>
+    <div class="hits" id="hits" hidden></div>
+  </div>
+  
+<div class="vp" data-version="v0.7" data-base="https://spectra-org.github.io" hidden>
+  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version v0.7" title="Docs version">v0.7<span class="ms" aria-hidden="true">expand_more</span></button>
+  <div class="vm" id="vmenu" role="menu" aria-label="Docs version" hidden></div>
+  <template id="vitem"><a role="menuitemradio" tabindex="-1"><span class="vl"></span><span class="ms" aria-hidden="true">check</span></a></template>
+</div>
+
+  
+<div class="sw" role="radiogroup" aria-label="Colours" data-light="catppuccin-latte" data-dark="catppuccin-macchiato">
+  <button type="button" role="radio" data-t="light" title="Light" aria-label="Light"><span class="ms" aria-hidden="true">light_mode</span><span>Light</span></button>
+  <button type="button" role="radio" data-t="dark" title="Dark" aria-label="Dark"><span class="ms" aria-hidden="true">dark_mode</span><span>Dark</span></button>
+  <button type="button" role="radio" data-t="auto" title="Follow the system" aria-label="Auto: follow the system"><span class="ms" aria-hidden="true">contrast</span><span>Auto</span></button>
+</div>
+
+  <a class="src" href="https://github.com/spectra-org/shell" title="Source code" aria-label="Source code"><span class="ms" aria-hidden="true">code</span></a>
+  <label class="menu" for="menu" title="Menu" aria-label="Menu"><span class="ms" aria-hidden="true">menu</span></label>
+</header>
+<nav class="drawer" aria-label="Menu">
+  <a class="sec" href="https://spectra-org.github.io"><span class="ms" aria-hidden="true">home</span>Overview</a>
+  <a class="sec" href="https://spectra-org.github.io/start"><span class="ms" aria-hidden="true">rocket_launch</span>Get started</a>
+  <a class="sec on" href="https://spectra-org.github.io/configure"><span class="ms f" aria-hidden="true">tune</span>Configure</a>
+  <div class="nest">
+<a href="https://spectra-org.github.io/configure"><span class="ms" aria-hidden="true">tune</span>All features</a>
+<h5>On your desktop</h5><a href="https://spectra-org.github.io/configure/bar" class="on" aria-current="page"><span class="ms f" aria-hidden="true">side_navigation</span>Bar</a><a href="https://spectra-org.github.io/configure/launcher"><span class="ms" aria-hidden="true">search</span>Launcher</a><a href="https://spectra-org.github.io/configure/lock"><span class="ms" aria-hidden="true">lock</span>Lock screen</a><a href="https://spectra-org.github.io/configure/notifications"><span class="ms" aria-hidden="true">notifications</span>Notifications</a><a href="https://spectra-org.github.io/configure/media"><span class="ms" aria-hidden="true">album</span>Media</a><a href="https://spectra-org.github.io/configure/weather"><span class="ms" aria-hidden="true">partly_cloudy_day</span>Weather</a><a href="https://spectra-org.github.io/configure/osd"><span class="ms" aria-hidden="true">volume_up</span>On-screen display</a>
+<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a>
+<h5>Modes: games, sharing, away</h5><a href="https://spectra-org.github.io/configure/rules"><span class="ms" aria-hidden="true">contrast</span>Modes and rules</a><a href="https://spectra-org.github.io/configure/sharing"><span class="ms" aria-hidden="true">screen_share</span>Screen sharing</a><a href="https://spectra-org.github.io/configure/gaming"><span class="ms" aria-hidden="true">sports_esports</span>Gaming</a><a href="https://spectra-org.github.io/configure/stats"><span class="ms" aria-hidden="true">monitoring</span>System stats</a><a href="https://spectra-org.github.io/configure/idle"><span class="ms" aria-hidden="true">bedtime</span>Idle</a>
+<h5>Screens and devices</h5><a href="https://spectra-org.github.io/configure/brightness"><span class="ms" aria-hidden="true">brightness_6</span>Brightness</a><a href="https://spectra-org.github.io/configure/monitors"><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</a><a href="https://spectra-org.github.io/configure/capture"><span class="ms" aria-hidden="true">screenshot_region</span>Screenshots and recording</a>
+<h5>More</h5><a href="https://spectra-org.github.io/configure/other"><span class="ms" aria-hidden="true">more_horiz</span>Other settings</a>
+</div>
+  <a class="sec" href="https://spectra-org.github.io/apps"><span class="ms" aria-hidden="true">apps</span>Apps</a>
+  <a class="sec" href="https://spectra-org.github.io/reference"><span class="ms" aria-hidden="true">menu_book</span>Reference</a>
+</nav>
+
+<div class="doc"><aside class="side" aria-label="Pages">
+<a href="https://spectra-org.github.io/configure"><span class="ms" aria-hidden="true">tune</span>All features</a>
+<h5>On your desktop</h5><a href="https://spectra-org.github.io/configure/bar" class="on" aria-current="page"><span class="ms f" aria-hidden="true">side_navigation</span>Bar</a><a href="https://spectra-org.github.io/configure/launcher"><span class="ms" aria-hidden="true">search</span>Launcher</a><a href="https://spectra-org.github.io/configure/lock"><span class="ms" aria-hidden="true">lock</span>Lock screen</a><a href="https://spectra-org.github.io/configure/notifications"><span class="ms" aria-hidden="true">notifications</span>Notifications</a><a href="https://spectra-org.github.io/configure/media"><span class="ms" aria-hidden="true">album</span>Media</a><a href="https://spectra-org.github.io/configure/weather"><span class="ms" aria-hidden="true">partly_cloudy_day</span>Weather</a><a href="https://spectra-org.github.io/configure/osd"><span class="ms" aria-hidden="true">volume_up</span>On-screen display</a>
+<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a>
+<h5>Modes: games, sharing, away</h5><a href="https://spectra-org.github.io/configure/rules"><span class="ms" aria-hidden="true">contrast</span>Modes and rules</a><a href="https://spectra-org.github.io/configure/sharing"><span class="ms" aria-hidden="true">screen_share</span>Screen sharing</a><a href="https://spectra-org.github.io/configure/gaming"><span class="ms" aria-hidden="true">sports_esports</span>Gaming</a><a href="https://spectra-org.github.io/configure/stats"><span class="ms" aria-hidden="true">monitoring</span>System stats</a><a href="https://spectra-org.github.io/configure/idle"><span class="ms" aria-hidden="true">bedtime</span>Idle</a>
+<h5>Screens and devices</h5><a href="https://spectra-org.github.io/configure/brightness"><span class="ms" aria-hidden="true">brightness_6</span>Brightness</a><a href="https://spectra-org.github.io/configure/monitors"><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</a><a href="https://spectra-org.github.io/configure/capture"><span class="ms" aria-hidden="true">screenshot_region</span>Screenshots and recording</a>
+<h5>More</h5><a href="https://spectra-org.github.io/configure/other"><span class="ms" aria-hidden="true">more_horiz</span>Other settings</a>
+</aside>
+  <main class="page" id="top">
+    <p class="vbanner" id="vbanner" role="note" hidden></p>
+    <div class="hello">
+  <h1>Bar</h1>
+  <p>A slim bar along the left or right edge of every monitor: workspaces, the tray,
+the clock, volume, the mic and camera chips, and the current mode. You pick the
+entries and their order; each monitor can have its own.</p>
+  <div class="where">
+    <span>Settings in</span><span class="pill">config.toml</span><code>[bar]</code>
+  </div>
+</div>
+<div id="looks" class="parts-list"><section class="part" id="part-the-bar" data-part>
+<h3 class="sub-sect"><span class="ms" aria-hidden="true">side_navigation</span>The bar</h3>
+<div class="try">
+  <div class="big">
+    <div class="stack">
+      <div class="view on" data-view="0">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneBar-filled--left.webp" alt="Edge: left" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneBar-filled--left.webp" alt="Edge: left" loading="lazy">
+      </div>
+      <div class="view" data-view="1">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneBar-filled--right.webp" alt="Edge: right" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneBar-filled--right.webp" alt="Edge: right" loading="lazy">
+      </div>
+      <div class="view" data-view="2">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneBar-filled--all.webp" alt="Corners: all" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneBar-filled--all.webp" alt="Corners: all" loading="lazy">
+      </div>
+      <div class="view" data-view="3">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneBar-filled--round.webp" alt="Corners: round" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneBar-filled--round.webp" alt="Corners: round" loading="lazy">
+      </div>
+      <div class="view" data-view="4">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneBar-filled--square.webp" alt="Corners: square" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneBar-filled--square.webp" alt="Corners: square" loading="lazy">
+      </div>
+    </div>
+    <div class="caps">
+      <p class="cap view on" data-view="0"></p>
+      <p class="cap view" data-view="1">The bar on the right; the widget dock moves to the left.</p>
+      <p class="cap view" data-view="2">The bar's corners and the two screen corners away from it.</p>
+      <p class="cap view" data-view="3">Only the bar's own two corners.</p>
+      <p class="cap view" data-view="4">No rounding.</p>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="knob" data-header="[bar]" data-name="position" data-nix="programs.spectra.shell.settings.bar.position">
+      <span class="name" title="Which screen edge the bar sits on.">Edge <code>position</code></span>
+      <div class="chips">
+        <input type="radio" name="p1-1" id="p1-1-0" value="&quot;left&quot;" data-nixv="&quot;left&quot;" data-view="0" data-default checked>
+        <label for="p1-1-0">left <small>default</small></label>
+        <input type="radio" name="p1-1" id="p1-1-1" value="&quot;right&quot;" data-nixv="&quot;right&quot;" data-view="1">
+        <label for="p1-1-1">right</label>
+      </div>
+    </div>
+    <div class="knob" data-header="[bar]" data-name="corners" data-nix="programs.spectra.shell.settings.bar.corners">
+      <span class="name" title="How a flush bar meets the screen edges it touches: `all` also rounds
+the two screen corners away from it, `round` only its own two.">Corners <code>corners</code></span>
+      <div class="chips">
+        <input type="radio" name="p1-2" id="p1-2-0" value="&quot;all&quot;" data-nixv="&quot;all&quot;" data-view="2" data-default checked>
+        <label for="p1-2-0">all <small>default</small></label>
+        <input type="radio" name="p1-2" id="p1-2-1" value="&quot;round&quot;" data-nixv="&quot;round&quot;" data-view="3">
+        <label for="p1-2-1">round</label>
+        <input type="radio" name="p1-2" id="p1-2-2" value="&quot;square&quot;" data-nixv="&quot;square&quot;" data-view="4">
+        <label for="p1-2-2">square</label>
+      </div>
+    </div>
+    <div class="changes tabs" style="--lines: 3">
+      <div class="head">
+        <b>Your changes</b>
+        <div class="chips">
+          <input type="radio" name="ch-1" id="ch-1-a" class="t1" checked><label for="ch-1-a">config.toml</label>
+          <input type="radio" name="ch-1" id="ch-1-b" class="t2"><label for="ch-1-b">Nix</label>
+        </div>
+        <button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button>
+      </div>
+      <pre class="pane p1"><code data-out="toml"># Nothing changed: the defaults apply.</code></pre>
+      <pre class="pane p2"><code data-out="nix"># Nothing changed: the defaults apply.</code></pre>
+    </div>
+  </div>
+</div>
+</section><section class="part" id="part-tray" data-part>
+<h3 class="sub-sect"><span class="ms" aria-hidden="true">palette</span>Tray</h3>
+<div class="try">
+  <div class="big">
+    <div class="stack">
+      <div class="view on" data-view="0">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneBarClose-filled--tint-spread.webp" alt="Tint: spread" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneBarClose-filled--tint-spread.webp" alt="Tint: spread" loading="lazy">
+      </div>
+      <div class="view" data-view="1">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneBarClose-filled--tint-accent.webp" alt="Tint: accent" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneBarClose-filled--tint-accent.webp" alt="Tint: accent" loading="lazy">
+      </div>
+      <div class="view" data-view="2">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneBarClose-filled--tint-primary.webp" alt="Tint: primary" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneBarClose-filled--tint-primary.webp" alt="Tint: primary" loading="lazy">
+      </div>
+      <div class="view" data-view="3">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneBarClose-filled--tint-shade.webp" alt="Tint: shade" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneBarClose-filled--tint-shade.webp" alt="Tint: shade" loading="lazy">
+      </div>
+      <div class="view" data-view="4">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneBarClose-filled--tint-none.webp" alt="Tint: none" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneBarClose-filled--tint-none.webp" alt="Tint: none" loading="lazy">
+      </div>
+    </div>
+    <div class="caps">
+      <p class="cap view on" data-view="0">Each icon in one of the theme's accents, picked far apart in hue.</p>
+      <p class="cap view" data-view="1">Each icon in the theme accent nearest its main hue.</p>
+      <p class="cap view" data-view="2">Every icon in the primary colour.</p>
+      <p class="cap view" data-view="3">Every icon in one muted colour.</p>
+      <p class="cap view" data-view="4">As the apps ship them.</p>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="knob" data-header="[bar.tray]" data-name="tint" data-nix="programs.spectra.shell.settings.bar.tray.tint">
+      <span class="name" title="How menu and bar icons are tinted.">Tint <code>tray.tint</code></span>
+      <div class="chips">
+        <input type="radio" name="p2-1" id="p2-1-0" value="&quot;none&quot;" data-nixv="&quot;none&quot;" data-view="4">
+        <label for="p2-1-0">none</label>
+        <input type="radio" name="p2-1" id="p2-1-1" value="&quot;accent&quot;" data-nixv="&quot;accent&quot;" data-view="1">
+        <label for="p2-1-1">accent</label>
+        <input type="radio" name="p2-1" id="p2-1-2" value="&quot;shade&quot;" data-nixv="&quot;shade&quot;" data-view="3">
+        <label for="p2-1-2">shade</label>
+        <input type="radio" name="p2-1" id="p2-1-3" value="&quot;primary&quot;" data-nixv="&quot;primary&quot;" data-view="2">
+        <label for="p2-1-3">primary</label>
+        <input type="radio" name="p2-1" id="p2-1-4" value="&quot;spread&quot;" data-nixv="&quot;spread&quot;" data-view="0" data-default checked>
+        <label for="p2-1-4">spread <small>default</small></label>
+      </div>
+    </div>
+    <div class="knob" data-header="[bar.tray]" data-name="look" data-nix="programs.spectra.shell.settings.bar.tray.look">
+      <span class="name" title="How tray groups are drawn: own pill each, or one pill with dividers.">Groups <code>tray.look</code><span class="nopic">no picture, changes only the lines</span></span>
+      <div class="chips">
+        <input type="radio" name="p2-2" id="p2-2-0" value="&quot;pills&quot;" data-nixv="&quot;pills&quot;" data-view="-1" data-default checked>
+        <label for="p2-2-0">pills <small>default</small></label>
+        <input type="radio" name="p2-2" id="p2-2-1" value="&quot;divider&quot;" data-nixv="&quot;divider&quot;" data-view="-1">
+        <label for="p2-2-1">divider</label>
+      </div>
+    </div>
+    <div class="knob" data-header="[bar.tray]" data-name="menu_icons" data-nix="programs.spectra.shell.settings.bar.tray.menu_icons">
+      <span class="name" title="What a tray menu entry&#39;s icon shows: a theme glyph, the app&#39;s icon
+in one colour, or the app&#39;s icon as sent.">Menu icons <code>tray.menu_icons</code><span class="nopic">no picture, changes only the lines</span></span>
+      <div class="chips">
+        <input type="radio" name="p2-3" id="p2-3-0" value="&quot;glyphs&quot;" data-nixv="&quot;glyphs&quot;" data-view="-1" data-default checked>
+        <label for="p2-3-0">glyphs <small>default</small></label>
+        <input type="radio" name="p2-3" id="p2-3-1" value="&quot;tint&quot;" data-nixv="&quot;tint&quot;" data-view="-1">
+        <label for="p2-3-1">tint</label>
+        <input type="radio" name="p2-3" id="p2-3-2" value="&quot;app&quot;" data-nixv="&quot;app&quot;" data-view="-1">
+        <label for="p2-3-2">app</label>
+      </div>
+    </div>
+    <div class="changes tabs" style="--lines: 4">
+      <div class="head">
+        <b>Your changes</b>
+        <div class="chips">
+          <input type="radio" name="ch-2" id="ch-2-a" class="t1" checked><label for="ch-2-a">config.toml</label>
+          <input type="radio" name="ch-2" id="ch-2-b" class="t2"><label for="ch-2-b">Nix</label>
+        </div>
+        <button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button>
+      </div>
+      <pre class="pane p1"><code data-out="toml"># Nothing changed: the defaults apply.</code></pre>
+      <pre class="pane p2"><code data-out="nix"># Nothing changed: the defaults apply.</code></pre>
+    </div>
+  </div>
+</div>
+</section><section class="part" id="part-workspaces" data-part>
+<h3 class="sub-sect"><span class="ms" aria-hidden="true">view_week</span>Workspaces</h3>
+<div class="try">
+  <div class="big">
+    <div class="stack">
+      <div class="view on" data-view="0">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneBarClose-filled--workspaces-dots.webp" alt="Look: dots" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneBarClose-filled--workspaces-dots.webp" alt="Look: dots" loading="lazy">
+      </div>
+      <div class="view" data-view="1">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneBarClose-filled--workspaces-numbers.webp" alt="Look: numbers" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneBarClose-filled--workspaces-numbers.webp" alt="Look: numbers" loading="lazy">
+      </div>
+      <div class="view" data-view="2">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneBarClose-filled--workspaces-dots-merged.webp" alt="Look: dots-merged" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneBarClose-filled--workspaces-dots-merged.webp" alt="Look: dots-merged" loading="lazy">
+      </div>
+      <div class="view" data-view="3">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneBarClose-filled--workspaces-numbers-merged.webp" alt="Look: numbers-merged" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneBarClose-filled--workspaces-numbers-merged.webp" alt="Look: numbers-merged" loading="lazy">
+      </div>
+    </div>
+    <div class="caps">
+      <p class="cap view on" data-view="0"></p>
+      <p class="cap view" data-view="1"></p>
+      <p class="cap view" data-view="2"></p>
+      <p class="cap view" data-view="3"></p>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="knob" data-header="[bar.workspaces]" data-name="look" data-nix="programs.spectra.shell.settings.bar.workspaces.look">
+      <span class="name" title="How the bar&#39;s workspaces are drawn: dot or number labels, with one
+window-symbol row per window, or merged backgrounds for runs of used ones.">Look <code>workspaces.look</code></span>
+      <div class="chips">
+        <input type="radio" name="p3-1" id="p3-1-0" value="&quot;dots&quot;" data-nixv="&quot;dots&quot;" data-view="0" data-default checked>
+        <label for="p3-1-0">dots <small>default</small></label>
+        <input type="radio" name="p3-1" id="p3-1-1" value="&quot;numbers&quot;" data-nixv="&quot;numbers&quot;" data-view="1">
+        <label for="p3-1-1">numbers</label>
+        <input type="radio" name="p3-1" id="p3-1-2" value="&quot;numbers-merged&quot;" data-nixv="&quot;numbers-merged&quot;" data-view="3">
+        <label for="p3-1-2">numbers-merged</label>
+        <input type="radio" name="p3-1" id="p3-1-3" value="&quot;dots-merged&quot;" data-nixv="&quot;dots-merged&quot;" data-view="2">
+        <label for="p3-1-3">dots-merged</label>
+      </div>
+    </div>
+    <div class="knob" data-header="[bar.workspaces.special]" data-name="place" data-nix="programs.spectra.shell.settings.bar.workspaces.special.place">
+      <span class="name" title="Where special workspaces sit: their own pill under the workspaces,
+at the end of the workspace pill, or over the workspaces while one is open.">Special workspaces <code>workspaces.special.place</code><span class="nopic">no picture, changes only the lines</span></span>
+      <div class="chips">
+        <input type="radio" name="p3-2" id="p3-2-0" value="&quot;pill&quot;" data-nixv="&quot;pill&quot;" data-view="-1" data-default checked>
+        <label for="p3-2-0">pill <small>default</small></label>
+        <input type="radio" name="p3-2" id="p3-2-1" value="&quot;inline&quot;" data-nixv="&quot;inline&quot;" data-view="-1">
+        <label for="p3-2-1">inline</label>
+        <input type="radio" name="p3-2" id="p3-2-2" value="&quot;swap&quot;" data-nixv="&quot;swap&quot;" data-view="-1">
+        <label for="p3-2-2">swap</label>
+      </div>
+    </div>
+    <div class="changes tabs" style="--lines: 5">
+      <div class="head">
+        <b>Your changes</b>
+        <div class="chips">
+          <input type="radio" name="ch-3" id="ch-3-a" class="t1" checked><label for="ch-3-a">config.toml</label>
+          <input type="radio" name="ch-3" id="ch-3-b" class="t2"><label for="ch-3-b">Nix</label>
+        </div>
+        <button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button>
+      </div>
+      <pre class="pane p1"><code data-out="toml"># Nothing changed: the defaults apply.</code></pre>
+      <pre class="pane p2"><code data-out="nix"># Nothing changed: the defaults apply.</code></pre>
+    </div>
+  </div>
+</div>
+</section><section class="part" id="part-volume" data-part>
+<h3 class="sub-sect"><span class="ms" aria-hidden="true">volume_up</span>Volume</h3>
+<div class="try">
+  <div class="big">
+    <div class="stack">
+      <div class="view on" data-view="0">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneBarClose-filled--audio-ring.webp" alt="Look: ring" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneBarClose-filled--audio-ring.webp" alt="Look: ring" loading="lazy">
+      </div>
+      <div class="view" data-view="1">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneBarClose-filled--audio-output.webp" alt="Look: output" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneBarClose-filled--audio-output.webp" alt="Look: output" loading="lazy">
+      </div>
+      <div class="view" data-view="2">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneBarClose-filled--audio-outputs.webp" alt="Look: outputs" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneBarClose-filled--audio-outputs.webp" alt="Look: outputs" loading="lazy">
+      </div>
+      <div class="view" data-view="3">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneBarClose-filled--audio-bar.webp" alt="Look: bar" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneBarClose-filled--audio-bar.webp" alt="Look: bar" loading="lazy">
+      </div>
+      <div class="view" data-view="4">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneBarClose-filled--audio-volume.webp" alt="Look: volume" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneBarClose-filled--audio-volume.webp" alt="Look: volume" loading="lazy">
+      </div>
+    </div>
+    <div class="caps">
+      <p class="cap view on" data-view="0"></p>
+      <p class="cap view" data-view="1"></p>
+      <p class="cap view" data-view="2"></p>
+      <p class="cap view" data-view="3"></p>
+      <p class="cap view" data-view="4"></p>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="knob" data-header="[bar.audio]" data-name="look" data-nix="programs.spectra.shell.settings.bar.audio.look">
+      <span class="name" title="How the bar&#39;s audio entry is drawn: the output&#39;s symbol in a volume
+ring (default), alone, a pill with every output, over a volume line, or
+a plain volume bar.">Look <code>audio.look</code></span>
+      <div class="chips">
+        <input type="radio" name="p4-1" id="p4-1-0" value="&quot;output&quot;" data-nixv="&quot;output&quot;" data-view="1">
+        <label for="p4-1-0">output</label>
+        <input type="radio" name="p4-1" id="p4-1-1" value="&quot;ring&quot;" data-nixv="&quot;ring&quot;" data-view="0" data-default checked>
+        <label for="p4-1-1">ring <small>default</small></label>
+        <input type="radio" name="p4-1" id="p4-1-2" value="&quot;outputs&quot;" data-nixv="&quot;outputs&quot;" data-view="2">
+        <label for="p4-1-2">outputs</label>
+        <input type="radio" name="p4-1" id="p4-1-3" value="&quot;bar&quot;" data-nixv="&quot;bar&quot;" data-view="3">
+        <label for="p4-1-3">bar</label>
+        <input type="radio" name="p4-1" id="p4-1-4" value="&quot;volume&quot;" data-nixv="&quot;volume&quot;" data-view="4">
+        <label for="p4-1-4">volume</label>
+      </div>
+    </div>
+    <div class="changes tabs" style="--lines: 2">
+      <div class="head">
+        <b>Your changes</b>
+        <div class="chips">
+          <input type="radio" name="ch-4" id="ch-4-a" class="t1" checked><label for="ch-4-a">config.toml</label>
+          <input type="radio" name="ch-4" id="ch-4-b" class="t2"><label for="ch-4-b">Nix</label>
+        </div>
+        <button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button>
+      </div>
+      <pre class="pane p1"><code data-out="toml"># Nothing changed: the defaults apply.</code></pre>
+      <pre class="pane p2"><code data-out="nix"># Nothing changed: the defaults apply.</code></pre>
+    </div>
+  </div>
+</div>
+</section><section class="part" id="part-privacy-chips" data-part>
+<h3 class="sub-sect"><span class="ms" aria-hidden="true">mic</span>Privacy chips</h3>
+<div class="try">
+  <div class="big">
+    <div class="stack">
+      <div class="view on" data-view="0">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneBarClose-filled--privacy-used.webp" alt="When they show: used" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneBarClose-filled--privacy-used.webp" alt="When they show: used" loading="lazy">
+      </div>
+      <div class="view" data-view="1">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneBarClose-filled--privacy-always.webp" alt="When they show: always" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneBarClose-filled--privacy-always.webp" alt="When they show: always" loading="lazy">
+      </div>
+    </div>
+    <div class="caps">
+      <p class="cap view on" data-view="0">Only while an app uses the mic or camera (here: the mic).</p>
+      <p class="cap view" data-view="1">Always, dimmed while nothing uses them.</p>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="knob" data-header="[bar.privacy]" data-name="show" data-nix="programs.spectra.shell.settings.bar.privacy.show">
+      <span class="name" title="When the privacy entry shows its microphone and camera chips.">When they show <code>privacy.show</code></span>
+      <div class="chips">
+        <input type="radio" name="p5-1" id="p5-1-0" value="&quot;used&quot;" data-nixv="&quot;used&quot;" data-view="0" data-default checked>
+        <label for="p5-1-0">used <small>default</small></label>
+        <input type="radio" name="p5-1" id="p5-1-1" value="&quot;always&quot;" data-nixv="&quot;always&quot;" data-view="1">
+        <label for="p5-1-1">always</label>
+      </div>
+    </div>
+    <div class="changes tabs" style="--lines: 2">
+      <div class="head">
+        <b>Your changes</b>
+        <div class="chips">
+          <input type="radio" name="ch-5" id="ch-5-a" class="t1" checked><label for="ch-5-a">config.toml</label>
+          <input type="radio" name="ch-5" id="ch-5-b" class="t2"><label for="ch-5-b">Nix</label>
+        </div>
+        <button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button>
+      </div>
+      <pre class="pane p1"><code data-out="toml"># Nothing changed: the defaults apply.</code></pre>
+      <pre class="pane p2"><code data-out="nix"># Nothing changed: the defaults apply.</code></pre>
+    </div>
+  </div>
+</div>
+</section>
+</div>
+
+<h2 class="sect" id="settings">Other settings</h2>
+<div class="others" data-others>
+  <div class="others-head">
+    <label class="find"><span class="ms" aria-hidden="true">search</span><input type="search" placeholder="Find a setting on this page" aria-label="Find a setting on this page" data-find></label>
+    <p class="muted">Each goes into <code>config.toml</code>; in Nix under <code class="nixpath">programs.spectra.shell.settings</code>.</p>
+  </div>
+  <details class="grp" id="grp-the-bar" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>The bar<span class="pill">3</span></summary>
+    <div class="klist">
+      <details class="k" id="s-bar-clock-format" data-q="clock.format a qt date-time format (`hh`, `mm`, `ddd` …); a newline breaks the
+line. default: hours over minutes.">
+        <summary><code class="key">clock.format</code><span class="def">&quot;hh\nmm&quot;</span><span class="one">A Qt date-time format (<code>hh</code>, <code>mm</code>, <code>ddd</code> …); a newline breaks the line.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>A Qt date-time format (<code>hh</code>, <code>mm</code>, <code>ddd</code> …); a newline breaks the
+line. Default: hours over minutes.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[bar.clock]
+format = &quot;hh\nmm&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.bar.clock.format = &quot;hh\nmm&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-bar-enable" data-q="enable show the bar (on every monitor unless a `[[bar.monitors]]` entry says otherwise).">
+        <summary><code class="key">enable</code><span class="def">true</span><span class="one">Show the bar (on every monitor unless a <code>[[bar.monitors]]</code> entry says otherwise).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Show the bar (on every monitor unless a <code>[[bar.monitors]]</code> entry says otherwise).</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[bar]
+enable = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.bar.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-bar-entries" data-q="entries what the bar shows, in order: `workspaces`, `spacer`, `tray`, `tray:&lt;group name&gt;`,
+`clock`, `audio`, `modes`, `weather`, `home`, `sharing`, `privacy`; unknown ones are left out.">
+        <summary><code class="key">entries</code><span class="def">[&quot;workspaces&quot;, &quot;spacer&quot;, &quot;tray&quot;,…</span><span class="one">What the bar shows, in order: <code>workspaces</code>, <code>spacer</code>, <code>tray</code>, <code>tray:&lt;group name&gt;</code>, <code>clock</code>, <code>audio</code>, <code>modes</code>, <code>weather</code>, <code>home</code>, <code>sharing</code>, <code>privacy</code>; unknown ones are left out.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>What the bar shows, in order: <code>workspaces</code>, <code>spacer</code>, <code>tray</code>, <code>tray:&lt;group name&gt;</code>,
+<code>clock</code>, <code>audio</code>, <code>modes</code>, <code>weather</code>, <code>home</code>, <code>sharing</code>, <code>privacy</code>; unknown ones are left out.</p>
+
+          <div class="vals"><span class="pill">list of string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[bar]
+entries = [&quot;workspaces&quot;, &quot;spacer&quot;, &quot;tray&quot;, &quot;clock&quot;, &quot;audio&quot;, &quot;modes&quot;]</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.bar.entries = [ &quot;workspaces&quot; &quot;spacer&quot; &quot;tray&quot; &quot;clock&quot; &quot;audio&quot; &quot;modes&quot; ];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-workspaces" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>Workspaces<span class="pill">7</span></summary>
+    <div class="klist">
+      <details class="k" id="s-bar-workspaces-per-monitor" data-q="workspaces.per_monitor workspaces per monitor block (ids 1-10, 11-20, …); 0 lists the
+workspaces on the bar&#39;s monitor by name instead.">
+        <summary><code class="key">workspaces.per_monitor</code><span class="def">10</span><span class="one">Workspaces per monitor block (ids 1-10, 11-20, …); 0 lists the workspaces on the bar's monitor by name instead.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Workspaces per monitor block (ids 1-10, 11-20, …); 0 lists the
+workspaces on the bar's monitor by name instead.</p>
+
+          <div class="vals"><span class="pill">int</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[bar.workspaces]
+per_monitor = 10</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.bar.workspaces.per_monitor = 10;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-bar-workspaces-shown" data-q="workspaces.shown at least this many workspace slots show (more while a higher one is
+active or used), 1-30.">
+        <summary><code class="key">workspaces.shown</code><span class="def">5</span><span class="one">At least this many workspace slots show (more while a higher one is active or used), 1-30.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>At least this many workspace slots show (more while a higher one is
+active or used), 1-30.</p>
+
+          <div class="vals"><span class="pill">int 1–30</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[bar.workspaces]
+shown = 5</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.bar.workspaces.shown = 5;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-bar-workspaces-special-icons" data-q="workspaces.special.icons special workspace name (without `special:`) -&gt; material symbol glyph,
+over the built-in ones.">
+        <summary><code class="key">workspaces.special.icons</code><span class="def">{}</span><span class="one">Special workspace name (without <code>special:</code>) -&gt; Material Symbol glyph, over the built-in ones.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Special workspace name (without <code>special:</code>) -&gt; Material Symbol glyph,
+over the built-in ones.</p>
+
+          <div class="vals"><span class="pill">table</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[bar.workspaces.special]
+icons = {}</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.bar.workspaces.special.icons = { };</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-bar-workspaces-special-name" data-q="workspaces.special.name the open special workspace also shows its name (upright).">
+        <summary><code class="key">workspaces.special.name</code><span class="def">false</span><span class="one">The open special workspace also shows its name (upright).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The open special workspace also shows its name (upright).</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[bar.workspaces.special]
+name = false</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.bar.workspaces.special.name = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-bar-workspaces-special-show" data-q="workspaces.special.show which special workspaces show: every one that exists, or only the
+open one.">
+        <summary><code class="key">workspaces.special.show</code><span class="def">&quot;all&quot;</span><span class="one">Which special workspaces show: every one that exists, or only the open one.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Which special workspaces show: every one that exists, or only the
+open one.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">all</span><span class="pill">open</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[bar.workspaces.special]
+show = &quot;all&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.bar.workspaces.special.show = &quot;all&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-bar-workspaces-special-when" data-q="workspaces.special.when when special workspaces show at all: only while one is open on the
+bar&#39;s monitor (like caelestia), or always.">
+        <summary><code class="key">workspaces.special.when</code><span class="def">&quot;open&quot;</span><span class="one">When special workspaces show at all: only while one is open on the bar's monitor (like Caelestia), or always.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>When special workspaces show at all: only while one is open on the
+bar's monitor (like Caelestia), or always.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">open</span><span class="pill">always</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[bar.workspaces.special]
+when = &quot;open&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.bar.workspaces.special.when = &quot;open&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-bar-workspaces-special-windows" data-q="workspaces.special.windows the open special workspace also shows its windows&#39; symbols.">
+        <summary><code class="key">workspaces.special.windows</code><span class="def">false</span><span class="one">The open special workspace also shows its windows' symbols.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The open special workspace also shows its windows' symbols.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[bar.workspaces.special]
+windows = false</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.bar.workspaces.special.windows = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-tray" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>Tray<span class="pill">7</span></summary>
+    <div class="klist">
+      <details class="k" id="s-bar-tray-groups" data-q="tray.groups tray groups, in order; items in no group follow as one more group.">
+        <summary><code class="key">tray.groups</code><span class="def">list of tables</span><span class="one">Tray groups, in order; items in no group follow as one more group.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Tray groups, in order; items in no group follow as one more group.</p>
+
+          <div class="vals"><span class="pill">list of tables</span>
+          </div>
+          <ul class="valdocs"><li><code>[].categories</code> <span class="pill">list of string</span> freedesktop desktop-file Categories ("InstantMessaging", "Network", "AudioVideo", …; case matters).</li><li><code>[].collapsed</code> <span class="pill">bool</span> Folded behind a chevron that opens it in place.</li><li><code>[].items</code> <span class="pill">list of string</span> Tray items, in this order.</li><li><code>[].name</code> <span class="pill">string</span> The group's name (optional).</li></ul>
+        </div>
+      </details>
+      <details class="k" id="s-bar-tray-move-menu" data-q="tray.move_menu &quot;move to group&quot; in a tray item&#39;s right-click menu, remembered in the
+state dir. off: the menu shows only the tray id, and groups picked
+there before are set aside (kept, not used), so `groups` applies.">
+        <summary><code class="key">tray.move_menu</code><span class="def">false</span><span class="one">"Move to group" in a tray item's right-click menu, remembered in the state dir.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>"Move to group" in a tray item's right-click menu, remembered in the
+state dir. Off: the menu shows only the tray id, and groups picked
+there before are set aside (kept, not used), so <code>groups</code> applies.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[bar.tray]
+move_menu = false</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.bar.tray.move_menu = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-bar-tray-recolour" data-q="tray.recolour tray icons in the bar drawn in one theme colour.">
+        <summary><code class="key">tray.recolour</code><span class="def">true</span><span class="one">Tray icons in the bar drawn in one theme colour.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Tray icons in the bar drawn in one theme colour.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[bar.tray]
+recolour = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.bar.tray.recolour = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-bar-tray-rest-collapsed" data-q="tray.rest_collapsed the items in no group are folded behind a chevron.">
+        <summary><code class="key">tray.rest_collapsed</code><span class="def">false</span><span class="one">The items in no group are folded behind a chevron.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The items in no group are folded behind a chevron.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[bar.tray]
+rest_collapsed = false</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.bar.tray.rest_collapsed = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-bar-tray-spread-by" data-q="tray.spread_by with `tint = &quot;spread&quot;`: which of the spread colours an icon gets.">
+        <summary><code class="key">tray.spread_by</code><span class="def">&quot;hue&quot;</span><span class="one">With <code>tint = "spread"</code>: which of the spread colours an icon gets.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>With <code>tint = "spread"</code>: which of the spread colours an icon gets.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">hue</span><span class="pill">app</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[bar.tray]
+spread_by = &quot;hue&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.bar.tray.spread_by = &quot;hue&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-bar-tray-submenu" data-q="tray.submenu how a tray menu&#39;s submenu opens: over the list with a title, or inline.">
+        <summary><code class="key">tray.submenu</code><span class="def">&quot;title&quot;</span><span class="one">How a tray menu's submenu opens: over the list with a title, or inline.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>How a tray menu's submenu opens: over the list with a title, or inline.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">title</span><span class="pill">inline</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[bar.tray]
+submenu = &quot;title&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.bar.tray.submenu = &quot;title&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-bar-tray-tint-strength" data-q="tray.tint_strength how much of the accent a tinted icon gets, 0.0-1.0: 1.0 the
+full accent, lower closer to the bar&#39;s muted icon colour.">
+        <summary><code class="key">tray.tint_strength</code><span class="def">0.6</span><span class="one">How much of the accent a tinted icon gets, 0.0-1.0: 1.0 the full accent, lower closer to the bar's muted icon colour.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>How much of the accent a tinted icon gets, 0.0-1.0: 1.0 the
+full accent, lower closer to the bar's muted icon colour.</p>
+
+          <div class="vals"><span class="pill">number 0.0–1.0</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[bar.tray]
+tint_strength = 0.6</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.bar.tray.tint_strength = 0.6;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-volume-clicks-and-scrolling" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>Volume: clicks and scrolling<span class="pill">6</span></summary>
+    <div class="klist">
+      <details class="k" id="s-bar-audio-click" data-q="audio.click what a click on the bar&#39;s audio entry does.">
+        <summary><code class="key">audio.click</code><span class="def">&quot;next-output&quot;</span><span class="one">What a click on the bar's audio entry does.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>What a click on the bar's audio entry does.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">next-output</span><span class="pill">mute</span><span class="pill">none</span><span class="pill">popout</span>
+          </div>
+          <ul class="valdocs"><li><code>popout</code> Opens the popout pinned.</li></ul>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[bar.audio]
+click = &quot;next-output&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.bar.audio.click = &quot;next-output&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-bar-audio-max" data-q="audio.max highest volume the entry and its popout set, as a fraction (1.0 = 100 %).">
+        <summary><code class="key">audio.max</code><span class="def">1.0</span><span class="one">Highest volume the entry and its popout set, as a fraction (1.0 = 100 %).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Highest volume the entry and its popout set, as a fraction (1.0 = 100 %).</p>
+
+          <div class="vals"><span class="pill">number</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[bar.audio]
+max = 1.0</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.bar.audio.max = 1.0;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-bar-audio-middle-click" data-q="audio.middle_click what a click on the bar&#39;s audio entry does.">
+        <summary><code class="key">audio.middle_click</code><span class="def">&quot;mute&quot;</span><span class="one">What a click on the bar's audio entry does.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>What a click on the bar's audio entry does.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill">next-output</span><span class="pill on">mute</span><span class="pill">none</span><span class="pill">popout</span>
+          </div>
+          <ul class="valdocs"><li><code>popout</code> Opens the popout pinned.</li></ul>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[bar.audio]
+middle_click = &quot;mute&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.bar.audio.middle_click = &quot;mute&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-bar-audio-right-click" data-q="audio.right_click what a click on the bar&#39;s audio entry does.">
+        <summary><code class="key">audio.right_click</code><span class="def">&quot;popout&quot;</span><span class="one">What a click on the bar's audio entry does.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>What a click on the bar's audio entry does.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill">next-output</span><span class="pill">mute</span><span class="pill">none</span><span class="pill on">popout</span>
+          </div>
+          <ul class="valdocs"><li><code>popout</code> Opens the popout pinned.</li></ul>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[bar.audio]
+right_click = &quot;popout&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.bar.audio.right_click = &quot;popout&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-bar-audio-scroll" data-q="audio.scroll what the wheel on the bar&#39;s audio entry does.">
+        <summary><code class="key">audio.scroll</code><span class="def">&quot;volume&quot;</span><span class="one">What the wheel on the bar's audio entry does.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>What the wheel on the bar's audio entry does.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">volume</span><span class="pill">none</span><span class="pill">output</span>
+          </div>
+          <ul class="valdocs"><li><code>output</code> Next or previous output.</li></ul>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[bar.audio]
+scroll = &quot;volume&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.bar.audio.scroll = &quot;volume&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-bar-audio-step" data-q="audio.step volume change per wheel step, as a fraction (0.05 = 5 %).">
+        <summary><code class="key">audio.step</code><span class="def">0.05</span><span class="one">Volume change per wheel step, as a fraction (0.05 = 5 %).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Volume change per wheel step, as a fraction (0.05 = 5 %).</p>
+
+          <div class="vals"><span class="pill">number</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[bar.audio]
+step = 0.05</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.bar.audio.step = 0.05;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-volume-outputs-and-the-popout" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>Volume: outputs and the popout<span class="pill">6</span></summary>
+    <div class="klist">
+      <details class="k" id="s-bar-audio-icons" data-q="audio.icons node name -&gt; symbol, overriding the guess.">
+        <summary><code class="key">audio.icons</code><span class="def">{}</span><span class="one">Node name -&gt; symbol, overriding the guess.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Node name -&gt; symbol, overriding the guess.</p>
+
+          <div class="vals"><span class="pill">table</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[bar.audio]
+icons = {}</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.bar.audio.icons = { };</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-bar-audio-popout-enable" data-q="audio.popout.enable off: the bar&#39;s audio entry has no popout.">
+        <summary><code class="key">audio.popout.enable</code><span class="def">true</span><span class="one">Off: the bar's audio entry has no popout.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Off: the bar's audio entry has no popout.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[bar.audio.popout]
+enable = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.bar.audio.popout.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-bar-audio-popout-open" data-q="audio.popout.open how the audio popout opens: on hover, or only by a click action
+set to `popout`.">
+        <summary><code class="key">audio.popout.open</code><span class="def">&quot;hover&quot;</span><span class="one">How the audio popout opens: on hover, or only by a click action set to <code>popout</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>How the audio popout opens: on hover, or only by a click action
+set to <code>popout</code>.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">hover</span><span class="pill">click</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[bar.audio.popout]
+open = &quot;hover&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.bar.audio.popout.open = &quot;hover&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-bar-audio-popout-sections" data-q="audio.popout.sections which parts, in this order.">
+        <summary><code class="key">audio.popout.sections</code><span class="def">[&quot;outputs&quot;, &quot;volume&quot;, &quot;inputs&quot;, …</span><span class="one">Which parts, in this order.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Which parts, in this order.</p>
+
+          <div class="vals"><span class="pill">list of enum</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[bar.audio.popout]
+sections = [&quot;outputs&quot;, &quot;volume&quot;, &quot;inputs&quot;, &quot;mic&quot;]</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.bar.audio.popout.sections = [ &quot;outputs&quot; &quot;volume&quot; &quot;inputs&quot; &quot;mic&quot; ];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-bar-audio-skip" data-q="audio.skip output node names left out of the switching and the popout.">
+        <summary><code class="key">audio.skip</code><span class="def">[]</span><span class="one">Output node names left out of the switching and the popout.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Output node names left out of the switching and the popout.</p>
+
+          <div class="vals"><span class="pill">list of string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[bar.audio]
+skip = []</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.bar.audio.skip = [ ];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-bar-audio-skip-inputs" data-q="audio.skip_inputs input node names left out of the popout.">
+        <summary><code class="key">audio.skip_inputs</code><span class="def">[]</span><span class="one">Input node names left out of the popout.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Input node names left out of the popout.</p>
+
+          <div class="vals"><span class="pill">list of string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[bar.audio]
+skip_inputs = []</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.bar.audio.skip_inputs = [ ];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-more" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>More<span class="pill">1</span></summary>
+    <div class="klist">
+      <details class="k" id="s-bar-monitors" data-q="monitors `[[bar.monitors]]`: per-monitor overrides; the first whose `match` fits a monitor applies.">
+        <summary><code class="key">monitors</code><span class="def">list of tables</span><span class="one"><code>[[bar.monitors]]</code>: per-monitor overrides; the first whose <code>match</code> fits a monitor applies.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p><code>[[bar.monitors]]</code>: per-monitor overrides; the first whose <code>match</code> fits a monitor applies.</p>
+
+          <div class="vals"><span class="pill">list of tables</span>
+          </div>
+          <ul class="valdocs"><li><code>[].audio.click</code> <span class="pill">enum</span> What a click on the bar's audio entry does.</li><li><code>[].audio.icons</code> <span class="pill">table</span> Node name -&gt; symbol, overriding the guess.</li><li><code>[].audio.look</code> <span class="pill">enum</span> How the bar's audio entry is drawn: the output's symbol in a volume ring (default), alone, a pill with every output, over a volume line, or a plain volume bar.</li><li><code>[].audio.max</code> <span class="pill">number</span> Highest volume the entry and its popout set, as a fraction (1.0 = 100 %).</li><li><code>[].audio.middle_click</code> <span class="pill">enum</span> What a click on the bar's audio entry does.</li><li><code>[].audio.popout</code> <span class="pill">table</span> The audio popout.</li><li><code>[].audio.right_click</code> <span class="pill">enum</span> What a click on the bar's audio entry does.</li><li><code>[].audio.scroll</code> <span class="pill">enum</span> What the wheel on the bar's audio entry does.</li><li><code>[].audio.skip</code> <span class="pill">list of string</span> Output node names left out of the switching and the popout.</li><li><code>[].audio.skip_inputs</code> <span class="pill">list of string</span> Input node names left out of the popout.</li><li><code>[].audio.step</code> <span class="pill">number</span> Volume change per wheel step, as a fraction (0.05 = 5 %).</li><li><code>[].clock.format</code> <span class="pill">string</span> A Qt date-time format (<code>hh</code>, <code>mm</code>, <code>ddd</code> …); a newline breaks the line.</li><li><code>[].corners</code> <span class="pill">enum</span> How a flush bar meets the screen edges it touches: <code>all</code> also rounds the two screen corners away from it, <code>round</code> only its own two.</li><li><code>[].enable</code> <span class="pill">bool</span> Show the bar on this monitor (replaces <code>[bar] enable</code>).</li><li><code>[].entries</code> <span class="pill">list of string</span> This monitor's entries (replaces <code>[bar] entries</code> whole).</li><li><code>[].match</code> <span class="pill">string</span> The monitor: a role (<code>main</code>, <code>comms</code>, <code>media</code>), a port name (<code>DP-3</code>) or <code>desc:&lt;description prefix&gt;</code>.</li><li><code>[].position</code> <span class="pill">enum</span> Which screen edge the bar sits on.</li><li><code>[].privacy.show</code> <span class="pill">enum</span> When the privacy entry shows its microphone and camera chips.</li><li><code>[].tray.groups</code> <span class="pill">list of table</span> Tray groups, in order; items in no group follow as one more group.</li><li><code>[].tray.look</code> <span class="pill">enum</span> How tray groups are drawn: own pill each, or one pill with dividers.</li><li><code>[].tray.menu_icons</code> <span class="pill">enum</span> What a tray menu entry's icon shows: a theme glyph, the app's icon in one colour, or the app's icon as sent.</li><li><code>[].tray.move_menu</code> <span class="pill">bool</span> "Move to group" in a tray item's right-click menu, remembered in the state dir.</li><li><code>[].tray.recolour</code> <span class="pill">bool</span> Tray icons in the bar drawn in one theme colour.</li><li><code>[].tray.rest_collapsed</code> <span class="pill">bool</span> The items in no group are folded behind a chevron.</li><li><code>[].tray.spread_by</code> <span class="pill">enum</span> With <code>tint = "spread"</code>: which of the spread colours an icon gets.</li><li><code>[].tray.submenu</code> <span class="pill">enum</span> How a tray menu's submenu opens: over the list with a title, or inline.</li><li><code>[].tray.tint</code> <span class="pill">enum</span> How menu and bar icons are tinted.</li><li><code>[].tray.tint_strength</code> <span class="pill">number 0.0–1.0</span> How much of the accent a tinted icon gets, 0.0-1.0: 1.0 the full accent, lower closer to the bar's muted icon colour.</li><li><code>[].workspaces.look</code> <span class="pill">enum</span> How the bar's workspaces are drawn: dot or number labels, with one window-symbol row per window, or merged backgrounds for runs of used ones.</li><li><code>[].workspaces.per_monitor</code> <span class="pill">int</span> Workspaces per monitor block (ids 1-10, 11-20, …); 0 lists the workspaces on the bar's monitor by name instead.</li><li><code>[].workspaces.shown</code> <span class="pill">int 1–30</span> At least this many workspace slots show (more while a higher one is active or used), 1-30.</li><li><code>[].workspaces.special</code> <span class="pill">table</span> Special workspaces in the bar: where, which, and what the open one shows.</li></ul>
+        </div>
+      </details>
+    </div>
+  </details>
+  <p class="muted none" hidden>No setting on this page matches.</p>
+</div>
+
+
+<h2 class="sect" id="defaults">All defaults</h2>
+<div class="c">
+  <div class="tabs">
+  <div class="chips">
+    <input type="radio" name="defaults-tabs" id="defaults-tabs-a" class="t1" checked><label for="defaults-tabs-a">config.toml</label>
+    <input type="radio" name="defaults-tabs" id="defaults-tabs-b" class="t2"><label for="defaults-tabs-b">Nix (home-manager)</label>
+  </div>
+  <div class="pane p1"><pre class="giallo z-code" ><code data-lang="toml"><span class="giallo-l"><span class="z-5 z-i"># config.toml</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>bar.audio</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>click</span><span class="z-3"> =</span><span class="z-7"> &quot;next-output&quot;</span></span>
+<span class="giallo-l"><span>icons</span><span class="z-3"> =</span><span class="z-5"> {}</span></span>
+<span class="giallo-l"><span>look</span><span class="z-3"> =</span><span class="z-7"> &quot;ring&quot;</span></span>
+<span class="giallo-l"><span>max</span><span class="z-3"> =</span><span class="z-15"> 1.0</span></span>
+<span class="giallo-l"><span>middle_click</span><span class="z-3"> =</span><span class="z-7"> &quot;mute&quot;</span></span>
+<span class="giallo-l"><span>right_click</span><span class="z-3"> =</span><span class="z-7"> &quot;popout&quot;</span></span>
+<span class="giallo-l"><span>scroll</span><span class="z-3"> =</span><span class="z-7"> &quot;volume&quot;</span></span>
+<span class="giallo-l"><span>skip</span><span class="z-3"> =</span><span class="z-5"> []</span></span>
+<span class="giallo-l"><span>skip_inputs</span><span class="z-3"> =</span><span class="z-5"> []</span></span>
+<span class="giallo-l"><span>step</span><span class="z-3"> =</span><span class="z-15"> 0.05</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>bar.audio.popout</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>enable</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>open</span><span class="z-3"> =</span><span class="z-7"> &quot;hover&quot;</span></span>
+<span class="giallo-l"><span>sections</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7">&quot;outputs&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;volume&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;inputs&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;mic&quot;</span><span class="z-5">]</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>bar.clock</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>format</span><span class="z-3"> =</span><span class="z-7"> &quot;hh</span><span class="z-16">\n</span><span class="z-7">mm&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>bar</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>corners</span><span class="z-3"> =</span><span class="z-7"> &quot;all&quot;</span></span>
+<span class="giallo-l"><span>enable</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>entries</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7">&quot;workspaces&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;spacer&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;tray&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;clock&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;audio&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;modes&quot;</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>position</span><span class="z-3"> =</span><span class="z-7"> &quot;left&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>bar.privacy</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>show</span><span class="z-3"> =</span><span class="z-7"> &quot;used&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>bar.tray</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>look</span><span class="z-3"> =</span><span class="z-7"> &quot;pills&quot;</span></span>
+<span class="giallo-l"><span>menu_icons</span><span class="z-3"> =</span><span class="z-7"> &quot;glyphs&quot;</span></span>
+<span class="giallo-l"><span>move_menu</span><span class="z-3"> =</span><span class="z-15"> false</span></span>
+<span class="giallo-l"><span>recolour</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>rest_collapsed</span><span class="z-3"> =</span><span class="z-15"> false</span></span>
+<span class="giallo-l"><span>spread_by</span><span class="z-3"> =</span><span class="z-7"> &quot;hue&quot;</span></span>
+<span class="giallo-l"><span>submenu</span><span class="z-3"> =</span><span class="z-7"> &quot;title&quot;</span></span>
+<span class="giallo-l"><span>tint</span><span class="z-3"> =</span><span class="z-7"> &quot;spread&quot;</span></span>
+<span class="giallo-l"><span>tint_strength</span><span class="z-3"> =</span><span class="z-15"> 0.6</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>bar.workspaces</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>look</span><span class="z-3"> =</span><span class="z-7"> &quot;dots&quot;</span></span>
+<span class="giallo-l"><span>per_monitor</span><span class="z-3"> =</span><span class="z-15"> 10</span></span>
+<span class="giallo-l"><span>shown</span><span class="z-3"> =</span><span class="z-15"> 5</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>bar.workspaces.special</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>icons</span><span class="z-3"> =</span><span class="z-5"> {}</span></span>
+<span class="giallo-l"><span>name</span><span class="z-3"> =</span><span class="z-15"> false</span></span>
+<span class="giallo-l"><span>place</span><span class="z-3"> =</span><span class="z-7"> &quot;pill&quot;</span></span>
+<span class="giallo-l"><span>show</span><span class="z-3"> =</span><span class="z-7"> &quot;all&quot;</span></span>
+<span class="giallo-l"><span>when</span><span class="z-3"> =</span><span class="z-7"> &quot;open&quot;</span></span>
+<span class="giallo-l"><span>windows</span><span class="z-3"> =</span><span class="z-15"> false</span></span></code></pre></div>
+  <div class="pane p2"><pre class="giallo z-code" ><code data-lang="nix"><span class="giallo-l"><span>programs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>shell</span><span class="z-3">.</span><span>settings</span><span class="z-3">.</span><span>bar =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">  audio</span><span>.</span><span class="z-2">click</span><span class="z-3"> =</span><span class="z-7"> &quot;next-output&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  audio</span><span>.</span><span class="z-2">icons</span><span class="z-3"> =</span><span class="z-5"> { };</span></span>
+<span class="giallo-l"><span class="z-2">  audio</span><span>.</span><span class="z-2">look</span><span class="z-3"> =</span><span class="z-7"> &quot;ring&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  audio</span><span>.</span><span class="z-2">max</span><span class="z-3"> =</span><span class="z-15"> 1</span><span class="z-3">.</span><span class="z-15">0</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  audio</span><span>.</span><span class="z-2">middle_click</span><span class="z-3"> =</span><span class="z-7"> &quot;mute&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  audio</span><span>.</span><span class="z-2">popout</span><span>.</span><span class="z-2">enable</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  audio</span><span>.</span><span class="z-2">popout</span><span>.</span><span class="z-2">open</span><span class="z-3"> =</span><span class="z-7"> &quot;hover&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  audio</span><span>.</span><span class="z-2">popout</span><span>.</span><span class="z-2">sections</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7"> &quot;outputs&quot; &quot;volume&quot; &quot;inputs&quot; &quot;mic&quot;</span><span class="z-5"> ];</span></span>
+<span class="giallo-l"><span class="z-2">  audio</span><span>.</span><span class="z-2">right_click</span><span class="z-3"> =</span><span class="z-7"> &quot;popout&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  audio</span><span>.</span><span class="z-2">scroll</span><span class="z-3"> =</span><span class="z-7"> &quot;volume&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  audio</span><span>.</span><span class="z-2">skip</span><span class="z-3"> =</span><span class="z-5"> [ ];</span></span>
+<span class="giallo-l"><span class="z-2">  audio</span><span>.</span><span class="z-2">skip_inputs</span><span class="z-3"> =</span><span class="z-5"> [ ];</span></span>
+<span class="giallo-l"><span class="z-2">  audio</span><span>.</span><span class="z-2">step</span><span class="z-3"> =</span><span class="z-15"> 0</span><span class="z-3">.</span><span class="z-15">05</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  clock</span><span>.</span><span class="z-2">format</span><span class="z-3"> =</span><span class="z-7"> &quot;hh</span><span class="z-16">\n</span><span class="z-7">mm&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  corners</span><span class="z-3"> =</span><span class="z-7"> &quot;all&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  enable</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  entries</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7"> &quot;workspaces&quot; &quot;spacer&quot; &quot;tray&quot; &quot;clock&quot; &quot;audio&quot; &quot;modes&quot;</span><span class="z-5"> ];</span></span>
+<span class="giallo-l"><span class="z-2">  position</span><span class="z-3"> =</span><span class="z-7"> &quot;left&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  privacy</span><span>.</span><span class="z-2">show</span><span class="z-3"> =</span><span class="z-7"> &quot;used&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  tray</span><span>.</span><span class="z-2">look</span><span class="z-3"> =</span><span class="z-7"> &quot;pills&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  tray</span><span>.</span><span class="z-2">menu_icons</span><span class="z-3"> =</span><span class="z-7"> &quot;glyphs&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  tray</span><span>.</span><span class="z-2">move_menu</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  tray</span><span>.</span><span class="z-2">recolour</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  tray</span><span>.</span><span class="z-2">rest_collapsed</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  tray</span><span>.</span><span class="z-2">spread_by</span><span class="z-3"> =</span><span class="z-7"> &quot;hue&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  tray</span><span>.</span><span class="z-2">submenu</span><span class="z-3"> =</span><span class="z-7"> &quot;title&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  tray</span><span>.</span><span class="z-2">tint</span><span class="z-3"> =</span><span class="z-7"> &quot;spread&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  tray</span><span>.</span><span class="z-2">tint_strength</span><span class="z-3"> =</span><span class="z-15"> 0</span><span class="z-3">.</span><span class="z-15">6</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  workspaces</span><span>.</span><span class="z-2">look</span><span class="z-3"> =</span><span class="z-7"> &quot;dots&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  workspaces</span><span>.</span><span class="z-2">per_monitor</span><span class="z-3"> =</span><span class="z-15"> 10</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  workspaces</span><span>.</span><span class="z-2">shown</span><span class="z-3"> =</span><span class="z-15"> 5</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  workspaces</span><span>.</span><span class="z-2">special</span><span>.</span><span class="z-2">icons</span><span class="z-3"> =</span><span class="z-5"> { };</span></span>
+<span class="giallo-l"><span class="z-2">  workspaces</span><span>.</span><span class="z-2">special</span><span>.</span><span class="z-2">name</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  workspaces</span><span>.</span><span class="z-2">special</span><span>.</span><span class="z-2">place</span><span class="z-3"> =</span><span class="z-7"> &quot;pill&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  workspaces</span><span>.</span><span class="z-2">special</span><span>.</span><span class="z-2">show</span><span class="z-3"> =</span><span class="z-7"> &quot;all&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  workspaces</span><span>.</span><span class="z-2">special</span><span>.</span><span class="z-2">when</span><span class="z-3"> =</span><span class="z-7"> &quot;open&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  workspaces</span><span>.</span><span class="z-2">special</span><span>.</span><span class="z-2">windows</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-5">}</span><span>;</span></span></code></pre></div>
+</div>
+</div>
+  </main><nav class="toc" aria-label="On this page">
+  <b>On this page</b><a href="#part-the-bar">The bar</a><a href="#part-tray">Tray</a><a href="#part-workspaces">Workspaces</a><a href="#part-volume">Volume</a><a href="#part-privacy-chips">Privacy chips</a>
+  <a href="#settings">Other settings</a><a class="in" href="#grp-the-bar">The bar</a><a class="in" href="#grp-workspaces">Workspaces</a><a class="in" href="#grp-tray">Tray</a><a class="in" href="#grp-volume-clicks-and-scrolling">Volume: clicks and scrolling</a><a class="in" href="#grp-volume-outputs-and-the-popout">Volume: outputs and the popout</a><a class="in" href="#grp-more">More</a>
+  <a href="#defaults">All defaults</a>
+</nav>
+</div>
+<footer class="foot">
+  <span>GPL-3.0 · generated from the code at shell v0.7.5</span>
+  <a href="https://github.com/spectra-org">github.com/spectra-org</a>
+</footer>
+
+<script src="https://spectra-org.github.io/js/theme.js" defer></script>
+<script src="https://spectra-org.github.io/js/settings.js" defer></script>
+<script src="https://spectra-org.github.io/js/versions.js" defer></script>
+<script src="https://spectra-org.github.io/js/search.js" data-index="https://spectra-org.github.io/search_index.en.js" data-lunr="https://spectra-org.github.io/elasticlunr.min.js" defer></script>
+</body>
+</html>

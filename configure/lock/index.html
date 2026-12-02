@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en" data-spectra-docs>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lock screen · Spectra</title>
+<meta name="description" content="A context-aware desktop shell for Hyprland: every setting, generated from the code.">
+<link rel="stylesheet" href="https://spectra-org.github.io/main.css?h=1c6279dd07a7132ad18b">
+<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"catppuccin-latte",dark:"catppuccin-macchiato"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
+</head>
+<body><input type="checkbox" id="menu" class="menu-toggle" aria-hidden="true" hidden>
+<header class="top">
+  <a class="logo" href="https://spectra-org.github.io"><svg class="mark" viewBox="0 0 128 128" width="28" height="28" aria-hidden="true">
+  <rect x="8" y="8" width="112" height="112" rx="28" class="m-tile"/>
+  <g transform="translate(64 64) scale(0.64) translate(-64 -64)">
+    <path d="M57.3 63.0 A23 23 0 1 1 83.9 29.5" class="accent" fill="none" stroke-width="22"/>
+    <circle cx="83.9" cy="29.5" r="11" class="accent-f"/>
+    <path d="M70.7 65.0 A23 23 0 1 1 44.1 98.5" class="ink" fill="none" stroke-width="22"/>
+    <circle cx="44.1" cy="98.5" r="11" class="ink-f"/>
+  </g>
+</svg>
+Spectra</a>
+  <nav class="parts" aria-label="Sections">
+    <a href="https://spectra-org.github.io">Overview</a>
+    <a href="https://spectra-org.github.io/start">Get started</a>
+    <a href="https://spectra-org.github.io/configure" class="on" aria-current="page">Configure</a>
+    <a href="https://spectra-org.github.io/apps">Apps</a>
+    <a href="https://spectra-org.github.io/reference">Reference</a>
+  </nav>
+  <div class="search" role="search">
+    <span class="ms" aria-hidden="true">search</span>
+    <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+    <kbd>/</kbd>
+    <div class="hits" id="hits" hidden></div>
+  </div>
+  
+<div class="vp" data-version="v0.7" data-base="https://spectra-org.github.io" hidden>
+  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version v0.7" title="Docs version">v0.7<span class="ms" aria-hidden="true">expand_more</span></button>
+  <div class="vm" id="vmenu" role="menu" aria-label="Docs version" hidden></div>
+  <template id="vitem"><a role="menuitemradio" tabindex="-1"><span class="vl"></span><span class="ms" aria-hidden="true">check</span></a></template>
+</div>
+
+  
+<div class="sw" role="radiogroup" aria-label="Colours" data-light="catppuccin-latte" data-dark="catppuccin-macchiato">
+  <button type="button" role="radio" data-t="light" title="Light" aria-label="Light"><span class="ms" aria-hidden="true">light_mode</span><span>Light</span></button>
+  <button type="button" role="radio" data-t="dark" title="Dark" aria-label="Dark"><span class="ms" aria-hidden="true">dark_mode</span><span>Dark</span></button>
+  <button type="button" role="radio" data-t="auto" title="Follow the system" aria-label="Auto: follow the system"><span class="ms" aria-hidden="true">contrast</span><span>Auto</span></button>
+</div>
+
+  <a class="src" href="https://github.com/spectra-org/shell" title="Source code" aria-label="Source code"><span class="ms" aria-hidden="true">code</span></a>
+  <label class="menu" for="menu" title="Menu" aria-label="Menu"><span class="ms" aria-hidden="true">menu</span></label>
+</header>
+<nav class="drawer" aria-label="Menu">
+  <a class="sec" href="https://spectra-org.github.io"><span class="ms" aria-hidden="true">home</span>Overview</a>
+  <a class="sec" href="https://spectra-org.github.io/start"><span class="ms" aria-hidden="true">rocket_launch</span>Get started</a>
+  <a class="sec on" href="https://spectra-org.github.io/configure"><span class="ms f" aria-hidden="true">tune</span>Configure</a>
+  <div class="nest">
+<a href="https://spectra-org.github.io/configure"><span class="ms" aria-hidden="true">tune</span>All features</a>
+<h5>On your desktop</h5><a href="https://spectra-org.github.io/configure/bar"><span class="ms" aria-hidden="true">side_navigation</span>Bar</a><a href="https://spectra-org.github.io/configure/launcher"><span class="ms" aria-hidden="true">search</span>Launcher</a><a href="https://spectra-org.github.io/configure/lock" class="on" aria-current="page"><span class="ms f" aria-hidden="true">lock</span>Lock screen</a><a href="https://spectra-org.github.io/configure/notifications"><span class="ms" aria-hidden="true">notifications</span>Notifications</a><a href="https://spectra-org.github.io/configure/media"><span class="ms" aria-hidden="true">album</span>Media</a><a href="https://spectra-org.github.io/configure/weather"><span class="ms" aria-hidden="true">partly_cloudy_day</span>Weather</a><a href="https://spectra-org.github.io/configure/osd"><span class="ms" aria-hidden="true">volume_up</span>On-screen display</a>
+<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a>
+<h5>Modes: games, sharing, away</h5><a href="https://spectra-org.github.io/configure/rules"><span class="ms" aria-hidden="true">contrast</span>Modes and rules</a><a href="https://spectra-org.github.io/configure/sharing"><span class="ms" aria-hidden="true">screen_share</span>Screen sharing</a><a href="https://spectra-org.github.io/configure/gaming"><span class="ms" aria-hidden="true">sports_esports</span>Gaming</a><a href="https://spectra-org.github.io/configure/stats"><span class="ms" aria-hidden="true">monitoring</span>System stats</a><a href="https://spectra-org.github.io/configure/idle"><span class="ms" aria-hidden="true">bedtime</span>Idle</a>
+<h5>Screens and devices</h5><a href="https://spectra-org.github.io/configure/brightness"><span class="ms" aria-hidden="true">brightness_6</span>Brightness</a><a href="https://spectra-org.github.io/configure/monitors"><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</a><a href="https://spectra-org.github.io/configure/capture"><span class="ms" aria-hidden="true">screenshot_region</span>Screenshots and recording</a>
+<h5>More</h5><a href="https://spectra-org.github.io/configure/other"><span class="ms" aria-hidden="true">more_horiz</span>Other settings</a>
+</div>
+  <a class="sec" href="https://spectra-org.github.io/apps"><span class="ms" aria-hidden="true">apps</span>Apps</a>
+  <a class="sec" href="https://spectra-org.github.io/reference"><span class="ms" aria-hidden="true">menu_book</span>Reference</a>
+</nav>
+
+<div class="doc"><aside class="side" aria-label="Pages">
+<a href="https://spectra-org.github.io/configure"><span class="ms" aria-hidden="true">tune</span>All features</a>
+<h5>On your desktop</h5><a href="https://spectra-org.github.io/configure/bar"><span class="ms" aria-hidden="true">side_navigation</span>Bar</a><a href="https://spectra-org.github.io/configure/launcher"><span class="ms" aria-hidden="true">search</span>Launcher</a><a href="https://spectra-org.github.io/configure/lock" class="on" aria-current="page"><span class="ms f" aria-hidden="true">lock</span>Lock screen</a><a href="https://spectra-org.github.io/configure/notifications"><span class="ms" aria-hidden="true">notifications</span>Notifications</a><a href="https://spectra-org.github.io/configure/media"><span class="ms" aria-hidden="true">album</span>Media</a><a href="https://spectra-org.github.io/configure/weather"><span class="ms" aria-hidden="true">partly_cloudy_day</span>Weather</a><a href="https://spectra-org.github.io/configure/osd"><span class="ms" aria-hidden="true">volume_up</span>On-screen display</a>
+<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a>
+<h5>Modes: games, sharing, away</h5><a href="https://spectra-org.github.io/configure/rules"><span class="ms" aria-hidden="true">contrast</span>Modes and rules</a><a href="https://spectra-org.github.io/configure/sharing"><span class="ms" aria-hidden="true">screen_share</span>Screen sharing</a><a href="https://spectra-org.github.io/configure/gaming"><span class="ms" aria-hidden="true">sports_esports</span>Gaming</a><a href="https://spectra-org.github.io/configure/stats"><span class="ms" aria-hidden="true">monitoring</span>System stats</a><a href="https://spectra-org.github.io/configure/idle"><span class="ms" aria-hidden="true">bedtime</span>Idle</a>
+<h5>Screens and devices</h5><a href="https://spectra-org.github.io/configure/brightness"><span class="ms" aria-hidden="true">brightness_6</span>Brightness</a><a href="https://spectra-org.github.io/configure/monitors"><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</a><a href="https://spectra-org.github.io/configure/capture"><span class="ms" aria-hidden="true">screenshot_region</span>Screenshots and recording</a>
+<h5>More</h5><a href="https://spectra-org.github.io/configure/other"><span class="ms" aria-hidden="true">more_horiz</span>Other settings</a>
+</aside>
+  <main class="page" id="top">
+    <p class="vbanner" id="vbanner" role="note" hidden></p>
+    <div class="hello">
+  <h1>Lock screen</h1>
+  <p>The session lock: a big clock, the date and the password field, with your day on
+cards beside them (weather, calendar, what's playing). It unlocks with your
+login password through PAM, can lock before the machine sleeps and once at
+session start, and each monitor can show its own background.</p>
+  <div class="where">
+    <span>Settings in</span><span class="pill">config.toml</span><code>[lock]</code>
+  </div>
+</div>
+<div id="looks" class="parts-list"><section class="part" id="part-locking" data-part>
+<h3 class="sub-sect"><span class="ms" aria-hidden="true">animation</span>Locking</h3>
+<div class="try">
+  <div class="big">
+    <div class="stack">
+      <div class="view on" data-view="0">
+        <div class="stage m-blur"><img class="pic pic-d desk" src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneDesktop-filled.webp" alt="" loading="lazy"><img class="pic pic-l desk" src="https://spectra-org.github.io/shots/catppuccin-latte/SceneDesktop-filled.webp" alt="" loading="lazy"><div class="lk"><img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneLock-filled.webp" alt="" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneLock-filled.webp" alt="" loading="lazy"></div></div>
+      </div>
+      <div class="view" data-view="1">
+        <div class="stage m-push"><img class="pic pic-d desk" src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneDesktop-filled.webp" alt="" loading="lazy"><img class="pic pic-l desk" src="https://spectra-org.github.io/shots/catppuccin-latte/SceneDesktop-filled.webp" alt="" loading="lazy"><div class="lk"><img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneLock-filled.webp" alt="" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneLock-filled.webp" alt="" loading="lazy"></div></div>
+      </div>
+    </div>
+    <div class="caps">
+      <p class="cap view on" data-view="0">The desktop blurs and dims into the lock (default).</p>
+      <p class="cap view" data-view="1">The desktop shrinks back, the lock slides up.</p>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="knob" data-header="[lock]" data-name="animation_look" data-nix="programs.spectra.shell.settings.lock.animation_look">
+      <span class="name" title="`blur` (the desktop blurs into the lock, default) or `push` (it shrinks back, the lock slides up).">Motion <code>animation_look</code></span>
+      <div class="chips">
+        <input type="radio" name="p1-1" id="p1-1-0" value="&quot;blur&quot;" data-nixv="&quot;blur&quot;" data-view="0" data-default checked>
+        <label for="p1-1-0">blur <small>default</small></label>
+        <input type="radio" name="p1-1" id="p1-1-1" value="&quot;push&quot;" data-nixv="&quot;push&quot;" data-view="1">
+        <label for="p1-1-1">push</label>
+      </div>
+    </div>
+    <div class="knob" data-header="[lock]" data-name="animation" data-nix="programs.spectra.shell.settings.lock.animation">
+      <span class="name" title="Animate lock and unlock.">Animate <code>animation</code><span class="nopic">no picture, changes only the lines</span></span>
+      <div class="chips">
+        <input type="radio" name="p1-2" id="p1-2-0" value="true" data-nixv="true" data-view="-1" data-default checked>
+        <label for="p1-2-0">true <small>default</small></label>
+        <input type="radio" name="p1-2" id="p1-2-1" value="false" data-nixv="false" data-view="-1">
+        <label for="p1-2-1">false</label>
+      </div>
+    </div>
+    <div class="knob" data-header="[lock]" data-name="lock_from" data-nix="programs.spectra.shell.settings.lock.lock_from">
+      <span class="name" title="What the lock fades in from and the unlock fades out to.">Fades in from <code>lock_from</code><span class="nopic">no picture, changes only the lines</span></span>
+      <div class="chips">
+        <input type="radio" name="p1-3" id="p1-3-0" value="&quot;black&quot;" data-nixv="&quot;black&quot;" data-view="-1">
+        <label for="p1-3-0">black</label>
+        <input type="radio" name="p1-3" id="p1-3-1" value="&quot;desktop&quot;" data-nixv="&quot;desktop&quot;" data-view="-1" data-default checked>
+        <label for="p1-3-1">desktop <small>default</small></label>
+      </div>
+    </div>
+    <div class="knob" data-header="[lock]" data-name="unlock_to" data-nix="programs.spectra.shell.settings.lock.unlock_to">
+      <span class="name" title="What the lock fades in from and the unlock fades out to.">Fades out to <code>unlock_to</code><span class="nopic">no picture, changes only the lines</span></span>
+      <div class="chips">
+        <input type="radio" name="p1-4" id="p1-4-0" value="&quot;black&quot;" data-nixv="&quot;black&quot;" data-view="-1">
+        <label for="p1-4-0">black</label>
+        <input type="radio" name="p1-4" id="p1-4-1" value="&quot;desktop&quot;" data-nixv="&quot;desktop&quot;" data-view="-1" data-default checked>
+        <label for="p1-4-1">desktop <small>default</small></label>
+      </div>
+    </div>
+    <div class="knob" data-header="[lock]" data-name="widgets" data-nix="programs.spectra.shell.settings.lock.widgets">
+      <span class="name" title="How entries are drawn: `cards` (default) or `chips`.">Entries as <code>widgets</code><span class="nopic">no picture, changes only the lines</span></span>
+      <div class="chips">
+        <input type="radio" name="p1-5" id="p1-5-0" value="&quot;cards&quot;" data-nixv="&quot;cards&quot;" data-view="-1" data-default checked>
+        <label for="p1-5-0">cards <small>default</small></label>
+        <input type="radio" name="p1-5" id="p1-5-1" value="&quot;chips&quot;" data-nixv="&quot;chips&quot;" data-view="-1">
+        <label for="p1-5-1">chips</label>
+      </div>
+    </div>
+    <div class="changes tabs" style="--lines: 6">
+      <div class="head">
+        <b>Your changes</b>
+        <div class="chips">
+          <input type="radio" name="ch-1" id="ch-1-a" class="t1" checked><label for="ch-1-a">config.toml</label>
+          <input type="radio" name="ch-1" id="ch-1-b" class="t2"><label for="ch-1-b">Nix</label>
+        </div>
+        <button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button>
+      </div>
+      <pre class="pane p1"><code data-out="toml"># Nothing changed: the defaults apply.</code></pre>
+      <pre class="pane p2"><code data-out="nix"># Nothing changed: the defaults apply.</code></pre>
+    </div>
+  </div>
+</div>
+</section><section class="part" id="part-a-wrong-password" data-part>
+<h3 class="sub-sect"><span class="ms" aria-hidden="true">error</span>A wrong password</h3>
+<div class="try single">
+  <div class="big">
+    <div class="stack">
+      <div class="view on" data-view="0">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/LockError-filled.webp" alt="A wrong password: Lockout" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/LockError-filled.webp" alt="A wrong password: Lockout" loading="lazy">
+      </div>
+    </div>
+    <div class="caps">
+      <p class="cap view on" data-view="0">A wrong password, a lockout or a slow check: the message takes two lines under the field, nothing moves.</p>
+    </div>
+  </div>
+</div>
+</section>
+</div>
+
+<h2 class="sect" id="settings">Other settings</h2>
+<div class="others" data-others>
+  <div class="others-head">
+    <label class="find"><span class="ms" aria-hidden="true">search</span><input type="search" placeholder="Find a setting on this page" aria-label="Find a setting on this page" data-find></label>
+    <p class="muted">Each goes into <code>config.toml</code>; in Nix under <code class="nixpath">programs.spectra.shell.settings</code>.</p>
+  </div>
+  <details class="grp" id="grp-when-it-locks" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>When it locks<span class="pill">4</span></summary>
+    <div class="klist">
+      <details class="k" id="s-lock-at-start" data-q="at_start lock once at session start.">
+        <summary><code class="key">at_start</code><span class="def">false</span><span class="one">Lock once at session start.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Lock once at session start.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[lock]
+at_start = false</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.lock.at_start = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-lock-before-sleep" data-q="before_sleep lock before the machine sleeps (holds a logind delay inhibitor).">
+        <summary><code class="key">before_sleep</code><span class="def">true</span><span class="one">Lock before the machine sleeps (holds a logind delay inhibitor).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Lock before the machine sleeps (holds a logind delay inhibitor).</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[lock]
+before_sleep = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.lock.before_sleep = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-lock-enable" data-q="enable lock on request (cli, shortcut, idle, sleep); off: requests are ignored
+and no sleep inhibitor is held.">
+        <summary><code class="key">enable</code><span class="def">true</span><span class="one">Lock on request (CLI, shortcut, idle, sleep); off: requests are ignored and no sleep inhibitor is held.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Lock on request (CLI, shortcut, idle, sleep); off: requests are ignored
+and no sleep inhibitor is held.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[lock]
+enable = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.lock.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-lock-sleep-wait-ms" data-q="sleep_wait_ms how long sleep waits for the lock, in ms (0-4500, default 2000).">
+        <summary><code class="key">sleep_wait_ms</code><span class="def">2000</span><span class="one">How long sleep waits for the lock, in ms (0-4500, default 2000).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>How long sleep waits for the lock, in ms (0-4500, default 2000).</p>
+
+          <div class="vals"><span class="pill">int</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[lock]
+sleep_wait_ms = 2000</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.lock.sleep_wait_ms = 2000;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-what-it-shows" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>What it shows<span class="pill">8</span></summary>
+    <div class="klist">
+      <details class="k" id="s-lock-background" data-q="background `wallpaper` (that monitor&#39;s wallpaper, blurred), `color`, or an absolute image path.">
+        <summary><code class="key">background</code><span class="def">&quot;wallpaper&quot;</span><span class="one"><code>wallpaper</code> (that monitor's wallpaper, blurred), <code>color</code>, or an absolute image path.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p><code>wallpaper</code> (that monitor's wallpaper, blurred), <code>color</code>, or an absolute image path.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[lock]
+background = &quot;wallpaper&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.lock.background = &quot;wallpaper&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-lock-blur" data-q="blur blur radius of the background picture, 0-64 (0 = none).">
+        <summary><code class="key">blur</code><span class="def">32</span><span class="one">Blur radius of the background picture, 0-64 (0 = none).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Blur radius of the background picture, 0-64 (0 = none).</p>
+
+          <div class="vals"><span class="pill">int</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[lock]
+blur = 32</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.lock.blur = 32;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-lock-color" data-q="color the background colour with `background = &quot;color&quot;`, opaque `#rrggbb`.">
+        <summary><code class="key">color</code><span class="def">&quot;#000000&quot;</span><span class="one">The background colour with <code>background = "color"</code>, opaque <code>#RRGGBB</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The background colour with <code>background = "color"</code>, opaque <code>#RRGGBB</code>.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[lock]
+color = &quot;#000000&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.lock.color = &quot;#000000&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-lock-entries" data-q="entries what the lockscreen shows, in order: `clock`, `date`, `password`, `weather`,
+`calendar`, `media`, `notifications`, `battery`; unknown ones are left out.">
+        <summary><code class="key">entries</code><span class="def">[&quot;clock&quot;, &quot;date&quot;, &quot;password&quot;]</span><span class="one">What the lockscreen shows, in order: <code>clock</code>, <code>date</code>, <code>password</code>, <code>weather</code>, <code>calendar</code>, <code>media</code>, <code>notifications</code>, <code>battery</code>; unknown ones are left out.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>What the lockscreen shows, in order: <code>clock</code>, <code>date</code>, <code>password</code>, <code>weather</code>,
+<code>calendar</code>, <code>media</code>, <code>notifications</code>, <code>battery</code>; unknown ones are left out.</p>
+
+          <div class="vals"><span class="pill">list of string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[lock]
+entries = [&quot;clock&quot;, &quot;date&quot;, &quot;password&quot;]</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.lock.entries = [ &quot;clock&quot; &quot;date&quot; &quot;password&quot; ];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-lock-input" data-q="input where the password field goes: `main` (default), `focused`, `all`, or a
+monitor spec (role, port, `desc:`).">
+        <summary><code class="key">input</code><span class="def">&quot;main&quot;</span><span class="one">Where the password field goes: <code>main</code> (default), <code>focused</code>, <code>all</code>, or a monitor spec (role, port, <code>desc:</code>).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Where the password field goes: <code>main</code> (default), <code>focused</code>, <code>all</code>, or a
+monitor spec (role, port, <code>desc:</code>).</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[lock]
+input = &quot;main&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.lock.input = &quot;main&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-lock-layout" data-q="layout `split` (clock and field left, cards on the right edge), the only layout.">
+        <summary><code class="key">layout</code><span class="def">&quot;split&quot;</span><span class="one"><code>split</code> (clock and field left, cards on the right edge), the only layout.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p><code>split</code> (clock and field left, cards on the right edge), the only layout.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">split</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[lock]
+layout = &quot;split&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.lock.layout = &quot;split&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-lock-monitors" data-q="monitors `[[lock.monitors]]`: per-monitor overrides; the first whose `match` fits a monitor applies.">
+        <summary><code class="key">monitors</code><span class="def">list of tables</span><span class="one"><code>[[lock.monitors]]</code>: per-monitor overrides; the first whose <code>match</code> fits a monitor applies.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p><code>[[lock.monitors]]</code>: per-monitor overrides; the first whose <code>match</code> fits a monitor applies.</p>
+
+          <div class="vals"><span class="pill">list of tables</span>
+          </div>
+          <ul class="valdocs"><li><code>[].background</code> <span class="pill">string</span> This monitor's background (replaces <code>[lock] background</code>).</li><li><code>[].blur</code> <span class="pill">int</span> This monitor's blur radius (replaces <code>[lock] blur</code>).</li><li><code>[].color</code> <span class="pill">string</span> This monitor's background colour (replaces <code>[lock] color</code>).</li><li><code>[].entries</code> <span class="pill">list of string</span> This monitor's entries (replaces <code>[lock] entries</code>).</li><li><code>[].match</code> <span class="pill">string</span> The monitor: a role (<code>main</code>, <code>comms</code>, <code>media</code>), a port name (<code>DP-3</code>) or <code>desc:&lt;description prefix&gt;</code>.</li></ul>
+        </div>
+      </details>
+      <details class="k" id="s-lock-privacy" data-q="privacy privacy per entry, merged over the defaults.">
+        <summary><code class="key">privacy</code><span class="def">{}</span><span class="one">Privacy per entry, merged over the defaults.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Privacy per entry, merged over the defaults.</p>
+
+          <div class="vals"><span class="pill">table</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[lock]
+privacy = {}</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.lock.privacy = { };</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-commands-and-checks" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>Commands and checks<span class="pill">4</span></summary>
+    <div class="klist">
+      <details class="k" id="s-lock-debug" data-q="debug write a timing log, lock-debug.log in the state dir.">
+        <summary><code class="key">debug</code><span class="def">false</span><span class="one">Write a timing log, lock-debug.log in the state dir.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Write a timing log, lock-debug.log in the state dir.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[lock]
+debug = false</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.lock.debug = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-lock-on-lock" data-q="on_lock commands (argv lists) run in order once locked, each capped at 10 s.">
+        <summary><code class="key">on_lock</code><span class="def">[]</span><span class="one">Commands (argv lists) run in order once locked, each capped at 10 s.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Commands (argv lists) run in order once locked, each capped at 10 s.</p>
+
+          <div class="vals"><span class="pill">list of list of string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[lock]
+on_lock = []</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.lock.on_lock = [ ];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-lock-on-unlock" data-q="on_unlock commands (argv lists) run in order once unlocked, each capped at 10 s.">
+        <summary><code class="key">on_unlock</code><span class="def">[]</span><span class="one">Commands (argv lists) run in order once unlocked, each capped at 10 s.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Commands (argv lists) run in order once unlocked, each capped at 10 s.</p>
+
+          <div class="vals"><span class="pill">list of list of string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[lock]
+on_unlock = []</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.lock.on_unlock = [ ];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-lock-pam-dir" data-q="pam_dir folder with the pam file (absolute path); unset: the one shipped with the shell.">
+        <summary><code class="key">pam_dir</code><span class="def">unset</span><span class="one">Folder with the PAM file (absolute path); unset: the one shipped with the shell.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Folder with the PAM file (absolute path); unset: the one shipped with the shell.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[lock]
+pam_dir = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.lock.pam_dir = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <p class="muted none" hidden>No setting on this page matches.</p>
+</div>
+
+
+<h2 class="sect" id="defaults">All defaults</h2>
+<div class="c">
+  <div class="tabs">
+  <div class="chips">
+    <input type="radio" name="defaults-tabs" id="defaults-tabs-a" class="t1" checked><label for="defaults-tabs-a">config.toml</label>
+    <input type="radio" name="defaults-tabs" id="defaults-tabs-b" class="t2"><label for="defaults-tabs-b">Nix (home-manager)</label>
+  </div>
+  <div class="pane p1"><pre class="giallo z-code" ><code data-lang="toml"><span class="giallo-l"><span class="z-5 z-i"># config.toml</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>lock</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>animation</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>animation_look</span><span class="z-3"> =</span><span class="z-7"> &quot;blur&quot;</span></span>
+<span class="giallo-l"><span>at_start</span><span class="z-3"> =</span><span class="z-15"> false</span></span>
+<span class="giallo-l"><span>background</span><span class="z-3"> =</span><span class="z-7"> &quot;wallpaper&quot;</span></span>
+<span class="giallo-l"><span>before_sleep</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>blur</span><span class="z-3"> =</span><span class="z-15"> 32</span></span>
+<span class="giallo-l"><span>color</span><span class="z-3"> =</span><span class="z-7"> &quot;#000000&quot;</span></span>
+<span class="giallo-l"><span>debug</span><span class="z-3"> =</span><span class="z-15"> false</span></span>
+<span class="giallo-l"><span>enable</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>entries</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7">&quot;clock&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;date&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;password&quot;</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>input</span><span class="z-3"> =</span><span class="z-7"> &quot;main&quot;</span></span>
+<span class="giallo-l"><span>layout</span><span class="z-3"> =</span><span class="z-7"> &quot;split&quot;</span></span>
+<span class="giallo-l"><span>lock_from</span><span class="z-3"> =</span><span class="z-7"> &quot;desktop&quot;</span></span>
+<span class="giallo-l"><span>on_lock</span><span class="z-3"> =</span><span class="z-5"> []</span></span>
+<span class="giallo-l"><span>on_unlock</span><span class="z-3"> =</span><span class="z-5"> []</span></span>
+<span class="giallo-l"><span>privacy</span><span class="z-3"> =</span><span class="z-5"> {}</span></span>
+<span class="giallo-l"><span>sleep_wait_ms</span><span class="z-3"> =</span><span class="z-15"> 2000</span></span>
+<span class="giallo-l"><span>unlock_to</span><span class="z-3"> =</span><span class="z-7"> &quot;desktop&quot;</span></span>
+<span class="giallo-l"><span>widgets</span><span class="z-3"> =</span><span class="z-7"> &quot;cards&quot;</span></span></code></pre></div>
+  <div class="pane p2"><pre class="giallo z-code" ><code data-lang="nix"><span class="giallo-l"><span>programs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>shell</span><span class="z-3">.</span><span>settings</span><span class="z-3">.</span><span>lock =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">  animation</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  animation_look</span><span class="z-3"> =</span><span class="z-7"> &quot;blur&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  at_start</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  background</span><span class="z-3"> =</span><span class="z-7"> &quot;wallpaper&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  before_sleep</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  blur</span><span class="z-3"> =</span><span class="z-15"> 32</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  color</span><span class="z-3"> =</span><span class="z-7"> &quot;#000000&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  debug</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  enable</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  entries</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7"> &quot;clock&quot; &quot;date&quot; &quot;password&quot;</span><span class="z-5"> ];</span></span>
+<span class="giallo-l"><span class="z-2">  input</span><span class="z-3"> =</span><span class="z-7"> &quot;main&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  layout</span><span class="z-3"> =</span><span class="z-7"> &quot;split&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  lock_from</span><span class="z-3"> =</span><span class="z-7"> &quot;desktop&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  on_lock</span><span class="z-3"> =</span><span class="z-5"> [ ];</span></span>
+<span class="giallo-l"><span class="z-2">  on_unlock</span><span class="z-3"> =</span><span class="z-5"> [ ];</span></span>
+<span class="giallo-l"><span class="z-2">  privacy</span><span class="z-3"> =</span><span class="z-5"> { };</span></span>
+<span class="giallo-l"><span class="z-2">  sleep_wait_ms</span><span class="z-3"> =</span><span class="z-15"> 2000</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  unlock_to</span><span class="z-3"> =</span><span class="z-7"> &quot;desktop&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widgets</span><span class="z-3"> =</span><span class="z-7"> &quot;cards&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-5">}</span><span>;</span></span></code></pre></div>
+</div>
+</div>
+  </main><nav class="toc" aria-label="On this page">
+  <b>On this page</b><a href="#part-locking">Locking</a><a href="#part-a-wrong-password">A wrong password</a>
+  <a href="#settings">Other settings</a><a class="in" href="#grp-when-it-locks">When it locks</a><a class="in" href="#grp-what-it-shows">What it shows</a><a class="in" href="#grp-commands-and-checks">Commands and checks</a>
+  <a href="#defaults">All defaults</a>
+</nav>
+</div>
+<footer class="foot">
+  <span>GPL-3.0 · generated from the code at shell v0.7.5</span>
+  <a href="https://github.com/spectra-org">github.com/spectra-org</a>
+</footer>
+
+<script src="https://spectra-org.github.io/js/theme.js" defer></script>
+<script src="https://spectra-org.github.io/js/settings.js" defer></script>
+<script src="https://spectra-org.github.io/js/versions.js" defer></script>
+<script src="https://spectra-org.github.io/js/search.js" data-index="https://spectra-org.github.io/search_index.en.js" data-lunr="https://spectra-org.github.io/elasticlunr.min.js" defer></script>
+</body>
+</html>

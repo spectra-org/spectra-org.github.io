@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en" data-spectra-docs>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar · Spectra</title>
+<meta name="description" content="A context-aware desktop shell for Hyprland: every setting, generated from the code.">
+<link rel="stylesheet" href="https://spectra-org.github.io/main.css?h=1c6279dd07a7132ad18b">
+<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"catppuccin-latte",dark:"catppuccin-macchiato"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
+</head>
+<body><input type="checkbox" id="menu" class="menu-toggle" aria-hidden="true" hidden>
+<header class="top">
+  <a class="logo" href="https://spectra-org.github.io"><svg class="mark" viewBox="0 0 128 128" width="28" height="28" aria-hidden="true">
+  <rect x="8" y="8" width="112" height="112" rx="28" class="m-tile"/>
+  <g transform="translate(64 64) scale(0.64) translate(-64 -64)">
+    <path d="M57.3 63.0 A23 23 0 1 1 83.9 29.5" class="accent" fill="none" stroke-width="22"/>
+    <circle cx="83.9" cy="29.5" r="11" class="accent-f"/>
+    <path d="M70.7 65.0 A23 23 0 1 1 44.1 98.5" class="ink" fill="none" stroke-width="22"/>
+    <circle cx="44.1" cy="98.5" r="11" class="ink-f"/>
+  </g>
+</svg>
+Spectra</a>
+  <nav class="parts" aria-label="Sections">
+    <a href="https://spectra-org.github.io">Overview</a>
+    <a href="https://spectra-org.github.io/start">Get started</a>
+    <a href="https://spectra-org.github.io/configure">Configure</a>
+    <a href="https://spectra-org.github.io/apps" class="on" aria-current="page">Apps</a>
+    <a href="https://spectra-org.github.io/reference">Reference</a>
+  </nav>
+  <div class="search" role="search">
+    <span class="ms" aria-hidden="true">search</span>
+    <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+    <kbd>/</kbd>
+    <div class="hits" id="hits" hidden></div>
+  </div>
+  
+<div class="vp" data-version="v0.7" data-base="https://spectra-org.github.io" hidden>
+  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version v0.7" title="Docs version">v0.7<span class="ms" aria-hidden="true">expand_more</span></button>
+  <div class="vm" id="vmenu" role="menu" aria-label="Docs version" hidden></div>
+  <template id="vitem"><a role="menuitemradio" tabindex="-1"><span class="vl"></span><span class="ms" aria-hidden="true">check</span></a></template>
+</div>
+
+  
+<div class="sw" role="radiogroup" aria-label="Colours" data-light="catppuccin-latte" data-dark="catppuccin-macchiato">
+  <button type="button" role="radio" data-t="light" title="Light" aria-label="Light"><span class="ms" aria-hidden="true">light_mode</span><span>Light</span></button>
+  <button type="button" role="radio" data-t="dark" title="Dark" aria-label="Dark"><span class="ms" aria-hidden="true">dark_mode</span><span>Dark</span></button>
+  <button type="button" role="radio" data-t="auto" title="Follow the system" aria-label="Auto: follow the system"><span class="ms" aria-hidden="true">contrast</span><span>Auto</span></button>
+</div>
+
+  <a class="src" href="https://github.com/spectra-org/shell" title="Source code" aria-label="Source code"><span class="ms" aria-hidden="true">code</span></a>
+  <label class="menu" for="menu" title="Menu" aria-label="Menu"><span class="ms" aria-hidden="true">menu</span></label>
+</header>
+<nav class="drawer" aria-label="Menu">
+  <a class="sec" href="https://spectra-org.github.io"><span class="ms" aria-hidden="true">home</span>Overview</a>
+  <a class="sec" href="https://spectra-org.github.io/start"><span class="ms" aria-hidden="true">rocket_launch</span>Get started</a>
+  <a class="sec" href="https://spectra-org.github.io/configure"><span class="ms" aria-hidden="true">tune</span>Configure</a>
+  <a class="sec on" href="https://spectra-org.github.io/apps"><span class="ms f" aria-hidden="true">apps</span>Apps</a>
+  <div class="nest">
+<a href="https://spectra-org.github.io/apps"><span class="ms" aria-hidden="true">apps</span>All apps</a><a href="https://spectra-org.github.io/apps/music"><span class="ms" aria-hidden="true">music_note</span>Music</a><a href="https://spectra-org.github.io/apps/calendar" class="on" aria-current="page"><span class="ms f" aria-hidden="true">calendar_month</span>Calendar</a><a href="https://spectra-org.github.io/apps/home"><span class="ms" aria-hidden="true">home</span>Home</a><a href="https://spectra-org.github.io/apps/vault"><span class="ms" aria-hidden="true">key</span>Passwords</a><a href="https://spectra-org.github.io/apps/theming"><span class="ms" aria-hidden="true">format_paint</span>Theming</a>
+</div>
+  <a class="sec" href="https://spectra-org.github.io/reference"><span class="ms" aria-hidden="true">menu_book</span>Reference</a>
+</nav>
+
+<div class="doc"><aside class="side" aria-label="Pages">
+<a href="https://spectra-org.github.io/apps"><span class="ms" aria-hidden="true">apps</span>All apps</a><a href="https://spectra-org.github.io/apps/music"><span class="ms" aria-hidden="true">music_note</span>Music</a><a href="https://spectra-org.github.io/apps/calendar" class="on" aria-current="page"><span class="ms f" aria-hidden="true">calendar_month</span>Calendar</a><a href="https://spectra-org.github.io/apps/home"><span class="ms" aria-hidden="true">home</span>Home</a><a href="https://spectra-org.github.io/apps/vault"><span class="ms" aria-hidden="true">key</span>Passwords</a><a href="https://spectra-org.github.io/apps/theming"><span class="ms" aria-hidden="true">format_paint</span>Theming</a>
+</aside>
+  <main class="page" id="top">
+    <p class="vbanner" id="vbanner" role="note" hidden></p>
+    <div class="hello">
+  <h1>Calendar</h1>
+  <p>Your CalDAV calendars (Nextcloud and others) in a window with week, month and
+year views, a widget on the desktop and your next events on the lock screen.
+Events can be added and changed from the shell.</p>
+  <div class="where">
+    <span>Settings in</span><span class="pill">calendar.toml</span><span>or <code>[calendar]</code> in config.toml</span>
+  </div>
+</div>
+<div id="looks" class="parts-list"><section class="part" id="part-the-window" data-part>
+<h3 class="sub-sect"><span class="ms" aria-hidden="true">calendar_month</span>The window</h3>
+<div class="try">
+  <div class="big">
+    <div class="stack">
+      <div class="view on" data-view="0">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneCalendar-filled.webp" alt="The window: Week" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneCalendar-filled.webp" alt="The window: Week" loading="lazy">
+      </div>
+    </div>
+    <div class="caps">
+      <p class="cap view on" data-view="0">The calendar window over the desktop, in its week view.</p>
+    </div>
+  </div>
+  <div class="panel"><p class="nopic">No picture per value yet: the chips change only the lines below.</p>
+    <div class="knob" data-header="[window]" data-name="view" data-nix="programs.spectra.calendar.settings.window.view">
+      <span class="name" title="The view the window opens with the first time (then it remembers).">Opens on <code>window.view</code></span>
+      <div class="chips">
+        <input type="radio" name="p1-1" id="p1-1-0" value="&quot;week&quot;" data-nixv="&quot;week&quot;" data-view="-1" data-default checked>
+        <label for="p1-1-0">week <small>default</small></label>
+        <input type="radio" name="p1-1" id="p1-1-1" value="&quot;day&quot;" data-nixv="&quot;day&quot;" data-view="-1">
+        <label for="p1-1-1">day</label>
+        <input type="radio" name="p1-1" id="p1-1-2" value="&quot;month&quot;" data-nixv="&quot;month&quot;" data-view="-1">
+        <label for="p1-1-2">month</label>
+        <input type="radio" name="p1-1" id="p1-1-3" value="&quot;agenda&quot;" data-nixv="&quot;agenda&quot;" data-view="-1">
+        <label for="p1-1-3">agenda</label>
+        <input type="radio" name="p1-1" id="p1-1-4" value="&quot;year&quot;" data-nixv="&quot;year&quot;" data-view="-1">
+        <label for="p1-1-4">year</label>
+      </div>
+    </div>
+    <div class="knob" data-header="[window]" data-name="sidebar" data-nix="programs.spectra.calendar.settings.window.sidebar">
+      <span class="name" title="Whether the window opens with its sidebar the first time (then it
+remembers).">Sidebar <code>window.sidebar</code></span>
+      <div class="chips">
+        <input type="radio" name="p1-2" id="p1-2-0" value="true" data-nixv="true" data-view="-1" data-default checked>
+        <label for="p1-2-0">true <small>default</small></label>
+        <input type="radio" name="p1-2" id="p1-2-1" value="false" data-nixv="false" data-view="-1">
+        <label for="p1-2-1">false</label>
+      </div>
+    </div>
+    <div class="knob" data-header="" data-name="time_format" data-nix="programs.spectra.calendar.settings.time_format">
+      <span class="name" title="How times are shown: 24-hour or 12-hour (am/pm).">Times <code>time_format</code></span>
+      <div class="chips">
+        <input type="radio" name="p1-3" id="p1-3-0" value="&quot;24h&quot;" data-nixv="&quot;24h&quot;" data-view="-1" data-default checked>
+        <label for="p1-3-0">24h <small>default</small></label>
+        <input type="radio" name="p1-3" id="p1-3-1" value="&quot;12h&quot;" data-nixv="&quot;12h&quot;" data-view="-1">
+        <label for="p1-3-1">12h</label>
+      </div>
+    </div>
+    <div class="knob" data-header="" data-name="week_start" data-nix="programs.spectra.calendar.settings.week_start">
+      <span class="name" title="The first day of the week in month and week views.">Week starts <code>week_start</code></span>
+      <div class="chips">
+        <input type="radio" name="p1-4" id="p1-4-0" value="&quot;monday&quot;" data-nixv="&quot;monday&quot;" data-view="-1" data-default checked>
+        <label for="p1-4-0">monday <small>default</small></label>
+        <input type="radio" name="p1-4" id="p1-4-1" value="&quot;sunday&quot;" data-nixv="&quot;sunday&quot;" data-view="-1">
+        <label for="p1-4-1">sunday</label>
+      </div>
+    </div>
+    <div class="changes tabs" style="--lines: 6">
+      <div class="head">
+        <b>Your changes</b>
+        <div class="chips">
+          <input type="radio" name="ch-1" id="ch-1-a" class="t1" checked><label for="ch-1-a">calendar.toml</label>
+          <input type="radio" name="ch-1" id="ch-1-b" class="t2"><label for="ch-1-b">Nix</label>
+        </div>
+        <button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button>
+      </div>
+      <pre class="pane p1"><code data-out="toml"># Nothing changed: the defaults apply.</code></pre>
+      <pre class="pane p2"><code data-out="nix"># Nothing changed: the defaults apply.</code></pre>
+    </div>
+  </div>
+</div>
+</section>
+</div><div class="bento">
+  <div class="c w6" id="alone">
+    <h3><span class="ms" aria-hidden="true">deployed_code</span>On its own</h3>
+    <ul class="list"><li>The window (<code>spectra-calendar app</code>): day, week, month, year and agenda views; add, change and delete events.</li><li>A service that syncs in the background and keeps a cache of your events.</li><li><code>spectra-calendar list|sync|status</code> from a terminal.</li></ul>
+    <pre class="giallo z-code" ><code data-lang="nix"><span class="giallo-l"><span class="z-5 z-i"># alone, or beside the shell (the flake input as in Get started)</span></span>
+<span class="giallo-l"><span>home-manager</span><span class="z-3">.</span><span>sharedModules =</span><span class="z-5"> [</span></span>
+<span class="giallo-l"><span>  inputs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>homeManagerModules</span><span class="z-3">.</span><span>spectra-calendar</span></span>
+<span class="giallo-l"><span class="z-5">]</span><span>;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5 z-i"># in your home-manager config</span></span>
+<span class="giallo-l"><span>programs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>calendar</span><span class="z-3">.</span><span>enable =</span><span class="z-10"> true</span><span>;</span></span></code></pre>
+  </div>
+  <div class="c w6" id="shell">
+    <h3><span class="ms" aria-hidden="true">dashboard</span>With the Spectra shell</h3>
+    <ul class="list"><li>A calendar widget on the desktop or in the dock, and your next events on the lock screen.</li><li>Events open in a sheet and an editor inside the shell; the launcher's Calendar row opens the window.</li><li>Sharing mode hides event details from a screen share; colours and look follow the shell live.</li></ul>
+    <p class="muted">Both modules together: <code>homeManagerModules.default</code>, or this one next to <code>spectra-shell</code>.</p>
+  </div>
+  <div class="c w6" id="accounts">
+    <h3><span class="ms" aria-hidden="true">account_circle</span>Accounts</h3>
+    <ul class="list"><li>Add an account on the window's <strong>Accounts</strong> page (at the foot of the sidebar) or with <code>spectra-calendar login &lt;url&gt;</code>: Nextcloud signs in in the browser, any other CalDAV server with address, user and password.</li><li>Passwords go to the keyring, or come from <code>password_file</code> / <code>password_command</code>.</li></ul>
+    <p class="muted">How accounts work in every app: <a href="https://spectra-org.github.io/apps#accounts">Apps › Accounts</a>.</p>
+  </div>
+  <div class="c w6" id="supported">
+    <h3><span class="ms" aria-hidden="true">checklist</span>Supported</h3>
+    <div class="scroll">
+    <table class="opts matrix">
+      <thead><tr><th>Server</th><th>What works</th><th>Sign-in</th></tr></thead>
+      <tbody>
+        <tr><td>Nextcloud</td><td>Events: read, add, change, delete (checked against the server's version); shared calendars marked</td><td>Browser sign-in (Login Flow v2), an app password is made</td></tr>
+        <tr><td>Other CalDAV servers</td><td>Events: read, add, change, delete; repeating events</td><td>Address, user and password</td></tr>
+        <tr><td>Tasks (VTODO)</td><td>Not shown</td><td></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>
+
+
+<h2 class="sect" id="settings">Other settings</h2>
+<div class="others" data-others>
+  <div class="others-head">
+    <label class="find"><span class="ms" aria-hidden="true">search</span><input type="search" placeholder="Find a setting on this page" aria-label="Find a setting on this page" data-find></label>
+    <p class="muted">Each goes into <code>calendar.toml</code>; in Nix under <code class="nixpath">programs.spectra.calendar.settings</code>.</p>
+  </div>
+  <details class="grp" id="grp-calendars-and-syncing" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>Calendars and syncing<span class="pill">6</span></summary>
+    <div class="klist">
+      <details class="k" id="s-default-calendar" data-q="default_calendar `&quot;&lt;account&gt;/&lt;calendar id&gt;&quot;`: where new events go. unset: the
+first writable shown calendar.">
+        <summary><code class="key">default_calendar</code><span class="def">unset</span><span class="one"><code>"&lt;account&gt;/&lt;calendar id&gt;"</code>: where new events go.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p><code>"&lt;account&gt;/&lt;calendar id&gt;"</code>: where new events go. Unset: the
+first writable shown calendar.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">calendar.toml</span><pre><code>default_calendar = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.calendar.settings.default_calendar = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-edit" data-q="edit the shell may add, change and delete events.">
+        <summary><code class="key">edit</code><span class="def">true</span><span class="one">The shell may add, change and delete events.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The shell may add, change and delete events.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">calendar.toml</span><pre><code>edit = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.calendar.settings.edit = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-enable" data-q="enable turns the calendar on (the service, the widget, the window). default:
+on in calendar.toml (the app&#39;s own file), off as `[calendar]` in config.toml.">
+        <summary><code class="key">enable</code><span class="def">true</span><span class="one">Turns the calendar on (the service, the widget, the window).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Turns the calendar on (the service, the widget, the window). Default:
+on in calendar.toml (the app's own file), off as <code>[calendar]</code> in config.toml.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">calendar.toml</span><pre><code>enable = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.calendar.settings.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-modes-sharing" data-q="modes.sharing what a screen share shows.">
+        <summary><code class="key">modes.sharing</code><span class="def">&quot;busy&quot;</span><span class="one">What a screen share shows.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>What a screen share shows.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">busy</span><span class="pill">hidden</span><span class="pill">shown</span>
+          </div>
+          <div class="copyline"><span class="muted">calendar.toml</span><pre><code>[modes]
+sharing = &quot;busy&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.calendar.settings.modes.sharing = &quot;busy&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-refresh-min" data-q="refresh_min minutes between syncs, 5-240.">
+        <summary><code class="key">refresh_min</code><span class="def">15</span><span class="one">Minutes between syncs, 5-240.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Minutes between syncs, 5-240.</p>
+
+          <div class="vals"><span class="pill">int 5–240</span>
+          </div>
+          <div class="copyline"><span class="muted">calendar.toml</span><pre><code>refresh_min = 15</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.calendar.settings.refresh_min = 15;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-undo-sec" data-q="undo_sec seconds a delete is held for undo, 0-30.">
+        <summary><code class="key">undo_sec</code><span class="def">6</span><span class="one">Seconds a delete is held for undo, 0-30.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Seconds a delete is held for undo, 0-30.</p>
+
+          <div class="vals"><span class="pill">int 0–30</span>
+          </div>
+          <div class="copyline"><span class="muted">calendar.toml</span><pre><code>undo_sec = 6</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.calendar.settings.undo_sec = 6;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-the-window" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>The window<span class="pill">2</span></summary>
+    <div class="klist">
+      <details class="k" id="s-window-close" data-q="window.close closing hides the window (the process stays) or ends the app.">
+        <summary><code class="key">window.close</code><span class="def">&quot;hide&quot;</span><span class="one">Closing hides the window (the process stays) or ends the app.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Closing hides the window (the process stays) or ends the app.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">hide</span><span class="pill">quit</span>
+          </div>
+          <div class="copyline"><span class="muted">calendar.toml</span><pre><code>[window]
+close = &quot;hide&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.calendar.settings.window.close = &quot;hide&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-window-window" data-q="window.window how the window is placed: opened about 1760x1040 so hyprland floats
+and centres it, left to hyprland (tiled), or to the user&#39;s rules.">
+        <summary><code class="key">window.window</code><span class="def">&quot;float&quot;</span><span class="one">How the window is placed: opened about 1760x1040 so Hyprland floats and centres it, left to Hyprland (tiled), or to the user's rules.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>How the window is placed: opened about 1760x1040 so Hyprland floats
+and centres it, left to Hyprland (tiled), or to the user's rules.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">float</span><span class="pill">tile</span><span class="pill">rules</span>
+          </div>
+          <div class="copyline"><span class="muted">calendar.toml</span><pre><code>[window]
+window = &quot;float&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.calendar.settings.window.window = &quot;float&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-the-widget">
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>The widget<span class="pill">15</span></summary>
+    <div class="klist">
+      <details class="k" id="s-widget-dock" data-q="widget.dock the docked shape.">
+        <summary><code class="key">widget.dock</code><span class="def">&quot;panel&quot;</span><span class="one">The docked shape.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The docked shape.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">panel</span><span class="pill">card</span>
+          </div>
+          <div class="copyline"><span class="muted">calendar.toml</span><pre><code>[widget]
+dock = &quot;panel&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.calendar.settings.widget.dock = &quot;panel&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-widget-enable" data-q="widget.enable show the calendar widget on the desktop.">
+        <summary><code class="key">widget.enable</code><span class="def">true</span><span class="one">Show the calendar widget on the desktop.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Show the calendar widget on the desktop.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">calendar.toml</span><pre><code>[widget]
+enable = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.calendar.settings.widget.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-widget-expand" data-q="widget.expand a click on the card&#39;s empty area grows s/m into the l layout.">
+        <summary><code class="key">widget.expand</code><span class="def">true</span><span class="one">A click on the card's empty area grows S/M into the L layout.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>A click on the card's empty area grows S/M into the L layout.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">calendar.toml</span><pre><code>[widget]
+expand = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.calendar.settings.widget.expand = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-widget-follow" data-q="widget.follow whether the widget moves away when its spot is covered.">
+        <summary><code class="key">widget.follow</code><span class="def">&quot;covered&quot;</span><span class="one">Whether the widget moves away when its spot is covered.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Whether the widget moves away when its spot is covered.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">covered</span><span class="pill">busy</span><span class="pill">off</span>
+          </div>
+          <div class="copyline"><span class="muted">calendar.toml</span><pre><code>[widget]
+follow = &quot;covered&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.calendar.settings.widget.follow = &quot;covered&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-widget-follow-monitors" data-q="widget.follow_monitors monitors to follow to, in order (roles, ports or `desc:` specs);
+empty: home, then every monitor left to right.">
+        <summary><code class="key">widget.follow_monitors</code><span class="def">[]</span><span class="one">Monitors to follow to, in order (roles, ports or <code>desc:</code> specs); empty: home, then every monitor left to right.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Monitors to follow to, in order (roles, ports or <code>desc:</code> specs);
+empty: home, then every monitor left to right.</p>
+
+          <div class="vals"><span class="pill">list of string</span>
+          </div>
+          <div class="copyline"><span class="muted">calendar.toml</span><pre><code>[widget]
+follow_monitors = []</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.calendar.settings.widget.follow_monitors = [ ];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-widget-height" data-q="widget.height the card height in logical px (default: by size).">
+        <summary><code class="key">widget.height</code><span class="def">unset</span><span class="one">The card height in logical px (default: by size).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The card height in logical px (default: by size).</p>
+
+          <div class="vals"><span class="pill">int 240–2000</span>
+          </div>
+          <div class="copyline"><span class="muted">calendar.toml</span><pre><code>[widget]
+height = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.calendar.settings.widget.height = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-widget-look" data-q="widget.look the widget&#39;s detail look: quiet (dots, stripe rows), bold (filled
+bars) or balanced.">
+        <summary><code class="key">widget.look</code><span class="def">&quot;quiet&quot;</span><span class="one">The widget's detail look: quiet (dots, stripe rows), bold (filled bars) or balanced.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The widget's detail look: quiet (dots, stripe rows), bold (filled
+bars) or balanced.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">quiet</span><span class="pill">bold</span><span class="pill">balanced</span>
+          </div>
+          <div class="copyline"><span class="muted">calendar.toml</span><pre><code>[widget]
+look = &quot;quiet&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.calendar.settings.widget.look = &quot;quiet&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-widget-monitor" data-q="widget.monitor the widget&#39;s monitor: a role (`main`, `secondary`, `left-of-main`
+...), a `model:`/`serial:`/`make:`/`desc:` spec or a connector. a
+default: &quot;show on&quot; (right-click) is remembered.">
+        <summary><code class="key">widget.monitor</code><span class="def">&quot;main&quot;</span><span class="one">The widget's monitor: a role (<code>main</code>, <code>secondary</code>, <code>left-of-main</code> ...), a <code>model:</code>/<code>serial:</code>/<code>make:</code>/<code>desc:</code> spec or a connector.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The widget's monitor: a role (<code>main</code>, <code>secondary</code>, <code>left-of-main</code>
+...), a <code>model:</code>/<code>serial:</code>/<code>make:</code>/<code>desc:</code> spec or a connector. A
+default: "Show on" (right-click) is remembered.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">calendar.toml</span><pre><code>[widget]
+monitor = &quot;main&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.calendar.settings.widget.monitor = &quot;main&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-widget-month" data-q="widget.month the month view: `split` (a compact month over the selected day&#39;s
+list), `bars` (title bars) or `heat` (days tinted by load).">
+        <summary><code class="key">widget.month</code><span class="def">&quot;split&quot;</span><span class="one">The month view: <code>split</code> (a compact month over the selected day's list), <code>bars</code> (title bars) or <code>heat</code> (days tinted by load).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The month view: <code>split</code> (a compact month over the selected day's
+list), <code>bars</code> (title bars) or <code>heat</code> (days tinted by load).</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">split</span><span class="pill">bars</span><span class="pill">heat</span>
+          </div>
+          <div class="copyline"><span class="muted">calendar.toml</span><pre><code>[widget]
+month = &quot;split&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.calendar.settings.widget.month = &quot;split&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-widget-place" data-q="widget.place on the desktop or docked to the edge of `position`.">
+        <summary><code class="key">widget.place</code><span class="def">&quot;float&quot;</span><span class="one">On the desktop or docked to the edge of <code>position</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>On the desktop or docked to the edge of <code>position</code>.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">float</span><span class="pill">dock</span>
+          </div>
+          <div class="copyline"><span class="muted">calendar.toml</span><pre><code>[widget]
+place = &quot;float&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.calendar.settings.widget.place = &quot;float&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-widget-position" data-q="widget.position widget corner on a monitor.">
+        <summary><code class="key">widget.position</code><span class="def">&quot;top-left&quot;</span><span class="one">Widget corner on a monitor.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Widget corner on a monitor.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">top-left</span><span class="pill">top-right</span><span class="pill">bottom-left</span><span class="pill">bottom-right</span><span class="pill">center</span>
+          </div>
+          <div class="copyline"><span class="muted">calendar.toml</span><pre><code>[widget]
+position = &quot;top-left&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.calendar.settings.widget.position = &quot;top-left&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-widget-shared-mark" data-q="widget.shared_mark where the share mark of shared calendars and their events sits.">
+        <summary><code class="key">widget.shared_mark</code><span class="def">&quot;end&quot;</span><span class="one">Where the share mark of shared calendars and their events sits.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Where the share mark of shared calendars and their events sits.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">end</span><span class="pill">marker</span><span class="pill">off</span>
+          </div>
+          <div class="copyline"><span class="muted">calendar.toml</span><pre><code>[widget]
+shared_mark = &quot;end&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.calendar.settings.widget.shared_mark = &quot;end&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-widget-size" data-q="widget.size the widget&#39;s size: s 340x520, m 540x540, l 960x600 (month and
+day list; never expands).">
+        <summary><code class="key">widget.size</code><span class="def">&quot;m&quot;</span><span class="one">The widget's size: S 340x520, M 540x540, L 960x600 (month and day list; never expands).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The widget's size: S 340x520, M 540x540, L 960x600 (month and
+day list; never expands).</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill">s</span><span class="pill on">m</span><span class="pill">l</span>
+          </div>
+          <div class="copyline"><span class="muted">calendar.toml</span><pre><code>[widget]
+size = &quot;m&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.calendar.settings.widget.size = &quot;m&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-widget-toggles" data-q="widget.toggles how calendars are shown and hidden in the widget: a sheet behind a
+header button or legend chips.">
+        <summary><code class="key">widget.toggles</code><span class="def">&quot;sheet&quot;</span><span class="one">How calendars are shown and hidden in the widget: a sheet behind a header button or legend chips.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>How calendars are shown and hidden in the widget: a sheet behind a
+header button or legend chips.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">sheet</span><span class="pill">chips</span>
+          </div>
+          <div class="copyline"><span class="muted">calendar.toml</span><pre><code>[widget]
+toggles = &quot;sheet&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.calendar.settings.widget.toggles = &quot;sheet&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-widget-view" data-q="widget.view the widget&#39;s starting view (`auto` is agenda too);
+`days` is a week strip with today&#39;s list, only reachable here.">
+        <summary><code class="key">widget.view</code><span class="def">&quot;agenda&quot;</span><span class="one">The widget's starting view (<code>auto</code> is agenda too); <code>days</code> is a week strip with today's list, only reachable here.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The widget's starting view (<code>auto</code> is agenda too);
+<code>days</code> is a week strip with today's list, only reachable here.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill">auto</span><span class="pill">month</span><span class="pill">week</span><span class="pill on">agenda</span><span class="pill">days</span>
+          </div>
+          <div class="copyline"><span class="muted">calendar.toml</span><pre><code>[widget]
+view = &quot;agenda&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.calendar.settings.widget.view = &quot;agenda&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-the-lock-screen" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>The lock screen<span class="pill">2</span></summary>
+    <div class="klist">
+      <details class="k" id="s-lock-empty" data-q="lock.empty with nothing left today, the lock entry is left out or says
+&quot;nothing more today&quot;.">
+        <summary><code class="key">lock.empty</code><span class="def">&quot;hidden&quot;</span><span class="one">With nothing left today, the lock entry is left out or says "Nothing more today".</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>With nothing left today, the lock entry is left out or says
+"Nothing more today".</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">hidden</span><span class="pill">text</span>
+          </div>
+          <div class="copyline"><span class="muted">calendar.toml</span><pre><code>[lock]
+empty = &quot;hidden&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.calendar.settings.lock.empty = &quot;hidden&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-lock-look" data-q="lock.look the lock screen entry: the next event and &quot;+n&quot;, the next event
+alone, the next two or &quot;n more today&quot;.">
+        <summary><code class="key">lock.look</code><span class="def">&quot;line+count&quot;</span><span class="one">The lock screen entry: the next event and "+N", the next event alone, the next two or "N more today".</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The lock screen entry: the next event and "+N", the next event
+alone, the next two or "N more today".</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">line+count</span><span class="pill">line</span><span class="pill">two</span><span class="pill">count</span>
+          </div>
+          <div class="copyline"><span class="muted">calendar.toml</span><pre><code>[lock]
+look = &quot;line+count&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.calendar.settings.lock.look = &quot;line+count&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-more" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>More<span class="pill">1</span></summary>
+    <div class="klist">
+      <details class="k" id="s-accounts" data-q="accounts optional: accounts live in the app (its accounts page or
+`spectra-calendar login`). one declared here is read-only in the
+app; with `password_file` / `password_command` it needs no sign-in.">
+        <summary><code class="key">accounts</code><span class="def">list of tables</span><span class="one">Optional: accounts live in the app (its Accounts page or <code>spectra-calendar login</code>).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Optional: accounts live in the app (its Accounts page or
+<code>spectra-calendar login</code>). One declared here is read-only in the
+app; with <code>password_file</code> / <code>password_command</code> it needs no sign-in.</p>
+
+          <div class="vals"><span class="pill">list of tables</span>
+          </div>
+          <ul class="valdocs"><li><code>[].calendars.&lt;name&gt;.color</code> <span class="pill">string</span> A palette role (blue, mauve, green, peach, teal, pink, yellow, sky, red) or <code>#rrggbb</code>, instead of the server's colour.</li><li><code>[].calendars.&lt;name&gt;.enable</code> <span class="pill">bool</span> false: the calendar is not used at all.</li><li><code>[].calendars.&lt;name&gt;.name</code> <span class="pill">string</span> Shown instead of the server's name.</li><li><code>[].kind</code> <span class="pill">enum</span> The account type; only CalDAV so far.</li><li><code>[].name</code> <span class="pill">string</span> The account's name: unique, 1-64 letters, digits, <code>.</code>, <code>_</code>, <code>-</code>; also its keyring key.</li><li><code>[].password_command</code> <span class="pill">string</span> A shell command (<code>sh -c</code>) that prints the password.</li><li><code>[].password_file</code> <span class="pill">string</span> A file holding the password (trimmed); else <code>password_command</code>, else the keyring.</li><li><code>[].url</code> <span class="pill">string</span> The CalDAV address (https; http only to localhost).</li><li><code>[].username</code> <span class="pill">string</span> The CalDAV user.</li><li><code>[].web_url</code> <span class="pill">string</span> The account's calendar in a browser (https only).</li></ul>
+        </div>
+      </details>
+    </div>
+  </details>
+  <p class="muted none" hidden>No setting on this page matches.</p>
+</div>
+
+
+<h2 class="sect" id="defaults">All defaults</h2>
+<div class="c">
+  <div class="tabs">
+  <div class="chips">
+    <input type="radio" name="defaults-tabs" id="defaults-tabs-a" class="t1" checked><label for="defaults-tabs-a">calendar.toml</label>
+    <input type="radio" name="defaults-tabs" id="defaults-tabs-b" class="t2"><label for="defaults-tabs-b">Nix (home-manager)</label>
+  </div>
+  <div class="pane p1"><pre class="giallo z-code" ><code data-lang="toml"><span class="giallo-l"><span class="z-5 z-i"># calendar.toml</span></span>
+<span class="giallo-l"><span>edit</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>enable</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>refresh_min</span><span class="z-3"> =</span><span class="z-15"> 15</span></span>
+<span class="giallo-l"><span>time_format</span><span class="z-3"> =</span><span class="z-7"> &quot;24h&quot;</span></span>
+<span class="giallo-l"><span>undo_sec</span><span class="z-3"> =</span><span class="z-15"> 6</span></span>
+<span class="giallo-l"><span>week_start</span><span class="z-3"> =</span><span class="z-7"> &quot;monday&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>lock</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>empty</span><span class="z-3"> =</span><span class="z-7"> &quot;hidden&quot;</span></span>
+<span class="giallo-l"><span>look</span><span class="z-3"> =</span><span class="z-7"> &quot;line+count&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>modes</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>sharing</span><span class="z-3"> =</span><span class="z-7"> &quot;busy&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>widget</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>dock</span><span class="z-3"> =</span><span class="z-7"> &quot;panel&quot;</span></span>
+<span class="giallo-l"><span>enable</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>expand</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>follow</span><span class="z-3"> =</span><span class="z-7"> &quot;covered&quot;</span></span>
+<span class="giallo-l"><span>follow_monitors</span><span class="z-3"> =</span><span class="z-5"> []</span></span>
+<span class="giallo-l"><span>look</span><span class="z-3"> =</span><span class="z-7"> &quot;quiet&quot;</span></span>
+<span class="giallo-l"><span>monitor</span><span class="z-3"> =</span><span class="z-7"> &quot;main&quot;</span></span>
+<span class="giallo-l"><span>month</span><span class="z-3"> =</span><span class="z-7"> &quot;split&quot;</span></span>
+<span class="giallo-l"><span>place</span><span class="z-3"> =</span><span class="z-7"> &quot;float&quot;</span></span>
+<span class="giallo-l"><span>position</span><span class="z-3"> =</span><span class="z-7"> &quot;top-left&quot;</span></span>
+<span class="giallo-l"><span>shared_mark</span><span class="z-3"> =</span><span class="z-7"> &quot;end&quot;</span></span>
+<span class="giallo-l"><span>size</span><span class="z-3"> =</span><span class="z-7"> &quot;m&quot;</span></span>
+<span class="giallo-l"><span>toggles</span><span class="z-3"> =</span><span class="z-7"> &quot;sheet&quot;</span></span>
+<span class="giallo-l"><span>view</span><span class="z-3"> =</span><span class="z-7"> &quot;agenda&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>window</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>close</span><span class="z-3"> =</span><span class="z-7"> &quot;hide&quot;</span></span>
+<span class="giallo-l"><span>sidebar</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>view</span><span class="z-3"> =</span><span class="z-7"> &quot;week&quot;</span></span>
+<span class="giallo-l"><span>window</span><span class="z-3"> =</span><span class="z-7"> &quot;float&quot;</span></span></code></pre></div>
+  <div class="pane p2"><pre class="giallo z-code" ><code data-lang="nix"><span class="giallo-l"><span>programs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>calendar</span><span class="z-3">.</span><span>settings =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">  edit</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  enable</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  lock</span><span>.</span><span class="z-2">empty</span><span class="z-3"> =</span><span class="z-7"> &quot;hidden&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  lock</span><span>.</span><span class="z-2">look</span><span class="z-3"> =</span><span class="z-7"> &quot;line+count&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  modes</span><span>.</span><span class="z-2">sharing</span><span class="z-3"> =</span><span class="z-7"> &quot;busy&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  refresh_min</span><span class="z-3"> =</span><span class="z-15"> 15</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  time_format</span><span class="z-3"> =</span><span class="z-7"> &quot;24h&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  undo_sec</span><span class="z-3"> =</span><span class="z-15"> 6</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  week_start</span><span class="z-3"> =</span><span class="z-7"> &quot;monday&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">dock</span><span class="z-3"> =</span><span class="z-7"> &quot;panel&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">enable</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">expand</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">follow</span><span class="z-3"> =</span><span class="z-7"> &quot;covered&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">follow_monitors</span><span class="z-3"> =</span><span class="z-5"> [ ];</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">look</span><span class="z-3"> =</span><span class="z-7"> &quot;quiet&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">monitor</span><span class="z-3"> =</span><span class="z-7"> &quot;main&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">month</span><span class="z-3"> =</span><span class="z-7"> &quot;split&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">place</span><span class="z-3"> =</span><span class="z-7"> &quot;float&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">position</span><span class="z-3"> =</span><span class="z-7"> &quot;top-left&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">shared_mark</span><span class="z-3"> =</span><span class="z-7"> &quot;end&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">size</span><span class="z-3"> =</span><span class="z-7"> &quot;m&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">toggles</span><span class="z-3"> =</span><span class="z-7"> &quot;sheet&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">view</span><span class="z-3"> =</span><span class="z-7"> &quot;agenda&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  window</span><span>.</span><span class="z-2">close</span><span class="z-3"> =</span><span class="z-7"> &quot;hide&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  window</span><span>.</span><span class="z-2">sidebar</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  window</span><span>.</span><span class="z-2">view</span><span class="z-3"> =</span><span class="z-7"> &quot;week&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  window</span><span>.</span><span class="z-2">window</span><span class="z-3"> =</span><span class="z-7"> &quot;float&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-5">}</span><span>;</span></span></code></pre></div>
+</div>
+</div>
+  </main><nav class="toc" aria-label="On this page">
+  <b>On this page</b><a href="#part-the-window">The window</a>
+  <a href="#alone">On its own</a><a href="#shell">With the shell</a><a href="#accounts">Accounts</a>
+  <a href="#supported">Supported</a>
+  <a href="#settings">Other settings</a><a class="in" href="#grp-calendars-and-syncing">Calendars and syncing</a><a class="in" href="#grp-the-window">The window</a><a class="in" href="#grp-the-widget">The widget</a><a class="in" href="#grp-the-lock-screen">The lock screen</a><a class="in" href="#grp-more">More</a>
+  <a href="#defaults">All defaults</a>
+</nav>
+</div>
+<footer class="foot">
+  <span>GPL-3.0 · generated from the code at shell v0.7.5</span>
+  <a href="https://github.com/spectra-org">github.com/spectra-org</a>
+</footer>
+
+<script src="https://spectra-org.github.io/js/theme.js" defer></script>
+<script src="https://spectra-org.github.io/js/settings.js" defer></script>
+<script src="https://spectra-org.github.io/js/versions.js" defer></script>
+<script src="https://spectra-org.github.io/js/search.js" data-index="https://spectra-org.github.io/search_index.en.js" data-lunr="https://spectra-org.github.io/elasticlunr.min.js" defer></script>
+</body>
+</html>
