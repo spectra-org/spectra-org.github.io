@@ -1,0 +1,5 @@
+{%- set version = load_data(path="data/site.json") | get(key="version") -%}
+<footer class="foot">
+  <span>GPL-3.0 · generated from the code{% if version %} at shell v{{ version }}{% endif %}</span>
+  <a href="https://github.com/spectra-org">github.com/spectra-org</a>
+</footer>

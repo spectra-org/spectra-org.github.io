@@ -1,0 +1,12 @@
+# The unit's facts (126): what it is, its tier, its decisions and its live test.
+kind = "site"
+tier = "experimental"
+what = "The user docs site (spectra-org.github.io): Zola, generated from the config schemas, gallery renders, the example config and every unit's docs/ fragments, in Spectra's colour roles."
+decisions = [147, 144, 145]
+options = []
+config = "none (reads every config file's schema)"
+live = [
+  "nix build .#docs-site (the docs-site and docs-pictures checks: nix flake check)",
+  "tools/site/serve, open http://127.0.0.1:1111/: the landing page and a Configure page, Light · Dark · Auto, the chips and Your changes, the search",
+  "headless Chromium on a private bus at 1280 and 390 px, dark and light (AGENTS.md)",
+]

@@ -1,0 +1,33 @@
+// The section titles of a settings page; the Reference page's tables.
+@use "../parts/scale" as *;
+
+.sect {
+    font-size: $headline;
+    margin: $lg 0 $sm;
+}
+.ref {
+    margin-top: $lg;
+    overflow-x: auto;
+}
+.opts {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: $label;
+    th {
+        text-align: left;
+        font-weight: 500;
+        padding: 6px $md;
+        color: var(--on-surface-variant);
+        border-bottom: 1px solid var(--outline-variant);
+    }
+    td {
+        padding: 6px $md;
+        vertical-align: top;
+        border-bottom: 1px solid var(--surface-container-high);
+    }
+    td:first-child code {
+        background: none;
+        padding: 0;
+        color: var(--primary);
+    }
+}

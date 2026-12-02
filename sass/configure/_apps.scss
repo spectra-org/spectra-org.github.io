@@ -1,0 +1,66 @@
+// The apps' parts: the matrix and the supported tables, the lists of what an
+// app does alone or with the shell, prose cards, sub-headings.
+@use "../parts/scale" as *;
+
+.scroll {
+    overflow-x: auto;
+}
+.matrix {
+    font-size: $body;
+    td {
+        padding: $sm $md;
+    }
+    td:first-child {
+        font-weight: 500;
+        white-space: nowrap;
+        a {
+            color: var(--on-surface);
+        }
+    }
+    tr:last-child td {
+        border-bottom: 0;
+    }
+}
+.list {
+    margin: 0;
+    padding-left: $lg;
+    display: flex;
+    flex-direction: column;
+    gap: $xs;
+    font-size: $body;
+    color: var(--on-surface-variant);
+}
+.c > pre {
+    margin: 0;
+}
+.prose {
+    font-size: $body;
+    color: var(--on-surface-variant);
+    h2 {
+        font-size: $headline;
+        color: var(--on-surface);
+        scroll-margin-top: 80px;
+    }
+}
+.sub-sect {
+    font-size: $title;
+    margin: $md 0 0;
+    scroll-margin-top: 80px;
+}
+.sect {
+    scroll-margin-top: 80px;
+}
+.page [id] {
+    scroll-margin-top: 80px;
+}
+.toc .in {
+    padding-left: $md;
+    font-family: "JetBrains Mono", monospace;
+    font-size: $caption;
+}
+
+@media (max-width: $phone) {
+    .matrix td:first-child {
+        white-space: normal;
+    }
+}

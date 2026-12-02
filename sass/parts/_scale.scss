@@ -1,0 +1,27 @@
+// The minimal design's scale (kit Look.qml, filled style): the only numbers.
+// Radii.
+$radius-small: 12px;
+$radius-normal: 17px;
+$radius-large: 25px;
+$radius-full: 1000px;
+// Spacing steps.
+$xs: 4px;
+$sm: 8px;
+$md: 12px;
+$lg: 16px;
+$xl: 24px;
+$xxl: 32px;
+// Control heights.
+$control-sm: 32px;
+$control-md: 40px;
+// Type roles: caption, label, body, title, headline, headline-large, display, hero.
+$caption: 11px;
+$label: 12px;
+$body: 13px;
+$title: 15px;
+$headline: 17px;
+$headline-large: 24px;
+$display: 40px;
+$hero: 64px;
+// Phones: the rail moves to the bottom.
+$phone: 700px;

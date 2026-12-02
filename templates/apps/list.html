@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{#- The apps: what each is, alone or with the shell (from each app's
+    docs/app.toml), then how accounts work (this section's text after its
+    first heading). -#}
+{% block title %}{{ section.title }} · {{ config.title }}{% endblock title %}
+{% block main -%}
+{%- set apps = load_data(path="data/site.json") | get(key="nav") | get(key="app") -%}
+{%- set parts = section.content | split(pat="<h2") -%}
+<div class="hello">
+  <h1>{{ section.title }}</h1>
+  {{ parts[0] | safe }}
+</div>
+
+<div class="c">
+  <h3>{{<icon name="table_view"/>}}On their own or with the shell</h3>
+  <div class="scroll">
+  <table class="opts matrix">
+    <thead><tr><th>App</th><th>What it is</th><th>On its own</th><th>The shell adds</th><th>Home Manager module</th></tr></thead>
+    <tbody>
+    {%- for a in apps %}{% if a.app %}
+      <tr>
+        <td><a href="{{ get_url(path=a.url) }}">{{<icon name={a.icon}/>}} {{ a.title }}</a></td>
+        <td>{{ a.first | markdown(inline=true) | safe }}</td>
+        <td>{{ a.app.alone | markdown(inline=true) | safe }}</td>
+        <td>{{ a.app.shell_adds | markdown(inline=true) | safe }}</td>
+        <td><code>{{ a.app.module }}</code></td>
+      </tr>
+    {%- endif %}{% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="muted"><code>homeManagerModules.default</code> holds the shell's and every app's module, each off until you set its <code>enable</code>; the modules above hold one app alone.</p>
+</div>
+
+{%- if parts | length > 1 %}
+<div class="c prose"><h2{{ parts[1] | safe }}</div>
+{%- endif %}
+
+{%- endblock main %}

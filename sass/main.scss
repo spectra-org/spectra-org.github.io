@@ -1,0 +1,16 @@
+// The docs site's look (147, DS3): the minimal design's scale and the scheme's
+// colour roles only (sass/_schemes.scss is generated from the scheme files).
+@use "schemes";
+@use "parts/base";
+@use "parts/frame";
+@use "parts/controls";
+@use "parts/versions";
+@use "parts/code";
+@use "parts/pictures";
+@use "configure/cards";
+@use "configure/settings";
+@use "configure/apps";
+@use "configure/try";
+@use "configure/motion";
+@use "configure/others";
+@use "overview/hero";

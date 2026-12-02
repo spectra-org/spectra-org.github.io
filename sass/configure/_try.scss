@@ -1,0 +1,189 @@
+// A part of a feature: its picture in a fixed 16:9 box, every visual setting
+// of the part as chips beside it (below on narrow screens) and "Your changes".
+// Every view (picture and caption) sits stacked in one grid cell and
+// cross-fades; the block's height is reserved for all of the part's settings
+// changed at once. So a chip never changes a height or a position above it.
+@use "../parts/scale" as *;
+
+.parts-list {
+    display: flex;
+    flex-direction: column;
+    gap: $xxl;
+}
+.part {
+    display: flex;
+    flex-direction: column;
+    gap: $md;
+    .sub-sect {
+        display: flex;
+        align-items: center;
+        gap: $sm;
+        margin: 0;
+        .ms {
+            color: var(--primary);
+        }
+    }
+}
+.try {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: $lg;
+    align-items: start;
+    &.single {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    @media (max-width: 1100px) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .stack,
+    .caps {
+        display: grid;
+        > .view {
+            grid-area: 1 / 1;
+            min-width: 0;
+            visibility: hidden;
+        }
+        > .view.on {
+            visibility: visible;
+        }
+    }
+    // Pictures cross-fade without a blank frame: the new one fades in on top
+    // while the old one stays until it is covered.
+    .stack > .view {
+        z-index: 0;
+        opacity: 0;
+        transition:
+            opacity 0s 180ms,
+            visibility 0s 180ms;
+        &.on {
+            z-index: 1;
+            opacity: 1;
+            transition: opacity 180ms ease;
+        }
+    }
+    // The box is there before a picture loads; all of a part's pictures load
+    // together (they are in the layout, only transparent).
+    .stack {
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        border-radius: $radius-normal;
+        background: var(--surface-container);
+        .pic {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 0;
+        }
+    }
+    .cap {
+        margin-top: $sm;
+        font-size: $body;
+        color: var(--on-surface-variant);
+    }
+}
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: $lg;
+    padding: $lg;
+    border-radius: $radius-large;
+    background: var(--surface-container);
+    .knob .name {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        column-gap: 6px;
+        margin-bottom: $sm;
+        font-size: $body;
+        font-weight: 500;
+        code {
+            font-size: $caption;
+            font-weight: 400;
+            background: none;
+            padding: 0;
+            color: var(--outline);
+        }
+    }
+    .nopic {
+        flex-basis: 100%;
+        margin: 0;
+        font-size: $caption;
+        font-weight: 400;
+        color: var(--outline);
+    }
+    .chips label.np {
+        box-shadow: inset 0 0 0 1px var(--outline-variant);
+        background: none;
+    }
+    .chips input:checked + label.np {
+        background: var(--primary);
+    }
+}
+// The block of changed values: its two panes are as tall as every setting of
+// the part changed at once (--lines), and long lines scroll inside it.
+.changes {
+    display: flex;
+    flex-direction: column;
+    gap: $sm;
+    padding-top: $md;
+    border-top: 1px solid var(--outline-variant);
+    .head {
+        display: flex;
+        align-items: center;
+        gap: $sm;
+        b {
+            font-size: $body;
+            font-weight: 500;
+            margin-right: auto;
+        }
+        .chips {
+            margin: 0;
+            gap: $xs;
+        }
+        .chips label {
+            height: 26px;
+            padding: 0 10px;
+            font-size: $caption;
+        }
+    }
+    pre {
+        margin: 0;
+        padding: $sm $md;
+        font-size: $label;
+        line-height: 1.5;
+        min-height: calc(var(--lines) * 1.5em + 2 * #{$sm});
+        white-space: pre;
+        overflow-x: auto;
+        border-radius: $radius-small;
+        background: var(--surface-container-lowest);
+        color: var(--on-surface);
+    }
+}
+button.copy {
+    display: grid;
+    place-items: center;
+    width: $control-sm;
+    height: $control-sm;
+    flex: none;
+    padding: 0;
+    border: 0;
+    border-radius: $radius-full;
+    cursor: pointer;
+    background: var(--surface-container-high);
+    color: var(--on-surface-variant);
+    .ms {
+        font-size: 18px;
+    }
+    &:hover {
+        color: var(--on-surface);
+    }
+    &.done {
+        background: var(--primary);
+        color: var(--on-primary);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .try .view {
+        transition: none !important;
+    }
+}

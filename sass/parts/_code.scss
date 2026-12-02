@@ -1,0 +1,63 @@
+// Code blocks: Zola's highlighter writes classes only (z-1 … z-16, numbered by
+// its Catppuccin theme's colours); here they take the scheme's roles instead.
+@use "scale" as *;
+
+pre.z-code {
+    margin: 0;
+    padding: $lg;
+    overflow: auto;
+    border-radius: $radius-small;
+    background: var(--surface-container-lowest);
+    color: var(--on-surface);
+    font-family: "JetBrains Mono", monospace;
+    font-size: $body;
+    line-height: 1.7;
+    max-height: 560px;
+    code {
+        font-size: inherit;
+    }
+}
+// sapphire, sky -> sky; blue, lavender -> primary; teal; overlay, subtext -> outline;
+// green; mauve; red, maroon; yellow; flamingo, rosewater, pink; peach.
+.z-1,
+.z-4 {
+    color: var(--sky);
+}
+.z-2,
+.z-8 {
+    color: var(--primary);
+}
+.z-3 {
+    color: var(--teal);
+}
+.z-5,
+.z-6 {
+    color: var(--outline);
+}
+.z-7 {
+    color: var(--green);
+}
+.z-9 {
+    color: var(--mauve);
+}
+.z-10,
+.z-11 {
+    color: var(--red);
+}
+.z-12 {
+    color: var(--yellow);
+}
+.z-13,
+.z-14,
+.z-16 {
+    color: var(--pink);
+}
+.z-15 {
+    color: var(--peach);
+}
+.z-b {
+    font-weight: bold;
+}
+.z-i {
+    font-style: italic;
+}

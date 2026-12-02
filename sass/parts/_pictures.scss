@@ -1,0 +1,38 @@
+// Gallery pictures come in both modes; the one of the scheme's mode shows (the
+// switcher's choice, else the system's light/dark).
+@use "scale" as *;
+
+.pic {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: $radius-small;
+}
+.pic-l {
+    display: none;
+}
+@mixin light {
+    .pic-d {
+        display: none;
+    }
+    .pic-l {
+        display: block;
+    }
+}
+:root[data-mode="light"] {
+    @include light;
+}
+@media (prefers-color-scheme: light) {
+    :root:not([data-mode]) {
+        @include light;
+    }
+}
+// A picture in a card: kept to a sane height, the rest cropped from the top.
+.frame {
+    overflow: hidden;
+    border-radius: $radius-normal;
+    max-height: 520px;
+    .pic {
+        border-radius: 0;
+    }
+}

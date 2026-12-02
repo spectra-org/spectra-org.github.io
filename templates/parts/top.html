@@ -1,0 +1,39 @@
+{#- The top bar: the name, the five sections as text links (the current one
+    filled), the search, Light · Dark · Auto and the source. On a phone the
+    sections move into the menu, the current section's pages nested under it. -#}
+{%- set here = current_path or "/" -%}
+{%- set parts = [
+    ["/", "home", "Overview"],
+    ["/start/", "rocket_launch", "Get started"],
+    ["/configure/", "tune", "Configure"],
+    ["/apps/", "apps", "Apps"],
+    ["/reference/", "menu_book", "Reference"],
+] -%}
+<header class="top">
+  <a class="logo" href="{{ get_url(path='/') }}">{% include "parts/mark.html" %}Spectra</a>
+  <nav class="parts" aria-label="Sections">
+    {%- for p in parts %}
+    {%- set on = (p[0] == "/" and here == "/") or (p[0] != "/" and here is starting_with(pat=p[0])) %}
+    <a href="{{ get_url(path=p[0]) }}"{% if on %} class="on" aria-current="page"{% endif %}>{{ p[2] }}</a>
+    {%- endfor %}
+  </nav>
+  <div class="search" role="search">
+    {{<icon name="search"/>}}
+    <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+    <kbd>/</kbd>
+    <div class="hits" id="hits" hidden></div>
+  </div>
+  {% include "parts/versions.html" %}
+  {% include "parts/theme.html" %}
+  <a class="src" href="https://github.com/spectra-org/shell" title="Source code" aria-label="Source code">{{<icon name="code"/>}}</a>
+  <label class="menu" for="menu" title="Menu" aria-label="Menu">{{<icon name="menu"/>}}</label>
+</header>
+<nav class="drawer" aria-label="Menu">
+  {%- for p in parts %}
+  {%- set on = (p[0] == "/" and here == "/") or (p[0] != "/" and here is starting_with(pat=p[0])) %}
+  <a class="sec{% if on %} on{% endif %}" href="{{ get_url(path=p[0]) }}">{{<icon name={p[1]} fill={on}/>}}{{ p[2] }}</a>
+  {%- if on and p[0] in ["/configure/", "/apps/"] %}
+  <div class="nest">{% include "parts/side.html" %}</div>
+  {%- endif %}
+  {%- endfor %}
+</nav>

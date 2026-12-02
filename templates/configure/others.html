@@ -1,0 +1,41 @@
+{#- The settings no part shows as chips: grouped by purpose, one line each (key,
+    default, first sentence) that opens to the full description, the values
+    and the lines to copy. A long group starts closed; the search (js/settings.js)
+    filters the lines and opens the groups that match. -#}
+<h2 class="sect" id="settings">{% if u.parts %}Other settings{% else %}Settings{% endif %}</h2>
+<div class="others" data-others>
+  <div class="others-head">
+    <label class="find">{{<icon name="search"/>}}<input type="search" placeholder="Find a setting on this page" aria-label="Find a setting on this page" data-find></label>
+    <p class="muted">Each goes into <code>{{ u.file }}</code>; in Nix under <code class="nixpath">{{ u.nix_root }}</code>.</p>
+  </div>
+  {%- for g in u.others %}
+  <details class="grp" id="grp-{{ g.title | slugify }}"{% if g.open %} open data-open{% endif %}>
+    <summary>{{<icon name="chevron_right"/>}}{% if g.code %}<code>{{ g.title }}</code>{% else %}{{ g.title }}{% endif %}<span class="pill">{{ g.lines | length }}</span></summary>
+    <div class="klist">
+    {%- for x in g.lines %}
+      <details class="k" id="s-{{ x.qual | slugify }}" data-q="{{ (x.key ~ ' ' ~ x.doc) | lower }}">
+        <summary><code class="key">{{ x.key }}</code><span class="def">{{ x.default | truncate(length=32) }}</span><span class="one">{{ x.one | markdown(inline=true) | safe }}</span>{{<icon name="expand_more"/>}}</summary>
+        <div class="more">
+          {{ x.doc | markdown | safe }}
+          <div class="vals">
+            {%- if x.type %}<span class="pill">{{ x.type }}</span>{% endif %}
+            {%- for v in x.values %}<span class="pill{% if v.on %} on{% endif %}">{{ v.value }}</span>{% endfor %}
+          </div>
+          {%- if x.documented %}
+          <ul class="valdocs">{% for v in x.values %}{% if v.doc %}<li><code>{{ v.value }}</code> {{ v.doc | markdown(inline=true) | safe }}</li>{% endif %}{% endfor %}</ul>
+          {%- endif %}
+          {%- if x.items %}
+          <ul class="valdocs">{% for i in x.items %}<li><code>{{ i.key }}</code> <span class="pill">{{ i.type }}</span> {{ i.one | markdown(inline=true) | safe }}</li>{% endfor %}</ul>
+          {%- endif %}
+          {%- if x.toml %}
+          <div class="copyline"><span class="muted">{{ u.file }}</span><pre><code>{{ x.toml }}</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy">{{<icon name="content_copy"/>}}</button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>{{ x.nix }}</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy">{{<icon name="content_copy"/>}}</button></div>
+          {%- endif %}
+        </div>
+      </details>
+    {%- endfor %}
+    </div>
+  </details>
+  {%- endfor %}
+  <p class="muted none" hidden>No setting on this page matches.</p>
+</div>

@@ -1,0 +1,287 @@
+// The frame (DS1's navigation in DS3's look): a top bar with the sections as
+// text links, the current section's pages at the side (Configure and Apps
+// only), the page as a rounded surface and "On this page" on wide screens. On
+// a phone the menu holds the sections, the current one's pages nested.
+@use "scale" as *;
+
+.top {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: $md;
+    height: 64px;
+    padding: 0 $xl;
+    background: var(--surface-container-lowest);
+    .parts {
+        display: flex;
+        gap: $xs;
+        margin-left: $lg;
+        a {
+            padding: $sm $md;
+            border-radius: $radius-full;
+            font-size: $body;
+            font-weight: 500;
+            color: var(--on-surface-variant);
+            white-space: nowrap;
+            &:hover {
+                color: var(--on-surface);
+                background: var(--surface-container);
+            }
+            &.on {
+                color: var(--on-secondary-container);
+                background: var(--secondary-container);
+            }
+        }
+    }
+    .src {
+        display: grid;
+        place-items: center;
+        width: $control-md;
+        height: $control-md;
+        border-radius: $radius-full;
+        color: var(--on-surface-variant);
+        &:hover {
+            background: var(--surface-container-high);
+        }
+    }
+    .menu {
+        display: none;
+        cursor: pointer;
+        place-items: center;
+        width: $control-md;
+        height: $control-md;
+        border-radius: $radius-full;
+        background: var(--surface-container-high);
+    }
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: $sm;
+    font-weight: 500;
+    font-size: $headline;
+    color: var(--on-surface);
+}
+.mark {
+    flex: none;
+    .m-tile {
+        fill: var(--surface-container-high);
+    }
+    .accent {
+        stroke: var(--tertiary);
+    }
+    .accent-f {
+        fill: var(--tertiary);
+    }
+    .ink {
+        stroke: var(--primary);
+    }
+    .ink-f {
+        fill: var(--primary);
+    }
+}
+.doc {
+    display: grid;
+    grid-template-columns: 232px minmax(0, 1fr);
+    gap: $lg;
+    padding: 0 $lg 0 0;
+    align-items: start;
+    &:has(.toc) {
+        grid-template-columns: 232px minmax(0, 1fr) 184px;
+    }
+    // Overview, Get started, Reference: no list of pages, the page centred.
+    &.wide {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 $lg;
+    }
+}
+.side {
+    position: sticky;
+    top: 64px;
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
+    display: flex;
+    padding: $lg $md $xl $lg;
+}
+// The phone's menu: the sections, the current one's pages nested.
+.drawer {
+    display: none;
+}
+.side,
+.drawer {
+    flex-direction: column;
+    gap: 2px;
+    font-size: $body;
+    .side-group,
+    .nest {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+    h5 {
+        margin: $sm 0 2px $md;
+        font-size: $caption;
+        font-weight: 400;
+        color: var(--on-surface-variant);
+    }
+    a {
+        display: flex;
+        align-items: center;
+        gap: $sm;
+        padding: 6px $md;
+        border-radius: $radius-full;
+        color: var(--on-surface-variant);
+        .ms {
+            font-size: 18px;
+        }
+        &:hover {
+            color: var(--on-surface);
+            background: var(--surface-container);
+        }
+        &.on {
+            font-weight: 500;
+            color: var(--on-secondary-container);
+            background: var(--secondary-container);
+        }
+    }
+}
+.toc {
+    position: sticky;
+    top: 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: $xl 0;
+    font-size: $label;
+    b {
+        font-weight: 500;
+        margin-bottom: $xs;
+    }
+    a {
+        color: var(--on-surface-variant);
+        padding: 3px 0;
+        &:hover {
+            color: var(--primary);
+        }
+    }
+}
+.page {
+    background: var(--surface);
+    border-radius: $radius-large;
+    padding: 40px 48px 56px;
+    display: flex;
+    flex-direction: column;
+    gap: $xl;
+    min-width: 0;
+    margin-bottom: $lg;
+}
+.foot {
+    display: flex;
+    justify-content: space-between;
+    gap: $md;
+    padding: 0 $xl $xl;
+    font-size: $label;
+    color: var(--outline);
+}
+
+// Narrower screens: no "On this page"; then the parts and the list move into the menu.
+@media (max-width: 1400px) {
+    .doc:has(.toc) {
+        grid-template-columns: 232px minmax(0, 1fr);
+    }
+    .toc {
+        display: none;
+    }
+}
+@media (max-width: 1100px) {
+    .top .parts {
+        display: none;
+    }
+    .top .menu {
+        display: grid;
+    }
+    .top .search {
+        margin-left: auto;
+    }
+    .doc,
+    .doc:has(.toc),
+    .doc.wide {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 0 $lg;
+    }
+    .doc.wide {
+        margin: 0;
+        max-width: none;
+    }
+    .side {
+        display: none;
+    }
+    .menu-toggle:checked ~ .drawer {
+        display: flex;
+        position: fixed;
+        z-index: 3;
+        inset: 64px 0 0 auto;
+        width: min(320px, 100vw);
+        overflow-y: auto;
+        padding: $md $md $xl;
+        background: var(--surface-container-lowest);
+        box-shadow: 0 12px 40px
+            color-mix(in srgb, var(--shadow) 40%, transparent);
+        .sec {
+            font-size: $title;
+            font-weight: 500;
+            padding: $sm $md;
+        }
+        .nest {
+            margin: 2px 0 $sm $lg;
+            padding-left: $sm;
+            border-left: 1px solid var(--outline-variant);
+        }
+    }
+    .menu-toggle:checked ~ .top .menu {
+        background: var(--secondary-container);
+        color: var(--on-secondary-container);
+    }
+}
+@media (max-width: $phone) {
+    .top {
+        flex-wrap: wrap;
+        height: auto;
+        padding: $sm $lg;
+        row-gap: $sm;
+        .search {
+            order: 5;
+            flex: 1 0 100%;
+            min-width: 0;
+            margin: 0;
+        }
+        .sw {
+            margin-left: auto;
+        }
+        .src {
+            display: none;
+        }
+    }
+    .menu-toggle:checked ~ .drawer {
+        inset: 112px 0 0 auto;
+    }
+    .doc,
+    .doc:has(.toc),
+    .doc.wide {
+        padding: 0 $sm;
+    }
+    .page {
+        border-radius: $radius-normal;
+        padding: 20px $lg $xxl;
+        gap: $lg;
+    }
+    .foot {
+        flex-direction: column;
+        gap: $xs;
+        padding: 0 $lg $lg;
+    }
+}

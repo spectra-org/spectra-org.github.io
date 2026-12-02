@@ -1,0 +1,36 @@
+{#- An app's own part (its docs/app.toml): its picture, on its own (with the
+    Nix lines) or with the shell, its accounts, what it supports. -#}
+<div class="bento">
+  <div class="c w6" id="alone">
+    <h3>{{<icon name="deployed_code"/>}}On its own</h3>
+    <ul class="list">{% for x in u.app.standalone %}<li>{{ x | markdown(inline=true) | safe }}</li>{% endfor %}</ul>
+    {{ u.app.nix | markdown | safe }}
+  </div>
+  <div class="c w6" id="shell">
+    <h3>{{<icon name="dashboard"/>}}With the Spectra shell</h3>
+    <ul class="list">{% for x in u.app.with_shell %}<li>{{ x | markdown(inline=true) | safe }}</li>{% endfor %}</ul>
+    <p class="muted">Both modules together: <code>homeManagerModules.default</code>, or this one next to <code>spectra-shell</code>.</p>
+  </div>
+  {%- if u.app.accounts %}
+  <div class="c w6" id="accounts">
+    <h3>{{<icon name="account_circle"/>}}Accounts</h3>
+    <ul class="list">{% for x in u.app.accounts %}<li>{{ x | markdown(inline=true) | safe }}</li>{% endfor %}</ul>
+    <p class="muted">How accounts work in every app: <a href="{{ get_url(path='/apps/') }}#accounts">Apps › Accounts</a>.</p>
+  </div>
+  {%- endif %}
+  {%- if u.app.services %}
+  <div class="c w6" id="supported">
+    <h3>{{<icon name="checklist"/>}}Supported</h3>
+    <div class="scroll">
+    <table class="opts matrix">
+      <thead><tr>{% for c in u.app.services.columns %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+      <tbody>
+      {%- for r in u.app.services.rows %}
+        <tr>{% for cell in r %}<td>{{ cell | markdown(inline=true) | safe }}</td>{% endfor %}</tr>
+      {%- endfor %}
+      </tbody>
+    </table>
+    </div>
+  </div>
+  {%- endif %}
+</div>

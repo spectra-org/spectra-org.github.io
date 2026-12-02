@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-spectra-docs>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ config.title }}{% endblock title %}</title>
+<meta name="description" content="{{ config.description }}">
+<link rel="stylesheet" href="{{ get_url(path='main.css', cachebust=true) }}">
+{#- Light or Dark as stored, before the first paint (no flash); without a
+    choice (Auto) the CSS follows prefers-color-scheme. theme.js does the rest. -#}
+{%- set site = load_data(path="data/site.json") %}
+<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"{{ site.light or site.dark }}",dark:"{{ site.dark }}"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
+</head>
+<body>
+{#- The top bar (the sections), then beside the page the current section's
+    pages, only in Configure and Apps; on a phone the menu button opens the
+    sections with the current one's pages nested. -#}
+{%- set here = current_path or "/" -%}
+{%- set listed = here is starting_with(pat="/configure/") or here is starting_with(pat="/apps/") -%}
+<input type="checkbox" id="menu" class="menu-toggle" aria-hidden="true" hidden>
+{% include "parts/top.html" %}
+<div class="doc{% if not listed %} wide{% endif %}">
+  {%- if listed %}<aside class="side" aria-label="Pages">{% include "parts/side.html" %}</aside>{% endif %}
+  <main class="page" id="top">
+    <p class="vbanner" id="vbanner" role="note" hidden></p>
+    {% block main %}{% endblock main %}
+  </main>
+  {%- block toc %}{% endblock toc %}
+</div>
+{% include "parts/foot.html" %}
+<script src="{{ get_url(path='js/theme.js') }}" defer></script>
+<script src="{{ get_url(path='js/settings.js') }}" defer></script>
+<script src="{{ get_url(path='js/versions.js') }}" defer></script>
+<script src="{{ get_url(path='js/search.js') }}" data-index="{{ get_url(path='search_index.en.js') }}" data-lunr="{{ get_url(path='elasticlunr.min.js') }}" defer></script>
+</body>
+</html>

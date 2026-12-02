@@ -1,0 +1,136 @@
+// Cards like the shell's widgets: the bento grid, the list tiles, the page heads.
+@use "../parts/scale" as *;
+
+.hello {
+    display: flex;
+    flex-direction: column;
+    gap: $sm;
+    h1 {
+        font-size: $display;
+        font-weight: 300;
+    }
+    > p {
+        color: var(--on-surface-variant);
+        max-width: 680px;
+    }
+}
+.where {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $xs $sm;
+    align-items: center;
+    font-size: $label;
+    color: var(--on-surface-variant);
+}
+.bento {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: $lg;
+}
+.c {
+    display: flex;
+    flex-direction: column;
+    gap: $md;
+    min-width: 0;
+    padding: 20px;
+    border-radius: $radius-large;
+    background: var(--surface-container);
+    color: var(--on-surface);
+    h3 {
+        display: flex;
+        align-items: center;
+        gap: $sm;
+        font-size: $headline;
+        .ms {
+            color: var(--primary);
+        }
+    }
+    p {
+        font-size: $body;
+        color: var(--on-surface-variant);
+    }
+    &.w2 {
+        grid-column: span 2;
+    }
+    &.w3 {
+        grid-column: span 3;
+    }
+    &.w4 {
+        grid-column: span 4;
+    }
+    &.w6 {
+        grid-column: span 6;
+    }
+    &.acc {
+        background: var(--primary-container);
+        color: var(--on-primary-container);
+        p {
+            color: var(--on-primary-container);
+        }
+    }
+    .num {
+        width: $xl;
+        height: $xl;
+        border-radius: $radius-full;
+        display: grid;
+        place-items: center;
+        font-size: $label;
+        background: var(--primary);
+        color: var(--on-primary);
+    }
+}
+.steps {
+    display: flex;
+    flex-direction: column;
+    gap: $sm;
+    font-size: $body;
+    div {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+    i {
+        flex: none;
+        width: $xl;
+        height: $xl;
+        border-radius: $radius-full;
+        display: grid;
+        place-items: center;
+        font-style: normal;
+        font-size: $label;
+        font-weight: 500;
+        background: var(--primary);
+        color: var(--on-primary);
+    }
+}
+.tile {
+    transition: background 0.2s;
+    &:hover {
+        background: var(--surface-container-high);
+    }
+    .frame {
+        max-height: 180px;
+    }
+    font-size: $body;
+    color: var(--on-surface-variant);
+}
+
+@media (max-width: $phone) {
+    .bento {
+        grid-template-columns: 1fr;
+        gap: $md;
+    }
+    .c {
+        padding: $lg;
+        border-radius: $radius-normal;
+        &.w2,
+        &.w3,
+        &.w4,
+        &.w6 {
+            grid-column: auto;
+        }
+    }
+    .hello h1 {
+        font-size: $xxl;
+    }
+}

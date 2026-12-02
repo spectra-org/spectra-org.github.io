@@ -1,0 +1,130 @@
+# The versioned docs (147). Every day, on dispatch and on a repo's release:
+# - a new shell minor tag (or a patch of one): record the shell's and the apps'
+#   newest tags in versions.toml, build that version once into gh-pages/vX.Y
+#   and, when it is the newest minor, into the root (`/` is the latest);
+# - the heads of every repo's default branch into gh-pages/master;
+# - keep the 5 newest minors, write versions.json, commit gh-pages (the archive
+#   of the frozen versions) and deploy its tree to GitHub Pages.
+name: pages
+"on":
+    schedule:
+        - cron: "17 5 * * *"
+    workflow_dispatch: {}
+    repository_dispatch:
+        types: [released]
+permissions:
+    contents: write
+    pages: write
+    id-token: write
+concurrency:
+    group: pages
+    cancel-in-progress: false
+env:
+    ORG: https://github.com/spectra-org
+    SITE: https://spectra-org.github.io
+    REPOS: shell music calendar home vault theming
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: cachix/install-nix-action@v31
+              with:
+                  extra_nix_config: |
+                      accept-flake-config = true
+            - name: the gh-pages tree
+              run: |
+                  git config --global user.name "spectra-docs"
+                  git config --global user.email "docs@spectra-org.invalid"
+                  if git fetch --depth 1 origin gh-pages; then
+                    git worktree add -B gh-pages pages FETCH_HEAD
+                  else
+                    git worktree add --orphan -b gh-pages pages
+                  fi
+            # A release builds with every repo at the row's tag; the demo video
+            # (149) comes from the shell's release, else from the newest earlier
+            # one that has it (only minor and major releases record one, 151;
+            # none at all: the hero scene).
+            # A `released` dispatch (the shell's demo workflow, once a video is
+            # attached) names its tag: that minor is built again with its recorded
+            # tags, so a version built before its video picks the video up.
+            - name: new releases
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  VIDEO_TAG: ${{ github.event.client_payload.tag }}
+              run: |
+                  newest() { git ls-remote --tags --refs --sort=-v:refname "$ORG/$1" 'v*' | sed 's|.*refs/tags/||'; }
+                  demo_for() {
+                    local t
+                    for t in $(gh release list --repo spectra-org/shell --limit 100 --json tagName --jq '.[].tagName' | sort -rV); do
+                      [ "$(printf '%s\n%s\n' "$t" "$1" | sort -V | tail -n 1)" = "$1" ] || continue
+                      gh release download "$t" --repo spectra-org/shell --dir demo \
+                        --pattern demo.webm --pattern demo.mp4 --pattern poster.png 2>/dev/null && [ -f demo/demo.webm ] && return 0
+                    done
+                    return 1
+                  }
+                  newest shell >shell-tags
+                  tools/site/versions plan versions.toml shell-tags >plan
+                  t=${VIDEO_TAG#spectra-}
+                  if [[ $t =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] && ! grep -q "^${t%.*} " plan; then
+                    row=$(tools/site/versions tags versions.toml "${t%.*}" | awk '$1 == "shell" { print $2 }')
+                    # "keep": its row stays as recorded (no newer app tags).
+                    [ -z "$row" ] || echo "${t%.*} $row keep" >>plan
+                  fi
+                  while read -r minor tag keep; do
+                    if [ -z "$keep" ]; then
+                      pins=("shell=$tag")
+                      for r in $REPOS; do [ "$r" = shell ] || pins+=("$r=$(newest "$r" | head -n 1)"); done
+                      tools/site/versions record versions.toml "$minor" "${pins[@]}"
+                    fi
+                    flags=()
+                    while read -r r t; do flags+=(--override-input "$r" "git+$ORG/$r?ref=refs/tags/$t"); done \
+                      < <(tools/site/versions tags versions.toml "$minor")
+                    rm -rf demo && mkdir demo
+                    demo_for "$tag" || true
+                    video=; [ -f demo/demo.webm ] && video=$PWD/demo
+                    out=$(DEMO_VIDEO=$video tools/site/build-version "$minor" "$SITE/$minor" "${flags[@]}")
+                    tools/site/versions place pages "$minor" "$out"
+                    if [ "$minor" = "$(tools/site/versions latest versions.toml)" ]; then
+                      out=$(DEMO_VIDEO=$video tools/site/build-version "$minor" "$SITE" "${flags[@]}")
+                      tools/site/versions place pages / "$out"
+                      # A plain local build is the latest release.
+                      while read -r r t; do
+                        sed -i "s|spectra-org/$r?ref=refs/tags/v[0-9.]*\"|spectra-org/$r?ref=refs/tags/$t\"|" flake.nix
+                      done < <(tools/site/versions tags versions.toml "$minor")
+                      nix flake lock
+                    fi
+                  done <plan
+                  if ! git diff --quiet; then
+                    git add versions.toml flake.nix flake.lock
+                    git commit -m "versions: $(awk '$3 != "keep" { print $2 }' plan | paste -sd' ')"
+                    git push
+                  fi
+            # master: every repo's default branch (a URL without ref), rebuilt every run.
+            - name: master
+              run: |
+                  flags=()
+                  for r in $REPOS; do flags+=(--override-input "$r" "git+$ORG/$r"); done
+                  out=$(tools/site/build-version master "$SITE/master" "${flags[@]}")
+                  tools/site/versions place pages master "$out"
+            - name: index and keep
+              run: |
+                  tools/site/versions index pages versions.toml --keep 5
+                  git -C pages add -A
+                  if ! git -C pages diff --cached --quiet; then
+                    git -C pages commit -m "docs: $(date -u +%F)"
+                    git -C pages push origin gh-pages
+                  fi
+            # The branch is the archive; Pages serves this tree (no Jekyll).
+            - uses: actions/upload-pages-artifact@v3
+              with:
+                  path: pages
+    deploy:
+        needs: build
+        runs-on: ubuntu-latest
+        environment:
+            name: github-pages
+            url: ${{ steps.deploy.outputs.page_url }}
+        steps:
+            - id: deploy
+              uses: actions/deploy-pages@v4

@@ -1,0 +1,87 @@
+// Fonts (self-hosted subsets, nix/fonts.nix), the page, text, icons.
+@use "scale" as *;
+
+@font-face {
+    font-family: Rubik;
+    src: url("/fonts/rubik.woff2") format("woff2");
+    font-weight: 300 700;
+    font-display: swap;
+}
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("/fonts/jetbrains-mono.woff2") format("woff2");
+    font-weight: 400 700;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Material Symbols Rounded";
+    src: url("/fonts/material-symbols.woff2") format("woff2");
+    font-display: block;
+}
+
+* {
+    box-sizing: border-box;
+}
+html {
+    background: var(--surface-container-lowest);
+}
+body {
+    margin: 0;
+    background: var(--surface-container-lowest);
+    color: var(--on-surface);
+    font-family: Rubik, sans-serif;
+    font-size: $title;
+    line-height: 1.6;
+}
+a {
+    color: var(--primary);
+    text-decoration: none;
+}
+h1,
+h2,
+h3,
+h4 {
+    margin: 0;
+    font-weight: 500;
+    line-height: 1.25;
+}
+p {
+    margin: 0;
+}
+code,
+kbd {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.86em;
+}
+:not(pre) > code {
+    background: var(--surface-container-high);
+    padding: 1px 6px;
+    border-radius: 6px;
+}
+.ms {
+    font-family: "Material Symbols Rounded";
+    font-weight: 400;
+    font-style: normal;
+    font-size: 20px;
+    line-height: 1;
+    display: inline-block;
+    vertical-align: middle;
+    font-feature-settings: "liga";
+    font-variation-settings: "FILL" 0;
+    &.f {
+        font-variation-settings: "FILL" 1;
+    }
+}
+.kicker {
+    font-size: $label;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--primary);
+    .ms {
+        font-size: $lg;
+    }
+}
+.muted {
+    color: var(--on-surface-variant);
+}

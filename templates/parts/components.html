@@ -1,0 +1,31 @@
+{#- Shared pieces (Tera components, registered for every template): icons,
+    gallery pictures, code tabs. -#}
+
+{% component icon(name: string, fill: bool = false) -%}
+<span class="ms{% if fill %} f{% endif %}" aria-hidden="true">{{ name }}</span>
+{%- endcomponent icon %}
+
+{#- A gallery picture in both modes; CSS shows the one of the scheme's mode.
+    mode "dark" or "light": only that one, always shown. -#}
+{% component shot(id: string, cls: string = "", alt: string = "", mode: string = "") -%}
+{%- set site = load_data(path="data/site.json") -%}
+{%- if mode != "light" %}<img class="pic {% if mode %}pic-fixed{% else %}pic-d{% endif %} {{ cls }}" src="{{ get_url(path='shots/' ~ site.dark ~ '/' ~ id ~ '.webp') }}" alt="{{ alt }}" loading="lazy">{% endif -%}
+{%- if site.light and mode != "dark" %}<img class="pic {% if mode %}pic-fixed{% else %}pic-l{% endif %} {{ cls }}" src="{{ get_url(path='shots/' ~ site.light ~ '/' ~ id ~ '.webp') }}" alt="{{ alt }}" loading="lazy">{% endif -%}
+{%- endcomponent shot %}
+
+{#- A link in the list of pages, filled when it is the current page. -#}
+{% component side_link(url: string, icon: string, title: string, here: string) -%}
+<a href="{{ get_url(path=url) }}"{% if here == url %} class="on" aria-current="page"{% endif %}>{{<icon name={icon} fill={here == url}/>}}{{ title }}</a>
+{%- endcomponent side_link %}
+
+{#- Two code panes (Markdown code blocks, highlighted) behind radio chips: no JS. -#}
+{% component tabs(id: string, a: string, a_md: string, b: string, b_md: string) -%}
+<div class="tabs">
+  <div class="chips">
+    <input type="radio" name="{{ id }}" id="{{ id }}-a" class="t1" checked><label for="{{ id }}-a">{{ a }}</label>
+    <input type="radio" name="{{ id }}" id="{{ id }}-b" class="t2"><label for="{{ id }}-b">{{ b }}</label>
+  </div>
+  <div class="pane p1">{{ a_md | markdown | safe }}</div>
+  <div class="pane p2">{{ b_md | markdown | safe }}</div>
+</div>
+{%- endcomponent tabs %}

@@ -1,0 +1,61 @@
+{#- A part of the feature (the popups, the history, the bar…): its picture in a
+    fixed 16:9 box and every visual setting of the part as chips beside it
+    (below on a phone). Chips of different settings combine; "Your changes"
+    collects every value that differs from its default (js/settings.js). The
+    views (picture and caption per value) sit stacked and cross-fade; the
+    block's height is reserved for every setting changed at once, so nothing
+    above or beside it ever moves. Without JS the default view stays. -#}
+{% component part(p, n: number, file: string) -%}
+<section class="part" id="part-{{ p.title | slugify }}" data-part>
+<h3 class="sub-sect">{{<icon name={p.icon}/>}}{{ p.title }}</h3>
+<div class="try{% if not p.knobs %} single{% endif %}">
+  <div class="big">
+    <div class="stack">
+      {%- for v in p.views %}
+      <div class="view{% if loop.index0 == p.view %} on{% endif %}" data-view="{{ loop.index0 }}">
+        {%- if v.motion %}
+        <div class="stage {{ v.motion_class }}">{{<shot id={v.motion} cls="desk"/>}}<div class="lk">{{<shot id={v.id}/>}}</div></div>
+        {%- else %}
+        {{<shot id={v.id} alt={v.alt}/>}}
+        {%- endif %}
+      </div>
+      {%- endfor %}
+    </div>
+    <div class="caps">
+      {%- for v in p.views %}
+      <p class="cap view{% if loop.index0 == p.view %} on{% endif %}" data-view="{{ loop.index0 }}">{{ v.caption | markdown(inline=true) | safe }}</p>
+      {%- endfor %}
+    </div>
+  </div>
+  {%- if p.knobs %}
+  <div class="panel">
+    {%- if not p.pictured %}<p class="nopic">No picture per value yet: the chips change only the lines below.</p>{% endif %}
+    {%- for k in p.knobs %}{% set m = loop.index %}
+    <div class="knob" data-header="{{ k.header }}" data-name="{{ k.name }}" data-nix="{{ k.nix }}">
+      <span class="name" title="{{ k.doc }}">{{ k.title }} <code>{{ k.key }}</code>
+        {%- if p.pictured and not k.pictured %}<span class="nopic">no picture, changes only the lines</span>{% endif %}</span>
+      <div class="chips">
+        {%- for c in k.chips %}
+        <input type="radio" name="p{{ n }}-{{ m }}" id="p{{ n }}-{{ m }}-{{ loop.index0 }}" value="{{ c.toml }}" data-nixv="{{ c.nix }}" data-view="{{ c.view }}"{% if c.default %} data-default checked{% endif %}>
+        <label for="p{{ n }}-{{ m }}-{{ loop.index0 }}"{% if k.pictured and c.view < 0 %} class="np" title="No picture: changes only the lines"{% endif %}>{{ c.label }}{% if c.default %} <small>default</small>{% endif %}</label>
+        {%- endfor %}
+      </div>
+    </div>
+    {%- endfor %}
+    <div class="changes tabs" style="--lines: {{ p.lines }}">
+      <div class="head">
+        <b>Your changes</b>
+        <div class="chips">
+          <input type="radio" name="ch-{{ n }}" id="ch-{{ n }}-a" class="t1" checked><label for="ch-{{ n }}-a">{{ file }}</label>
+          <input type="radio" name="ch-{{ n }}" id="ch-{{ n }}-b" class="t2"><label for="ch-{{ n }}-b">Nix</label>
+        </div>
+        <button class="copy" type="button" title="Copy" aria-label="Copy">{{<icon name="content_copy"/>}}</button>
+      </div>
+      <pre class="pane p1"><code data-out="toml"># Nothing changed: the defaults apply.</code></pre>
+      <pre class="pane p2"><code data-out="nix"># Nothing changed: the defaults apply.</code></pre>
+    </div>
+  </div>
+  {%- endif %}
+</div>
+</section>
+{%- endcomponent part %}

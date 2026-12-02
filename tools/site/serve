@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Preview the docs site (147) at http://127.0.0.1:<port>/ (localhost only).
+#   tools/site/serve [port]              default 1111; one unversioned build
+#   tools/site/serve --versions [port]   the versioned site (latest, master, an
+#                                        older stand-in) with the picker: serve-versions
+# Builds the generated Zola project (nix build .#docs-project: schemas, gallery
+# pictures, pages), copies it to a temp dir and links this tree's templates,
+# Sass partials and scripts in, so edits to them reload live. A change to a schema, an
+# intro, a pictures.toml or a gallery page needs a restart (a new build).
+# The demo video (149): the latest recording in DEMO_VIDEO, else
+# $XDG_CACHE_HOME/spectra/demo (where `nix run .#demo-video` writes), when it
+# has a demo.webm; else the Overview shows the hero scene.
+set -euo pipefail
+if [ "${1:-}" = --versions ]; then
+    shift
+    exec "$(dirname "$0")/serve-versions" "$@"
+fi
+repo=$(cd "$(dirname "$0")/../.." && pwd)
+site=$repo
+port=${1:-1111}
+video=${DEMO_VIDEO:-${XDG_CACHE_HOME:-$HOME/.cache}/spectra/demo}
+if [ -f "$video/demo.webm" ]; then
+    echo "serve: the demo video from $video" >&2
+    project=$(DEMO_VIDEO=$(realpath "$video") nix build --impure --no-link --print-out-paths "$repo#docs-project")
+else
+    project=$(DEMO_VIDEO='' nix build --no-link --print-out-paths "$repo#docs-project")
+fi
+dir=$(mktemp -d "${TMPDIR:-/tmp}/spectra-site.XXXXXX")
+trap 'rm -rf -- "${dir:?}"' EXIT
+cp -r --no-preserve=mode "$project/." "$dir/"
+for p in templates sass/parts sass/overview sass/configure static/js; do
+    rm -rf -- "${dir:?}/$p"
+    ln -s "$site/$p" "$dir/$p"
+done
+cd "$dir"
+nix develop "$repo" -c zola serve --interface 127.0.0.1 --port "$port" --base-url 127.0.0.1

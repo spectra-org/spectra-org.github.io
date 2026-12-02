@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{#- Get started: the steps (start.toml), then the checked example config
+    (the flake's example-config check evaluates it) as Nix and as the TOML it writes. -#}
+{% block title %}Get started · {{ config.title }}{% endblock title %}
+{% block main -%}
+{%- set ex = load_data(path="data/example.json") -%}
+{%- set st = load_data(path="data/start.json") -%}
+<div class="hello">
+  <h1>{{ section.title }}</h1>
+  {{ section.content | safe }}
+</div>
+
+<div class="bento">
+  <div class="c w3">
+    <h3><span class="num">1</span>Add the flake</h3>
+    {{ st.flake.nix | markdown | safe }}
+  </div>
+  <div class="c w3">
+    <h3><span class="num">2</span>Import the module</h3>
+    {{ st.module.nix | markdown | safe }}
+  </div>
+  <div class="c w6">
+    <h3><span class="num">3</span>Turn it on</h3>
+    <p>Then switch and log in to Hyprland again. Settings go under <code>settings</code> in Nix, or into <code>~/.config/spectra/config.toml</code> by hand.</p>
+    {{<tabs id="on" a="Nix (home-manager)" a_md={st.on.nix} b="config.toml" b_md={st.on.toml}/>}}
+  </div>
+  <div class="c w6">
+    <h3><span class="num">4</span>Add the keys</h3>
+    <p>Optional: Spectra's binds (launcher, lock, screenshots, …) as a Lua file your <code>hyprland.lua</code> loads; nothing else of your Hyprland config is changed.</p>
+    {{ st.keys.nix | markdown | safe }}
+  </div>
+  <div class="c w6">
+    <h3>{{<icon name="apps"/>}}Only an app?</h3>
+    <p>Music, Calendar and Passwords also work without the shell: import only that app's module. <a href="{{ get_url(path='/apps/') }}">The apps</a>.</p>
+  </div>
+  {%- if ex.home_nix %}
+  <div class="c w6">
+    <h3>{{<icon name="description"/>}}A whole setup</h3>
+    <p>The example the flake checks on every build: a real config, in Nix, and the <code>config.toml</code> it writes.</p>
+    {{<tabs id="ex" a="home.nix" a_md={ex.home_nix} b="config.toml" b_md={ex.config_toml}/>}}
+  </div>
+  {%- endif %}
+</div>
+{%- endblock main %}

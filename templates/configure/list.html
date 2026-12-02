@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{#- Configure: the feature pages by what they are for (each intro's `group`),
+    a card each with its first sentence. -#}
+{% block title %}{{ section.title }} · {{ config.title }}{% endblock title %}
+{% block main -%}
+{%- set items = load_data(path="data/site.json") | get(key="nav") | get(key="feature") -%}
+<div class="hello">
+  <h1>{{ section.title }}</h1>
+  {{ section.content | safe }}
+</div>
+{%- set groups = load_data(path="data/site.json") | get(key="groups") -%}
+{%- for g in groups %}
+<h2 class="sect">{{ g }}</h2>
+<div class="bento">
+  {%- for i in items %}{% if i.group == g %}
+  <a class="c w2 tile" href="{{ get_url(path=i.url) }}">
+    <h3>{{<icon name={i.icon}/>}}{{ i.title }}</h3>
+    <p>{{ i.first | markdown(inline=true) | striptags }}</p>
+  </a>
+  {%- endif %}{% endfor %}
+</div>
+{%- endfor %}
+{%- endblock main %}

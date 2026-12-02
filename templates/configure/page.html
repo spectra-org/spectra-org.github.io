@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{#- A feature's or an app's page (DS3): its intro; for an app how it runs alone
+    or with the shell, its accounts and what it supports (docs/app.toml); the
+    parts (a picture each, its visual settings as chips), the other settings
+    as lines grouped by purpose, the defaults. All from data/units/<unit>.json
+    (gen). -#}
+{% block title %}{{ page.title }} · {{ config.title }}{% endblock title %}
+{% block main -%}
+{%- set u = load_data(path="data/units/" ~ page.extra.unit ~ ".json") -%}
+<div class="hello">
+  <h1>{{ page.title }}</h1>
+  {{ page.summary | safe }}
+  <div class="where">
+    <span>Settings in</span><span class="pill">{{ u.file }}</span>
+    {%- for g in u.groups %}{% if g.header %}<code>{{ g.header }}</code>{% endif %}{% endfor %}
+    {%- for cv in u.covers %}<span>or <code>[{{ cv }}]</code> in config.toml</span>{% endfor %}
+  </div>
+</div>
+
+{%- if u.parts %}
+<div id="looks" class="parts-list">
+{%- for p in u.parts %}{{<part p={p} n={loop.index} file={u.file}/>}}{% endfor %}
+</div>
+{%- elif u.showcase %}
+<div class="scene">{{<shot id={u.showcase} alt={page.title}/>}}</div>
+{%- endif %}
+
+{%- if u.app %}{% include "configure/app.html" %}{% endif %}
+
+{% include "configure/others.html" %}
+
+<h2 class="sect" id="defaults">All defaults</h2>
+<div class="c">
+  {{<tabs id="defaults-tabs" a={u.file} a_md={u.defaults.toml} b="Nix (home-manager)" b_md={u.defaults.nix}/>}}
+</div>
+{%- endblock main %}
+
+{% block toc -%}
+{%- set u = load_data(path="data/units/" ~ page.extra.unit ~ ".json") -%}
+<nav class="toc" aria-label="On this page">
+  <b>On this page</b>
+  {%- for p in u.parts %}<a href="#part-{{ p.title | slugify }}">{{ p.title }}</a>{% endfor %}
+  {%- if u.app %}
+  <a href="#alone">On its own</a><a href="#shell">With the shell</a>
+  {%- if u.app.accounts %}<a href="#accounts">Accounts</a>{% endif %}
+  <a href="#supported">Supported</a>
+  {%- endif %}
+  <a href="#settings">{% if u.parts %}Other settings{% else %}Settings{% endif %}</a>
+  {%- if u.others | length > 1 %}{% for g in u.others %}<a class="in" href="#grp-{{ g.title | slugify }}">{{ g.title }}</a>{% endfor %}{% endif %}
+  <a href="#defaults">All defaults</a>
+</nav>
+{%- endblock toc %}

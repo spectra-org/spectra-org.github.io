@@ -1,0 +1,136 @@
+// The docs version (147): a "v0.7 ▾" pill between the search and Light · Dark
+// · Auto (the same height and shape), its menu overlaying the page, and the
+// banner on master and older versions.
+@use "scale" as *;
+
+.vp {
+    position: relative;
+    flex: none;
+    &[hidden] {
+        display: none;
+    }
+}
+.vp-pill {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 36px;
+    padding: 0 $sm 0 14px;
+    border: 0;
+    border-radius: $radius-full;
+    background: var(--surface-container-high);
+    color: var(--on-surface);
+    font: inherit;
+    font-size: $label;
+    font-weight: 500;
+    cursor: pointer;
+    .ms {
+        font-size: 18px;
+        color: var(--on-surface-variant);
+    }
+    &:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+    }
+}
+.vm {
+    position: absolute;
+    z-index: 6;
+    top: calc(100% + 6px);
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 250px;
+    padding: 6px;
+    border-radius: $radius-normal;
+    background: var(--surface-container);
+    box-shadow: 0 12px 32px color-mix(in srgb, var(--shadow) 35%, transparent);
+    font-size: $body;
+    &[hidden] {
+        display: none;
+    }
+    a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: $control-md;
+        padding: 0 $md;
+        border-radius: $radius-small;
+        color: var(--on-surface);
+        white-space: nowrap;
+        &:hover {
+            background: var(--surface-container-high);
+        }
+        &:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: -2px;
+        }
+        &[aria-checked="true"] {
+            background: var(--secondary-container);
+            color: var(--on-secondary-container);
+            font-weight: 500;
+        }
+        > .ms {
+            margin-left: auto;
+            font-size: 18px;
+            visibility: hidden;
+        }
+        &[aria-checked="true"] > .ms {
+            visibility: visible;
+        }
+    }
+    small {
+        font-size: $caption;
+        font-weight: 400;
+        color: var(--on-surface-variant);
+    }
+    .tag {
+        font-size: $caption;
+        font-weight: 500;
+        padding: 1px $sm;
+        border-radius: $radius-full;
+        background: var(--primary-container);
+        color: var(--on-surface);
+    }
+    hr {
+        margin: $xs 6px;
+        border: 0;
+        border-top: 1px solid var(--outline-variant);
+    }
+}
+// A phone: the pill without its arrow beside SW3's icons; the menu hangs from
+// the header's right edge so it is always fully on screen.
+@media (max-width: $phone) {
+    .top .vp {
+        position: static;
+        margin-left: auto;
+    }
+    .top .vp:not([hidden]) + .sw {
+        margin-left: 0;
+    }
+    .vp-pill {
+        padding: 0 10px;
+        .ms {
+            display: none;
+        }
+    }
+    .top .vm {
+        top: 54px;
+        right: $lg;
+        min-width: 230px;
+        max-width: calc(100vw - 2 * $lg);
+    }
+}
+.vbanner {
+    margin: 0;
+    padding: $md $lg;
+    border-radius: $radius-normal;
+    background: var(--secondary-container);
+    color: var(--on-secondary-container);
+    font-size: $body;
+    a {
+        color: inherit;
+        font-weight: 500;
+    }
+}

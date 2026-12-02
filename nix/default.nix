@@ -1,0 +1,89 @@
+# The docs site (147) from the code's artifacts; every input comes in here as a
+# store path or a flake output, never as another unit's folder:
+#   schemas     `spectra config schema` of every file (+ cli.txt), a derivation
+#   colours     the scheme files (spectra-org/shell/crates/core/schemes), a path
+#   fragments   { <unit> = <its docs/ folder>; }: intro.md, pictures.toml
+#   gallery     the gallery's render function (spectra-org/shell/tools/gallery/renders.nix)
+#   example     the checked example config (home.nix, spectra/config.toml)
+#   docVersion  which docs version this is (v0.7, master; empty: no picker)
+#   baseUrl     Zola's base_url, with the version's subpath (…/v0.7)
+#   demoVideo   optional: a folder with demo.webm, demo.mp4, poster.png (149;
+#               recorded on a host, never in git: see 149 for how it gets here)
+{
+    pkgs,
+    lib,
+    schemas,
+    colours,
+    fragments,
+    gallery,
+    example,
+    version ? "",
+    docVersion ? "",
+    demoVideo ? null,
+    baseUrl ? "https://spectra-org.github.io",
+}: let
+    src = lib.fileset.toSource {
+        root = ../.;
+        fileset = lib.fileset.unions [
+            ../config.toml
+            ../overview.toml
+            ../start.toml
+            ../content
+            ../templates
+            ../sass
+            ../static
+            ../gen
+        ];
+    };
+    fragmentDir = pkgs.linkFarm "docs-fragments" (lib.mapAttrsToList (name: path: {inherit name path;}) fragments);
+
+    pics = import ./pictures.nix {inherit lib fragments;};
+    renders = gallery {inherit (pics) jobs;};
+    fonts = pkgs.callPackage ./fonts.nix {};
+    fonttools = pkgs.python3.withPackages (p: [p.fonttools p.brotli]);
+
+    gen = extra: ''
+        python3 ${src}/gen --site ${src} --schemas ${schemas} --colours ${colours} \
+          --fragments ${fragmentDir} --gallery ${renders} --example ${example} \
+          --version ${lib.escapeShellArg version} --doc-version ${lib.escapeShellArg docVersion} ${lib.optionalString (demoVideo != null) "--video ${demoVideo}"} ${extra}
+    '';
+    # The Zola project: the site's sources with the generated pages, data,
+    # scheme CSS, fonts and pictures (tools/site/serve previews it).
+    project =
+        pkgs.runCommand "spectra-docs-project" {
+            nativeBuildInputs = with pkgs; [fonttools libwebp];
+        } ''
+            ${gen "--out $out"}
+            mkdir -p $out/static/fonts
+            cp ${fonts}/*.woff2 $out/static/fonts/
+            # Material Symbols cut to the icons the pages use (gen writes icons.txt);
+            # the letters stay for the ligatures.
+            pyftsubset ${fonts}/material-symbols.ttf --glyphs-file=$out/icons.txt --ignore-missing-glyphs \
+              --unicodes=U+0030-0039,U+0041-005A,U+005F,U+0061-007A --no-layout-closure \
+              --layout-features=rlig,rclt --flavor=woff2 --output-file=$out/static/fonts/material-symbols.woff2
+            rm $out/icons.txt
+            # The gallery's PNGs and the video poster as WebP (a tenth of the size).
+            find $out/static -path '*/shots/*.png' -o -path '*/video/*.png' | while read -r p; do
+              cwebp -quiet -q 82 "$p" -o "''${p%.png}.webp" && rm "$p"
+            done
+        '';
+in {
+    inherit renders project;
+    site =
+        pkgs.runCommand "spectra-docs-site" {
+            nativeBuildInputs = [pkgs.zola];
+            # Zola builds an HTTP client for load_data even when nothing is fetched.
+            SSL_CERT_FILE = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
+        } ''
+            cd ${project}
+            zola build --base-url ${lib.escapeShellArg baseUrl} --output-dir $out
+            # Zola's highlighter theme: unused, the colours are the scheme's (sass/parts/_code.scss).
+            rm -f $out/giallo.css
+        '';
+    # Fails on a picture that names a missing gallery page or cell; warns about a
+    # setting that changes a look and has no picture.
+    pictures = pkgs.runCommand "docs-pictures" {nativeBuildInputs = [pkgs.python3];} ''
+        set -o pipefail
+        ${gen "--check"} 2>&1 | tee $out
+    '';
+}

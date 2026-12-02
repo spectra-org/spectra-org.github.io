@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Build one docs version (147) and print the built site's store path.
+#   tools/site/build-version <version> <base-url> [nix build flags…]
+# <version>: v0.7, master; <base-url>: where it is served, with its subpath
+# (https://spectra-org.github.io/v0.7; the root copy of the latest: the root).
+# Flags go to nix build (the Pages workflow passes --override-input per repo);
+# DEMO_VIDEO=<dir> as for docs-site. Put it in place with tools/site/versions place.
+set -euo pipefail
+repo=$(cd "$(dirname "$0")/../.." && pwd)
+version=${1:?usage: build-version <version> <base-url> [nix flags…]}
+base=${2:?usage: build-version <version> <base-url> [nix flags…]}
+shift 2
+case $version in
+master | v[0-9]*.[0-9]*) ;;
+*)
+    echo "build-version: not a version: $version" >&2
+    exit 2
+    ;;
+esac
+DOCS_VERSION=$version DOCS_BASE_URL=$base \
+    nix build --impure --no-link --print-out-paths "$@" "$repo#docs-site"

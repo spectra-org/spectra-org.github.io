@@ -1,0 +1,109 @@
+@use "../parts/scale" as *;
+
+// The lock's motion as a CSS stand-in: the desktop, then the lock coming in.
+.stage {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: $radius-normal;
+    background: var(--scrim);
+    .try .big & .pic,
+    .pic {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        max-height: none;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 0;
+    }
+    .lk {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+    }
+    &.m-blur {
+        .desk {
+            animation: blur-desk 5s infinite;
+        }
+        .lk {
+            animation: blur-lock 5s infinite;
+        }
+    }
+    &.m-push {
+        .desk {
+            animation: push-desk 5s infinite;
+        }
+        .lk {
+            animation: push-lock 5s infinite;
+        }
+    }
+}
+@keyframes blur-desk {
+    0%,
+    15% {
+        filter: none;
+    }
+    40%,
+    85% {
+        filter: blur(14px) brightness(0.55);
+    }
+    100% {
+        filter: none;
+    }
+}
+@keyframes blur-lock {
+    0%,
+    25% {
+        opacity: 0;
+    }
+    45%,
+    80% {
+        opacity: 1;
+    }
+    95%,
+    100% {
+        opacity: 0;
+    }
+}
+@keyframes push-desk {
+    0%,
+    15% {
+        transform: none;
+        border-radius: 0;
+        opacity: 1;
+    }
+    40%,
+    85% {
+        transform: scale(0.84);
+        border-radius: $radius-large;
+        opacity: 0.35;
+    }
+    100% {
+        transform: none;
+        opacity: 1;
+    }
+}
+@keyframes push-lock {
+    0%,
+    20% {
+        opacity: 1;
+        transform: translateY(100%);
+    }
+    42%,
+    82% {
+        opacity: 1;
+        transform: none;
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(100%);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .stage .desk,
+    .stage .lk {
+        animation: none !important;
+        opacity: 1;
+    }
+}

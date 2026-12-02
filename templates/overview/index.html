@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{#- The Overview (landing page): one plain sentence, the demo video (or the
+    hero scene), what Spectra does as a short list, the apps in a row, how to
+    start. All from overview.toml and the pages' own data. -#}
+{% block main -%}
+{%- set site = load_data(path="data/site.json") -%}
+{%- set s = site.overview -%}
+<section class="intro">
+  <h1>Spectra</h1>
+  <p>{{ s.lead }}</p>
+</section>
+<div class="scene hero">
+  {%- if s.video %}
+  {#- Loads only on play (preload none). The poster is the hero scene in the
+      scheme's mode (one player per mode, CSS shows one), the recording's own
+      poster where a mode has no scene. #}
+  {%- for m in ["dark", "light"] %}{% set scheme = site[m] %}
+  {%- set poster = ('shots/' ~ scheme ~ '/' ~ s.hero ~ '.webp') if scheme else s.video.poster %}
+  {%- if poster %}
+  <video class="pic pic-{{ m | truncate(length=1, end='') }}" poster="{{ get_url(path=poster) }}" preload="none" controls muted loop playsinline aria-label="The demo: Spectra's shell and apps in use">
+    <source src="{{ get_url(path=s.video.webm) }}" type="video/webm">
+    {%- if s.video.mp4 %}<source src="{{ get_url(path=s.video.mp4) }}" type="video/mp4">{% endif %}
+  </video>
+  {%- endif %}{% endfor %}
+  {%- else %}
+  {{<shot id={s.hero} alt="The Spectra desktop: the bar, widgets and the music app"/>}}
+  {%- endif %}
+</div>
+
+<h2 class="sect">What it does</h2>
+<ul class="does">
+  {%- for x in s.does %}
+  <li>
+    <a href="{{ get_url(path=x.url) }}">{{<icon name={x.icon}/>}}<b>{{ x.title }}</b></a>
+    <span>{{ x.text }}</span>
+  </li>
+  {%- endfor %}
+</ul>
+
+<h2 class="sect">The apps</h2>
+<p class="muted">Each works on its own or with the shell, which adds its widgets and bar entries.</p>
+<div class="app-row">
+  {%- for a in site.nav.app %}
+  <a class="c" href="{{ get_url(path=a.url) }}">
+    <h3>{{<icon name={a.icon}/>}}{{ a.title }}</h3>
+    <p>{{ a.first | markdown(inline=true) | striptags }}</p>
+  </a>
+  {%- endfor %}
+</div>
+
+{% include "start/steps.html" %}
+{%- endblock main %}

@@ -1,0 +1,9 @@
+{#- Light · Dark · Auto: Auto follows the system (the default). The choice is
+    remembered per browser and set in <head> before the first paint (base.html);
+    the raised segment comes from <html data-theme>, so it is right before any JS. -#}
+{%- set site = load_data(path="data/site.json") %}
+<div class="sw" role="radiogroup" aria-label="Colours" data-light="{{ site.light or site.dark }}" data-dark="{{ site.dark }}">
+  <button type="button" role="radio" data-t="light" title="Light" aria-label="Light">{{<icon name="light_mode"/>}}<span>Light</span></button>
+  <button type="button" role="radio" data-t="dark" title="Dark" aria-label="Dark">{{<icon name="dark_mode"/>}}<span>Dark</span></button>
+  <button type="button" role="radio" data-t="auto" title="Follow the system" aria-label="Auto: follow the system">{{<icon name="contrast"/>}}<span>Auto</span></button>
+</div>

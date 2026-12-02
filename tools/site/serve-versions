@@ -1,0 +1,112 @@
+#!/usr/bin/env bash
+# Preview the versioned docs site (147) as GitHub Pages would serve it, at
+# http://127.0.0.1:<port>/ (localhost only). Also: tools/site/serve --versions.
+#   tools/site/serve-versions [port]      default 1111
+# Builds this tree four times (tools/site/build-version): as the latest release
+# at / and /v<shell minor>/ (the minor from spectra-org/shell/crates/spectra/Cargo.toml), as
+# /master/, and as the previous minor at /v<minor-1>/: a preview stand-in with
+# the same content (its menu entry and banner say so); places them with
+# `tools/site/versions place`, writes versions.json with `versions index` and
+# serves the tree statically, the root 404.html for a missing path. No live
+# reload: a change needs a restart. The temp tree goes on exit.
+# DEMO_VIDEO as for tools/site/serve; DOCS_LATEST=vX.Y names the latest where
+# spectra-org/shell/crates/spectra/Cargo.toml isn't (the site's own repo).
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+repo=$(cd "$here/../.." && pwd)
+port=${1:-1111}
+case $port in *[!0-9]* | '') echo "serve-versions: not a port: $port" >&2 && exit 2 ;; esac
+root=http://127.0.0.1:$port
+
+if [ -n "${DOCS_LATEST:-}" ]; then
+    ver=$(echo "$DOCS_LATEST" | sed -n 's/^v\([0-9]*\)\.\([0-9]*\)$/\1 \2/p')
+else
+    ver=$(sed -n 's/^version = "\([0-9]*\)\.\([0-9]*\)\..*/\1 \2/p' "$repo/crates/spectra/Cargo.toml" 2>/dev/null | head -n1)
+fi
+read -r major minor <<<"$ver" || true
+if [ -z "${minor:-}" ] || [ "$minor" -eq 0 ]; then
+    echo "serve-versions: no previous minor for shell version '$ver'" >&2
+    exit 1
+fi
+latest=v$major.$minor
+older=v$major.$((minor - 1))
+
+video=${DEMO_VIDEO:-${XDG_CACHE_HOME:-$HOME/.cache}/spectra/demo}
+if [ -f "$video/demo.webm" ]; then
+    echo "serve-versions: the demo video from $video" >&2
+    DEMO_VIDEO=$(realpath "$video")
+else
+    DEMO_VIDEO=
+fi
+export DEMO_VIDEO
+
+py=$(nix develop "$repo" -c sh -c 'command -v python3')
+dir=$(mktemp -d "${TMPDIR:-/tmp}/spectra-versions.XXXXXX")
+srv=
+trap 'if [ -n "$srv" ]; then kill "$srv" 2>/dev/null || true; fi; rm -rf -- "${dir:?}"' EXIT
+trap 'exit 130' INT TERM
+pages=$dir/pages
+mkdir "$pages"
+
+build() { # <version> <base url> <place as>
+    echo "serve-versions: building $1 for $2" >&2
+    local out
+    out=$("$here/build-version" "$1" "$2")
+    "$py" "$here/versions" place "$pages" "$3" "$out"
+}
+build "$latest" "$root" /
+build "$latest" "$root/$latest" "$latest"
+build master "$root/master" master
+build "$older" "$root/$older" "$older"
+"$py" "$here/versions" index "$pages" "$dir/versions.toml" >/dev/null
+
+# The stand-in is labelled in the menu and the banner (versions.js shows `note`).
+"$py" -I - "$pages/versions.json" "$older" "$latest" <<'EOF'
+import json, sys
+path, older, latest = sys.argv[1:]
+with open(path) as f:
+    data = json.load(f)
+for v in data["versions"]:
+    if v["id"] == older:
+        v["note"] = f"preview stand-in, same content as {latest}"
+with open(path, "w") as f:
+    json.dump(data, f, indent=2)
+EOF
+
+echo "serve-versions: serving $pages (Ctrl-C stops it)" >&2
+printf '  %-32s %s\n' "$root/" "latest ($latest)" "$root/$latest/" "$latest" \
+    "$root/master/" master "$root/$older/" "$older (preview stand-in)" >&2
+
+"$py" -I - "$pages" "$port" <<'EOF' &
+import functools, http.server, os, sys
+
+pages, port = sys.argv[1], int(sys.argv[2])
+
+class Pages(http.server.SimpleHTTPRequestHandler):
+    """Like GitHub Pages: a missing path gets the root's 404.html."""
+
+    def log_message(self, *args):
+        pass
+
+    def send_error(self, code, message=None, explain=None):
+        page = os.path.join(pages, "404.html")
+        if code != 404 or not os.path.isfile(page):
+            return super().send_error(code, message, explain)
+        with open(page, "rb") as f:
+            body = f.read()
+        self.send_response(404)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(body)
+
+handler = functools.partial(Pages, directory=pages)
+with http.server.ThreadingHTTPServer(("127.0.0.1", port), handler) as httpd:
+    try:
+        httpd.serve_forever()
+    except KeyboardInterrupt:
+        pass
+EOF
+srv=$!
+wait "$srv"

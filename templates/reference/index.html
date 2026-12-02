@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{#- Every setting of every page in one table each, then `spectra --help`. -#}
+{% block title %}Reference · {{ config.title }}{% endblock title %}
+{% block main -%}
+{%- set ref = load_data(path="data/reference.json") -%}
+<div class="hello">
+  <h1>{{ section.title }}</h1>
+  {{ section.content | safe }}
+</div>
+{%- for p in ref.pages %}
+<section class="c ref">
+  <h3><a href="{{ get_url(path=p.url) }}">{{ p.title }}</a> <span class="pill">{{ p.file }}</span></h3>
+  <table class="opts">
+    <thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead>
+    <tbody>
+    {%- for s in p.settings %}
+      <tr><td><code>{{ s.key }}</code></td><td>{{ s.type }}</td><td><code>{{ s.default | truncate(length=48) }}</code></td></tr>
+    {%- endfor %}
+    </tbody>
+  </table>
+</section>
+{%- endfor %}
+{%- if ref.cli %}
+<section class="c ref">
+  <h3>{{<icon name="terminal"/>}}<code>spectra --help</code></h3>
+  {{ ref.cli | markdown | safe }}
+</section>
+{%- endif %}
+{%- endblock main %}

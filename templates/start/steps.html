@@ -1,0 +1,12 @@
+{#- The three steps to a running Spectra, as on the landing page's last card. -#}
+<div class="bento">
+  <div class="c w6 acc">
+    <h3>{{<icon name="rocket_launch"/>}}Get started</h3>
+    <div class="steps">
+      <div><i>1</i><span>Add the flake input <code>github:spectra-org/shell</code></span></div>
+      <div><i>2</i><span>Import <code>homeManagerModules.default</code> in home-manager</span></div>
+      <div><i>3</i><span><code>programs.spectra.shell.enable = true;</code>, switch, log in to Hyprland</span></div>
+    </div>
+    <a class="btn pri" href="{{ get_url(path='/start/') }}">{{<icon name="arrow_forward"/>}}Install guide</a>
+  </div>
+</div>

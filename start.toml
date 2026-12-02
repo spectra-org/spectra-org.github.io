@@ -1,0 +1,37 @@
+# The Get started steps' code (147): hand-written, shown as written.
+
+[flake]
+nix = '''
+# flake.nix
+inputs.spectra = {
+  url = "github:spectra-org/shell";
+  inputs.nixpkgs.follows = "nixpkgs";
+};
+'''
+
+[module]
+nix = '''
+# home-manager
+home-manager.sharedModules = [
+  inputs.spectra.homeManagerModules.default
+];
+'''
+
+[on]
+nix = '''
+programs.spectra.shell = {
+  enable = true;
+  settings.lock.animation_look = "push";
+};
+'''
+toml = '''
+# ~/.config/spectra/config.toml
+[lock]
+animation_look = "push"
+'''
+
+[keys]
+nix = '''
+# Spectra's binds and layer rules, written to ~/.config/spectra/hyprland.lua
+programs.spectra.hyprland.enable = true;
+'''

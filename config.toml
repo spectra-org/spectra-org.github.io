@@ -1,0 +1,24 @@
+# Zola config of the docs site (147). nix build .#docs-site builds it;
+# tools/site/serve previews it. The base URL is set at build time.
+base_url = "https://spectra-org.github.io"
+title = "Spectra"
+description = "A context-aware desktop shell for Hyprland: every setting, generated from the code."
+compile_sass = true
+minify_html = false
+build_search_index = true
+generate_feeds = false
+
+[search]
+include_title = true
+include_description = false
+include_content = true
+truncate_content_length = 400
+index_format = "elasticlunr_javascript"
+
+[markdown]
+smart_punctuation = false
+
+# Classes only: the colours are the scheme's roles (sass/parts/_code.scss).
+[markdown.highlighting]
+style = "class"
+theme = "catppuccin-macchiato"

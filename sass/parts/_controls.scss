@@ -1,0 +1,227 @@
+// Controls from the minimal design: pill buttons, chips (radio inputs), tabs,
+// the search field, Light · Dark · Auto, the segmented links.
+@use "scale" as *;
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: $sm;
+    height: $control-md;
+    padding: 0 20px;
+    border-radius: $radius-full;
+    font-size: $body;
+    font-weight: 500;
+    background: var(--surface-container-high);
+    color: var(--on-surface);
+    width: max-content;
+    &.pri {
+        background: var(--primary);
+        color: var(--on-primary);
+    }
+}
+.pill {
+    display: inline-block;
+    font-size: $caption;
+    font-weight: 500;
+    padding: 1px $sm;
+    border-radius: $radius-full;
+    white-space: nowrap;
+    background: var(--secondary-container);
+    color: var(--on-secondary-container);
+    &.def,
+    &.on {
+        background: var(--primary-container);
+        color: var(--on-primary-container);
+    }
+    .ms {
+        font-size: 14px;
+    }
+}
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $sm;
+    input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+    label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: $control-sm;
+        padding: 0 14px;
+        border-radius: $radius-full;
+        cursor: pointer;
+        font-size: $label;
+        font-weight: 500;
+        background: var(--surface-container-high);
+        color: var(--on-surface-variant);
+        transition:
+            background 0.2s,
+            color 0.2s;
+    }
+    small {
+        font-size: $caption;
+        font-weight: 400;
+        opacity: 0.8;
+    }
+    input:checked + label {
+        background: var(--primary);
+        color: var(--on-primary);
+    }
+    // Only for the keyboard: a click focuses the hidden radio through its
+    // label, which browsers may count as focus-visible (settings.js sets
+    // data-pointer from the last pointer or key press).
+    :root:not([data-pointer]) & input:focus-visible + label {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+    }
+}
+.tabs {
+    .chips {
+        margin-bottom: $sm;
+    }
+    .pane {
+        display: none;
+    }
+    &:has(.t1:checked) .p1,
+    &:has(.t2:checked) .p2 {
+        display: block;
+    }
+}
+.search {
+    position: relative;
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: $sm;
+    height: $control-md;
+    padding: 0 $lg;
+    min-width: 260px;
+    border-radius: $radius-full;
+    background: var(--surface-container-high);
+    color: var(--on-surface-variant);
+    input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        outline: 0;
+        background: none;
+        font: inherit;
+        font-size: $body;
+        color: var(--on-surface);
+    }
+    kbd {
+        font-size: $caption;
+        padding: 1px 6px;
+        border-radius: 6px;
+        background: var(--surface-container-highest);
+    }
+    .hits {
+        position: absolute;
+        top: 48px;
+        right: 0;
+        width: 420px;
+        max-width: 90vw;
+        z-index: 5;
+        padding: $sm;
+        border-radius: $radius-normal;
+        background: var(--surface-container-high);
+        box-shadow: 0 12px 40px
+            color-mix(in srgb, var(--shadow) 30%, transparent);
+        font-size: $body;
+        a {
+            display: block;
+            padding: $sm $md;
+            border-radius: $radius-small;
+            color: var(--on-surface);
+            &:hover {
+                background: var(--surface-container-highest);
+            }
+        }
+        span {
+            display: block;
+            font-size: $label;
+            color: var(--on-surface-variant);
+        }
+    }
+}
+// Light · Dark · Auto: the raised segment follows <html data-theme> (set in
+// <head>), Auto also when nothing is set; on a phone icons only.
+.sw {
+    display: flex;
+    flex: none;
+    height: 36px;
+    padding: 3px;
+    border-radius: $radius-full;
+    background: var(--surface-container-high);
+    button {
+        display: inline-flex;
+        align-items: center;
+        gap: $xs;
+        padding: 0 $md;
+        border: 0;
+        border-radius: $radius-full;
+        cursor: pointer;
+        background: none;
+        font: inherit;
+        font-size: $label;
+        font-weight: 500;
+        color: var(--on-surface-variant);
+        &:hover {
+            color: var(--on-surface);
+        }
+        &:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: -2px;
+        }
+    }
+    .ms {
+        display: none;
+        font-size: 18px;
+    }
+}
+@mixin raised {
+    background: var(--surface);
+    color: var(--on-surface);
+    box-shadow: 0 1px 3px color-mix(in srgb, var(--shadow) 25%, transparent);
+}
+:root[data-theme="light"] .sw [data-t="light"],
+:root[data-theme="dark"] .sw [data-t="dark"],
+:root:not([data-theme="light"]):not([data-theme="dark"]) .sw [data-t="auto"] {
+    @include raised;
+}
+@media (max-width: $phone) {
+    .sw button {
+        padding: 0 $sm;
+        span:not(.ms) {
+            display: none;
+        }
+    }
+    .sw .ms {
+        display: block;
+    }
+}
+.seg {
+    display: flex;
+    gap: $xs;
+    padding: $xs;
+    width: max-content;
+    max-width: 100%;
+    flex-wrap: wrap;
+    border-radius: $radius-full;
+    background: var(--surface-container-high);
+    a {
+        padding: $xs 14px;
+        border-radius: $radius-full;
+        font-size: $label;
+        font-weight: 500;
+        color: var(--on-surface-variant);
+        &:hover {
+            background: var(--surface);
+            color: var(--on-surface);
+        }
+    }
+}

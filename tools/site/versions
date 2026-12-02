@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""The docs versions' bookkeeping (147), for the site repo's Pages workflow.
+
+  versions plan <versions.toml> <shell-tags>   minors to (re)build: "v0.7 v0.7.1" lines
+  versions record <versions.toml> <minor> <repo>=<tag>…   add or update a minor's row
+  versions tags <versions.toml> <minor>        its "repo tag" lines
+  versions latest <versions.toml>              the newest recorded minor
+  versions place <pages> <id|/> <built>        copy a build into the gh-pages tree
+  versions index <pages> <versions.toml> [--keep N]   prune old minors, write versions.json
+
+versions.toml has one table per shell minor (["v0.7"]: shell = "v0.7.1", the
+apps' tags). <shell-tags> is a file with one tag per line (git ls-remote).
+The gh-pages tree: one folder per version (v0.7, master), the root a copy of
+the latest; nothing outside it is touched.
+"""
+
+import json
+import os
+import re
+import shutil
+import sys
+import tomllib
+
+KEEP = 5
+MINOR = re.compile(r"^v(\d+)\.(\d+)$")
+TAG = re.compile(r"^v(\d+)\.(\d+)\.(\d+)$")
+HEADER = """\
+# The docs' versions (147): per shell minor, the tags it documents. Written by
+# the Pages workflow (tools/site/versions record): a row per new shell minor,
+# updated by its patch releases.
+"""
+
+
+def key(minor):
+    m = MINOR.match(minor)
+    return (int(m[1]), int(m[2]))
+
+
+def load(path):
+    if not os.path.exists(path):
+        return {}
+    with open(path, "rb") as f:
+        rows = tomllib.load(f)
+    bad = [m for m in rows if not MINOR.match(m)]
+    if bad:
+        sys.exit(f"versions: not a minor in {path}: {', '.join(bad)}")
+    return rows
+
+
+def save(path, rows):
+    out = [HEADER]
+    for minor in sorted(rows, key=key, reverse=True):
+        out.append(f'\n["{minor}"]\n')
+        for repo, tag in rows[minor].items():
+            out.append(f'{repo} = "{tag}"\n')
+    with open(path, "w") as f:
+        f.write("".join(out))
+
+
+def plan(path, tags_file, keep=KEEP):
+    """The newest patch of each of the newest minors that isn't built yet."""
+    rows = load(path)
+    with open(tags_file) as f:
+        tags = [t.strip() for t in f if TAG.match(t.strip())]
+    newest = {}
+    for t in tags:
+        m = TAG.match(t)
+        minor, patch = f"v{m[1]}.{m[2]}", int(m[3])
+        if minor not in newest or patch > int(TAG.match(newest[minor])[3]):
+            newest[minor] = t
+    for minor in sorted(newest, key=key, reverse=True)[:keep]:
+        if rows.get(minor, {}).get("shell") != newest[minor]:
+            print(minor, newest[minor])
+
+
+def record(path, minor, pairs):
+    if not MINOR.match(minor):
+        sys.exit(f"versions: not a minor: {minor}")
+    rows = load(path)
+    row = {}
+    for p in pairs:
+        repo, _, tag = p.partition("=")
+        if not re.match(r"^[a-z-]+$", repo) or not TAG.match(tag):
+            sys.exit(f"versions: not repo=vX.Y.Z: {p}")
+        row[repo] = tag
+    if "shell" not in row:
+        sys.exit("versions: a row needs the shell's tag")
+    rows[minor] = row
+    save(path, rows)
+
+
+def place(pages, name, built):
+    """Replace one version's folder (or the root's files) with a build."""
+    pages = os.path.realpath(pages)
+    if not os.path.isdir(pages) or not os.path.isfile(os.path.join(built, "index.html")):
+        sys.exit("versions: place needs the gh-pages tree and a built site")
+    if name == "/":
+        for e in os.listdir(pages):
+            if MINOR.match(e) or e in ("master", "versions.json", ".git", ".nojekyll"):
+                continue
+            remove(os.path.join(pages, e))
+        target = pages
+    elif MINOR.match(name) or name == "master":
+        target = os.path.join(pages, name)
+        remove(target)
+    else:
+        sys.exit(f"versions: not a version: {name}")
+    shutil.copytree(built, target, dirs_exist_ok=True, copy_function=shutil.copy)
+    # The store's modes are read-only; the tree must stay writable.
+    os.chmod(target, 0o755)
+    for d, dirs, files in os.walk(target):
+        if d == pages:
+            dirs[:] = [x for x in dirs if not (MINOR.match(x) or x in ("master", ".git"))]
+        for x in dirs + files:
+            os.chmod(os.path.join(d, x), 0o755 if x in dirs else 0o644)
+
+
+def remove(path):
+    if os.path.isdir(path) and not os.path.islink(path):
+        shutil.rmtree(path)
+    elif os.path.lexists(path):
+        os.remove(path)
+
+
+def index(pages, path, keep=KEEP):
+    """Keep the newest `keep` minors and master; write versions.json."""
+    rows = load(path)
+    built = sorted((e for e in os.listdir(pages) if MINOR.match(e)), key=key, reverse=True)
+    for old in built[keep:]:
+        remove(os.path.join(pages, old))
+    kept = built[:keep]
+    latest = kept[0] if kept else None
+    versions = []
+    if os.path.isdir(os.path.join(pages, "master")):
+        versions.append({"id": "master", "label": "master (unreleased)", "path": "master/"})
+    for m in kept:
+        v = {"id": m, "label": m + (" (latest)" if m == latest else ""),
+             "path": "" if m == latest else m + "/"}
+        if m in rows:
+            v["tags"] = rows[m]
+        versions.append(v)
+    with open(os.path.join(pages, "versions.json"), "w") as f:
+        json.dump({"latest": latest, "versions": versions}, f, indent=2)
+        f.write("\n")
+    print(latest or "")
+
+
+def main(a):
+    usage = __doc__.split("\n\n")[1]
+    if not a:
+        sys.exit(usage)
+    cmd, rest = a[0], a[1:]
+    if cmd == "plan" and len(rest) == 2:
+        plan(*rest)
+    elif cmd == "record" and len(rest) >= 3:
+        record(rest[0], rest[1], rest[2:])
+    elif cmd == "tags" and len(rest) == 2:
+        for repo, tag in load(rest[0]).get(rest[1], {}).items():
+            print(repo, tag)
+    elif cmd == "latest" and len(rest) == 1:
+        print(max(load(rest[0]), key=key, default=""))
+    elif cmd == "place" and len(rest) == 3:
+        place(*rest)
+    elif cmd == "index" and len(rest) in (2, 4) and (len(rest) == 2 or rest[2] == "--keep"):
+        index(rest[0], rest[1], int(rest[3]) if len(rest) == 4 else KEEP)
+    else:
+        sys.exit(usage)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

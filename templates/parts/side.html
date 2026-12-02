@@ -1,0 +1,16 @@
+{#- The current section's pages (the current one filled): Configure's
+    features by what they are for, or the apps. Beside the page on a computer,
+    nested under the section in the menu on a phone. The sections themselves
+    are only in the top bar. -#}
+{%- set here = current_path or "/" -%}
+{%- set site = load_data(path="data/site.json") -%}
+{%- if here is starting_with(pat="/configure/") %}
+{{<side_link url="/configure/" icon="tune" title="All features" here={here}/>}}
+{%- for g in site.groups %}
+<h5>{{ g }}</h5>
+{%- for i in site.nav.feature %}{% if i.group == g %}{{<side_link url={i.url} icon={i.icon} title={i.title} here={here}/>}}{% endif %}{% endfor %}
+{%- endfor %}
+{%- elif here is starting_with(pat="/apps/") %}
+{{<side_link url="/apps/" icon="apps" title="All apps" here={here}/>}}
+{%- for i in site.nav.app %}{{<side_link url={i.url} icon={i.icon} title={i.title} here={here}/>}}{% endfor %}
+{%- endif %}
