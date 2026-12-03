@@ -11,6 +11,9 @@
 @use "configure/settings";
 @use "configure/apps";
 @use "configure/try";
+@use "configure/stepper";
+@use "configure/footprints";
+@use "configure/modes";
 @use "configure/motion";
 @use "configure/others";
 @use "overview/hero";

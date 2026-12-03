@@ -11,7 +11,9 @@ import colours
 import units
 from others import first_sentence
 
-SECTIONS = {"feature": "configure", "app": "apps"}
+# A tool (no window of its own, e.g. theming) sits in Configure beside the
+# features; the Apps page points to it.
+SECTIONS = {"feature": "configure", "tool": "configure", "app": "apps"}
 
 
 def overview_shots(show):
@@ -45,12 +47,13 @@ def search_text(p):
     return "\n<!-- more -->\n\n" + "\n".join(out) + "\n"
 
 
-def everything(out, us, ps, show, schemas, schemes, a):
+def everything(out, us, ps, show, schemas, schemes, palette, switch, a):
     nav = {"feature": [], "app": []}
     for i, (u, p) in enumerate(zip(us, ps)):
         sec = SECTIONS[u["kind"]]
         url = f"/{sec}/{u['name']}/"
-        nav[u["kind"]].append({"name": u["name"], "title": u["title"], "icon": u["icon"], "url": url,
+        nav["app" if u["kind"] == "app" else "feature"].append({"name": u["name"], "title": u["title"], "icon": u["icon"], "url": url,
+                               "kind": u["kind"],
                                "showcase": p["showcase"], "lead": u["intro"].split("\n\n")[0],
                                "first": first_sentence(u["intro"]), "group": u["group"],
                                "app": {k: u["app"].get(k) for k in ("module", "alone", "shell_adds")} if u["app"] else None})
@@ -71,14 +74,21 @@ def everything(out, us, ps, show, schemas, schemes, a):
         "doc_version": a.doc_version,
         "nav": nav,
         "groups": list(dict.fromkeys(n["group"] for n in nav["feature"])),
-        # The header's Dark and Light, and the pictures' folders: the first
-        # dark and the first light scheme.
-        "dark": next(s["name"] for s in schemes if s["mode"] == "dark"),
-        "light": next((s["name"] for s in schemes if s["mode"] == "light"), None),
+        # The header's Dark and Light: the site palette's first dark and light
+        # scheme; the pictures' folders: the shell's (its own default look).
+        "dark": next(s["name"] for s in palette if s["mode"] == "dark"),
+        "light": next((s["name"] for s in palette if s["mode"] == "light"), None),
+        "pics": {"dark": next(s["name"] for s in schemes if s["mode"] == "dark"),
+                 "light": next((s["name"] for s in schemes if s["mode"] == "light"), None)},
+        # Tools (no window): the Apps page points to their Configure page.
+        "tools": [n for n in nav["feature"] if n["kind"] == "tool"],
         "overview": {"lead": show["lead"], "hero": units.shot_id(show["hero"]),
                      "video": demo_video(out, a.video),
-                     "does": [link(x) for x in show.get("does", [])]},
+                     "does": [link(x) for x in show.get("does", [])],
+                     "modes": show.get("modes")},
     })
+    # The mode switch (modes.py), for Modes and rules and the Overview.
+    dump(os.path.join(out, "data", "modes.json"), switch or {})
     dump(os.path.join(out, "data", "example.json"), example(a.example))
     with open(os.path.join(a.site, "start.toml"), "rb") as f:
         start = tomllib.load(f)
@@ -86,10 +96,10 @@ def everything(out, us, ps, show, schemas, schemes, a):
          {k: {lang: fence(lang, text) for lang, text in v.items()} for k, v in start.items()})
     dump(os.path.join(out, "data", "reference.json"), reference(us, ps, a.schemas))
     with open(os.path.join(out, "sass", "_schemes.scss"), "w") as f:
-        f.write(colours.scss(schemes))
+        f.write(colours.scss(palette))
 
     with open(os.path.join(out, "icons.txt"), "w") as f:
-        f.write("".join(f"{n}\n{n}.fill\n" for n in sorted(icons(out, us))))
+        f.write("".join(f"{n}\n{n}.fill\n" for n in sorted(icons(out, us, switch))))
 
     wanted = set(overview_shots(show))
     for u in us:
@@ -116,10 +126,13 @@ def demo_video(out, src):
     return found
 
 
-def icons(out, us):
-    """Every Material Symbols name the pages may use: the units' and cards' icons
-    and every quoted snake_case word in the templates (extra names cost nothing)."""
+def icons(out, us, switch=None):
+    """Every Material Symbols name the pages may use: the units', cards' and
+    the mode switch's icons and every quoted snake_case word in the templates
+    (extra names cost nothing)."""
     names = {u["icon"] for u in us} | {c.get("icon", "image") for u in us for c in u["cards"]}
+    for s in (switch or {}).get("states", []):
+        names |= {s["icon"]} | {x["icon"] for x in s["lines"]}
     for root, _, files in os.walk(os.path.join(out, "templates")):
         for f in files:
             with open(os.path.join(root, f), encoding="utf-8") as fh:

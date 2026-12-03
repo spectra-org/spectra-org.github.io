@@ -1,7 +1,9 @@
 # The Overview (landing page): one plain sentence, the demo video (149; the
 # site build's `demoVideo`) or else the hero scene (a gallery page), then what
 # Spectra does as a short list (`unit` links an entry to its page, whose icon
-# it shows), the apps in a row (from their pages) and Get started.
+# it shows), the mode switch (`[modes]`: its heading and line; the modes and
+# pictures come from the shell), the apps in a row (from their pages) and Get
+# started.
 lead = "Spectra is a desktop shell for Hyprland: a bar, a launcher, notifications, a lock screen and widgets, with modes that change what they do while you play a game or share your screen. Optional apps for music, calendars, Home Assistant and passwords share its look and also work on their own. You set it up with Nix or one TOML file."
 hero = "SceneDesktop"
 
@@ -34,3 +36,7 @@ text = "While you share your screen private things stay hidden and a frame marks
 unit = "theme"
 title = "One colour scheme"
 text = "Every piece and every app takes its colours from one scheme: built in or made from your wallpaper, light or dark."
+
+[modes]
+title = "It reacts"
+text = "Spectra notices what is going on and switches a mode; the desktop reacts. Try it:"

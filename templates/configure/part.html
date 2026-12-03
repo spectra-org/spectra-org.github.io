@@ -5,11 +5,21 @@
     collects every value that differs from its default (js/settings.js). The
     views (picture and caption per value) sit stacked and cross-fade; the
     block's height is reserved for every setting changed at once, so nothing
-    above or beside it ever moves. Without JS the default view stays. -#}
-{% component part(p, n: number, file: string) -%}
-<section class="part" id="part-{{ p.title | slugify }}" data-part>
+    above or beside it ever moves. Without JS the default view stays.
+    `app` (an app's page): the picture takes the page's width, a stepper over
+    it walks through the values of the setting last touched, and the chips
+    under it carry a footprint of where the value puts the app (`area`). -#}
+{% component part(p, n: number, file: string, app: bool = false) -%}
+<section class="part{% if app %} app{% endif %}" id="part-{{ p.title | slugify }}" data-part>
 <h3 class="sub-sect">{{<icon name={p.icon}/>}}{{ p.title }}</h3>
-<div class="try{% if not p.knobs %} single{% endif %}">
+{%- if app and p.knobs %}{% set k = p.knobs[0] %}
+<div class="steps">
+  <button type="button" class="nav" data-step="-1" aria-label="Previous value">{{<icon name="chevron_left"/>}}</button>
+  <button type="button" class="nav" data-step="1" aria-label="Next value">{{<icon name="chevron_right"/>}}</button>
+  <span class="now" aria-live="polite"><b data-now>{{ k.title }}: {{ k.chips[k.at - 1].label }}</b><small data-of>{{ k.at }} of {{ k.chips | length }}</small></span>
+</div>
+{%- endif %}
+<div class="try{% if not p.knobs %} single{% endif %}{% if app %} wide{% endif %}">
   <div class="big">
     <div class="stack">
       {%- for v in p.views %}
@@ -31,12 +41,12 @@
   {%- if p.knobs %}
   <div class="panel">
     {%- for k in p.knobs %}{% set m = loop.index %}
-    <div class="knob" data-header="{{ k.header }}" data-name="{{ k.name }}" data-nix="{{ k.nix }}">
+    <div class="knob" data-header="{{ k.header }}" data-name="{{ k.name }}" data-nix="{{ k.nix }}" data-title="{{ k.title }}">
       <span class="name" title="{{ k.doc }}">{{ k.title }} <code>{{ k.key }}</code></span>
       <div class="chips">
         {%- for c in k.chips %}
-        <input type="radio" name="p{{ n }}-{{ m }}" id="p{{ n }}-{{ m }}-{{ loop.index0 }}" value="{{ c.toml }}" data-nixv="{{ c.nix }}" data-view="{{ c.view }}"{% if c.default %} data-default checked{% endif %}>
-        <label for="p{{ n }}-{{ m }}-{{ loop.index0 }}">{{ c.label }}{% if c.default %} <small>default</small>{% endif %}</label>
+        <input type="radio" name="p{{ n }}-{{ m }}" id="p{{ n }}-{{ m }}-{{ loop.index0 }}" value="{{ c.toml }}" data-nixv="{{ c.nix }}" data-view="{{ c.view }}" data-label="{{ c.label }}"{% if c.default %} data-default checked{% endif %}>
+        <label for="p{{ n }}-{{ m }}-{{ loop.index0 }}">{% if app and c.area %}<span class="foot {{ c.area }}" aria-hidden="true"><i></i><i></i></span>{% endif %}{{ c.label }}{% if c.default %} <small>default</small>{% endif %}</label>
         {%- endfor %}
       </div>
     </div>

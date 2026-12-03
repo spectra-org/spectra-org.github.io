@@ -1,0 +1,130 @@
+// A value's footprint on its chip (an app's page, `area` in pictures.toml): a
+// tiny screen with the part the value takes filled, so the places and
+// layouts differ before a click. Two <i> per footprint; most use one.
+@use "../parts/scale" as *;
+
+.foot {
+    position: relative;
+    flex: none;
+    width: 26px;
+    height: 16px;
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--surface-container-highest);
+    color: var(--primary);
+    i {
+        position: absolute;
+        display: none;
+        background: currentColor;
+        border-radius: 2px;
+    }
+    i:first-child {
+        display: block;
+    }
+    // Where a place puts the app on the desk.
+    &.full i:first-child {
+        inset: 2px 2px 2px 5px;
+    }
+    &.center i:first-child {
+        inset: 4px 7px;
+    }
+    &.edge i:first-child {
+        top: 3px;
+        bottom: 3px;
+        right: 0;
+        width: 9px;
+        border-radius: 2px 0 0 2px;
+    }
+    &.side i:first-child {
+        top: 0;
+        bottom: 0;
+        right: 0;
+        width: 9px;
+        border-radius: 0;
+    }
+    &.corner i:first-child {
+        right: 3px;
+        bottom: 3px;
+        width: 9px;
+        height: 6px;
+    }
+    // How a window is laid out: navigation, now playing, no sidebar.
+    &.nav-side i:first-child {
+        inset: 0 auto 0 0;
+        width: 8px;
+        border-radius: 0;
+    }
+    &.nav-rail i:first-child {
+        inset: 0 auto 0 0;
+        width: 4px;
+        border-radius: 0;
+    }
+    &.nav-top i:first-child {
+        inset: 0 0 auto 0;
+        height: 4px;
+        border-radius: 0;
+    }
+    &.nav-bottom i:first-child,
+    &.now-bar i:first-child {
+        inset: auto 0 0 0;
+        height: 4px;
+        border-radius: 0;
+    }
+    &.now-panel i:first-child {
+        inset: 0 0 0 auto;
+        width: 8px;
+        border-radius: 0;
+    }
+    &.now-both i {
+        display: block;
+        border-radius: 0;
+    }
+    &.now-both i:first-child {
+        inset: 0 0 4px auto;
+        width: 8px;
+        opacity: 0.6;
+    }
+    &.now-both i:last-child {
+        inset: auto 0 0 0;
+        height: 4px;
+    }
+    &.plain i:first-child {
+        inset: 3px;
+        opacity: 0.35;
+    }
+    // A calendar's views.
+    &.day i:first-child {
+        inset: 2px 8px;
+    }
+    &.week i:first-child {
+        inset: 2px;
+        background: repeating-linear-gradient(
+            90deg,
+            currentColor 0 2px,
+            transparent 2px 3.14px
+        );
+    }
+    // A dot per day, a block per month.
+    &.month i:first-child {
+        inset: 1px;
+        background: radial-gradient(
+                circle,
+                currentColor 0 1px,
+                transparent 1.2px
+            )
+            0 0 / 3.4px 3.4px;
+    }
+    &.year i:first-child {
+        inset: 1px;
+        background: radial-gradient(
+                circle,
+                currentColor 0 2px,
+                transparent 2.2px
+            )
+            0 0 / 6px 6px;
+    }
+}
+.chips input:checked + label .foot {
+    color: var(--on-primary);
+    background: color-mix(in srgb, var(--on-primary) 25%, transparent);
+}

@@ -40,6 +40,8 @@ def load(fragments):
             "showcase": pics.get("showcase"),
             "cards": pics.get("card", []),
             "groups": pics.get("group", []),
+            # The mode switch's pictures (modes.py): `none` and one per shown mode.
+            "modes": pics.get("modes", {}),
             "app": app or None,
             "providers": provs,
         })
@@ -67,6 +69,7 @@ def shot_id(shot, style="filled"):
 def shots_of(unit):
     """Every gallery picture a unit's page uses."""
     ids = [shot_id(unit["showcase"])] if unit["showcase"] else []
+    ids += [shot_id(s) for s in unit.get("modes", {}).values()]
     for c in unit["cards"]:
         if c.get("motion"):
             ids.append(shot_id(c["motion"]))

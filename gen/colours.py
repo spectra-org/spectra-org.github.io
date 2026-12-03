@@ -1,12 +1,22 @@
-"""The scheme files (the shell's spectra-org/shell/crates/core/schemes*.json) as CSS variables:
-the only colours in the site. A scheme's roles become `--kebab-case` variables."""
+"""Scheme files as CSS variables: the only colours in the site. The site's own
+palette (`schemes/`, neutral greys and one Spectra accent) colours the pages;
+the shell's scheme files (spectra-org/shell/crates/core/schemes) name the
+pictures' folders (the gallery renders the shell in its own default scheme).
+A scheme's roles become `--kebab-case` variables."""
 
 import json
 import os
 import re
 
-# The default dark and light schemes first (the header's Dark and Light); others follow by name.
-FIRST = ["catppuccin-macchiato", "catppuccin-latte"]
+# The default dark and light schemes first (the header's Dark and Light, the
+# pictures' folders); others follow by name.
+FIRST = ["neutral-dark", "neutral-light", "catppuccin-macchiato", "catppuccin-latte"]
+
+# Text roles on the roles they sit on; each pair needs WCAG AA (4.5:1).
+CONTRAST = [("onSurface", "surface"), ("onSurface", "surfaceContainerLowest"),
+            ("onSurfaceVariant", "surfaceContainer"), ("onSurfaceVariant", "surfaceContainerLowest"),
+            ("onPrimary", "primary"), ("onPrimaryContainer", "primaryContainer"),
+            ("onSecondaryContainer", "secondaryContainer"), ("primary", "surfaceContainerLowest")]
 
 
 def kebab(k):
@@ -40,3 +50,23 @@ def scss(schemes):
         if s is not dark:
             out.append(f":root[data-scheme=\"{s['name']}\"] {{\n{block(s)}}}\n")
     return "\n".join(out)
+
+
+def luminance(hex_colour):
+    def ch(c):
+        c = c / 255
+        return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = (int(hex_colour.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
+    return 0.2126 * ch(r) + 0.7152 * ch(g) + 0.0722 * ch(b)
+
+
+def contrast(s):
+    """Errors for the site palette's text roles below 4.5:1 on their surfaces."""
+    out = []
+    c = s["colours"]
+    for fg, bg in CONTRAST:
+        a, b = sorted((luminance(c[fg]), luminance(c[bg])), reverse=True)
+        ratio = (a + 0.05) / (b + 0.05)
+        if ratio < 4.5:
+            out.append(f"schemes/{s['name']}.json: {fg} on {bg} is {ratio:.2f}:1 (needs 4.5:1)")
+    return out

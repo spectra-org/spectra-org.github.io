@@ -1,0 +1,82 @@
+// An app's part: the picture takes the page's width with a stepper over it
+// (‹ › through the values of the setting last touched, "2 of 5"), the chips
+// and "Your changes" under it. The stepper's line has a fixed height and
+// cuts a long value short, so stepping never moves the page.
+@use "../parts/scale" as *;
+
+.steps {
+    display: flex;
+    align-items: center;
+    gap: $sm;
+    min-width: 0;
+    .nav {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: $control-md;
+        height: $control-md;
+        padding: 0;
+        border: 0;
+        border-radius: $radius-full;
+        cursor: pointer;
+        background: var(--surface-container-high);
+        color: var(--on-surface);
+        &:hover {
+            background: var(--secondary-container);
+            color: var(--on-secondary-container);
+        }
+    }
+    .now {
+        display: flex;
+        align-items: baseline;
+        gap: $sm;
+        min-width: 0;
+        height: $control-md;
+        line-height: $control-md;
+        margin-left: $xs;
+        white-space: nowrap;
+        b {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-size: $title;
+            font-weight: 500;
+        }
+        small {
+            flex: none;
+            font-size: $label;
+            color: var(--on-surface-variant);
+        }
+    }
+}
+.try.wide {
+    grid-template-columns: minmax(0, 1fr);
+    .panel {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: $lg $xl;
+        align-items: start;
+    }
+    .changes {
+        grid-column: 1 / -1;
+    }
+}
+// A tool's page opens with what it does without the shell.
+.callout {
+    display: flex;
+    gap: $md;
+    align-items: flex-start;
+    padding: $md $lg;
+    border-radius: $radius-normal;
+    background: var(--primary-container);
+    color: var(--on-primary-container);
+    font-size: $body;
+    p {
+        margin: 0;
+    }
+    b {
+        font-weight: 500;
+    }
+    .ms {
+        font-size: 22px;
+    }
+}

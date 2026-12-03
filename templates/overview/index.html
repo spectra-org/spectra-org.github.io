@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {#- The Overview (landing page): one plain sentence, the demo video (or the
-    hero scene), what Spectra does as a short list, the apps in a row, how to
-    start. All from overview.toml and the pages' own data. -#}
+    hero scene), what Spectra does as a short list, the mode switch, the apps
+    in a row, how to start. All from overview.toml and the pages' own data. -#}
 {% block main -%}
 {%- set site = load_data(path="data/site.json") -%}
 {%- set s = site.overview -%}
@@ -14,7 +14,7 @@
   {#- Loads only on play (preload none). The poster is the hero scene in the
       scheme's mode (one player per mode, CSS shows one), the recording's own
       poster where a mode has no scene. #}
-  {%- for m in ["dark", "light"] %}{% set scheme = site[m] %}
+  {%- for m in ["dark", "light"] %}{% set scheme = site.pics[m] %}
   {%- set poster = ('shots/' ~ scheme ~ '/' ~ s.hero ~ '.webp') if scheme else s.video.poster %}
   {%- if poster %}
   <video class="pic pic-{{ m | truncate(length=1, end='') }}" poster="{{ get_url(path=poster) }}" preload="none" controls muted loop playsinline aria-label="The demo: Spectra's shell and apps in use">
@@ -36,6 +36,12 @@
   </li>
   {%- endfor %}
 </ul>
+
+{%- if s.modes %}
+<h2 class="sect">{{ s.modes.title }}</h2>
+<p class="muted">{{ s.modes.text }}</p>
+{{<modeswitch id="ov" link={true}/>}}
+{%- endif %}
 
 <h2 class="sect">The apps</h2>
 <p class="muted">Each works on its own or with the shell, which adds its widgets and bar entries.</p>

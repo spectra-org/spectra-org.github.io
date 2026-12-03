@@ -102,3 +102,29 @@
         color: var(--on-surface-variant);
     }
 }
+// A tool (no window, its page in Configure) as one line under the matrix.
+.pointer {
+    display: flex;
+    align-items: center;
+    gap: $md;
+    padding: $md $lg;
+    border-radius: $radius-normal;
+    background: var(--surface-container);
+    color: var(--on-surface-variant);
+    font-size: $body;
+    text-decoration: none;
+    b {
+        color: var(--on-surface);
+        font-weight: 500;
+    }
+    .ms {
+        flex: none;
+        color: var(--primary);
+    }
+    span {
+        flex: 1;
+    }
+    &:hover {
+        background: var(--surface-container-high);
+    }
+}

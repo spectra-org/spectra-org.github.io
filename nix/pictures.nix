@@ -14,12 +14,16 @@
         else {};
     show = builtins.fromTOML (builtins.readFile ../overview.toml);
 
-    # [ { style; shot; } ] of one pictures.toml
+    # [ { style; shot; } ] of one pictures.toml (the mode switch's `[modes]` too)
     shotsOf = p:
         lib.optional (p ? showcase) {
             style = "filled";
             shot = p.showcase;
         }
+        ++ lib.mapAttrsToList (_: shot: {
+            style = "filled";
+            inherit shot;
+        }) (p.modes or {})
         ++ lib.concatMap (c:
             lib.optional (c ? motion) {
                 style = "filled";

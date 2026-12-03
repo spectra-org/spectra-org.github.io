@@ -1,0 +1,41 @@
+{#- The mode switch (Modes and rules, the Overview): one desk, a segment per
+    shipped mode and "No mode"; each swaps the picture and the list of what
+    that mode changes (gen/modes.py: the presets, what the features add and
+    the reactions registry's docs). The views sit stacked and cross-fade like
+    a part's (js/settings.js); the list's height is the longest one's, so
+    nothing moves. Without JS "No mode" stays. `link`: a link to the page. -#}
+{% component modeswitch(id: string, link: bool = false) -%}
+{%- set d = load_data(path="data/modes.json") -%}
+{%- if d.states %}
+<div class="modes" data-part>
+  <div class="try">
+    <div class="big">
+      <div class="seg chips knob" role="radiogroup" aria-label="Mode">
+        {%- for s in d.states %}
+        <input type="radio" name="{{ id }}" id="{{ id }}-{{ s.name }}" value="{{ s.name }}" data-view="{{ loop.index0 }}"{% if loop.first %} checked{% endif %}>
+        <label for="{{ id }}-{{ s.name }}">{{<icon name={s.icon} fill={loop.index0 > 0}/>}}{{ s.label }}</label>
+        {%- endfor %}
+      </div>
+      <div class="stack">
+        {%- for s in d.states %}
+        <div class="view{% if loop.first %} on{% endif %}" data-view="{{ loop.index0 }}">{{<shot id={s.shot} alt={s.label}/>}}</div>
+        {%- endfor %}
+      </div>
+    </div>
+    <div class="panel">
+      <b class="name">What changes</b>
+      <div class="delta">
+        {%- for s in d.states %}
+        <ul class="view{% if loop.first %} on{% endif %}" data-view="{{ loop.index0 }}">
+          {%- for x in s.lines %}
+          <li>{{<icon name={x.icon}/>}}<span>{{ x.text | markdown(inline=true) | safe }}{% if x.key %}<small><code>{{ x.key }}</code>{% if x.from %} · from <code>{{ x.from }}</code>{% endif %}</small>{% endif %}</span></li>
+          {%- endfor %}
+        </ul>
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+  <p class="prio">{{<icon name="stacks"/>}}<span>Two at once: the higher priority wins{% for m in d.priority %} · {{ m.label }} {{ m.priority }}{% endfor %}{% if link %} · <a href="{{ get_url(path='/configure/' ~ d.unit ~ '/') }}">{{ d.title }}</a>{% endif %}</span></p>
+</div>
+{%- endif %}
+{%- endcomponent modeswitch %}

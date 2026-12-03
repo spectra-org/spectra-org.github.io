@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {#- The apps: what each is, alone or with the shell (from each app's
-    docs/app.toml), then how accounts work (this section's text after its
-    first heading). -#}
+    docs/app.toml), a line per tool (no window; its page is in Configure),
+    then how accounts work (this section's text after its first heading). -#}
 {% block title %}{{ section.title }} · {{ config.title }}{% endblock title %}
 {% block main -%}
 {%- set apps = load_data(path="data/site.json") | get(key="nav") | get(key="app") -%}
@@ -31,6 +31,10 @@
   </div>
   <p class="muted"><code>homeManagerModules.default</code> holds the shell's and every app's module, each off until you set its <code>enable</code>; the modules above hold one app alone.</p>
 </div>
+{%- set tools = load_data(path="data/site.json") | get(key="tools") -%}
+{%- for t in tools %}
+<a class="pointer" href="{{ get_url(path=t.url) }}">{{<icon name={t.icon}/>}}<span>{{ t.first | markdown(inline=true) | striptags }} It has no window of its own and works with or without the shell: <b>{{ t.title }}</b>, under Configure.</span>{{<icon name="arrow_forward"/>}}</a>
+{%- endfor %}
 
 {%- if parts | length > 1 %}
 <div class="c prose"><h2{{ parts[1] | safe }}</div>

@@ -21,6 +21,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chips  # noqa: E402
 import nixopts  # noqa: E402
 import colours  # noqa: E402
+import modes  # noqa: E402
+import parts  # noqa: E402
 import pages  # noqa: E402
 import units  # noqa: E402
 import write  # noqa: E402
@@ -65,11 +67,17 @@ def main():
                    "showcase": None, "cards": [], "app": None, "nix": [], "nix_rest": True})
     claimed_opts = nixopts.claimed_names(us, options)
     ps = [pages.page(u, schemas, nix=nixopts.groups(u, options, u.get("nix_rest", False), claimed_opts)) for u in us]
+    # The pictures' folders (the shell's schemes) and the site's own palette.
     schemes = colours.load(a.colours)
+    palette = colours.load(os.path.join(a.site, "schemes"))
+    switch, mode_errors = modes.build(us, modes.load(a.schemas))
 
     errors, warnings = check(us, ps, show, a.gallery, [s["name"] for s in schemes])
+    errors += mode_errors + [e for s in palette for e in colours.contrast(s)]
+    if not switch:
+        warnings.append("no mode switch: the shell exports no reactions.json, or no unit names [modes] pictures")
     if a.compare and not errors:
-        errors = chips.compare(us, a.gallery, [s["name"] for s in schemes])
+        errors = chips.compare(us, a.gallery, [s["name"] for s in schemes], switch)
     for w in warnings:
         print("warning:", w, file=sys.stderr)
     for e in errors:
@@ -87,7 +95,7 @@ def main():
         for d in dirs:
             os.chmod(os.path.join(root, d), 0o755)
     os.chmod(out, 0o755)
-    write.everything(out, us, ps, show, schemas, schemes, a)
+    write.everything(out, us, ps, show, schemas, schemes, palette, switch, a)
 
 
 def check(us, ps, show, gallery, schemes):
@@ -114,6 +122,15 @@ def check(us, ps, show, gallery, schemes):
                 size = png_size(os.path.join(gallery, schemes[0], i + ".png"))
                 if size and abs(size[0] * 9 - size[1] * 16) > size[0] // 50:
                     errors.append(f"{where}: {i} is {size[0]}x{size[1]}, not 16:9 (a scene or a close-up)")
+        for i in [units.shot_id(s) for s in u.get("modes", {}).values()]:
+            size = png_size(os.path.join(gallery, schemes[0], i + ".png"))
+            if size and abs(size[0] * 9 - size[1] * 16) > size[0] // 50:
+                errors.append(f"{u['name']}/pictures.toml: [modes] {i} is {size[0]}x{size[1]}, not 16:9")
+        for c in u["cards"]:
+            for s in c.get("shot", []):
+                if s.get("area") and s["area"] not in parts.AREAS:
+                    errors.append(f"{u['name']}/pictures.toml: card {c['title']!r}: no footprint {s['area']!r} "
+                                  f"(one of {', '.join(sorted(parts.AREAS))})")
         for part in p["parts"]:
             if not part["views"]:
                 errors.append(f"{u['name']}/pictures.toml: part {part['title']!r} has no picture")

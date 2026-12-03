@@ -1,7 +1,8 @@
 # The docs site (147) from the code's artifacts; every input comes in here as a
 # store path or a flake output, never as another unit's folder:
 #   schemas     `spectra config schema` of every file (+ cli.txt), a derivation
-#   colours     the scheme files (spectra-org/shell/crates/core/schemes), a path
+#   colours     the shell's scheme files (spectra-org/shell/crates/core/schemes),
+#               a path: the pictures' folders (the site's own palette is schemes/)
 #   fragments   { <unit> = <its docs/ folder>; }: intro.md, pictures.toml
 #   gallery     the gallery's render function (spectra-org/shell/tools/gallery/renders.nix)
 #   example     the checked example config (home.nix, spectra/config.toml)
@@ -31,6 +32,7 @@
             ../config.toml
             ../overview.toml
             ../start.toml
+            ../schemes
             ../content
             ../templates
             ../sass

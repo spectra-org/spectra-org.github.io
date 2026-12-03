@@ -6,6 +6,13 @@ combine in the "Your changes" block (static/js/settings.js)."""
 import schema
 from units import shot_id
 
+# Footprints a value's chip may carry on an app's page (`area` in pictures.toml,
+# drawn by sass/configure/_footprints.scss): where on the desk a place puts the
+# app, or how a window is laid out.
+AREAS = {"full", "center", "edge", "side", "corner",
+         "nav-side", "nav-rail", "nav-top", "nav-bottom", "now-panel", "now-bar", "now-both",
+         "day", "week", "month", "agenda", "year", "plain"}
+
 
 def chip_values(entry, shots):
     """The values a setting's chips offer: the schema's (an enum, or a bool's
@@ -63,6 +70,8 @@ def parts(unit, by_key):
         if not entry:
             continue
         by_value = {schema.toml(s["value"]): first + i for i, s in enumerate(shots) if "value" in s}
+        areas = {schema.toml(s["value"]): s["area"] for s in shots if "value" in s and s.get("area")}
+        vals = chip_values(entry, shots)
         p["knobs"].append({
             "title": c["title"],
             "key": entry["key"],
@@ -76,7 +85,10 @@ def parts(unit, by_key):
                 "nix": schema.nix(v),
                 "default": v == entry["default_raw"],
                 "view": by_value.get(schema.toml(v), -1),
-            } for v in chip_values(entry, shots)],
+                "area": areas.get(schema.toml(v)),
+            } for v in vals],
+            # The stepper's start (an app's page): the default, as "n of N".
+            "at": next((i + 1 for i, v in enumerate(vals) if v == entry["default_raw"]), 1),
         })
     for p in out:
         p.setdefault("view", 0)

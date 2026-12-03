@@ -10,6 +10,7 @@ import os
 import shutil
 import subprocess
 
+import modes
 import schema
 from units import shot_id
 
@@ -68,27 +69,27 @@ def size(path):
     return int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
 
 
-def compare(us, gallery, schemes):
-    """Errors for values whose pictures are (nearly) the same, in any scheme."""
+def compare(us, gallery, schemes, switch=None):
+    """Errors for values whose pictures are (nearly) the same, in any scheme;
+    also for two states of the mode switch (modes.py)."""
     if shutil.which("magick") is None:
         return ["the chips check needs ImageMagick (`magick`) on PATH"]
+    checks = [(f"{u['name']}/pictures.toml: {c['setting']}", pairs(c)) for u in us for c in u["cards"] if c.get("setting")]
+    if switch:
+        checks.append((f"{switch['unit']}/pictures.toml: [modes]", modes.pairs(switch)))
     errors = []
-    for u in us:
-        for c in u["cards"]:
-            if not c.get("setting"):
+    for where, ps in checks:
+        for va, vb, a, b in ps:
+            if a == b:
+                errors.append(f"{where}: {va} and {vb} show the same picture {a} (a value that shows as another says `like`)")
                 continue
-            where = f"{u['name']}/pictures.toml: {c['setting']}"
-            for va, vb, a, b in pairs(c):
-                if a == b:
-                    errors.append(f"{where}: {va} and {vb} show the same picture {a} (a value that shows as another says `like`)")
-                    continue
-                for s in schemes:
-                    pa, pb = (os.path.join(gallery, s, i + ".png") for i in (a, b))
-                    if not (os.path.isfile(pa) and os.path.isfile(pb)):
-                        continue  # reported as a missing picture
-                    if size(pa) != size(pb):
-                        continue  # different pictures, and the 16:9 check covers the box
-                    d = share(pa, pb)
-                    if d < MIN_SHARE:
-                        errors.append(f"{where}: {va} ({a}) and {vb} ({b}) look the same in {s}: {d:.4f}% of pixels differ (< {MIN_SHARE}%)")
+            for s in schemes:
+                pa, pb = (os.path.join(gallery, s, i + ".png") for i in (a, b))
+                if not (os.path.isfile(pa) and os.path.isfile(pb)):
+                    continue  # reported as a missing picture
+                if size(pa) != size(pb):
+                    continue  # different pictures, and the 16:9 check covers the box
+                d = share(pa, pb)
+                if d < MIN_SHARE:
+                    errors.append(f"{where}: {va} ({a}) and {vb} ({b}) look the same in {s}: {d:.4f}% of pixels differ (< {MIN_SHARE}%)")
     return errors

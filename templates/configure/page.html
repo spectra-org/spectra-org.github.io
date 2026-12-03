@@ -18,9 +18,19 @@
   </div>
 </div>
 
-{%- if u.parts %}
+{%- if u.kind == "tool" and u.app %}
+<div class="callout">{{<icon name="public"/>}}<p><b>Works without the shell.</b> {{ u.app.alone | markdown(inline=true) | safe }}. With the shell: {{ u.app.shell_adds | markdown(inline=true) | lower | safe }}.</p></div>
+{%- endif %}
+
+{%- set sw = load_data(path="data/modes.json") %}
+{%- if sw.unit and sw.unit == page.extra.unit %}
+<section class="part" id="part-modes">
+<h3 class="sub-sect">{{<icon name="bolt"/>}}What the shipped modes do</h3>
+{{<modeswitch id="ms"/>}}
+</section>
+{%- elif u.parts %}
 <div id="looks" class="parts-list">
-{%- for p in u.parts %}{{<part p={p} n={loop.index} file={u.file}/>}}{% endfor %}
+{%- for p in u.parts %}{{<part p={p} n={loop.index} file={u.file} app={u.kind == "app"}/>}}{% endfor %}
 </div>
 {%- elif u.showcase %}
 <div class="scene">{{<shot id={u.showcase} alt={page.title}/>}}</div>
@@ -39,8 +49,10 @@
 
 {% block toc -%}
 {%- set u = load_data(path="data/units/" ~ page.extra.unit ~ ".json") -%}
+{%- set sw = load_data(path="data/modes.json") -%}
 <nav class="toc" aria-label="On this page">
   <b>On this page</b>
+  {%- if sw.unit and sw.unit == page.extra.unit %}<a href="#part-modes">What the shipped modes do</a>{% endif %}
   {%- for p in u.parts %}<a href="#part-{{ p.title | slugify }}">{{ p.title }}</a>{% endfor %}
   {%- if u.app %}
   <a href="#alone">On its own</a><a href="#shell">With the shell</a>
