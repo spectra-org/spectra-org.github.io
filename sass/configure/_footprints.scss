@@ -104,6 +104,14 @@
             transparent 2px 3.14px
         );
     }
+    &.fp-agenda i:first-child {
+        inset: 2px 3px;
+        background: repeating-linear-gradient(
+            180deg,
+            currentColor 0 2px,
+            transparent 2px 4px
+        );
+    }
     // A dot per day, a block per month.
     &.fp-month i:first-child {
         inset: 1px;
