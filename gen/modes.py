@@ -58,6 +58,10 @@ def icon_of(key, us):
     return u["icon"] if u else "tune"
 
 
+def lower(text):
+    return text[:1].lower() + text[1:]
+
+
 def when(cond, docs):
     if isinstance(cond, str):
         return docs.get(cond, cond)
@@ -77,7 +81,7 @@ def lines(name, m, modes, items, kinds, us):
     keys, src = held(name, modes)
     for it in (items or {}).values():
         if it.get("keys") and all(k in keys for k in it["keys"]):
-            out.append({"icon": it["icon"], "text": f"**{it['label']}** hidden: {it['hides']}"})
+            out.append({"icon": it["icon"], "text": f"**{it['label']}** · {it['hides']}"})
             for k in it["keys"]:
                 keys.pop(k)
     for k in keys:
@@ -107,8 +111,13 @@ def build(us, loaded):
     errors += [f"{where}: {n!r} is no shipped mode" for n in pics if n != "none" and n not in modes]
     if errors:
         return None, errors
+    conds = {k["kind"]: k["doc"] for k in kinds.get("conditions", [])}
+    # No mode: the desk as it is, and when each mode would start.
+    waits = [{"icon": modes[n].get("icon", "tune"),
+              "text": f"**{modes[n].get('label', n)}** starts when {lower(when(modes[n].get('active_while'), conds) or 'its condition holds')}"}
+             for n in pics if n != "none"]
     states = [{**NONE, "name": "none", "shot": shot_id(pics["none"]),
-               "lines": [{"icon": "info", "text": "Your desk as it is. Pick a mode to see what Spectra changes."}]}]
+               "lines": [{"icon": "info", "text": "Your desk as it is. Pick a mode to see what Spectra changes."}] + waits}]
     for n in pics:
         if n == "none":
             continue

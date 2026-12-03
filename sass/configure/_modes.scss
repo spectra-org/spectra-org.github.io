@@ -1,5 +1,5 @@
 // The mode switch: the modes as one segmented row over the desk, the list of
-// what the picked mode changes beside it (below on narrow screens). The lists
+// what the picked mode changes under it (two columns when there is room). The lists
 // sit stacked in one grid cell like the pictures, so the panel is as tall as
 // the longest one and switching moves nothing.
 @use "../parts/scale" as *;
@@ -43,8 +43,9 @@
             list-style: none;
             margin: 0;
             padding: 0;
-            display: flex;
-            flex-direction: column;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            align-content: start;
             gap: $sm;
         }
         > .view.on {

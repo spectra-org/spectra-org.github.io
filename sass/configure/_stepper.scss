@@ -4,7 +4,7 @@
 // cuts a long value short, so stepping never moves the page.
 @use "../parts/scale" as *;
 
-.steps {
+.stepper {
     display: flex;
     align-items: center;
     gap: $sm;

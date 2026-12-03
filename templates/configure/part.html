@@ -13,7 +13,7 @@
 <section class="part{% if app %} app{% endif %}" id="part-{{ p.title | slugify }}" data-part>
 <h3 class="sub-sect">{{<icon name={p.icon}/>}}{{ p.title }}</h3>
 {%- if app and p.knobs %}{% set k = p.knobs[0] %}
-<div class="steps">
+<div class="stepper">
   <button type="button" class="nav" data-step="-1" aria-label="Previous value">{{<icon name="chevron_left"/>}}</button>
   <button type="button" class="nav" data-step="1" aria-label="Next value">{{<icon name="chevron_right"/>}}</button>
   <span class="now" aria-live="polite"><b data-now>{{ k.title }}: {{ k.chips[k.at - 1].label }}</b><small data-of>{{ k.at }} of {{ k.chips | length }}</small></span>
@@ -46,7 +46,7 @@
       <div class="chips">
         {%- for c in k.chips %}
         <input type="radio" name="p{{ n }}-{{ m }}" id="p{{ n }}-{{ m }}-{{ loop.index0 }}" value="{{ c.toml }}" data-nixv="{{ c.nix }}" data-view="{{ c.view }}" data-label="{{ c.label }}"{% if c.default %} data-default checked{% endif %}>
-        <label for="p{{ n }}-{{ m }}-{{ loop.index0 }}">{% if app and c.area %}<span class="foot {{ c.area }}" aria-hidden="true"><i></i><i></i></span>{% endif %}{{ c.label }}{% if c.default %} <small>default</small>{% endif %}</label>
+        <label for="p{{ n }}-{{ m }}-{{ loop.index0 }}">{% if app and c.area %}<span class="fp fp-{{ c.area }}" aria-hidden="true"><i></i><i></i></span>{% endif %}{{ c.label }}{% if c.default %} <small>default</small>{% endif %}</label>
         {%- endfor %}
       </div>
     </div>
