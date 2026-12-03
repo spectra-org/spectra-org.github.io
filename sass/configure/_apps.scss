@@ -64,3 +64,29 @@
         white-space: normal;
     }
 }
+// The services a page talks to: a table per kind of data.
+.provs {
+    display: flex;
+    flex-direction: column;
+    gap: $md;
+    h3 {
+        margin: 0 0 $sm;
+        font-size: $title;
+    }
+    td {
+        vertical-align: top;
+        color: var(--on-surface-variant);
+    }
+    td:first-child {
+        width: 22%;
+        white-space: normal;
+        color: var(--on-surface);
+    }
+    small {
+        display: block;
+        margin-top: 2px;
+        font-size: $label;
+        font-weight: 400;
+        color: var(--on-surface-variant);
+    }
+}

@@ -80,7 +80,17 @@ def page(unit, schemas, sections=None, nix=()):
                           if e["kind"] == "setting" and e["values"] and not e["in_list"]
                           and VISIBLE.search(e["name"]) and k not in shown),
         "app": app(unit),
+        "providers": providers(unit),
     }
+
+
+def providers(unit):
+    """The services a unit talks to (docs/providers.toml), grouped by type in
+    the order they first appear: what each reads and what it sends."""
+    out = {}
+    for p in unit.get("providers", []):
+        out.setdefault(p["type"], []).append(p)
+    return [{"type": t, "rows": rs} for t, rs in out.items()]
 
 
 def app(unit):

@@ -1,5 +1,5 @@
-"""The units' doc fragments (`<unit>/docs/intro.md`, `pictures.toml` and, for an
-app, `app.toml`; linked in by Nix as `<fragments>/<unit>/`): a page per unit."""
+"""The units' doc fragments (`<unit>/docs/intro.md`, `pictures.toml`,
+`providers.toml` and, for an app, `app.toml`; linked in by Nix as `<fragments>/<unit>/`): a page per unit."""
 
 import os
 import tomllib
@@ -23,6 +23,7 @@ def load(fragments):
         with open(intro, encoding="utf-8") as f:
             front, body = front_matter(f.read())
         pics, app = read_toml(d, "pictures.toml"), read_toml(d, "app.toml")
+        provs = read_toml(d, "providers.toml").get("provider", [])
         out.append({
             "name": name,
             "title": front["title"],
@@ -40,6 +41,7 @@ def load(fragments):
             "cards": pics.get("card", []),
             "groups": pics.get("group", []),
             "app": app or None,
+            "providers": provs,
         })
     # A group sits where its first page would; pages keep their order inside it.
     first = {}

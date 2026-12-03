@@ -1,0 +1,25 @@
+{#- The services a page's feature or app talks to (docs/providers.toml), one
+    table per kind of data: what it reads from each and what it sends. -#}
+<h2 class="sect" id="providers">Services it talks to</h2>
+<div class="provs">
+  {%- for g in u.providers %}
+  <section class="c prov" id="prov-{{ g.type | slugify }}">
+    <h3>{{ g.type }}</h3>
+    <div class="scroll">
+    <table class="opts matrix">
+      <thead><tr><th>Service</th><th>Reads from it</th><th>Sends to it</th><th>Sign-in</th></tr></thead>
+      <tbody>
+      {%- for r in g.rows %}
+        <tr>
+          <td>{{ r.name }}{% if r.when %}<small>{{ r.when | markdown(inline=true) | safe }}</small>{% endif %}</td>
+          <td>{{ r.reads | markdown(inline=true) | safe }}</td>
+          <td>{{ r.sends | markdown(inline=true) | safe }}</td>
+          <td>{{ r.sign_in | markdown(inline=true) | safe }}</td>
+        </tr>
+      {%- endfor %}
+      </tbody>
+    </table>
+    </div>
+  </section>
+  {%- endfor %}
+</div>

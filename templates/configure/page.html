@@ -1,7 +1,8 @@
 {% extends "base.html" %}
 {#- A feature's or an app's page (DS3): its intro; for an app how it runs alone
     or with the shell, its accounts and what it supports (docs/app.toml); the
-    parts (a picture each, its visual settings as chips), the other settings
+    parts (a picture each, its visual settings as chips), the services it
+    talks to (docs/providers.toml), the other settings
     as lines grouped by purpose, the defaults. All from data/units/<unit>.json
     (gen). -#}
 {% block title %}{{ page.title }} · {{ config.title }}{% endblock title %}
@@ -26,6 +27,7 @@
 {%- endif %}
 
 {%- if u.app %}{% include "configure/app.html" %}{% endif %}
+{%- if u.providers %}{% include "configure/providers.html" %}{% endif %}
 
 {% include "configure/others.html" %}
 
@@ -43,8 +45,9 @@
   {%- if u.app %}
   <a href="#alone">On its own</a><a href="#shell">With the shell</a>
   {%- if u.app.accounts %}<a href="#accounts">Accounts</a>{% endif %}
-  <a href="#supported">Supported</a>
+  {%- if u.app.services %}<a href="#supported">Supported</a>{% endif %}
   {%- endif %}
+  {%- if u.providers %}<a href="#providers">Services it talks to</a>{% endif %}
   <a href="#settings">{% if u.parts %}Other settings{% else %}Settings{% endif %}</a>
   {%- if u.others | length > 1 %}{% for g in u.others %}<a class="in" href="#grp-{{ g.title | slugify }}">{{ g.title }}</a>{% endfor %}{% endif %}
   <a href="#defaults">All defaults</a>

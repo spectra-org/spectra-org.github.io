@@ -117,6 +117,13 @@ def check(us, ps, show, gallery, schemes):
         for part in p["parts"]:
             if not part["views"]:
                 errors.append(f"{u['name']}/pictures.toml: part {part['title']!r} has no picture")
+        for pr in u.get("providers", []):
+            where = f"{u['name']}/providers.toml: {pr.get('name')!r}"
+            for f in ("type", "name", "reads", "sends", "sign_in"):
+                if not pr.get(f):
+                    errors.append(f"{where}: no `{f}`")
+            if pr.get("setting") and pr["setting"] not in keys:
+                errors.append(f"{where}: no setting {pr['setting']!r}")
         for pat in p["unknown_groups"]:
             errors.append(f"{u['name']}/pictures.toml: a group names {pat!r}, which is no setting")
         for k in p["missing"]:
