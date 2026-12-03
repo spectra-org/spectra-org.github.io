@@ -1,7 +1,8 @@
 // The mode switch: the modes as one segmented row over the desk, the list of
-// what the picked mode changes under it (two columns when there is room). The lists
-// sit stacked in one grid cell like the pictures, so the panel is as tall as
-// the longest one and switching moves nothing.
+// what the picked mode changes under it (two columns when there is room).
+// Only the picked list is in the flow, so the panel is as tall as its own
+// list; the others lie over it, hidden. The panel sits under the picture, so
+// a switch moves nothing above it; js/settings.js eases its height.
 @use "../parts/scale" as *;
 
 .modes {
@@ -35,9 +36,15 @@
         }
     }
     .delta {
-        display: grid;
+        position: relative;
+        overflow: hidden;
+        transition: height 0.25s ease;
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
         > .view {
-            grid-area: 1 / 1;
+            position: absolute;
+            inset: 0 0 auto;
             min-width: 0;
             visibility: hidden;
             list-style: none;
@@ -49,6 +56,7 @@
             gap: $sm;
         }
         > .view.on {
+            position: static;
             visibility: visible;
         }
         li {

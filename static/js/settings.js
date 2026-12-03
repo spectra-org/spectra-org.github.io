@@ -6,10 +6,28 @@
 (() => {
     const NONE = "# Nothing changed: the defaults apply.";
 
+    // The mode switch's list is as tall as the picked one: its height eases
+    // from the old list's to the new one's (the CSS transition), then lets go.
     const show = (part, view) => {
+        const box = part.querySelector(".delta");
+        const from = box ? box.offsetHeight : 0;
         part.querySelectorAll(".view").forEach((v) => {
             v.classList.toggle("on", v.dataset.view === view);
         });
+        if (!box) return;
+        box.style.height = "";
+        const to = box.offsetHeight;
+        if (from === to) return;
+        box.style.height = `${from}px`;
+        box.offsetHeight; // apply the start before the end
+        box.style.height = `${to}px`;
+        const done = (e) => {
+            if (e && e.target !== box) return;
+            box.style.height = "";
+            box.removeEventListener("transitionend", done);
+        };
+        box.addEventListener("transitionend", done);
+        if (getComputedStyle(box).transitionDuration === "0s") done();
     };
 
     // The changed values as config.toml (grouped by table) and as Nix lines.

@@ -1,9 +1,9 @@
 {#- The mode switch (Modes and rules, the Overview): one desk, a segment per
     shipped mode and "No mode" over the desk; each swaps the picture and the
     list under it of what that mode changes (gen/modes.py: the presets, what the features add and
-    the reactions registry's docs). The views sit stacked and cross-fade like
-    a part's (js/settings.js); the list's height is the longest one's, so
-    nothing moves. Without JS "No mode" stays. `link`: a link to the page. -#}
+    the reactions registry's docs). The pictures sit stacked like a part's
+    (js/settings.js); the list under them is as tall as the picked one and
+    eases to the next one's height, so nothing above it moves. Without JS "No mode" stays. `link`: a link to the page. -#}
 {% component modeswitch(id: string, link: bool = false) -%}
 {%- set d = load_data(path="data/modes.json") -%}
 {%- if d.states %}
