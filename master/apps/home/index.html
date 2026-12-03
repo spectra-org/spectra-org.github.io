@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home · Spectra</title>
 <meta name="description" content="A context-aware desktop shell for Hyprland: every setting, generated from the code.">
-<link rel="stylesheet" href="https://spectra-org.github.io/master/main.css?h=1c6279dd07a7132ad18b">
-<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"catppuccin-latte",dark:"catppuccin-macchiato"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
+<link rel="stylesheet" href="https://spectra-org.github.io/master/main.css?h=cafe5a27f01df6df9eef"><style>
+@font-face{font-family:Rubik;src:url("https://spectra-org.github.io/master/fonts/rubik.woff2?h=8f1000896190661bcbbe") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("https://spectra-org.github.io/master/fonts/jetbrains-mono.woff2?h=17f8439a32b0cf236a80") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/master/fonts/material-symbols.woff2?h=cf6f233b3251618c8c02") format("woff2");font-display:block}
+</style>
+<noscript><style>.ms{visibility:visible!important}</style></noscript>
+<script>document.fonts&&document.fonts.load('20px "Material Symbols Rounded"',"home").then(function(f){if(f.length)document.documentElement.classList.add("icons")})</script>
+<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"neutral-light",dark:"neutral-dark"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
 </head>
 <body><input type="checkbox" id="menu" class="menu-toggle" aria-hidden="true" hidden>
 <header class="top">
@@ -41,7 +47,7 @@ Spectra</a>
 </div>
 
   
-<div class="sw" role="radiogroup" aria-label="Colours" data-light="catppuccin-latte" data-dark="catppuccin-macchiato">
+<div class="sw" role="radiogroup" aria-label="Colours" data-light="neutral-light" data-dark="neutral-dark">
   <button type="button" role="radio" data-t="light" title="Light" aria-label="Light"><span class="ms" aria-hidden="true">light_mode</span><span>Light</span></button>
   <button type="button" role="radio" data-t="dark" title="Dark" aria-label="Dark"><span class="ms" aria-hidden="true">dark_mode</span><span>Dark</span></button>
   <button type="button" role="radio" data-t="auto" title="Follow the system" aria-label="Auto: follow the system"><span class="ms" aria-hidden="true">contrast</span><span>Auto</span></button>
@@ -56,13 +62,13 @@ Spectra</a>
   <a class="sec" href="https://spectra-org.github.io/master/configure"><span class="ms" aria-hidden="true">tune</span>Configure</a>
   <a class="sec on" href="https://spectra-org.github.io/master/apps"><span class="ms f" aria-hidden="true">apps</span>Apps</a>
   <div class="nest">
-<a href="https://spectra-org.github.io/master/apps"><span class="ms" aria-hidden="true">apps</span>All apps</a><a href="https://spectra-org.github.io/master/apps/music"><span class="ms" aria-hidden="true">music_note</span>Music</a><a href="https://spectra-org.github.io/master/apps/calendar"><span class="ms" aria-hidden="true">calendar_month</span>Calendar</a><a href="https://spectra-org.github.io/master/apps/home" class="on" aria-current="page"><span class="ms f" aria-hidden="true">home</span>Home</a><a href="https://spectra-org.github.io/master/apps/vault"><span class="ms" aria-hidden="true">key</span>Passwords</a><a href="https://spectra-org.github.io/master/apps/theming"><span class="ms" aria-hidden="true">format_paint</span>Theming</a>
+<a href="https://spectra-org.github.io/master/apps"><span class="ms" aria-hidden="true">apps</span>All apps</a><a href="https://spectra-org.github.io/master/apps/music"><span class="ms" aria-hidden="true">music_note</span>Music</a><a href="https://spectra-org.github.io/master/apps/calendar"><span class="ms" aria-hidden="true">calendar_month</span>Calendar</a><a href="https://spectra-org.github.io/master/apps/home" class="on" aria-current="page"><span class="ms f" aria-hidden="true">home</span>Home</a><a href="https://spectra-org.github.io/master/apps/vault"><span class="ms" aria-hidden="true">key</span>Passwords</a><a href="https://spectra-org.github.io/master/apps/files"><span class="ms" aria-hidden="true">folder</span>Files</a>
 </div>
   <a class="sec" href="https://spectra-org.github.io/master/reference"><span class="ms" aria-hidden="true">menu_book</span>Reference</a>
 </nav>
 
 <div class="doc"><aside class="side" aria-label="Pages">
-<a href="https://spectra-org.github.io/master/apps"><span class="ms" aria-hidden="true">apps</span>All apps</a><a href="https://spectra-org.github.io/master/apps/music"><span class="ms" aria-hidden="true">music_note</span>Music</a><a href="https://spectra-org.github.io/master/apps/calendar"><span class="ms" aria-hidden="true">calendar_month</span>Calendar</a><a href="https://spectra-org.github.io/master/apps/home" class="on" aria-current="page"><span class="ms f" aria-hidden="true">home</span>Home</a><a href="https://spectra-org.github.io/master/apps/vault"><span class="ms" aria-hidden="true">key</span>Passwords</a><a href="https://spectra-org.github.io/master/apps/theming"><span class="ms" aria-hidden="true">format_paint</span>Theming</a>
+<a href="https://spectra-org.github.io/master/apps"><span class="ms" aria-hidden="true">apps</span>All apps</a><a href="https://spectra-org.github.io/master/apps/music"><span class="ms" aria-hidden="true">music_note</span>Music</a><a href="https://spectra-org.github.io/master/apps/calendar"><span class="ms" aria-hidden="true">calendar_month</span>Calendar</a><a href="https://spectra-org.github.io/master/apps/home" class="on" aria-current="page"><span class="ms f" aria-hidden="true">home</span>Home</a><a href="https://spectra-org.github.io/master/apps/vault"><span class="ms" aria-hidden="true">key</span>Passwords</a><a href="https://spectra-org.github.io/master/apps/files"><span class="ms" aria-hidden="true">folder</span>Files</a>
 </aside>
   <main class="page" id="top">
     <p class="vbanner" id="vbanner" role="note" hidden></p>
@@ -75,56 +81,143 @@ dim the lights while a film plays.</p>
     <span>Settings in</span><span class="pill">home.toml</span><span>or <code>[home]</code> in config.toml</span>
   </div>
 </div>
-<div id="looks" class="parts-list"><section class="part" id="part-the-overview" data-part>
+<div id="looks" class="parts-list"><section class="part app" id="part-the-overview" data-part>
 <h3 class="sub-sect"><span class="ms" aria-hidden="true">home</span>The overview</h3>
-<div class="try">
+<div class="stepper">
+  <button type="button" class="nav" data-step="-1" aria-label="Previous value"><span class="ms" aria-hidden="true">chevron_left</span></button>
+  <button type="button" class="nav" data-step="1" aria-label="Next value"><span class="ms" aria-hidden="true">chevron_right</span></button>
+  <span class="now" aria-live="polite"><b data-now>Where it opens: window</b><small data-of>2 of 3</small></span>
+</div>
+<div class="try wide">
   <div class="big">
     <div class="stack">
       <div class="view on" data-view="0">
-        <img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/SceneHome-filled.webp" alt="The overview: Window" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/SceneHome-filled.webp" alt="The overview: Window" loading="lazy">
+        <img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/SceneHomePlaces-filled--window.webp" alt="Where it opens: window" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/SceneHomePlaces-filled--window.webp" alt="Where it opens: window" loading="lazy">
+      </div>
+      <div class="view" data-view="1">
+        <img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/SceneHomePlaces-filled--panel.webp" alt="Where it opens: panel" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/SceneHomePlaces-filled--panel.webp" alt="Where it opens: panel" loading="lazy">
+      </div>
+      <div class="view" data-view="2">
+        <img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/SceneHomePlaces-filled--drawer.webp" alt="Where it opens: drawer" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/SceneHomePlaces-filled--drawer.webp" alt="Where it opens: drawer" loading="lazy">
       </div>
     </div>
     <div class="caps">
       <p class="cap view on" data-view="0">The home overview as an app window: the room's lights and facts.</p>
+      <p class="cap view" data-view="1">A panel in the middle of the screen.</p>
+      <p class="cap view" data-view="2">A drawer out of the right edge.</p>
     </div>
   </div>
-  <div class="panel"><p class="nopic">No picture per value yet: the chips change only the lines below.</p>
-    <div class="knob" data-header="[overview]" data-name="place" data-nix="programs.spectra.home.settings.overview.place">
+  <div class="panel">
+    <div class="knob" data-header="[overview]" data-name="place" data-nix="programs.spectra.home.settings.overview.place" data-title="Where it opens">
       <span class="name" title="Where the home overview opens: an app window, a big panel over the
 desktop, or a drawer out of the right edge.">Where it opens <code>overview.place</code></span>
       <div class="chips">
-        <input type="radio" name="p1-1" id="p1-1-0" value="&quot;panel&quot;" data-nixv="&quot;panel&quot;" data-view="-1">
-        <label for="p1-1-0">panel</label>
-        <input type="radio" name="p1-1" id="p1-1-1" value="&quot;window&quot;" data-nixv="&quot;window&quot;" data-view="-1" data-default checked>
-        <label for="p1-1-1">window <small>default</small></label>
-        <input type="radio" name="p1-1" id="p1-1-2" value="&quot;drawer&quot;" data-nixv="&quot;drawer&quot;" data-view="-1">
-        <label for="p1-1-2">drawer</label>
+        <input type="radio" name="p1-1" id="p1-1-0" value="&quot;panel&quot;" data-nixv="&quot;panel&quot;" data-view="1" data-label="panel">
+        <label for="p1-1-0"><span class="fp fp-center" aria-hidden="true"><i></i><i></i></span>panel</label>
+        <input type="radio" name="p1-1" id="p1-1-1" value="&quot;window&quot;" data-nixv="&quot;window&quot;" data-view="0" data-label="window" data-default checked>
+        <label for="p1-1-1"><span class="fp fp-full" aria-hidden="true"><i></i><i></i></span>window <small>default</small></label>
+        <input type="radio" name="p1-1" id="p1-1-2" value="&quot;drawer&quot;" data-nixv="&quot;drawer&quot;" data-view="2" data-label="drawer">
+        <label for="p1-1-2"><span class="fp fp-edge" aria-hidden="true"><i></i><i></i></span>drawer</label>
       </div>
     </div>
-    <div class="knob" data-header="[bar]" data-name="look" data-nix="programs.spectra.home.settings.bar.look">
-      <span class="name" title="The bar entry: a room chip or the glyph only.">Bar entry <code>bar.look</code></span>
-      <div class="chips">
-        <input type="radio" name="p1-2" id="p1-2-0" value="&quot;chip&quot;" data-nixv="&quot;chip&quot;" data-view="-1" data-default checked>
-        <label for="p1-2-0">chip <small>default</small></label>
-        <input type="radio" name="p1-2" id="p1-2-1" value="&quot;glyph&quot;" data-nixv="&quot;glyph&quot;" data-view="-1">
-        <label for="p1-2-1">glyph</label>
-      </div>
-    </div>
-    <div class="knob" data-header="[widget]" data-name="look" data-nix="programs.spectra.home.settings.widget.look">
-      <span class="name" title="Compact (chips per light) or full (every light with its slider).">Widget <code>widget.look</code></span>
-      <div class="chips">
-        <input type="radio" name="p1-3" id="p1-3-0" value="&quot;compact&quot;" data-nixv="&quot;compact&quot;" data-view="-1" data-default checked>
-        <label for="p1-3-0">compact <small>default</small></label>
-        <input type="radio" name="p1-3" id="p1-3-1" value="&quot;full&quot;" data-nixv="&quot;full&quot;" data-view="-1">
-        <label for="p1-3-1">full</label>
-      </div>
-    </div>
-    <div class="changes tabs" style="--lines: 8">
+    <div class="changes tabs" style="--lines: 2">
       <div class="head">
         <b>Your changes</b>
         <div class="chips">
           <input type="radio" name="ch-1" id="ch-1-a" class="t1" checked><label for="ch-1-a">home.toml</label>
           <input type="radio" name="ch-1" id="ch-1-b" class="t2"><label for="ch-1-b">Nix</label>
+        </div>
+        <button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button>
+      </div>
+      <pre class="pane p1"><code data-out="toml"># Nothing changed: the defaults apply.</code></pre>
+      <pre class="pane p2"><code data-out="nix"># Nothing changed: the defaults apply.</code></pre>
+    </div>
+  </div>
+</div>
+</section><section class="part app" id="part-the-bar-entry" data-part>
+<h3 class="sub-sect"><span class="ms" aria-hidden="true">thermostat</span>The bar entry</h3>
+<div class="stepper">
+  <button type="button" class="nav" data-step="-1" aria-label="Previous value"><span class="ms" aria-hidden="true">chevron_left</span></button>
+  <button type="button" class="nav" data-step="1" aria-label="Next value"><span class="ms" aria-hidden="true">chevron_right</span></button>
+  <span class="now" aria-live="polite"><b data-now>Look: chip</b><small data-of>1 of 2</small></span>
+</div>
+<div class="try wide">
+  <div class="big">
+    <div class="stack">
+      <div class="view on" data-view="0">
+        <img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/SceneHomeChipClose-filled--chip.webp" alt="Look: chip" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/SceneHomeChipClose-filled--chip.webp" alt="Look: chip" loading="lazy">
+      </div>
+      <div class="view" data-view="1">
+        <img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/SceneHomeGlyphClose-filled--glyph.webp" alt="Look: glyph" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/SceneHomeGlyphClose-filled--glyph.webp" alt="Look: glyph" loading="lazy">
+      </div>
+    </div>
+    <div class="caps">
+      <p class="cap view on" data-view="0">The bar's home entry close up: the room's temperature under the glyph.</p>
+      <p class="cap view" data-view="1">The bar's home entry close up: the glyph only.</p>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="knob" data-header="[bar]" data-name="look" data-nix="programs.spectra.home.settings.bar.look" data-title="Look">
+      <span class="name" title="The bar entry: a room chip or the glyph only.">Look <code>bar.look</code></span>
+      <div class="chips">
+        <input type="radio" name="p2-1" id="p2-1-0" value="&quot;chip&quot;" data-nixv="&quot;chip&quot;" data-view="0" data-label="chip" data-default checked>
+        <label for="p2-1-0">chip <small>default</small></label>
+        <input type="radio" name="p2-1" id="p2-1-1" value="&quot;glyph&quot;" data-nixv="&quot;glyph&quot;" data-view="1" data-label="glyph">
+        <label for="p2-1-1">glyph</label>
+      </div>
+    </div>
+    <div class="changes tabs" style="--lines: 2">
+      <div class="head">
+        <b>Your changes</b>
+        <div class="chips">
+          <input type="radio" name="ch-2" id="ch-2-a" class="t1" checked><label for="ch-2-a">home.toml</label>
+          <input type="radio" name="ch-2" id="ch-2-b" class="t2"><label for="ch-2-b">Nix</label>
+        </div>
+        <button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button>
+      </div>
+      <pre class="pane p1"><code data-out="toml"># Nothing changed: the defaults apply.</code></pre>
+      <pre class="pane p2"><code data-out="nix"># Nothing changed: the defaults apply.</code></pre>
+    </div>
+  </div>
+</div>
+</section><section class="part app" id="part-the-widget" data-part>
+<h3 class="sub-sect"><span class="ms" aria-hidden="true">widgets</span>The widget</h3>
+<div class="stepper">
+  <button type="button" class="nav" data-step="-1" aria-label="Previous value"><span class="ms" aria-hidden="true">chevron_left</span></button>
+  <button type="button" class="nav" data-step="1" aria-label="Next value"><span class="ms" aria-hidden="true">chevron_right</span></button>
+  <span class="now" aria-live="polite"><b data-now>Look: compact</b><small data-of>1 of 2</small></span>
+</div>
+<div class="try wide">
+  <div class="big">
+    <div class="stack">
+      <div class="view on" data-view="0">
+        <img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/SceneHomeWidgetClose-filled--compact.webp" alt="Look: compact" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/SceneHomeWidgetClose-filled--compact.webp" alt="Look: compact" loading="lazy">
+      </div>
+      <div class="view" data-view="1">
+        <img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/SceneHomeWidgetClose-filled--full.webp" alt="Look: full" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/SceneHomeWidgetClose-filled--full.webp" alt="Look: full" loading="lazy">
+      </div>
+    </div>
+    <div class="caps">
+      <p class="cap view on" data-view="0">The room's widget docked at the right edge.</p>
+      <p class="cap view" data-view="1">The room's widget docked at the right edge.</p>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="knob" data-header="[widget]" data-name="look" data-nix="programs.spectra.home.settings.widget.look" data-title="Look">
+      <span class="name" title="Compact (chips per light) or full (every light with its slider).">Look <code>widget.look</code></span>
+      <div class="chips">
+        <input type="radio" name="p3-1" id="p3-1-0" value="&quot;compact&quot;" data-nixv="&quot;compact&quot;" data-view="0" data-label="compact" data-default checked>
+        <label for="p3-1-0">compact <small>default</small></label>
+        <input type="radio" name="p3-1" id="p3-1-1" value="&quot;full&quot;" data-nixv="&quot;full&quot;" data-view="1" data-label="full">
+        <label for="p3-1-1">full</label>
+      </div>
+    </div>
+    <div class="changes tabs" style="--lines: 2">
+      <div class="head">
+        <b>Your changes</b>
+        <div class="chips">
+          <input type="radio" name="ch-3" id="ch-3-a" class="t1" checked><label for="ch-3-a">home.toml</label>
+          <input type="radio" name="ch-3" id="ch-3-b" class="t2"><label for="ch-3-b">Nix</label>
         </div>
         <button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button>
       </div>
@@ -156,17 +249,25 @@ desktop, or a drawer out of the right edge.">Where it opens <code>overview.place
     <ul class="list"><li>Add Home Assistant on the overview's <strong>Accounts</strong> page or with <code>spectra-home login &lt;url&gt;</code>: sign in in the browser (a long-lived token is made for Spectra) or paste a long-lived token. The first account is the one in use.</li><li>Tokens go to the keyring, or come from <code>token_file</code> / <code>token_command</code>.</li><li>The room is picked in the app ("This computer") or with <code>spectra-home area &lt;room&gt;</code>; the config's <code>area</code> is only the default.</li></ul>
     <p class="muted">How accounts work in every app: <a href="https://spectra-org.github.io/master/apps#accounts">Apps › Accounts</a>.</p>
   </div>
-  <div class="c w6" id="supported">
-    <h3><span class="ms" aria-hidden="true">checklist</span>Supported</h3>
+</div>
+<h2 class="sect" id="providers">Services it talks to</h2>
+<div class="provs">
+  <section class="c prov" id="prov-smart-home">
+    <h3>Smart home</h3>
     <div class="scroll">
     <table class="opts matrix">
-      <thead><tr><th>Server</th><th>What works</th><th>Sign-in</th></tr></thead>
+      <thead><tr><th>Service</th><th>Reads from it</th><th>Sends to it</th><th>Sign-in</th></tr></thead>
       <tbody>
-        <tr><td>Home Assistant (WebSocket API)</td><td>Areas from its registries; lights (on, off, brightness, colour), switches, fans, scenes and scripts; climate shown; your dashboards (shown read-only, cards it can't draw open in Home Assistant)</td><td>Browser sign-in or a long-lived token</td></tr>
+        <tr>
+          <td>Home Assistant</td>
+          <td>Areas, devices and entities from its registries; the entities' live states; your dashboards and panels; your user name</td>
+          <td>What you switch: lights (on, off, brightness, colour), switches, fans, scenes, scripts; the actions of <code>[react]</code> when a mode changes</td>
+          <td>Browser sign-in (a long-lived token is made for Spectra) or a long-lived token you paste</td>
+        </tr>
       </tbody>
     </table>
     </div>
-  </div>
+  </section>
 </div>
 
 
@@ -663,6 +764,41 @@ on = …</code></pre><button class="copy" type="button" title="Copy" aria-label=
       </details>
     </div>
   </details>
+  <details class="grp" id="grp-home-manager-options" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>Home Manager options<span class="muted where">in <code>home.nix</code></span><span class="pill">3</span></summary>
+    <div class="klist">
+      <details class="k" id="s-programs-spectra-home-enable" data-q="home.enable enable the home assistant app: spectra-home (service and cli); the overview opens on add account until one is added in the app.">
+        <summary><code class="key">home.enable</code><span class="def">false</span><span class="one">Enable the Home Assistant app: spectra-home (service and CLI); the overview opens on Add account until one is added in the app.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Enable the Home Assistant app: spectra-home (service and CLI); the overview opens on Add account until one is added in the app.</p>
+
+          <div class="vals"><span class="pill">boolean</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.home.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-home-extrasettings" data-q="home.extrasettings raw toml merged over `settings` into home.toml, unchecked by the types: for keys a newer spectra knows and these options do not yet.">
+        <summary><code class="key">home.extraSettings</code><span class="def">{ }</span><span class="one">Raw TOML merged over <code>settings</code> into home.toml, unchecked by the types: for keys a newer Spectra knows and these options do not yet.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Raw TOML merged over <code>settings</code> into home.toml, unchecked by the types: for keys a newer Spectra knows and these options do not yet.</p>
+
+          <div class="vals"><span class="pill">TOML value</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.home.extraSettings = { some_new_key = true; };</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-home-package" data-q="home.package the spectra-home package.">
+        <summary><code class="key">home.package</code><span class="def">pkgs.callPackage &lt;spectra&gt;/apps/…</span><span class="one">The spectra-home package.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The spectra-home package.</p>
+
+          <div class="vals"><span class="pill">package</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.home.package = pkgs.callPackage &lt;spectra&gt;/apps/home/nix/package.nix { };</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
   <p class="muted none" hidden>No setting on this page matches.</p>
 </div>
 
@@ -747,15 +883,14 @@ on = …</code></pre><button class="copy" type="button" title="Copy" aria-label=
 </div>
 </div>
   </main><nav class="toc" aria-label="On this page">
-  <b>On this page</b><a href="#part-the-overview">The overview</a>
-  <a href="#alone">On its own</a><a href="#shell">With the shell</a><a href="#accounts">Accounts</a>
-  <a href="#supported">Supported</a>
-  <a href="#settings">Other settings</a><a class="in" href="#grp-the-account-and-the-room">The account and the room</a><a class="in" href="#grp-what-it-shows">What it shows</a><a class="in" href="#grp-the-overview-and-the-bar">The overview and the bar</a><a class="in" href="#grp-the-widget">The widget</a><a class="in" href="#grp-reactions-to-modes">Reactions to modes</a>
+  <b>On this page</b><a href="#part-the-overview">The overview</a><a href="#part-the-bar-entry">The bar entry</a><a href="#part-the-widget">The widget</a>
+  <a href="#alone">On its own</a><a href="#shell">With the shell</a><a href="#accounts">Accounts</a><a href="#providers">Services it talks to</a>
+  <a href="#settings">Other settings</a><a class="in" href="#grp-the-account-and-the-room">The account and the room</a><a class="in" href="#grp-what-it-shows">What it shows</a><a class="in" href="#grp-the-overview-and-the-bar">The overview and the bar</a><a class="in" href="#grp-the-widget">The widget</a><a class="in" href="#grp-reactions-to-modes">Reactions to modes</a><a class="in" href="#grp-home-manager-options">Home Manager options</a>
   <a href="#defaults">All defaults</a>
 </nav>
 </div>
 <footer class="foot">
-  <span>GPL-3.0 · generated from the code at shell v0.7.5</span>
+  <span>GPL-3.0 · generated from the code at shell v0.8.0</span>
   <a href="https://github.com/spectra-org">github.com/spectra-org</a>
 </footer>
 

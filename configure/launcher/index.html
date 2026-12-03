@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Launcher · Spectra</title>
 <meta name="description" content="A context-aware desktop shell for Hyprland: every setting, generated from the code.">
-<link rel="stylesheet" href="https://spectra-org.github.io/main.css?h=1c6279dd07a7132ad18b">
-<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"catppuccin-latte",dark:"catppuccin-macchiato"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
+<link rel="stylesheet" href="https://spectra-org.github.io/main.css?h=cafe5a27f01df6df9eef"><style>
+@font-face{font-family:Rubik;src:url("https://spectra-org.github.io/fonts/rubik.woff2?h=8f1000896190661bcbbe") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("https://spectra-org.github.io/fonts/jetbrains-mono.woff2?h=17f8439a32b0cf236a80") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/fonts/material-symbols.woff2?h=cf6f233b3251618c8c02") format("woff2");font-display:block}
+</style>
+<noscript><style>.ms{visibility:visible!important}</style></noscript>
+<script>document.fonts&&document.fonts.load('20px "Material Symbols Rounded"',"home").then(function(f){if(f.length)document.documentElement.classList.add("icons")})</script>
+<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"neutral-light",dark:"neutral-dark"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
 </head>
 <body><input type="checkbox" id="menu" class="menu-toggle" aria-hidden="true" hidden>
 <header class="top">
@@ -34,14 +40,14 @@ Spectra</a>
     <div class="hits" id="hits" hidden></div>
   </div>
   
-<div class="vp" data-version="v0.7" data-base="https://spectra-org.github.io" hidden>
-  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version v0.7" title="Docs version">v0.7<span class="ms" aria-hidden="true">expand_more</span></button>
+<div class="vp" data-version="v0.8" data-base="https://spectra-org.github.io" hidden>
+  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version v0.8" title="Docs version">v0.8<span class="ms" aria-hidden="true">expand_more</span></button>
   <div class="vm" id="vmenu" role="menu" aria-label="Docs version" hidden></div>
   <template id="vitem"><a role="menuitemradio" tabindex="-1"><span class="vl"></span><span class="ms" aria-hidden="true">check</span></a></template>
 </div>
 
   
-<div class="sw" role="radiogroup" aria-label="Colours" data-light="catppuccin-latte" data-dark="catppuccin-macchiato">
+<div class="sw" role="radiogroup" aria-label="Colours" data-light="neutral-light" data-dark="neutral-dark">
   <button type="button" role="radio" data-t="light" title="Light" aria-label="Light"><span class="ms" aria-hidden="true">light_mode</span><span>Light</span></button>
   <button type="button" role="radio" data-t="dark" title="Dark" aria-label="Dark"><span class="ms" aria-hidden="true">dark_mode</span><span>Dark</span></button>
   <button type="button" role="radio" data-t="auto" title="Follow the system" aria-label="Auto: follow the system"><span class="ms" aria-hidden="true">contrast</span><span>Auto</span></button>
@@ -57,7 +63,7 @@ Spectra</a>
   <div class="nest">
 <a href="https://spectra-org.github.io/configure"><span class="ms" aria-hidden="true">tune</span>All features</a>
 <h5>On your desktop</h5><a href="https://spectra-org.github.io/configure/bar"><span class="ms" aria-hidden="true">side_navigation</span>Bar</a><a href="https://spectra-org.github.io/configure/launcher" class="on" aria-current="page"><span class="ms f" aria-hidden="true">search</span>Launcher</a><a href="https://spectra-org.github.io/configure/lock"><span class="ms" aria-hidden="true">lock</span>Lock screen</a><a href="https://spectra-org.github.io/configure/notifications"><span class="ms" aria-hidden="true">notifications</span>Notifications</a><a href="https://spectra-org.github.io/configure/media"><span class="ms" aria-hidden="true">album</span>Media</a><a href="https://spectra-org.github.io/configure/weather"><span class="ms" aria-hidden="true">partly_cloudy_day</span>Weather</a><a href="https://spectra-org.github.io/configure/osd"><span class="ms" aria-hidden="true">volume_up</span>On-screen display</a>
-<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a>
+<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a><a href="https://spectra-org.github.io/configure/theming"><span class="ms" aria-hidden="true">format_paint</span>Other programs</a>
 <h5>Modes: games, sharing, away</h5><a href="https://spectra-org.github.io/configure/rules"><span class="ms" aria-hidden="true">contrast</span>Modes and rules</a><a href="https://spectra-org.github.io/configure/sharing"><span class="ms" aria-hidden="true">screen_share</span>Screen sharing</a><a href="https://spectra-org.github.io/configure/gaming"><span class="ms" aria-hidden="true">sports_esports</span>Gaming</a><a href="https://spectra-org.github.io/configure/stats"><span class="ms" aria-hidden="true">monitoring</span>System stats</a><a href="https://spectra-org.github.io/configure/idle"><span class="ms" aria-hidden="true">bedtime</span>Idle</a>
 <h5>Screens and devices</h5><a href="https://spectra-org.github.io/configure/brightness"><span class="ms" aria-hidden="true">brightness_6</span>Brightness</a><a href="https://spectra-org.github.io/configure/monitors"><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</a><a href="https://spectra-org.github.io/configure/capture"><span class="ms" aria-hidden="true">screenshot_region</span>Screenshots and recording</a>
 <h5>More</h5><a href="https://spectra-org.github.io/configure/other"><span class="ms" aria-hidden="true">more_horiz</span>Other settings</a>
@@ -69,7 +75,7 @@ Spectra</a>
 <div class="doc"><aside class="side" aria-label="Pages">
 <a href="https://spectra-org.github.io/configure"><span class="ms" aria-hidden="true">tune</span>All features</a>
 <h5>On your desktop</h5><a href="https://spectra-org.github.io/configure/bar"><span class="ms" aria-hidden="true">side_navigation</span>Bar</a><a href="https://spectra-org.github.io/configure/launcher" class="on" aria-current="page"><span class="ms f" aria-hidden="true">search</span>Launcher</a><a href="https://spectra-org.github.io/configure/lock"><span class="ms" aria-hidden="true">lock</span>Lock screen</a><a href="https://spectra-org.github.io/configure/notifications"><span class="ms" aria-hidden="true">notifications</span>Notifications</a><a href="https://spectra-org.github.io/configure/media"><span class="ms" aria-hidden="true">album</span>Media</a><a href="https://spectra-org.github.io/configure/weather"><span class="ms" aria-hidden="true">partly_cloudy_day</span>Weather</a><a href="https://spectra-org.github.io/configure/osd"><span class="ms" aria-hidden="true">volume_up</span>On-screen display</a>
-<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a>
+<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a><a href="https://spectra-org.github.io/configure/theming"><span class="ms" aria-hidden="true">format_paint</span>Other programs</a>
 <h5>Modes: games, sharing, away</h5><a href="https://spectra-org.github.io/configure/rules"><span class="ms" aria-hidden="true">contrast</span>Modes and rules</a><a href="https://spectra-org.github.io/configure/sharing"><span class="ms" aria-hidden="true">screen_share</span>Screen sharing</a><a href="https://spectra-org.github.io/configure/gaming"><span class="ms" aria-hidden="true">sports_esports</span>Gaming</a><a href="https://spectra-org.github.io/configure/stats"><span class="ms" aria-hidden="true">monitoring</span>System stats</a><a href="https://spectra-org.github.io/configure/idle"><span class="ms" aria-hidden="true">bedtime</span>Idle</a>
 <h5>Screens and devices</h5><a href="https://spectra-org.github.io/configure/brightness"><span class="ms" aria-hidden="true">brightness_6</span>Brightness</a><a href="https://spectra-org.github.io/configure/monitors"><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</a><a href="https://spectra-org.github.io/configure/capture"><span class="ms" aria-hidden="true">screenshot_region</span>Screenshots and recording</a>
 <h5>More</h5><a href="https://spectra-org.github.io/configure/other"><span class="ms" aria-hidden="true">more_horiz</span>Other settings</a>
@@ -86,68 +92,51 @@ or a calculator, and a tap on SUPER opens it.</p>
   </div>
 </div>
 <div id="looks" class="parts-list"><section class="part" id="part-the-launcher" data-part>
-<h3 class="sub-sect"><span class="ms" aria-hidden="true">style</span>The launcher</h3>
+<h3 class="sub-sect"><span class="ms" aria-hidden="true">vertical_align_bottom</span>The launcher</h3>
 <div class="try">
   <div class="big">
     <div class="stack">
       <div class="view on" data-view="0">
-        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneLaunchers-filled--tint-bottom.webp" alt="Look: tint" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneLaunchers-filled--tint-bottom.webp" alt="Look: tint" loading="lazy">
-      </div>
-      <div class="view" data-view="1">
-        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneLaunchers-filled--filled-bottom.webp" alt="Look: filled" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneLaunchers-filled--filled-bottom.webp" alt="Look: filled" loading="lazy">
-      </div>
-      <div class="view" data-view="2">
         <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneLaunchers-filled--tint-bottom.webp" alt="Where it opens: bottom" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneLaunchers-filled--tint-bottom.webp" alt="Where it opens: bottom" loading="lazy">
       </div>
-      <div class="view" data-view="3">
+      <div class="view" data-view="1">
         <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneLaunchers-filled--tint-top.webp" alt="Where it opens: top" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneLaunchers-filled--tint-top.webp" alt="Where it opens: top" loading="lazy">
       </div>
-      <div class="view" data-view="4">
+      <div class="view" data-view="2">
         <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneLaunchers-filled--tint-center.webp" alt="Where it opens: center" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneLaunchers-filled--tint-center.webp" alt="Where it opens: center" loading="lazy">
       </div>
-      <div class="view" data-view="5">
+      <div class="view" data-view="3">
         <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneLaunchers-filled--tint-bar.webp" alt="Where it opens: bar" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneLaunchers-filled--tint-bar.webp" alt="Where it opens: bar" loading="lazy">
       </div>
-      <div class="view" data-view="6">
+      <div class="view" data-view="4">
         <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneLaunchers-filled--tint-corner.webp" alt="Where it opens: corner" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneLaunchers-filled--tint-corner.webp" alt="Where it opens: corner" loading="lazy">
       </div>
     </div>
     <div class="caps">
-      <p class="cap view on" data-view="0">The selection is a sliding tint.</p>
-      <p class="cap view" data-view="1">The selection is a filled pill.</p>
-      <p class="cap view" data-view="2">A drawer from the bottom edge, the field at the bottom.</p>
-      <p class="cap view" data-view="3">A drawer from the top edge, the field on top.</p>
+      <p class="cap view on" data-view="0">A drawer from the bottom edge, the field at the bottom.</p>
+      <p class="cap view" data-view="1">A drawer from the top edge, the field on top.</p>
+      <p class="cap view" data-view="2"></p>
+      <p class="cap view" data-view="3"></p>
       <p class="cap view" data-view="4"></p>
-      <p class="cap view" data-view="5"></p>
-      <p class="cap view" data-view="6"></p>
     </div>
   </div>
   <div class="panel">
-    <div class="knob" data-header="[launcher]" data-name="look" data-nix="programs.spectra.shell.settings.launcher.look">
-      <span class="name" title="How the selection is drawn.">Look <code>look</code></span>
-      <div class="chips">
-        <input type="radio" name="p1-1" id="p1-1-0" value="&quot;tint&quot;" data-nixv="&quot;tint&quot;" data-view="0" data-default checked>
-        <label for="p1-1-0">tint <small>default</small></label>
-        <input type="radio" name="p1-1" id="p1-1-1" value="&quot;filled&quot;" data-nixv="&quot;filled&quot;" data-view="1">
-        <label for="p1-1-1">filled</label>
-      </div>
-    </div>
-    <div class="knob" data-header="[launcher]" data-name="position" data-nix="programs.spectra.shell.settings.launcher.position">
+    <div class="knob" data-header="[launcher]" data-name="position" data-nix="programs.spectra.shell.settings.launcher.position" data-title="Where it opens">
       <span class="name" title="Where the launcher opens.">Where it opens <code>position</code></span>
       <div class="chips">
-        <input type="radio" name="p1-2" id="p1-2-0" value="&quot;bottom&quot;" data-nixv="&quot;bottom&quot;" data-view="2" data-default checked>
-        <label for="p1-2-0">bottom <small>default</small></label>
-        <input type="radio" name="p1-2" id="p1-2-1" value="&quot;top&quot;" data-nixv="&quot;top&quot;" data-view="3">
-        <label for="p1-2-1">top</label>
-        <input type="radio" name="p1-2" id="p1-2-2" value="&quot;center&quot;" data-nixv="&quot;center&quot;" data-view="4">
-        <label for="p1-2-2">center</label>
-        <input type="radio" name="p1-2" id="p1-2-3" value="&quot;bar&quot;" data-nixv="&quot;bar&quot;" data-view="5">
-        <label for="p1-2-3">bar</label>
-        <input type="radio" name="p1-2" id="p1-2-4" value="&quot;corner&quot;" data-nixv="&quot;corner&quot;" data-view="6">
-        <label for="p1-2-4">corner</label>
+        <input type="radio" name="p1-1" id="p1-1-0" value="&quot;bottom&quot;" data-nixv="&quot;bottom&quot;" data-view="0" data-label="bottom" data-default checked>
+        <label for="p1-1-0">bottom <small>default</small></label>
+        <input type="radio" name="p1-1" id="p1-1-1" value="&quot;top&quot;" data-nixv="&quot;top&quot;" data-view="1" data-label="top">
+        <label for="p1-1-1">top</label>
+        <input type="radio" name="p1-1" id="p1-1-2" value="&quot;center&quot;" data-nixv="&quot;center&quot;" data-view="2" data-label="center">
+        <label for="p1-1-2">center</label>
+        <input type="radio" name="p1-1" id="p1-1-3" value="&quot;bar&quot;" data-nixv="&quot;bar&quot;" data-view="3" data-label="bar">
+        <label for="p1-1-3">bar</label>
+        <input type="radio" name="p1-1" id="p1-1-4" value="&quot;corner&quot;" data-nixv="&quot;corner&quot;" data-view="4" data-label="corner">
+        <label for="p1-1-4">corner</label>
       </div>
     </div>
-    <div class="changes tabs" style="--lines: 3">
+    <div class="changes tabs" style="--lines: 2">
       <div class="head">
         <b>Your changes</b>
         <div class="chips">
@@ -170,6 +159,23 @@ or a calculator, and a tap on SUPER opens it.</p>
     <label class="find"><span class="ms" aria-hidden="true">search</span><input type="search" placeholder="Find a setting on this page" aria-label="Find a setting on this page" data-find></label>
     <p class="muted">Each goes into <code>config.toml</code>; in Nix under <code class="nixpath">programs.spectra.shell.settings</code>.</p>
   </div>
+  <details class="grp" id="grp-look" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>Look<span class="pill">1</span></summary>
+    <div class="klist">
+      <details class="k" id="s-launcher-look" data-q="look how the selection is drawn.">
+        <summary><code class="key">look</code><span class="def">&quot;tint&quot;</span><span class="one">How the selection is drawn.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>How the selection is drawn.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">tint</span><span class="pill">filled</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[launcher]
+look = &quot;tint&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.launcher.look = &quot;tint&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
   <details class="grp" id="grp-apps" open data-open>
     <summary><span class="ms" aria-hidden="true">chevron_right</span>Apps<span class="pill">4</span></summary>
     <div class="klist">
@@ -428,12 +434,12 @@ countdown_s = 5</code></pre><button class="copy" type="button" title="Copy" aria
 </div>
   </main><nav class="toc" aria-label="On this page">
   <b>On this page</b><a href="#part-the-launcher">The launcher</a>
-  <a href="#settings">Other settings</a><a class="in" href="#grp-apps">Apps</a><a class="in" href="#grp-tapping-super">Tapping Super</a><a class="in" href="#grp-power">Power</a><a class="in" href="#grp-more">More</a>
+  <a href="#settings">Other settings</a><a class="in" href="#grp-look">Look</a><a class="in" href="#grp-apps">Apps</a><a class="in" href="#grp-tapping-super">Tapping Super</a><a class="in" href="#grp-power">Power</a><a class="in" href="#grp-more">More</a>
   <a href="#defaults">All defaults</a>
 </nav>
 </div>
 <footer class="foot">
-  <span>GPL-3.0 · generated from the code at shell v0.7.5</span>
+  <span>GPL-3.0 · generated from the code at shell v0.8.0</span>
   <a href="https://github.com/spectra-org">github.com/spectra-org</a>
 </footer>
 

@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en" data-spectra-docs>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get started · Spectra</title>
+<meta name="description" content="A context-aware desktop shell for Hyprland: every setting, generated from the code.">
+<link rel="stylesheet" href="https://spectra-org.github.io/v0.8/main.css?h=cafe5a27f01df6df9eef"><style>
+@font-face{font-family:Rubik;src:url("https://spectra-org.github.io/v0.8/fonts/rubik.woff2?h=8f1000896190661bcbbe") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("https://spectra-org.github.io/v0.8/fonts/jetbrains-mono.woff2?h=17f8439a32b0cf236a80") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/v0.8/fonts/material-symbols.woff2?h=cf6f233b3251618c8c02") format("woff2");font-display:block}
+</style>
+<noscript><style>.ms{visibility:visible!important}</style></noscript>
+<script>document.fonts&&document.fonts.load('20px "Material Symbols Rounded"',"home").then(function(f){if(f.length)document.documentElement.classList.add("icons")})</script>
+<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"neutral-light",dark:"neutral-dark"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
+</head>
+<body><input type="checkbox" id="menu" class="menu-toggle" aria-hidden="true" hidden>
+<header class="top">
+  <a class="logo" href="https://spectra-org.github.io/v0.8"><svg class="mark" viewBox="0 0 128 128" width="28" height="28" aria-hidden="true">
+  <rect x="8" y="8" width="112" height="112" rx="28" class="m-tile"/>
+  <g transform="translate(64 64) scale(0.64) translate(-64 -64)">
+    <path d="M57.3 63.0 A23 23 0 1 1 83.9 29.5" class="accent" fill="none" stroke-width="22"/>
+    <circle cx="83.9" cy="29.5" r="11" class="accent-f"/>
+    <path d="M70.7 65.0 A23 23 0 1 1 44.1 98.5" class="ink" fill="none" stroke-width="22"/>
+    <circle cx="44.1" cy="98.5" r="11" class="ink-f"/>
+  </g>
+</svg>
+Spectra</a>
+  <nav class="parts" aria-label="Sections">
+    <a href="https://spectra-org.github.io/v0.8">Overview</a>
+    <a href="https://spectra-org.github.io/v0.8/start" class="on" aria-current="page">Get started</a>
+    <a href="https://spectra-org.github.io/v0.8/configure">Configure</a>
+    <a href="https://spectra-org.github.io/v0.8/apps">Apps</a>
+    <a href="https://spectra-org.github.io/v0.8/reference">Reference</a>
+  </nav>
+  <div class="search" role="search">
+    <span class="ms" aria-hidden="true">search</span>
+    <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+    <kbd>/</kbd>
+    <div class="hits" id="hits" hidden></div>
+  </div>
+  
+<div class="vp" data-version="v0.8" data-base="https://spectra-org.github.io/v0.8" hidden>
+  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version v0.8" title="Docs version">v0.8<span class="ms" aria-hidden="true">expand_more</span></button>
+  <div class="vm" id="vmenu" role="menu" aria-label="Docs version" hidden></div>
+  <template id="vitem"><a role="menuitemradio" tabindex="-1"><span class="vl"></span><span class="ms" aria-hidden="true">check</span></a></template>
+</div>
+
+  
+<div class="sw" role="radiogroup" aria-label="Colours" data-light="neutral-light" data-dark="neutral-dark">
+  <button type="button" role="radio" data-t="light" title="Light" aria-label="Light"><span class="ms" aria-hidden="true">light_mode</span><span>Light</span></button>
+  <button type="button" role="radio" data-t="dark" title="Dark" aria-label="Dark"><span class="ms" aria-hidden="true">dark_mode</span><span>Dark</span></button>
+  <button type="button" role="radio" data-t="auto" title="Follow the system" aria-label="Auto: follow the system"><span class="ms" aria-hidden="true">contrast</span><span>Auto</span></button>
+</div>
+
+  <a class="src" href="https://github.com/spectra-org/shell" title="Source code" aria-label="Source code"><span class="ms" aria-hidden="true">code</span></a>
+  <label class="menu" for="menu" title="Menu" aria-label="Menu"><span class="ms" aria-hidden="true">menu</span></label>
+</header>
+<nav class="drawer" aria-label="Menu">
+  <a class="sec" href="https://spectra-org.github.io/v0.8"><span class="ms" aria-hidden="true">home</span>Overview</a>
+  <a class="sec on" href="https://spectra-org.github.io/v0.8/start"><span class="ms f" aria-hidden="true">rocket_launch</span>Get started</a>
+  <a class="sec" href="https://spectra-org.github.io/v0.8/configure"><span class="ms" aria-hidden="true">tune</span>Configure</a>
+  <a class="sec" href="https://spectra-org.github.io/v0.8/apps"><span class="ms" aria-hidden="true">apps</span>Apps</a>
+  <a class="sec" href="https://spectra-org.github.io/v0.8/reference"><span class="ms" aria-hidden="true">menu_book</span>Reference</a>
+</nav>
+
+<div class="doc wide">
+  <main class="page" id="top">
+    <p class="vbanner" id="vbanner" role="note" hidden></p>
+    <div class="hello">
+  <h1>Get started</h1>
+  <p>Spectra is installed with Nix and Home Manager: a flake input, the module, one
+switch. <strong>You need</strong> Hyprland started as a systemd session (so
+<code>graphical-session.target</code> starts Spectra with it, e.g. through UWSM or Home
+Manager's Hyprland module) and Home Manager with flakes. Stop another bar or
+shell (Waybar, Caelestia, …) first: Spectra is also the notification server.</p>
+<p>Every setting can be written in Nix (the module writes the files and checks
+them at build time) or by hand in TOML; every page shows both.</p>
+
+</div>
+
+<div class="bento">
+  <div class="c w3">
+    <h3><span class="num">1</span>Add the flake</h3>
+    <pre class="giallo z-code" ><code data-lang="nix"><span class="giallo-l"><span class="z-5 z-i"># flake.nix</span></span>
+<span class="giallo-l"><span>inputs</span><span class="z-3">.</span><span>spectra =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">  url</span><span class="z-3"> =</span><span class="z-7"> &quot;github:spectra-org/shell&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  inputs</span><span>.</span><span class="z-2">nixpkgs</span><span>.</span><span class="z-2">follows</span><span class="z-3"> =</span><span class="z-7"> &quot;nixpkgs&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-5">}</span><span>;</span></span></code></pre>
+  </div>
+  <div class="c w3">
+    <h3><span class="num">2</span>Import the module</h3>
+    <pre class="giallo z-code" ><code data-lang="nix"><span class="giallo-l"><span class="z-5 z-i"># home-manager</span></span>
+<span class="giallo-l"><span>home-manager</span><span class="z-3">.</span><span>sharedModules =</span><span class="z-5"> [</span></span>
+<span class="giallo-l"><span>  inputs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>homeManagerModules</span><span class="z-3">.</span><span>default</span></span>
+<span class="giallo-l"><span class="z-5">]</span><span>;</span></span></code></pre>
+  </div>
+  <div class="c w6">
+    <h3><span class="num">3</span>Turn it on</h3>
+    <p>Then switch and log in to Hyprland again. Settings go under <code>settings</code> in Nix, or into <code>~/.config/spectra/config.toml</code> by hand.</p>
+    <div class="tabs">
+  <div class="chips">
+    <input type="radio" name="on" id="on-a" class="t1" checked><label for="on-a">Nix (home-manager)</label>
+    <input type="radio" name="on" id="on-b" class="t2"><label for="on-b">config.toml</label>
+  </div>
+  <div class="pane p1"><pre class="giallo z-code" ><code data-lang="nix"><span class="giallo-l"><span>programs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>shell =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">  enable</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  settings</span><span>.</span><span class="z-2">lock</span><span>.</span><span class="z-2">animation_look</span><span class="z-3"> =</span><span class="z-7"> &quot;push&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-5">}</span><span>;</span></span></code></pre></div>
+  <div class="pane p2"><pre class="giallo z-code" ><code data-lang="toml"><span class="giallo-l"><span class="z-5 z-i"># ~/.config/spectra/config.toml</span></span>
+<span class="giallo-l"><span class="z-5">[</span><span>lock</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>animation_look</span><span class="z-3"> =</span><span class="z-7"> &quot;push&quot;</span></span></code></pre></div>
+</div>
+  </div>
+  <div class="c w6">
+    <h3><span class="num">4</span>Add the keys</h3>
+    <p>Optional: Spectra's binds (launcher, lock, screenshots, …) as a Lua file your <code>hyprland.lua</code> loads; nothing else of your Hyprland config is changed.</p>
+    <pre class="giallo z-code" ><code data-lang="nix"><span class="giallo-l"><span class="z-5 z-i"># Spectra&#39;s binds and layer rules, written to ~/.config/spectra/hyprland.lua</span></span>
+<span class="giallo-l"><span>programs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>hyprland</span><span class="z-3">.</span><span>enable =</span><span class="z-10"> true</span><span>;</span></span></code></pre>
+  </div>
+  <div class="c w6">
+    <h3><span class="ms" aria-hidden="true">apps</span>Only an app?</h3>
+    <p>Music, Calendar and Passwords also work without the shell: import only that app's module. <a href="https://spectra-org.github.io/v0.8/apps">The apps</a>.</p>
+  </div>
+  <div class="c w6">
+    <h3><span class="ms" aria-hidden="true">description</span>A whole setup</h3>
+    <p>The example the flake checks on every build: a real config, in Nix, and the <code>config.toml</code> it writes.</p>
+    <div class="tabs">
+  <div class="chips">
+    <input type="radio" name="ex" id="ex-a" class="t1" checked><label for="ex-a">home.nix</label>
+    <input type="radio" name="ex" id="ex-b" class="t2"><label for="ex-b">config.toml</label>
+  </div>
+  <div class="pane p1"><pre class="giallo z-code" ><code data-lang="nix"><span class="giallo-l"><span class="z-5 z-i"># A home-manager module using Spectra: the shape of a real setup (hosts</span></span>
+<span class="giallo-l"><span class="z-5 z-i"># replaced). Import the flake&#39;s module first:</span></span>
+<span class="giallo-l"><span class="z-5 z-i">#   inputs.spectra.url = &quot;git+file:///path/to/spectra&quot;;   # or a git URL</span></span>
+<span class="giallo-l"><span class="z-5 z-i">#   home-manager.sharedModules = [ inputs.spectra.homeManagerModules.default ];</span></span>
+<span class="giallo-l"><span class="z-5 z-i"># Every option is in docs/options.md and on the docs site; the flake checks this file.</span></span>
+<span class="giallo-l"><span class="z-5">{</span><span class="z-11 z-i">config</span><span class="z-3">, ...</span><span class="z-5">}:</span><span class="z-9"> let</span></span>
+<span class="giallo-l"><span class="z-5 z-i">    # sops-nix: config.sops.secrets.&lt;name&gt;.path; agenix: config.age.secrets.&lt;name&gt;.path.</span></span>
+<span class="giallo-l"><span class="z-5 z-i">    # Any path outside /nix/store works; never a Nix path literal (it would be</span></span>
+<span class="giallo-l"><span class="z-5 z-i">    # copied into the world-readable store).</span></span>
+<span class="giallo-l"><span class="z-2">    secret</span><span class="z-3"> =</span><span class="z-11 z-i"> name</span><span class="z-5">:</span><span class="z-7"> &quot;</span><span class="z-5">${</span><span class="z-8">config</span><span class="z-3">.</span><span class="z-8">xdg</span><span class="z-3">.</span><span class="z-8">configHome</span><span class="z-5">}</span><span class="z-7">/secrets/</span><span class="z-5">${</span><span class="z-8">name</span><span class="z-5">}</span><span class="z-7">&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-9">in</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">    programs</span><span>.</span><span class="z-2">spectra</span><span class="z-3"> =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">        shell</span><span class="z-3"> =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">            enable</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2">            settings</span><span class="z-3"> =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">                notifications</span><span>.</span><span class="z-2">enable</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">                notifications</span><span>.</span><span class="z-2">history</span><span>.</span><span class="z-2">place</span><span class="z-3"> =</span><span class="z-7"> &quot;drawer&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2">                launcher</span><span>.</span><span class="z-2">hidden</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7">&quot;kvantummanager&quot; &quot;qt5ct&quot; &quot;qt6ct&quot; &quot;yazi&quot;</span><span class="z-5">];</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2">                bar</span><span class="z-3"> =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">                    entries</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7">&quot;workspaces&quot; &quot;spacer&quot; &quot;home&quot; &quot;tray:chat&quot; &quot;tray&quot; &quot;clock&quot; &quot;audio&quot; &quot;modes&quot;</span><span class="z-5">];</span></span>
+<span class="giallo-l"><span class="z-2">                    audio</span><span class="z-3"> =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">                        step</span><span class="z-3"> =</span><span class="z-15"> 0</span><span class="z-3">.</span><span class="z-15">05</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">                        max</span><span class="z-3"> =</span><span class="z-15"> 1</span><span class="z-3">.</span><span class="z-15">5</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-5">                    };</span></span>
+<span class="giallo-l"><span class="z-2">                    tray</span><span class="z-3"> =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">                        rest_collapsed</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">                        menu_icons</span><span class="z-3"> =</span><span class="z-7"> &quot;glyphs&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">                        groups</span><span class="z-3"> =</span><span class="z-5"> [</span></span>
+<span class="giallo-l"><span class="z-5">                            {</span></span>
+<span class="giallo-l"><span class="z-2">                                name</span><span class="z-3"> =</span><span class="z-7"> &quot;chat&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">                                items</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7">&quot;vesktop&quot; &quot;signal-desktop&quot; &quot;zapzap&quot; &quot;teams-for-linux&quot; &quot;element-desktop&quot;</span><span class="z-5">];</span></span>
+<span class="giallo-l"><span class="z-5">                            }</span></span>
+<span class="giallo-l"><span class="z-5">                        ];</span></span>
+<span class="giallo-l"><span class="z-5">                    };</span></span>
+<span class="giallo-l"><span class="z-5">                };</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2">                wallpaper</span><span class="z-3"> =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">                    default</span><span class="z-3"> =</span><span class="z-7"> &quot;ulrich.art/mountain-sketches.jpg&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">                    private</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7">&quot;nsfw&quot;</span><span class="z-5">];</span></span>
+<span class="giallo-l"><span class="z-2">                    modes</span><span>.</span><span class="z-2">sharing</span><span class="z-3"> =</span><span class="z-7"> &quot;bluegalaxy.jpg&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-5">                };</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2">                lock</span><span class="z-3"> =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">                    at_start</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">                    entries</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7">&quot;clock&quot; &quot;date&quot; &quot;media&quot; &quot;weather&quot; &quot;calendar&quot; &quot;notifications&quot; &quot;battery&quot; &quot;password&quot;</span><span class="z-5">];</span></span>
+<span class="giallo-l"><span class="z-5">                };</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2">                monitors</span><span>.</span><span class="z-2">media</span><span class="z-3"> =</span><span class="z-7"> &quot;DP-2&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">                compat</span><span>.</span><span class="z-2">caelestia_shortcuts</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2">                weather</span><span>.</span><span class="z-2">widget</span><span class="z-3"> =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">                    follow</span><span class="z-3"> =</span><span class="z-7"> &quot;covered&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">                    monitor</span><span class="z-3"> =</span><span class="z-7"> &quot;DP-2&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">                    place</span><span class="z-3"> =</span><span class="z-7"> &quot;dock&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">                    position</span><span class="z-3"> =</span><span class="z-7"> &quot;top-right&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">                    look</span><span class="z-3"> =</span><span class="z-7"> &quot;tiles&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">                    hours</span><span class="z-3"> =</span><span class="z-7"> &quot;curve&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-5">                };</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2">                media</span><span>.</span><span class="z-2">widget</span><span class="z-3"> =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">                    monitor</span><span class="z-3"> =</span><span class="z-7"> &quot;DP-2&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">                    place</span><span class="z-3"> =</span><span class="z-7"> &quot;dock&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">                    position</span><span class="z-3"> =</span><span class="z-7"> &quot;bottom-right&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">                    look</span><span class="z-3"> =</span><span class="z-7"> &quot;app&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">                    switcher</span><span class="z-3"> =</span><span class="z-7"> &quot;bubbles&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-5">                };</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2">                sharing</span><span>.</span><span class="z-2">indicator</span><span class="z-3"> =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">                    frame</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">                    frame_monitors</span><span class="z-3"> =</span><span class="z-7"> &quot;shared&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-5">                };</span></span>
+<span class="giallo-l"><span class="z-5">            };</span></span>
+<span class="giallo-l"><span class="z-5">        };</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5 z-i">        # The calendar app: its own calendar.toml.</span></span>
+<span class="giallo-l"><span class="z-2">        calendar</span><span class="z-3"> =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">            enable</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">            settings</span><span class="z-3"> =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-5 z-i">                # Accounts live in the app: add them on its Accounts page or</span></span>
+<span class="giallo-l"><span class="z-5 z-i">                # with `spectra-calendar login`. Optional: one declared here is</span></span>
+<span class="giallo-l"><span class="z-5 z-i">                # read-only in the app, and with password_file / password_command</span></span>
+<span class="giallo-l"><span class="z-5 z-i">                # it needs no sign-in on a fresh install:</span></span>
+<span class="giallo-l"><span class="z-5 z-i">                # accounts = [{</span></span>
+<span class="giallo-l"><span class="z-5 z-i">                #   name = &quot;nextcloud&quot;;</span></span>
+<span class="giallo-l"><span class="z-5 z-i">                #   kind = &quot;caldav&quot;;</span></span>
+<span class="giallo-l"><span class="z-5 z-i">                #   url = &quot;https://cloud.example.org/remote.php/dav&quot;;</span></span>
+<span class="giallo-l"><span class="z-5 z-i">                #   username = &quot;me&quot;;</span></span>
+<span class="giallo-l"><span class="z-5 z-i">                #   password_file = secret &quot;nextcloud&quot;;</span></span>
+<span class="giallo-l"><span class="z-5 z-i">                # }];</span></span>
+<span class="giallo-l"><span class="z-2">                widget</span><span class="z-3"> =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">                    enable</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">                    monitor</span><span class="z-3"> =</span><span class="z-7"> &quot;DP-2&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">                    place</span><span class="z-3"> =</span><span class="z-7"> &quot;dock&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">                    dock</span><span class="z-3"> =</span><span class="z-7"> &quot;panel&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">                    position</span><span class="z-3"> =</span><span class="z-7"> &quot;top-right&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-5">                };</span></span>
+<span class="giallo-l"><span class="z-5">            };</span></span>
+<span class="giallo-l"><span class="z-5">        };</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2">        music</span><span class="z-3"> =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">            enable</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">            settings</span><span class="z-3"> =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">                lyrics</span><span>.</span><span class="z-2">online</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-5 z-i">                # Accounts live in the app: its Accounts page or</span></span>
+<span class="giallo-l"><span class="z-5 z-i">                # `spectra-music login`. Optional, read-only in the app when declared:</span></span>
+<span class="giallo-l"><span class="z-5 z-i">                # accounts = [</span></span>
+<span class="giallo-l"><span class="z-5 z-i">                #   {</span></span>
+<span class="giallo-l"><span class="z-5 z-i">                #     name = &quot;navidrome&quot;;</span></span>
+<span class="giallo-l"><span class="z-5 z-i">                #     url = &quot;https://music.example.org&quot;;</span></span>
+<span class="giallo-l"><span class="z-5 z-i">                #     username = &quot;me&quot;;</span></span>
+<span class="giallo-l"><span class="z-5 z-i">                #     proxy_auth = &quot;basic&quot;;</span></span>
+<span class="giallo-l"><span class="z-5 z-i">                #     proxy_same = true;</span></span>
+<span class="giallo-l"><span class="z-5 z-i">                #     password_file = secret &quot;navidrome&quot;;</span></span>
+<span class="giallo-l"><span class="z-5 z-i">                #   }</span></span>
+<span class="giallo-l"><span class="z-5 z-i">                #   {</span></span>
+<span class="giallo-l"><span class="z-5 z-i">                #     name = &quot;books&quot;;</span></span>
+<span class="giallo-l"><span class="z-5 z-i">                #     kind = &quot;audiobookshelf&quot;;</span></span>
+<span class="giallo-l"><span class="z-5 z-i">                #     url = &quot;https://abs.example.org&quot;;</span></span>
+<span class="giallo-l"><span class="z-5 z-i">                #     separate_libraries = [ &quot;Hypno&quot; ];</span></span>
+<span class="giallo-l"><span class="z-5 z-i">                #     api_key_file = secret &quot;audiobookshelf&quot;;</span></span>
+<span class="giallo-l"><span class="z-5 z-i">                #   }</span></span>
+<span class="giallo-l"><span class="z-5 z-i">                # ];</span></span>
+<span class="giallo-l"><span class="z-5">            };</span></span>
+<span class="giallo-l"><span class="z-5">        };</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2">        home</span><span class="z-3"> =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">            enable</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">            settings</span><span class="z-3"> =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">                area</span><span class="z-3"> =</span><span class="z-7"> &quot;bedroom&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-5 z-i">                # The Home Assistant account lives in the app: the overview&#39;s</span></span>
+<span class="giallo-l"><span class="z-5 z-i">                # Accounts page or `spectra-home login`. Optional, read-only when</span></span>
+<span class="giallo-l"><span class="z-5 z-i">                # declared here:</span></span>
+<span class="giallo-l"><span class="z-5 z-i">                # url = &quot;https://home.example.org&quot;;</span></span>
+<span class="giallo-l"><span class="z-5 z-i">                # token_file = secret &quot;home-assistant&quot;;</span></span>
+<span class="giallo-l"><span class="z-2">                entities</span><span>.</span><span class="z-2">show_unavailable</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">                overview</span><span>.</span><span class="z-2">place</span><span class="z-3"> =</span><span class="z-7"> &quot;window&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-5">            };</span></span>
+<span class="giallo-l"><span class="z-5">        };</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5 z-i">        # The password vault with autofill (off by default: it turns the session&#39;s</span></span>
+<span class="giallo-l"><span class="z-5 z-i">        # accessibility on). Zen and Firefox (also a second Zen profile) need only</span></span>
+<span class="giallo-l"><span class="z-5 z-i">        # GNOME_ACCESSIBILITY=1, which this sets; Chromium browsers and Electron</span></span>
+<span class="giallo-l"><span class="z-5 z-i">        # apps get --force-renderer-accessibility through `packages`. A module</span></span>
+<span class="giallo-l"><span class="z-5 z-i">        # that calls .override on its package (nixcord&#39;s vesktop) takes an</span></span>
+<span class="giallo-l"><span class="z-5 z-i">        # overrideAttrs instead (see the option&#39;s description). NixOS:</span></span>
+<span class="giallo-l"><span class="z-5 z-i">        # programs.spectra.vault.autofill.enable = true (at-spi2-core).</span></span>
+<span class="giallo-l"><span class="z-5 z-i">        # vault = {</span></span>
+<span class="giallo-l"><span class="z-5 z-i">        #   enable = true;</span></span>
+<span class="giallo-l"><span class="z-5 z-i">        #   autofill = {</span></span>
+<span class="giallo-l"><span class="z-5 z-i">        #     enable = true;</span></span>
+<span class="giallo-l"><span class="z-5 z-i">        #     packages = [ pkgs.teams-for-linux pkgs.signal-desktop ];</span></span>
+<span class="giallo-l"><span class="z-5 z-i">        #   };</span></span>
+<span class="giallo-l"><span class="z-5 z-i">        #   passkeys.enable = true;   # NixOS: vault.passkeys.enable and programs.spectra.users</span></span>
+<span class="giallo-l"><span class="z-5 z-i">        #   browser.enable = true;    # the browser extension&#39;s host</span></span>
+<span class="giallo-l"><span class="z-5 z-i">        # };</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5 z-i">        # Off by default: ~/.config/spectra/hyprland.lua with Spectra&#39;s binds and</span></span>
+<span class="giallo-l"><span class="z-5 z-i">        # layer rules (your hyprland.lua loads it); or merge the same binds into</span></span>
+<span class="giallo-l"><span class="z-5 z-i">        # home-manager&#39;s Hyprland config:</span></span>
+<span class="giallo-l"><span class="z-5 z-i">        #   wayland.windowManager.hyprland.settings = config.programs.spectra.hyprland.settings;</span></span>
+<span class="giallo-l"><span class="z-5 z-i">        # hyprland.enable = true;</span></span>
+<span class="giallo-l"><span class="z-5">    };</span></span>
+<span class="giallo-l"><span class="z-5">}</span></span></code></pre></div>
+  <div class="pane p2"><pre class="giallo z-code" ><code data-lang="toml"><span class="giallo-l"><span class="z-5">[</span><span>bar</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>entries</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7">&quot;workspaces&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;spacer&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;home&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;tray:chat&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;tray&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;clock&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;audio&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;modes&quot;</span><span class="z-5">]</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>bar.audio</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>max</span><span class="z-3"> =</span><span class="z-15"> 1.5</span></span>
+<span class="giallo-l"><span>step</span><span class="z-3"> =</span><span class="z-15"> 0.05</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>bar.tray</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>menu_icons</span><span class="z-3"> =</span><span class="z-7"> &quot;glyphs&quot;</span></span>
+<span class="giallo-l"><span>rest_collapsed</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[[</span><span>bar.tray.groups</span><span class="z-5">]]</span></span>
+<span class="giallo-l"><span>items</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7">&quot;vesktop&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;signal-desktop&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;zapzap&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;teams-for-linux&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;element-desktop&quot;</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>name</span><span class="z-3"> =</span><span class="z-7"> &quot;chat&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>compat</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>caelestia_shortcuts</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>launcher</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>hidden</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7">&quot;kvantummanager&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;qt5ct&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;qt6ct&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;yazi&quot;</span><span class="z-5">]</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>lock</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>at_start</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>entries</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7">&quot;clock&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;date&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;media&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;weather&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;calendar&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;notifications&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;battery&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;password&quot;</span><span class="z-5">]</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>media.widget</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>look</span><span class="z-3"> =</span><span class="z-7"> &quot;app&quot;</span></span>
+<span class="giallo-l"><span>monitor</span><span class="z-3"> =</span><span class="z-7"> &quot;DP-2&quot;</span></span>
+<span class="giallo-l"><span>place</span><span class="z-3"> =</span><span class="z-7"> &quot;dock&quot;</span></span>
+<span class="giallo-l"><span>position</span><span class="z-3"> =</span><span class="z-7"> &quot;bottom-right&quot;</span></span>
+<span class="giallo-l"><span>switcher</span><span class="z-3"> =</span><span class="z-7"> &quot;bubbles&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>modes.meeting</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>icon</span><span class="z-3"> =</span><span class="z-7"> &quot;groups&quot;</span></span>
+<span class="giallo-l"><span>label</span><span class="z-3"> =</span><span class="z-7"> &quot;Meeting&quot;</span></span>
+<span class="giallo-l"><span>priority</span><span class="z-3"> =</span><span class="z-15"> 50</span></span>
+<span class="giallo-l"><span>stop_after_ms</span><span class="z-3"> =</span><span class="z-15"> 30000</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[[</span><span>modes.meeting.active_while.any</span><span class="z-5">]]</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>modes.meeting.active_while.any.&quot;audio.capture&quot;</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>app</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7">&quot;vesktop&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;discord&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;teams-for-linux&quot;</span><span class="z-5">]</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[[</span><span>modes.meeting.active_while.any</span><span class="z-5">]]</span></span>
+<span class="giallo-l"><span>&quot;focus.class&quot;</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7">&quot;zoom&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;teams-for-linux&quot;</span><span class="z-5">]</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>modes.meeting.set</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>&quot;idle.hold&quot;</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>&quot;notifications.dnd&quot;</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>monitors</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>media</span><span class="z-3"> =</span><span class="z-7"> &quot;DP-2&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>notifications</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>enable</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>notifications.history</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>place</span><span class="z-3"> =</span><span class="z-7"> &quot;drawer&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[[</span><span>rules</span><span class="z-5">]]</span></span>
+<span class="giallo-l"><span>name</span><span class="z-3"> =</span><span class="z-7"> &quot;meeting-pauses-music&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>rules.on</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>&quot;mode.start&quot;</span><span class="z-3"> =</span><span class="z-7"> &quot;meeting&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[[</span><span>rules.then</span><span class="z-5">]]</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>rules.then.&quot;media.pause&quot;</span><span class="z-5">]</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>sharing.indicator</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>frame</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>frame_monitors</span><span class="z-3"> =</span><span class="z-7"> &quot;shared&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>wallpaper</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>default</span><span class="z-3"> =</span><span class="z-7"> &quot;ulrich.art/mountain-sketches.jpg&quot;</span></span>
+<span class="giallo-l"><span>private</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7">&quot;nsfw&quot;</span><span class="z-5">]</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>wallpaper.modes</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>sharing</span><span class="z-3"> =</span><span class="z-7"> &quot;bluegalaxy.jpg&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>weather.widget</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>follow</span><span class="z-3"> =</span><span class="z-7"> &quot;covered&quot;</span></span>
+<span class="giallo-l"><span>hours</span><span class="z-3"> =</span><span class="z-7"> &quot;curve&quot;</span></span>
+<span class="giallo-l"><span>look</span><span class="z-3"> =</span><span class="z-7"> &quot;tiles&quot;</span></span>
+<span class="giallo-l"><span>monitor</span><span class="z-3"> =</span><span class="z-7"> &quot;DP-2&quot;</span></span>
+<span class="giallo-l"><span>place</span><span class="z-3"> =</span><span class="z-7"> &quot;dock&quot;</span></span>
+<span class="giallo-l"><span>position</span><span class="z-3"> =</span><span class="z-7"> &quot;top-right&quot;</span></span></code></pre></div>
+</div>
+  </div>
+</div>
+  </main>
+</div>
+<footer class="foot">
+  <span>GPL-3.0 · generated from the code at shell v0.8.0</span>
+  <a href="https://github.com/spectra-org">github.com/spectra-org</a>
+</footer>
+
+<script src="https://spectra-org.github.io/v0.8/js/theme.js" defer></script>
+<script src="https://spectra-org.github.io/v0.8/js/settings.js" defer></script>
+<script src="https://spectra-org.github.io/v0.8/js/versions.js" defer></script>
+<script src="https://spectra-org.github.io/v0.8/js/search.js" data-index="https://spectra-org.github.io/v0.8/search_index.en.js" data-lunr="https://spectra-org.github.io/v0.8/elasticlunr.min.js" defer></script>
+</body>
+</html>

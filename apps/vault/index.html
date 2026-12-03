@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Passwords · Spectra</title>
 <meta name="description" content="A context-aware desktop shell for Hyprland: every setting, generated from the code.">
-<link rel="stylesheet" href="https://spectra-org.github.io/main.css?h=1c6279dd07a7132ad18b">
-<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"catppuccin-latte",dark:"catppuccin-macchiato"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
+<link rel="stylesheet" href="https://spectra-org.github.io/main.css?h=cafe5a27f01df6df9eef"><style>
+@font-face{font-family:Rubik;src:url("https://spectra-org.github.io/fonts/rubik.woff2?h=8f1000896190661bcbbe") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("https://spectra-org.github.io/fonts/jetbrains-mono.woff2?h=17f8439a32b0cf236a80") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/fonts/material-symbols.woff2?h=cf6f233b3251618c8c02") format("woff2");font-display:block}
+</style>
+<noscript><style>.ms{visibility:visible!important}</style></noscript>
+<script>document.fonts&&document.fonts.load('20px "Material Symbols Rounded"',"home").then(function(f){if(f.length)document.documentElement.classList.add("icons")})</script>
+<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"neutral-light",dark:"neutral-dark"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
 </head>
 <body><input type="checkbox" id="menu" class="menu-toggle" aria-hidden="true" hidden>
 <header class="top">
@@ -34,14 +40,14 @@ Spectra</a>
     <div class="hits" id="hits" hidden></div>
   </div>
   
-<div class="vp" data-version="v0.7" data-base="https://spectra-org.github.io" hidden>
-  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version v0.7" title="Docs version">v0.7<span class="ms" aria-hidden="true">expand_more</span></button>
+<div class="vp" data-version="v0.8" data-base="https://spectra-org.github.io" hidden>
+  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version v0.8" title="Docs version">v0.8<span class="ms" aria-hidden="true">expand_more</span></button>
   <div class="vm" id="vmenu" role="menu" aria-label="Docs version" hidden></div>
   <template id="vitem"><a role="menuitemradio" tabindex="-1"><span class="vl"></span><span class="ms" aria-hidden="true">check</span></a></template>
 </div>
 
   
-<div class="sw" role="radiogroup" aria-label="Colours" data-light="catppuccin-latte" data-dark="catppuccin-macchiato">
+<div class="sw" role="radiogroup" aria-label="Colours" data-light="neutral-light" data-dark="neutral-dark">
   <button type="button" role="radio" data-t="light" title="Light" aria-label="Light"><span class="ms" aria-hidden="true">light_mode</span><span>Light</span></button>
   <button type="button" role="radio" data-t="dark" title="Dark" aria-label="Dark"><span class="ms" aria-hidden="true">dark_mode</span><span>Dark</span></button>
   <button type="button" role="radio" data-t="auto" title="Follow the system" aria-label="Auto: follow the system"><span class="ms" aria-hidden="true">contrast</span><span>Auto</span></button>
@@ -56,13 +62,13 @@ Spectra</a>
   <a class="sec" href="https://spectra-org.github.io/configure"><span class="ms" aria-hidden="true">tune</span>Configure</a>
   <a class="sec on" href="https://spectra-org.github.io/apps"><span class="ms f" aria-hidden="true">apps</span>Apps</a>
   <div class="nest">
-<a href="https://spectra-org.github.io/apps"><span class="ms" aria-hidden="true">apps</span>All apps</a><a href="https://spectra-org.github.io/apps/music"><span class="ms" aria-hidden="true">music_note</span>Music</a><a href="https://spectra-org.github.io/apps/calendar"><span class="ms" aria-hidden="true">calendar_month</span>Calendar</a><a href="https://spectra-org.github.io/apps/home"><span class="ms" aria-hidden="true">home</span>Home</a><a href="https://spectra-org.github.io/apps/vault" class="on" aria-current="page"><span class="ms f" aria-hidden="true">key</span>Passwords</a><a href="https://spectra-org.github.io/apps/theming"><span class="ms" aria-hidden="true">format_paint</span>Theming</a>
+<a href="https://spectra-org.github.io/apps"><span class="ms" aria-hidden="true">apps</span>All apps</a><a href="https://spectra-org.github.io/apps/music"><span class="ms" aria-hidden="true">music_note</span>Music</a><a href="https://spectra-org.github.io/apps/calendar"><span class="ms" aria-hidden="true">calendar_month</span>Calendar</a><a href="https://spectra-org.github.io/apps/home"><span class="ms" aria-hidden="true">home</span>Home</a><a href="https://spectra-org.github.io/apps/vault" class="on" aria-current="page"><span class="ms f" aria-hidden="true">key</span>Passwords</a><a href="https://spectra-org.github.io/apps/files"><span class="ms" aria-hidden="true">folder</span>Files</a>
 </div>
   <a class="sec" href="https://spectra-org.github.io/reference"><span class="ms" aria-hidden="true">menu_book</span>Reference</a>
 </nav>
 
 <div class="doc"><aside class="side" aria-label="Pages">
-<a href="https://spectra-org.github.io/apps"><span class="ms" aria-hidden="true">apps</span>All apps</a><a href="https://spectra-org.github.io/apps/music"><span class="ms" aria-hidden="true">music_note</span>Music</a><a href="https://spectra-org.github.io/apps/calendar"><span class="ms" aria-hidden="true">calendar_month</span>Calendar</a><a href="https://spectra-org.github.io/apps/home"><span class="ms" aria-hidden="true">home</span>Home</a><a href="https://spectra-org.github.io/apps/vault" class="on" aria-current="page"><span class="ms f" aria-hidden="true">key</span>Passwords</a><a href="https://spectra-org.github.io/apps/theming"><span class="ms" aria-hidden="true">format_paint</span>Theming</a>
+<a href="https://spectra-org.github.io/apps"><span class="ms" aria-hidden="true">apps</span>All apps</a><a href="https://spectra-org.github.io/apps/music"><span class="ms" aria-hidden="true">music_note</span>Music</a><a href="https://spectra-org.github.io/apps/calendar"><span class="ms" aria-hidden="true">calendar_month</span>Calendar</a><a href="https://spectra-org.github.io/apps/home"><span class="ms" aria-hidden="true">home</span>Home</a><a href="https://spectra-org.github.io/apps/vault" class="on" aria-current="page"><span class="ms f" aria-hidden="true">key</span>Passwords</a><a href="https://spectra-org.github.io/apps/files"><span class="ms" aria-hidden="true">folder</span>Files</a>
 </aside>
   <main class="page" id="top">
     <p class="vbanner" id="vbanner" role="note" hidden></p>
@@ -115,6 +121,25 @@ passkeys. Secrets stay in the vault's own processes.</p>
     </table>
     </div>
   </div>
+</div>
+<h2 class="sect" id="providers">Services it talks to</h2>
+<div class="provs">
+  <section class="c prov" id="prov-passwords">
+    <h3>Passwords</h3>
+    <div class="scroll">
+    <table class="opts matrix">
+      <thead><tr><th>Service</th><th>Reads from it</th><th>Sends to it</th><th>Sign-in</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Bitwarden (US and EU) and self-hosted Bitwarden or Vaultwarden</td>
+          <td>Your encrypted vault (decrypted only on this computer), your account's key settings</td>
+          <td>Your email and a hash of the master password (never the password); second-factor codes; items you add, change, trash or restore, encrypted</td>
+          <td>Email, master password and a second factor if the account has one; https only</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
 </div>
 
 
@@ -703,6 +728,216 @@ window = &quot;float&quot;</code></pre><button class="copy" type="button" title=
       </details>
     </div>
   </details>
+  <details class="grp" id="grp-nixos-options" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>NixOS options<span class="muted where">in <code>configuration.nix</code></span><span class="pill">3</span></summary>
+    <div class="klist">
+      <details class="k" id="s-programs-spectra-vault-autofill-enable" data-q="vault.autofill.enable enable the system side of the vault&#39;s autofill (home-manager&#39;s programs.spectra.vault.autofill): the at-spi2-core service and gnome_accessibility=1 for every session, so apps expose their fields.">
+        <summary><code class="key">vault.autofill.enable</code><span class="def">false</span><span class="one">Enable the system side of the vault's autofill (home-manager's programs.spectra.vault.autofill): the at-spi2-core service and GNOME_ACCESSIBILITY=1 for every session, so apps expose their fields.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Enable the system side of the vault's autofill (home-manager's programs.spectra.vault.autofill): the at-spi2-core service and GNOME_ACCESSIBILITY=1 for every session, so apps expose their fields.</p>
+
+          <div class="vals"><span class="pill">boolean</span>
+          </div>
+          <div class="copyline"><span class="muted">configuration.nix</span><pre><code>programs.spectra.vault.autofill.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-vault-autofill-qt" data-q="vault.autofill.qt enable qt_linux_accessibility_always_on=1 for every session (qt apps&#39; fields; off: qt password fields were not recognisable so far).">
+        <summary><code class="key">vault.autofill.qt</code><span class="def">false</span><span class="one">Enable QT_LINUX_ACCESSIBILITY_ALWAYS_ON=1 for every session (Qt apps' fields; off: Qt password fields were not recognisable so far).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Enable QT_LINUX_ACCESSIBILITY_ALWAYS_ON=1 for every session (Qt apps' fields; off: Qt password fields were not recognisable so far).</p>
+
+          <div class="vals"><span class="pill">boolean</span>
+          </div>
+          <div class="copyline"><span class="muted">configuration.nix</span><pre><code>programs.spectra.vault.autofill.qt = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-vault-passkeys-enable" data-q="vault.passkeys.enable enable the vault&#39;s passkeys: the spectra-fido-helper system service, which alone opens /dev/uhid and gives each user in `programs.spectra.users` one virtual fido key (sets services.spectra-vault-fido). then home-manager&#39;s `programs.spectra.vault.passkeys.enable`.">
+        <summary><code class="key">vault.passkeys.enable</code><span class="def">false</span><span class="one">Enable the vault's passkeys: the spectra-fido-helper system service, which alone opens /dev/uhid and gives each user in <code>programs.spectra.users</code> one virtual FIDO key (sets services.spectra-vault-fido).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Enable the vault's passkeys: the spectra-fido-helper system service, which alone opens /dev/uhid and gives each user in <code>programs.spectra.users</code> one virtual FIDO key (sets services.spectra-vault-fido). Then home-manager's <code>programs.spectra.vault.passkeys.enable</code>.</p>
+
+          <div class="vals"><span class="pill">boolean</span>
+          </div>
+          <div class="copyline"><span class="muted">configuration.nix</span><pre><code>programs.spectra.vault.passkeys.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-home-manager-options">
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>Home Manager options<span class="muted where">in <code>home.nix</code></span><span class="pill">17</span></summary>
+    <div class="klist">
+      <details class="k" id="s-programs-spectra-vault-autofill-enable" data-q="vault.autofill.enable enable the vault&#39;s autofill (`[autofill] enable` in vault.toml): logins offered at the focused login field. it needs the session&#39;s accessibility on, so every app exposes its fields over the accessibility bus; off, nothing of it runs. also sets gnome_accessibility=1 (gtk3, firefox, zen) for the session and wraps `packages`; nixos: also `programs.spectra.vault.autofill.enable` (the at-spi2-core service).">
+        <summary><code class="key">vault.autofill.enable</code><span class="def">false</span><span class="one">Enable the vault's autofill (<code>[autofill] enable</code> in vault.toml): logins offered at the focused login field.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Enable the vault's autofill (<code>[autofill] enable</code> in vault.toml): logins offered at the focused login field. It needs the session's accessibility on, so every app exposes its fields over the accessibility bus; off, nothing of it runs. Also sets GNOME_ACCESSIBILITY=1 (GTK3, Firefox, Zen) for the session and wraps <code>packages</code>; NixOS: also <code>programs.spectra.vault.autofill.enable</code> (the at-spi2-core service).</p>
+
+          <div class="vals"><span class="pill">boolean</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.vault.autofill.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-vault-autofill-packages" data-q="vault.autofill.packages chromium-based browsers (chromium, ungoogled-chromium, brave, vivaldi, google-chrome) and electron apps, installed with `--force-renderer-accessibility` on their main program (`meta.mainprogram`) and in their .desktop entries: without it they expose no fields. firefox and zen need nothing beyond gnome_accessibility=1. for a module that calls `.override` on the package it is given (nixcord&#39;s vesktop), give it `autofill.wrap pkgs.vesktop` instead of listing it here.">
+        <summary><code class="key">vault.autofill.packages</code><span class="def">[ ]</span><span class="one">Chromium-based browsers (chromium, ungoogled-chromium, brave, vivaldi, google-chrome) and Electron apps, installed with <code>--force-renderer-accessibility</code> on their main program (<code>meta.mainProgram</code>) and in their .desktop entries: without it they expose no fields.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Chromium-based browsers (chromium, ungoogled-chromium, brave, vivaldi, google-chrome) and Electron apps, installed with <code>--force-renderer-accessibility</code> on their main program (<code>meta.mainProgram</code>) and in their .desktop entries: without it they expose no fields. Firefox and Zen need nothing beyond GNOME_ACCESSIBILITY=1. For a module that calls <code>.override</code> on the package it is given (nixcord's vesktop), give it <code>autofill.wrap pkgs.vesktop</code> instead of listing it here.</p>
+
+          <div class="vals"><span class="pill">list of package</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.vault.autofill.packages = [ pkgs.chromium pkgs.brave pkgs.teams-for-linux pkgs.signal-desktop ];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-vault-autofill-qt" data-q="vault.autofill.qt enable qt_linux_accessibility_always_on=1 for the session, so qt apps expose their fields too (off: qt password fields were not recognisable in the probes so far).">
+        <summary><code class="key">vault.autofill.qt</code><span class="def">false</span><span class="one">Enable QT_LINUX_ACCESSIBILITY_ALWAYS_ON=1 for the session, so Qt apps expose their fields too (off: Qt password fields were not recognisable in the probes so far).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Enable QT_LINUX_ACCESSIBILITY_ALWAYS_ON=1 for the session, so Qt apps expose their fields too (off: Qt password fields were not recognisable in the probes so far).</p>
+
+          <div class="vals"><span class="pill">boolean</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.vault.autofill.qt = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-vault-autofill-qutebrowser" data-q="vault.autofill.qutebrowser enable the qutebrowser bridge: a small hook sourced at the end of config.py (`programs.qutebrowser`) that tells the vault the origin (scheme, host, port; never a path, title or history) of the focused qutebrowser window&#39;s page, which its accessibility tree does not say, so the bubble offers that site&#39;s logins. it keeps one file per qutebrowser process in $xdg_runtime_dir/spectra-vault/qutebrowser, only while a window of it has the focus. without it qutebrowser&#39;s bubble offers &quot;other logins…&quot; only and fills are typed. the hook fills by the dom (a socket beside that file, user only; only the focused page&#39;s origin), where typing would meet qutebrowser&#39;s modes. needs `qt`.">
+        <summary><code class="key">vault.autofill.qutebrowser</code><span class="def">false</span><span class="one">Enable the qutebrowser bridge: a small hook sourced at the end of config.py (<code>programs.qutebrowser</code>) that tells the vault the origin (scheme, host, port; never a path, title or history) of the focused qutebrowser window's page, which its accessibility tree does not say, so the bubble offers that site's logins.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Enable the qutebrowser bridge: a small hook sourced at the end of config.py (<code>programs.qutebrowser</code>) that tells the vault the origin (scheme, host, port; never a path, title or history) of the focused qutebrowser window's page, which its accessibility tree does not say, so the bubble offers that site's logins. It keeps one file per qutebrowser process in $XDG_RUNTIME_DIR/spectra-vault/qutebrowser, only while a window of it has the focus. Without it qutebrowser's bubble offers "Other logins…" only and fills are typed. The hook fills by the DOM (a socket beside that file, user only; only the focused page's origin), where typing would meet qutebrowser's modes. Needs <code>qt</code>.</p>
+
+          <div class="vals"><span class="pill">boolean</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.vault.autofill.qutebrowser = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-vault-autofill-trigger" data-q="vault.autofill.trigger `focus`: the vault follows the keyboard focus and shows the bubble at a login field. `key`: nothing is watched; the field is asked for only when spectra:passwords_fill is pressed (the session&#39;s accessibility stays on all the same: apps expose their fields only when it is on as they start). `programs.spectra.hyprland` writes a spectra:passwords_fill bind with `release = true` itself, so the fill happens on the key&#39;s release, after its modifiers are up.">
+        <summary><code class="key">vault.autofill.trigger</code><span class="def">&quot;focus&quot;</span><span class="one"><code>focus</code>: the vault follows the keyboard focus and shows the bubble at a login field.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p><code>focus</code>: the vault follows the keyboard focus and shows the bubble at a login field. <code>key</code>: nothing is watched; the field is asked for only when spectra:passwords_fill is pressed (the session's accessibility stays on all the same: apps expose their fields only when it is on as they start). <code>programs.spectra.hyprland</code> writes a spectra:passwords_fill bind with <code>release = true</code> itself, so the fill happens on the key's release, after its modifiers are up.</p>
+
+          <div class="vals"><span class="pill">one of &quot;focus&quot;, &quot;key&quot;</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.vault.autofill.trigger = &quot;focus&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-vault-autofill-wrap" data-q="vault.autofill.wrap wraps a package&#39;s main program and its .desktop entries with `--force-renderer-accessibility`, like `packages` does, for apps you wrap yourself (it composes: `autofill.wrap (theming.signal.withloader pkgs.signal-desktop)`). returns the package unchanged while autofill is off.">
+        <summary><code class="key">vault.autofill.wrap</code><span class="def">a function adding `--force-rende…</span><span class="one">Wraps a package's main program and its .desktop entries with <code>--force-renderer-accessibility</code>, like <code>packages</code> does, for apps you wrap yourself (it composes: <code>autofill.wrap (theming.signal.withLoader pkgs.signal-desktop)</code>).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Wraps a package's main program and its .desktop entries with <code>--force-renderer-accessibility</code>, like <code>packages</code> does, for apps you wrap yourself (it composes: <code>autofill.wrap (theming.signal.withLoader pkgs.signal-desktop)</code>). Returns the package unchanged while autofill is off.</p>
+
+          <div class="vals"><span class="pill">function that evaluates to a(n) package</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.vault.autofill.wrap = a function adding `--force-renderer-accessibility` to a package;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-vault-autofill-wrapped" data-q="vault.autofill.wrapped the wrappers installed for `packages`.">
+        <summary><code class="key">vault.autofill.wrapped</code><span class="def">the wrappers of `packages`</span><span class="one">The wrappers installed for <code>packages</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The wrappers installed for <code>packages</code>.</p>
+
+          <div class="vals"><span class="pill">list of package</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.vault.autofill.wrapped = the wrappers of `packages`;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-vault-autostart" data-q="vault.autostart start the vault with the session, not only on first use: with advanced.services.manage its unit is wanted by graphical-session.target, and the daemon starts it at its own start (also without systemd). at start it waits quietly for the keyring and opens the accounts whose key is kept there (`[unlock] keyring`), so the passkey key and the ssh agent are there from login. `spectra-vault quit` still stops it until the next login or use. false: started on use only.">
+        <summary><code class="key">vault.autostart</code><span class="def">true</span><span class="one">Start the vault with the session, not only on first use: with advanced.services.manage its unit is wanted by graphical-session.target, and the daemon starts it at its own start (also without systemd).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Start the vault with the session, not only on first use: with advanced.services.manage its unit is wanted by graphical-session.target, and the daemon starts it at its own start (also without systemd). At start it waits quietly for the keyring and opens the accounts whose key is kept there (<code>[unlock] keyring</code>), so the passkey key and the SSH agent are there from login. <code>spectra-vault quit</code> still stops it until the next login or use. false: started on use only.</p>
+
+          <div class="vals"><span class="pill">boolean</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.vault.autostart = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-vault-browser-enable" data-q="vault.browser.enable enable the spectra browser extension&#39;s host (`spectra-browser-host`): the extension reports login fields, fills by dom and offers to save sign-ins, all through spectra-vault (programs.spectra.vault). registers the native-messaging host with zen-browser&#39;s or firefox&#39;s home-manager module when one is on, else in ~/.mozilla. the extension itself is `extension` (install it per profile).">
+        <summary><code class="key">vault.browser.enable</code><span class="def">false</span><span class="one">Enable the Spectra browser extension's host (<code>spectra-browser-host</code>): the extension reports login fields, fills by DOM and offers to save sign-ins, all through spectra-vault (programs.spectra.vault).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Enable the Spectra browser extension's host (<code>spectra-browser-host</code>): the extension reports login fields, fills by DOM and offers to save sign-ins, all through spectra-vault (programs.spectra.vault). Registers the native-messaging host with zen-browser's or firefox's home-manager module when one is on, else in ~/.mozilla. The extension itself is <code>extension</code> (install it per profile).</p>
+
+          <div class="vals"><span class="pill">boolean</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.vault.browser.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-vault-browser-extension" data-q="vault.browser.extension the extension as an add-on package, for your browser profiles: `programs.zen-browser.profiles.&lt;p&gt;.extensions.packages = [ config.programs.spectra.vault.browser.extension ];` (or `programs.firefox.profiles…`). release firefox and zen load only a signed one: run tools/browser-ext/sign.sh once per version (browser/readme.md).">
+        <summary><code class="key">vault.browser.extension</code><span class="def">the signed XPI (browser/signed),…</span><span class="one">The extension as an add-on package, for your browser profiles: <code>programs.zen-browser.profiles.&lt;p&gt;.extensions.packages = [ config.programs.spectra.vault.browser.extension ];</code> (or <code>programs.firefox.profiles…</code>).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The extension as an add-on package, for your browser profiles: <code>programs.zen-browser.profiles.&lt;p&gt;.extensions.packages = [ config.programs.spectra.vault.browser.extension ];</code> (or <code>programs.firefox.profiles…</code>). Release Firefox and Zen load only a signed one: run tools/browser-ext/sign.sh once per version (browser/README.md).</p>
+
+          <div class="vals"><span class="pill">package</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.vault.browser.extension = the signed XPI (browser/signed), else the unsigned one;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-vault-browser-package" data-q="vault.browser.package the host package (binary and native-messaging manifest).">
+        <summary><code class="key">vault.browser.package</code><span class="def">pkgs.callPackage ./browser/nix/p…</span><span class="one">The host package (binary and native-messaging manifest).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The host package (binary and native-messaging manifest).</p>
+
+          <div class="vals"><span class="pill">package</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.vault.browser.package = pkgs.callPackage ./browser/nix/package.nix { };</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-vault-browser-refreshprofiles-enable" data-q="vault.browser.refreshprofiles.enable after an update that changes the extension&#39;s xpi, delete `addonstartup.json.lz4` in the profiles that link it, so zen/firefox rescans: they compare the xpi&#39;s mtime, which is 1 for every store file, and would keep the old version. restart the browser after the switch. a no-op when the xpi is unchanged.">
+        <summary><code class="key">vault.browser.refreshProfiles.enable</code><span class="def">true</span><span class="one">After an update that changes the extension's xpi, delete <code>addonStartup.json.lz4</code> in the profiles that link it, so Zen/Firefox rescans: they compare the xpi's mtime, which is 1 for every store file, and would keep the old version.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>After an update that changes the extension's xpi, delete <code>addonStartup.json.lz4</code> in the profiles that link it, so Zen/Firefox rescans: they compare the xpi's mtime, which is 1 for every store file, and would keep the old version. Restart the browser after the switch. A no-op when the xpi is unchanged.</p>
+
+          <div class="vals"><span class="pill">boolean</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.vault.browser.refreshProfiles.enable = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-vault-browser-refreshprofiles-roots" data-q="vault.browser.refreshprofiles.roots folders that hold browser profiles.">
+        <summary><code class="key">vault.browser.refreshProfiles.roots</code><span class="def">[ ~/.config/zen ~/.zen ~/.mozill…</span><span class="one">Folders that hold browser profiles.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Folders that hold browser profiles.</p>
+
+          <div class="vals"><span class="pill">list of string</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.vault.browser.refreshProfiles.roots = [ ~/.config/zen ~/.zen ~/.mozilla/firefox ];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-vault-enable" data-q="vault.enable enable the password vault: spectra-vault (service, cli, the sheets app) and the passwords app (&quot;spectra passwords&quot; in the launcher, `spectra-vault app`, the global spectra:passwords); with no account the app opens on add account. passkeys also need `passkeys.enable` here and on nixos. the ssh agent (`settings.ssh.enable`) never sets ssh_auth_sock itself: point it at the agent with home.sessionvariables.ssh_auth_sock = &quot;$xdg_runtime_dir/spectra-vault/ssh-agent.sock&quot;.">
+        <summary><code class="key">vault.enable</code><span class="def">false</span><span class="one">Enable the password vault: spectra-vault (service, CLI, the sheets app) and the Passwords app ("Spectra Passwords" in the launcher, <code>spectra-vault app</code>, the global spectra:passwords); with no account the app opens on Add account.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Enable the password vault: spectra-vault (service, CLI, the sheets app) and the Passwords app ("Spectra Passwords" in the launcher, <code>spectra-vault app</code>, the global spectra:passwords); with no account the app opens on Add account. Passkeys also need <code>passkeys.enable</code> here and on NixOS. The SSH agent (<code>settings.ssh.enable</code>) never sets SSH_AUTH_SOCK itself: point it at the agent with home.sessionVariables.SSH_AUTH_SOCK = "$XDG_RUNTIME_DIR/spectra-vault/ssh-agent.sock".</p>
+
+          <div class="vals"><span class="pill">boolean</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.vault.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-vault-extrasettings" data-q="vault.extrasettings raw toml merged over `settings` into vault.toml, unchecked by the types: for keys a newer spectra knows and these options do not yet.">
+        <summary><code class="key">vault.extraSettings</code><span class="def">{ }</span><span class="one">Raw TOML merged over <code>settings</code> into vault.toml, unchecked by the types: for keys a newer Spectra knows and these options do not yet.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Raw TOML merged over <code>settings</code> into vault.toml, unchecked by the types: for keys a newer Spectra knows and these options do not yet.</p>
+
+          <div class="vals"><span class="pill">TOML value</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.vault.extraSettings = { some_new_key = true; };</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-vault-package" data-q="vault.package the spectra-vault package.">
+        <summary><code class="key">vault.package</code><span class="def">pkgs.callPackage &lt;spectra&gt;/apps/…</span><span class="one">The spectra-vault package.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The spectra-vault package.</p>
+
+          <div class="vals"><span class="pill">package</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.vault.package = pkgs.callPackage &lt;spectra&gt;/apps/vault/nix/package.nix { };</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-vault-passkeys-enable" data-q="vault.passkeys.enable enable the vault&#39;s passkeys (`[passkeys] enable = true` in vault.toml). also needs the nixos side (`programs.spectra.vault.passkeys.enable` and `programs.spectra.users`): the helper that gives each user one virtual fido key.">
+        <summary><code class="key">vault.passkeys.enable</code><span class="def">false</span><span class="one">Enable the vault's passkeys (<code>[passkeys] enable = true</code> in vault.toml).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Enable the vault's passkeys (<code>[passkeys] enable = true</code> in vault.toml). Also needs the NixOS side (<code>programs.spectra.vault.passkeys.enable</code> and <code>programs.spectra.users</code>): the helper that gives each user one virtual FIDO key.</p>
+
+          <div class="vals"><span class="pill">boolean</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.vault.passkeys.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
   <p class="muted none" hidden>No setting on this page matches.</p>
 </div>
 
@@ -816,14 +1051,13 @@ window = &quot;float&quot;</code></pre><button class="copy" type="button" title=
 </div>
   </main><nav class="toc" aria-label="On this page">
   <b>On this page</b>
-  <a href="#alone">On its own</a><a href="#shell">With the shell</a><a href="#accounts">Accounts</a>
-  <a href="#supported">Supported</a>
-  <a href="#settings">Settings</a><a class="in" href="#grp-general">General</a><a class="in" href="#grp-autofill">[autofill]</a><a class="in" href="#grp-browser">[browser]</a><a class="in" href="#grp-clipboard">[clipboard]</a><a class="in" href="#grp-fill">[fill]</a><a class="in" href="#grp-lock">[lock]</a><a class="in" href="#grp-modes">[modes]</a><a class="in" href="#grp-passkeys">[passkeys]</a><a class="in" href="#grp-ssh">[ssh]</a><a class="in" href="#grp-sync">[sync]</a><a class="in" href="#grp-type">[type]</a><a class="in" href="#grp-unlock">[unlock]</a><a class="in" href="#grp-window">[window]</a>
+  <a href="#alone">On its own</a><a href="#shell">With the shell</a><a href="#accounts">Accounts</a><a href="#supported">Supported</a><a href="#providers">Services it talks to</a>
+  <a href="#settings">Settings</a><a class="in" href="#grp-general">General</a><a class="in" href="#grp-autofill">[autofill]</a><a class="in" href="#grp-browser">[browser]</a><a class="in" href="#grp-clipboard">[clipboard]</a><a class="in" href="#grp-fill">[fill]</a><a class="in" href="#grp-lock">[lock]</a><a class="in" href="#grp-modes">[modes]</a><a class="in" href="#grp-passkeys">[passkeys]</a><a class="in" href="#grp-ssh">[ssh]</a><a class="in" href="#grp-sync">[sync]</a><a class="in" href="#grp-type">[type]</a><a class="in" href="#grp-unlock">[unlock]</a><a class="in" href="#grp-window">[window]</a><a class="in" href="#grp-nixos-options">NixOS options</a><a class="in" href="#grp-home-manager-options">Home Manager options</a>
   <a href="#defaults">All defaults</a>
 </nav>
 </div>
 <footer class="foot">
-  <span>GPL-3.0 · generated from the code at shell v0.7.5</span>
+  <span>GPL-3.0 · generated from the code at shell v0.8.0</span>
   <a href="https://github.com/spectra-org">github.com/spectra-org</a>
 </footer>
 

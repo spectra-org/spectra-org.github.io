@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en" data-spectra-docs>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screen sharing · Spectra</title>
+<meta name="description" content="A context-aware desktop shell for Hyprland: every setting, generated from the code.">
+<link rel="stylesheet" href="https://spectra-org.github.io/v0.8/main.css?h=cafe5a27f01df6df9eef"><style>
+@font-face{font-family:Rubik;src:url("https://spectra-org.github.io/v0.8/fonts/rubik.woff2?h=8f1000896190661bcbbe") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("https://spectra-org.github.io/v0.8/fonts/jetbrains-mono.woff2?h=17f8439a32b0cf236a80") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/v0.8/fonts/material-symbols.woff2?h=cf6f233b3251618c8c02") format("woff2");font-display:block}
+</style>
+<noscript><style>.ms{visibility:visible!important}</style></noscript>
+<script>document.fonts&&document.fonts.load('20px "Material Symbols Rounded"',"home").then(function(f){if(f.length)document.documentElement.classList.add("icons")})</script>
+<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"neutral-light",dark:"neutral-dark"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
+</head>
+<body><input type="checkbox" id="menu" class="menu-toggle" aria-hidden="true" hidden>
+<header class="top">
+  <a class="logo" href="https://spectra-org.github.io/v0.8"><svg class="mark" viewBox="0 0 128 128" width="28" height="28" aria-hidden="true">
+  <rect x="8" y="8" width="112" height="112" rx="28" class="m-tile"/>
+  <g transform="translate(64 64) scale(0.64) translate(-64 -64)">
+    <path d="M57.3 63.0 A23 23 0 1 1 83.9 29.5" class="accent" fill="none" stroke-width="22"/>
+    <circle cx="83.9" cy="29.5" r="11" class="accent-f"/>
+    <path d="M70.7 65.0 A23 23 0 1 1 44.1 98.5" class="ink" fill="none" stroke-width="22"/>
+    <circle cx="44.1" cy="98.5" r="11" class="ink-f"/>
+  </g>
+</svg>
+Spectra</a>
+  <nav class="parts" aria-label="Sections">
+    <a href="https://spectra-org.github.io/v0.8">Overview</a>
+    <a href="https://spectra-org.github.io/v0.8/start">Get started</a>
+    <a href="https://spectra-org.github.io/v0.8/configure" class="on" aria-current="page">Configure</a>
+    <a href="https://spectra-org.github.io/v0.8/apps">Apps</a>
+    <a href="https://spectra-org.github.io/v0.8/reference">Reference</a>
+  </nav>
+  <div class="search" role="search">
+    <span class="ms" aria-hidden="true">search</span>
+    <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+    <kbd>/</kbd>
+    <div class="hits" id="hits" hidden></div>
+  </div>
+  
+<div class="vp" data-version="v0.8" data-base="https://spectra-org.github.io/v0.8" hidden>
+  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version v0.8" title="Docs version">v0.8<span class="ms" aria-hidden="true">expand_more</span></button>
+  <div class="vm" id="vmenu" role="menu" aria-label="Docs version" hidden></div>
+  <template id="vitem"><a role="menuitemradio" tabindex="-1"><span class="vl"></span><span class="ms" aria-hidden="true">check</span></a></template>
+</div>
+
+  
+<div class="sw" role="radiogroup" aria-label="Colours" data-light="neutral-light" data-dark="neutral-dark">
+  <button type="button" role="radio" data-t="light" title="Light" aria-label="Light"><span class="ms" aria-hidden="true">light_mode</span><span>Light</span></button>
+  <button type="button" role="radio" data-t="dark" title="Dark" aria-label="Dark"><span class="ms" aria-hidden="true">dark_mode</span><span>Dark</span></button>
+  <button type="button" role="radio" data-t="auto" title="Follow the system" aria-label="Auto: follow the system"><span class="ms" aria-hidden="true">contrast</span><span>Auto</span></button>
+</div>
+
+  <a class="src" href="https://github.com/spectra-org/shell" title="Source code" aria-label="Source code"><span class="ms" aria-hidden="true">code</span></a>
+  <label class="menu" for="menu" title="Menu" aria-label="Menu"><span class="ms" aria-hidden="true">menu</span></label>
+</header>
+<nav class="drawer" aria-label="Menu">
+  <a class="sec" href="https://spectra-org.github.io/v0.8"><span class="ms" aria-hidden="true">home</span>Overview</a>
+  <a class="sec" href="https://spectra-org.github.io/v0.8/start"><span class="ms" aria-hidden="true">rocket_launch</span>Get started</a>
+  <a class="sec on" href="https://spectra-org.github.io/v0.8/configure"><span class="ms f" aria-hidden="true">tune</span>Configure</a>
+  <div class="nest">
+<a href="https://spectra-org.github.io/v0.8/configure"><span class="ms" aria-hidden="true">tune</span>All features</a>
+<h5>On your desktop</h5><a href="https://spectra-org.github.io/v0.8/configure/bar"><span class="ms" aria-hidden="true">side_navigation</span>Bar</a><a href="https://spectra-org.github.io/v0.8/configure/launcher"><span class="ms" aria-hidden="true">search</span>Launcher</a><a href="https://spectra-org.github.io/v0.8/configure/lock"><span class="ms" aria-hidden="true">lock</span>Lock screen</a><a href="https://spectra-org.github.io/v0.8/configure/notifications"><span class="ms" aria-hidden="true">notifications</span>Notifications</a><a href="https://spectra-org.github.io/v0.8/configure/media"><span class="ms" aria-hidden="true">album</span>Media</a><a href="https://spectra-org.github.io/v0.8/configure/weather"><span class="ms" aria-hidden="true">partly_cloudy_day</span>Weather</a><a href="https://spectra-org.github.io/v0.8/configure/osd"><span class="ms" aria-hidden="true">volume_up</span>On-screen display</a>
+<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/v0.8/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/v0.8/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a><a href="https://spectra-org.github.io/v0.8/configure/theming"><span class="ms" aria-hidden="true">format_paint</span>Other programs</a>
+<h5>Modes: games, sharing, away</h5><a href="https://spectra-org.github.io/v0.8/configure/rules"><span class="ms" aria-hidden="true">contrast</span>Modes and rules</a><a href="https://spectra-org.github.io/v0.8/configure/sharing" class="on" aria-current="page"><span class="ms f" aria-hidden="true">screen_share</span>Screen sharing</a><a href="https://spectra-org.github.io/v0.8/configure/gaming"><span class="ms" aria-hidden="true">sports_esports</span>Gaming</a><a href="https://spectra-org.github.io/v0.8/configure/stats"><span class="ms" aria-hidden="true">monitoring</span>System stats</a><a href="https://spectra-org.github.io/v0.8/configure/idle"><span class="ms" aria-hidden="true">bedtime</span>Idle</a>
+<h5>Screens and devices</h5><a href="https://spectra-org.github.io/v0.8/configure/brightness"><span class="ms" aria-hidden="true">brightness_6</span>Brightness</a><a href="https://spectra-org.github.io/v0.8/configure/monitors"><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</a><a href="https://spectra-org.github.io/v0.8/configure/capture"><span class="ms" aria-hidden="true">screenshot_region</span>Screenshots and recording</a>
+<h5>More</h5><a href="https://spectra-org.github.io/v0.8/configure/other"><span class="ms" aria-hidden="true">more_horiz</span>Other settings</a>
+</div>
+  <a class="sec" href="https://spectra-org.github.io/v0.8/apps"><span class="ms" aria-hidden="true">apps</span>Apps</a>
+  <a class="sec" href="https://spectra-org.github.io/v0.8/reference"><span class="ms" aria-hidden="true">menu_book</span>Reference</a>
+</nav>
+
+<div class="doc"><aside class="side" aria-label="Pages">
+<a href="https://spectra-org.github.io/v0.8/configure"><span class="ms" aria-hidden="true">tune</span>All features</a>
+<h5>On your desktop</h5><a href="https://spectra-org.github.io/v0.8/configure/bar"><span class="ms" aria-hidden="true">side_navigation</span>Bar</a><a href="https://spectra-org.github.io/v0.8/configure/launcher"><span class="ms" aria-hidden="true">search</span>Launcher</a><a href="https://spectra-org.github.io/v0.8/configure/lock"><span class="ms" aria-hidden="true">lock</span>Lock screen</a><a href="https://spectra-org.github.io/v0.8/configure/notifications"><span class="ms" aria-hidden="true">notifications</span>Notifications</a><a href="https://spectra-org.github.io/v0.8/configure/media"><span class="ms" aria-hidden="true">album</span>Media</a><a href="https://spectra-org.github.io/v0.8/configure/weather"><span class="ms" aria-hidden="true">partly_cloudy_day</span>Weather</a><a href="https://spectra-org.github.io/v0.8/configure/osd"><span class="ms" aria-hidden="true">volume_up</span>On-screen display</a>
+<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/v0.8/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/v0.8/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a><a href="https://spectra-org.github.io/v0.8/configure/theming"><span class="ms" aria-hidden="true">format_paint</span>Other programs</a>
+<h5>Modes: games, sharing, away</h5><a href="https://spectra-org.github.io/v0.8/configure/rules"><span class="ms" aria-hidden="true">contrast</span>Modes and rules</a><a href="https://spectra-org.github.io/v0.8/configure/sharing" class="on" aria-current="page"><span class="ms f" aria-hidden="true">screen_share</span>Screen sharing</a><a href="https://spectra-org.github.io/v0.8/configure/gaming"><span class="ms" aria-hidden="true">sports_esports</span>Gaming</a><a href="https://spectra-org.github.io/v0.8/configure/stats"><span class="ms" aria-hidden="true">monitoring</span>System stats</a><a href="https://spectra-org.github.io/v0.8/configure/idle"><span class="ms" aria-hidden="true">bedtime</span>Idle</a>
+<h5>Screens and devices</h5><a href="https://spectra-org.github.io/v0.8/configure/brightness"><span class="ms" aria-hidden="true">brightness_6</span>Brightness</a><a href="https://spectra-org.github.io/v0.8/configure/monitors"><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</a><a href="https://spectra-org.github.io/v0.8/configure/capture"><span class="ms" aria-hidden="true">screenshot_region</span>Screenshots and recording</a>
+<h5>More</h5><a href="https://spectra-org.github.io/v0.8/configure/other"><span class="ms" aria-hidden="true">more_horiz</span>Other settings</a>
+</aside>
+  <main class="page" id="top">
+    <p class="vbanner" id="vbanner" role="note" hidden></p>
+    <div class="hello">
+  <h1>Screen sharing</h1>
+  <p>Spectra knows when you share your screen and what: a monitor, a window or a
+region. The bar shows it, the shared monitor gets a frame, and sharing mode
+hides private things (notifications, wallpapers, apps you name) until you stop.</p>
+  <div class="where">
+    <span>Settings in</span><span class="pill">config.toml</span><code>[sharing]</code>
+  </div>
+</div>
+<div id="looks" class="parts-list"><section class="part" id="part-while-you-share" data-part>
+<h3 class="sub-sect"><span class="ms" aria-hidden="true">screen_share</span>While you share</h3>
+<div class="try">
+  <div class="big">
+    <div class="stack">
+      <div class="view on" data-view="0">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.8/shots/catppuccin-macchiato/SceneShare-filled--chip.webp" alt="Indicator: chip" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.8/shots/catppuccin-latte/SceneShare-filled--chip.webp" alt="Indicator: chip" loading="lazy">
+      </div>
+      <div class="view" data-view="1">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.8/shots/catppuccin-macchiato/SceneShare-filled--tab.webp" alt="Indicator: tab" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.8/shots/catppuccin-latte/SceneShare-filled--tab.webp" alt="Indicator: tab" loading="lazy">
+      </div>
+      <div class="view" data-view="2">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.8/shots/catppuccin-macchiato/SceneShare-filled--bar.webp" alt="Indicator: bar" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.8/shots/catppuccin-latte/SceneShare-filled--bar.webp" alt="Indicator: bar" loading="lazy">
+      </div>
+      <div class="view" data-view="3">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.8/shots/catppuccin-macchiato/SceneShare-filled--none.webp" alt="Indicator: none" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.8/shots/catppuccin-latte/SceneShare-filled--none.webp" alt="Indicator: none" loading="lazy">
+      </div>
+      <div class="view" data-view="4">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.8/shots/catppuccin-macchiato/SceneShareClose-filled--mark-encase.webp" alt="Workspace mark: encase" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.8/shots/catppuccin-latte/SceneShareClose-filled--mark-encase.webp" alt="Workspace mark: encase" loading="lazy">
+      </div>
+      <div class="view" data-view="5">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.8/shots/catppuccin-macchiato/SceneShareClose-filled--mark-tint.webp" alt="Workspace mark: tint" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.8/shots/catppuccin-latte/SceneShareClose-filled--mark-tint.webp" alt="Workspace mark: tint" loading="lazy">
+      </div>
+      <div class="view" data-view="6">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.8/shots/catppuccin-macchiato/SceneShareClose-filled--mark-dot.webp" alt="Workspace mark: dot" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.8/shots/catppuccin-latte/SceneShareClose-filled--mark-dot.webp" alt="Workspace mark: dot" loading="lazy">
+      </div>
+      <div class="view" data-view="7">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.8/shots/catppuccin-macchiato/SceneShareClose-filled--mark-none.webp" alt="Workspace mark: none" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.8/shots/catppuccin-latte/SceneShareClose-filled--mark-none.webp" alt="Workspace mark: none" loading="lazy">
+      </div>
+      <div class="view" data-view="8">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.8/shots/catppuccin-macchiato/SceneShare-filled--chip.webp" alt="Red frame: True" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.8/shots/catppuccin-latte/SceneShare-filled--chip.webp" alt="Red frame: True" loading="lazy">
+      </div>
+      <div class="view" data-view="9">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.8/shots/catppuccin-macchiato/SceneShare-filled--chip-no-frame.webp" alt="Red frame: False" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.8/shots/catppuccin-latte/SceneShare-filled--chip-no-frame.webp" alt="Red frame: False" loading="lazy">
+      </div>
+    </div>
+    <div class="caps">
+      <p class="cap view on" data-view="0">A chip in the bar; the red frame round what's shared, calendar details and the music titles hidden.</p>
+      <p class="cap view" data-view="1">A tab on the top edge says what is shared.</p>
+      <p class="cap view" data-view="2">The whole bar turns red.</p>
+      <p class="cap view" data-view="3">No sign in the bar; the frame stays if it is on.</p>
+      <p class="cap view" data-view="4">Workspace 1 shared: a red outline round its slot.</p>
+      <p class="cap view" data-view="5"></p>
+      <p class="cap view" data-view="6"></p>
+      <p class="cap view" data-view="7"></p>
+      <p class="cap view" data-view="8"></p>
+      <p class="cap view" data-view="9">No frame round what is shared.</p>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="knob" data-header="[sharing.indicator]" data-name="look" data-nix="programs.spectra.shell.settings.sharing.indicator.look" data-title="Indicator">
+      <span class="name" title="How the shell shows a running share, `[sharing.indicator] look`:
+a red chip in the bar (default), a tab from the top edge, the bar
+turns red, or nothing beyond the plain modes glyph.">Indicator <code>indicator.look</code></span>
+      <div class="chips">
+        <input type="radio" name="p1-1" id="p1-1-0" value="&quot;chip&quot;" data-nixv="&quot;chip&quot;" data-view="0" data-label="chip" data-default checked>
+        <label for="p1-1-0">chip <small>default</small></label>
+        <input type="radio" name="p1-1" id="p1-1-1" value="&quot;tab&quot;" data-nixv="&quot;tab&quot;" data-view="1" data-label="tab">
+        <label for="p1-1-1">tab</label>
+        <input type="radio" name="p1-1" id="p1-1-2" value="&quot;bar&quot;" data-nixv="&quot;bar&quot;" data-view="2" data-label="bar">
+        <label for="p1-1-2">bar</label>
+        <input type="radio" name="p1-1" id="p1-1-3" value="&quot;none&quot;" data-nixv="&quot;none&quot;" data-view="3" data-label="none">
+        <label for="p1-1-3">none</label>
+      </div>
+    </div>
+    <div class="knob" data-header="[sharing.indicator]" data-name="workspace_mark" data-nix="programs.spectra.shell.settings.sharing.indicator.workspace_mark" data-title="Workspace mark">
+      <span class="name" title="How a shared workspace is marked in its monitor&#39;s bar.">Workspace mark <code>indicator.workspace_mark</code></span>
+      <div class="chips">
+        <input type="radio" name="p1-2" id="p1-2-0" value="&quot;encase&quot;" data-nixv="&quot;encase&quot;" data-view="4" data-label="encase" data-default checked>
+        <label for="p1-2-0">encase <small>default</small></label>
+        <input type="radio" name="p1-2" id="p1-2-1" value="&quot;tint&quot;" data-nixv="&quot;tint&quot;" data-view="5" data-label="tint">
+        <label for="p1-2-1">tint</label>
+        <input type="radio" name="p1-2" id="p1-2-2" value="&quot;dot&quot;" data-nixv="&quot;dot&quot;" data-view="6" data-label="dot">
+        <label for="p1-2-2">dot</label>
+        <input type="radio" name="p1-2" id="p1-2-3" value="&quot;none&quot;" data-nixv="&quot;none&quot;" data-view="7" data-label="none">
+        <label for="p1-2-3">none</label>
+      </div>
+    </div>
+    <div class="knob" data-header="[sharing.indicator]" data-name="frame" data-nix="programs.spectra.shell.settings.sharing.indicator.frame" data-title="Red frame">
+      <span class="name" title="A thin red line round what is shared.">Red frame <code>indicator.frame</code></span>
+      <div class="chips">
+        <input type="radio" name="p1-3" id="p1-3-0" value="true" data-nixv="true" data-view="8" data-label="true" data-default checked>
+        <label for="p1-3-0">true <small>default</small></label>
+        <input type="radio" name="p1-3" id="p1-3-1" value="false" data-nixv="false" data-view="9" data-label="false">
+        <label for="p1-3-1">false</label>
+      </div>
+    </div>
+    <div class="changes tabs" style="--lines: 4">
+      <div class="head">
+        <b>Your changes</b>
+        <div class="chips">
+          <input type="radio" name="ch-1" id="ch-1-a" class="t1" checked><label for="ch-1-a">config.toml</label>
+          <input type="radio" name="ch-1" id="ch-1-b" class="t2"><label for="ch-1-b">Nix</label>
+        </div>
+        <button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button>
+      </div>
+      <pre class="pane p1"><code data-out="toml"># Nothing changed: the defaults apply.</code></pre>
+      <pre class="pane p2"><code data-out="nix"># Nothing changed: the defaults apply.</code></pre>
+    </div>
+  </div>
+</div>
+</section>
+</div>
+
+<h2 class="sect" id="settings">Other settings</h2>
+<div class="others" data-others>
+  <div class="others-head">
+    <label class="find"><span class="ms" aria-hidden="true">search</span><input type="search" placeholder="Find a setting on this page" aria-label="Find a setting on this page" data-find></label>
+    <p class="muted">Each goes into <code>config.toml</code>; in Nix under <code class="nixpath">programs.spectra.shell.settings</code>.</p>
+  </div>
+  <details class="grp" id="grp-the-indicator" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>The indicator<span class="pill">2</span></summary>
+    <div class="klist">
+      <details class="k" id="s-sharing-indicator-frame-monitors" data-q="indicator.frame_monitors `[sharing.indicator] frame_monitors`: where the frame goes.">
+        <summary><code class="key">indicator.frame_monitors</code><span class="def">&quot;shared&quot;</span><span class="one"><code>[sharing.indicator] frame_monitors</code>: where the frame goes.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p><code>[sharing.indicator] frame_monitors</code>: where the frame goes.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">shared</span><span class="pill">all</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[sharing.indicator]
+frame_monitors = &quot;shared&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.sharing.indicator.frame_monitors = &quot;shared&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-sharing-indicator-monitors" data-q="indicator.monitors `[sharing.indicator] monitors`: a scope, or a list of monitors, each a
+role (`comms`, `leftmost`, ...), `desc:`, `make:`, `model:`, `serial:` or a
+connector name; the daemon resolves them to connected monitor names.">
+        <summary><code class="key">indicator.monitors</code><span class="def">&quot;all&quot;</span><span class="one"><code>[sharing.indicator] monitors</code>: a scope, or a list of monitors, each a role (<code>comms</code>, <code>leftmost</code>, ...), <code>desc:</code>, <code>make:</code>, <code>model:</code>, <code>serial:</code> or a connector name; the daemon resolves them to connected monitor names.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p><code>[sharing.indicator] monitors</code>: a scope, or a list of monitors, each a
+role (<code>comms</code>, <code>leftmost</code>, ...), <code>desc:</code>, <code>make:</code>, <code>model:</code>, <code>serial:</code> or a
+connector name; the daemon resolves them to connected monitor names.</p>
+
+          <div class="vals"><span class="pill">enum or list of string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[sharing.indicator]
+monitors = &quot;all&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.sharing.indicator.monitors = &quot;all&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-the-share-picker" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>The share picker<span class="pill">5</span></summary>
+    <div class="klist">
+      <details class="k" id="s-sharing-picker-fallback" data-q="picker.fallback when spectra&#39;s picker can&#39;t start: `&quot;hyprland&quot;` (default: xdph&#39;s own
+hyprland-share-picker) or `&quot;cancel&quot;`.">
+        <summary><code class="key">picker.fallback</code><span class="def">unset</span><span class="one">When Spectra's picker can't start: <code>"hyprland"</code> (default: xdph's own hyprland-share-picker) or <code>"cancel"</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>When Spectra's picker can't start: <code>"hyprland"</code> (default: xdph's own
+hyprland-share-picker) or <code>"cancel"</code>.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill">hyprland</span><span class="pill">cancel</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[sharing.picker]
+fallback = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.sharing.picker.fallback = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-sharing-picker-refresh" data-q="picker.refresh takes the thumbnails again every this many seconds while the picker is
+open, 0-60; 0 (default) takes them once, when it opens.">
+        <summary><code class="key">picker.refresh</code><span class="def">0</span><span class="one">Takes the thumbnails again every this many seconds while the picker is open, 0-60; 0 (default) takes them once, when it opens.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Takes the thumbnails again every this many seconds while the picker is
+open, 0-60; 0 (default) takes them once, when it opens.</p>
+
+          <div class="vals"><span class="pill">int 0–60</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[sharing.picker]
+refresh = 0</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.sharing.picker.refresh = 0;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-sharing-picker-restore" data-q="picker.restore where &quot;allow restore&quot; starts: `&quot;xdph&quot;` (default: on when xdph&#39;s
+`allow_token_by_default` is on), `&quot;on&quot;` or `&quot;off&quot;`.">
+        <summary><code class="key">picker.restore</code><span class="def">unset</span><span class="one">Where "Allow restore" starts: <code>"xdph"</code> (default: on when xdph's <code>allow_token_by_default</code> is on), <code>"on"</code> or <code>"off"</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Where "Allow restore" starts: <code>"xdph"</code> (default: on when xdph's
+<code>allow_token_by_default</code> is on), <code>"on"</code> or <code>"off"</code>.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill">xdph</span><span class="pill">on</span><span class="pill">off</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[sharing.picker]
+restore = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.sharing.picker.restore = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-sharing-picker-section" data-q="picker.section the section it opens on: `&quot;screens&quot;` (default), `&quot;windows&quot;`,
+`&quot;workspaces&quot;` or `&quot;region&quot;`.">
+        <summary><code class="key">picker.section</code><span class="def">&quot;screens&quot;</span><span class="one">The section it opens on: <code>"screens"</code> (default), <code>"windows"</code>, <code>"workspaces"</code> or <code>"region"</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The section it opens on: <code>"screens"</code> (default), <code>"windows"</code>,
+<code>"workspaces"</code> or <code>"region"</code>.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">screens</span><span class="pill">windows</span><span class="pill">workspaces</span><span class="pill">region</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[sharing.picker]
+section = &quot;screens&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.sharing.picker.section = &quot;screens&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-sharing-picker-timeout" data-q="picker.timeout seconds the picker waits for a choice before it cancels, 10-3600
+(default 120). xdg-desktop-portal-hyprland has no limit of its own and
+handles no other request meanwhile.">
+        <summary><code class="key">picker.timeout</code><span class="def">120</span><span class="one">Seconds the picker waits for a choice before it cancels, 10-3600 (default 120).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Seconds the picker waits for a choice before it cancels, 10-3600
+(default 120). xdg-desktop-portal-hyprland has no limit of its own and
+handles no other request meanwhile.</p>
+
+          <div class="vals"><span class="pill">int 10–3600</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[sharing.picker]
+timeout = 120</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.sharing.picker.timeout = 120;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-timing" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>Timing<span class="pill">2</span></summary>
+    <div class="klist">
+      <details class="k" id="s-sharing-hide-delay-ms" data-q="hide_delay_ms how long all shares must be off before sharing mode ends, in ms (default
+2000); bridges the share picker&#39;s preview flicker.">
+        <summary><code class="key">hide_delay_ms</code><span class="def">2000</span><span class="one">How long all shares must be off before sharing mode ends, in ms (default 2000); bridges the share picker's preview flicker.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>How long all shares must be off before sharing mode ends, in ms (default
+2000); bridges the share picker's preview flicker.</p>
+
+          <div class="vals"><span class="pill">int</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[sharing]
+hide_delay_ms = 2000</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.sharing.hide_delay_ms = 2000;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-sharing-show-delay-ms" data-q="show_delay_ms how long a share must be on before sharing mode starts, in ms (default 2000; 0 = at once).">
+        <summary><code class="key">show_delay_ms</code><span class="def">2000</span><span class="one">How long a share must be on before sharing mode starts, in ms (default 2000; 0 = at once).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>How long a share must be on before sharing mode starts, in ms (default 2000; 0 = at once).</p>
+
+          <div class="vals"><span class="pill">int</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[sharing]
+show_delay_ms = 2000</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.sharing.show_delay_ms = 2000;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-home-manager-options" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>Home Manager options<span class="muted where">in <code>home.nix</code></span><span class="pill">4</span></summary>
+    <div class="klist">
+      <details class="k" id="s-programs-spectra-sharepicker-allowrestorebydefault" data-q="sharepicker.allowrestorebydefault xdph&#39;s `screencopy:allow_token_by_default`: &quot;allow restore&quot; starts on (with `[sharing.picker] restore = &quot;xdph&quot;`, the default).">
+        <summary><code class="key">sharePicker.allowRestoreByDefault</code><span class="def">true</span><span class="one">xdph's <code>screencopy:allow_token_by_default</code>: "Allow restore" starts on (with <code>[sharing.picker] restore = "xdph"</code>, the default).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>xdph's <code>screencopy:allow_token_by_default</code>: "Allow restore" starts on (with <code>[sharing.picker] restore = "xdph"</code>, the default).</p>
+
+          <div class="vals"><span class="pill">boolean</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.sharePicker.allowRestoreByDefault = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-sharepicker-binary" data-q="sharepicker.binary the picker, for an xdph.conf you write yourself (a stable link to the package&#39;s picker, so a new build needs no xdph restart): `screencopy { custom_picker_binary = &lt;this&gt; }`.">
+        <summary><code class="key">sharePicker.binary</code><span class="def">&quot;${config.xdg.dataHome}/spectra/…</span><span class="one">The picker, for an xdph.conf you write yourself (a stable link to the package's picker, so a new build needs no xdph restart): <code>screencopy { custom_picker_binary = &lt;this&gt; }</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The picker, for an xdph.conf you write yourself (a stable link to the package's picker, so a new build needs no xdph restart): <code>screencopy { custom_picker_binary = &lt;this&gt; }</code>.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.sharePicker.binary = &quot;${config.xdg.dataHome}/spectra/bin/spectra-share-picker&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-sharepicker-enable" data-q="sharepicker.enable enable spectra&#39;s share picker for xdg-desktop-portal-hyprland: writes ~/.config/hypr/xdph.conf with `screencopy:custom_picker_binary` set to it. off by default, as that file may be yours already: then add the line with `binary` yourself. xdph reads the file only when it starts (restart xdg-desktop-portal-hyprland once). its own settings: `[sharing.picker]` in `shell.settings`.">
+        <summary><code class="key">sharePicker.enable</code><span class="def">false</span><span class="one">Enable Spectra's share picker for xdg-desktop-portal-hyprland: writes ~/.config/hypr/xdph.conf with <code>screencopy:custom_picker_binary</code> set to it.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Enable Spectra's share picker for xdg-desktop-portal-hyprland: writes ~/.config/hypr/xdph.conf with <code>screencopy:custom_picker_binary</code> set to it. Off by default, as that file may be yours already: then add the line with <code>binary</code> yourself. xdph reads the file only when it starts (restart xdg-desktop-portal-hyprland once). Its own settings: <code>[sharing.picker]</code> in <code>shell.settings</code>.</p>
+
+          <div class="vals"><span class="pill">boolean</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.sharePicker.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-sharepicker-extraconfig" data-q="sharepicker.extraconfig more lines inside xdph.conf&#39;s `screencopy { }` block.">
+        <summary><code class="key">sharePicker.extraConfig</code><span class="def">&quot;&quot;</span><span class="one">More lines inside xdph.conf's <code>screencopy { }</code> block.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>More lines inside xdph.conf's <code>screencopy { }</code> block.</p>
+
+          <div class="vals"><span class="pill">strings concatenated with &quot;\n&quot;</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.sharePicker.extraConfig = &quot;max_fps = 60&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <p class="muted none" hidden>No setting on this page matches.</p>
+</div>
+
+
+<h2 class="sect" id="defaults">All defaults</h2>
+<div class="c">
+  <div class="tabs">
+  <div class="chips">
+    <input type="radio" name="defaults-tabs" id="defaults-tabs-a" class="t1" checked><label for="defaults-tabs-a">config.toml</label>
+    <input type="radio" name="defaults-tabs" id="defaults-tabs-b" class="t2"><label for="defaults-tabs-b">Nix (home-manager)</label>
+  </div>
+  <div class="pane p1"><pre class="giallo z-code" ><code data-lang="toml"><span class="giallo-l"><span class="z-5 z-i"># config.toml</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>sharing</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>hide_delay_ms</span><span class="z-3"> =</span><span class="z-15"> 2000</span></span>
+<span class="giallo-l"><span>show_delay_ms</span><span class="z-3"> =</span><span class="z-15"> 2000</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>sharing.indicator</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>frame</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>frame_monitors</span><span class="z-3"> =</span><span class="z-7"> &quot;shared&quot;</span></span>
+<span class="giallo-l"><span>look</span><span class="z-3"> =</span><span class="z-7"> &quot;chip&quot;</span></span>
+<span class="giallo-l"><span>monitors</span><span class="z-3"> =</span><span class="z-7"> &quot;all&quot;</span></span>
+<span class="giallo-l"><span>workspace_mark</span><span class="z-3"> =</span><span class="z-7"> &quot;encase&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>sharing.picker</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>refresh</span><span class="z-3"> =</span><span class="z-15"> 0</span></span>
+<span class="giallo-l"><span>section</span><span class="z-3"> =</span><span class="z-7"> &quot;screens&quot;</span></span>
+<span class="giallo-l"><span>timeout</span><span class="z-3"> =</span><span class="z-15"> 120</span></span></code></pre></div>
+  <div class="pane p2"><pre class="giallo z-code" ><code data-lang="nix"><span class="giallo-l"><span>programs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>shell</span><span class="z-3">.</span><span>settings</span><span class="z-3">.</span><span>sharing =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">  hide_delay_ms</span><span class="z-3"> =</span><span class="z-15"> 2000</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  indicator</span><span>.</span><span class="z-2">frame</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  indicator</span><span>.</span><span class="z-2">frame_monitors</span><span class="z-3"> =</span><span class="z-7"> &quot;shared&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  indicator</span><span>.</span><span class="z-2">look</span><span class="z-3"> =</span><span class="z-7"> &quot;chip&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  indicator</span><span>.</span><span class="z-2">monitors</span><span class="z-3"> =</span><span class="z-7"> &quot;all&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  indicator</span><span>.</span><span class="z-2">workspace_mark</span><span class="z-3"> =</span><span class="z-7"> &quot;encase&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  picker</span><span>.</span><span class="z-2">refresh</span><span class="z-3"> =</span><span class="z-15"> 0</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  picker</span><span>.</span><span class="z-2">section</span><span class="z-3"> =</span><span class="z-7"> &quot;screens&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  picker</span><span>.</span><span class="z-2">timeout</span><span class="z-3"> =</span><span class="z-15"> 120</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  show_delay_ms</span><span class="z-3"> =</span><span class="z-15"> 2000</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-5">}</span><span>;</span></span></code></pre></div>
+</div>
+</div>
+  </main><nav class="toc" aria-label="On this page">
+  <b>On this page</b><a href="#part-while-you-share">While you share</a>
+  <a href="#settings">Other settings</a><a class="in" href="#grp-the-indicator">The indicator</a><a class="in" href="#grp-the-share-picker">The share picker</a><a class="in" href="#grp-timing">Timing</a><a class="in" href="#grp-home-manager-options">Home Manager options</a>
+  <a href="#defaults">All defaults</a>
+</nav>
+</div>
+<footer class="foot">
+  <span>GPL-3.0 · generated from the code at shell v0.8.0</span>
+  <a href="https://github.com/spectra-org">github.com/spectra-org</a>
+</footer>
+
+<script src="https://spectra-org.github.io/v0.8/js/theme.js" defer></script>
+<script src="https://spectra-org.github.io/v0.8/js/settings.js" defer></script>
+<script src="https://spectra-org.github.io/v0.8/js/versions.js" defer></script>
+<script src="https://spectra-org.github.io/v0.8/js/search.js" data-index="https://spectra-org.github.io/v0.8/search_index.en.js" data-lunr="https://spectra-org.github.io/v0.8/elasticlunr.min.js" defer></script>
+</body>
+</html>

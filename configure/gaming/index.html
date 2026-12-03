@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gaming · Spectra</title>
 <meta name="description" content="A context-aware desktop shell for Hyprland: every setting, generated from the code.">
-<link rel="stylesheet" href="https://spectra-org.github.io/main.css?h=1c6279dd07a7132ad18b">
-<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"catppuccin-latte",dark:"catppuccin-macchiato"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
+<link rel="stylesheet" href="https://spectra-org.github.io/main.css?h=cafe5a27f01df6df9eef"><style>
+@font-face{font-family:Rubik;src:url("https://spectra-org.github.io/fonts/rubik.woff2?h=8f1000896190661bcbbe") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("https://spectra-org.github.io/fonts/jetbrains-mono.woff2?h=17f8439a32b0cf236a80") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/fonts/material-symbols.woff2?h=cf6f233b3251618c8c02") format("woff2");font-display:block}
+</style>
+<noscript><style>.ms{visibility:visible!important}</style></noscript>
+<script>document.fonts&&document.fonts.load('20px "Material Symbols Rounded"',"home").then(function(f){if(f.length)document.documentElement.classList.add("icons")})</script>
+<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"neutral-light",dark:"neutral-dark"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
 </head>
 <body><input type="checkbox" id="menu" class="menu-toggle" aria-hidden="true" hidden>
 <header class="top">
@@ -34,14 +40,14 @@ Spectra</a>
     <div class="hits" id="hits" hidden></div>
   </div>
   
-<div class="vp" data-version="v0.7" data-base="https://spectra-org.github.io" hidden>
-  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version v0.7" title="Docs version">v0.7<span class="ms" aria-hidden="true">expand_more</span></button>
+<div class="vp" data-version="v0.8" data-base="https://spectra-org.github.io" hidden>
+  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version v0.8" title="Docs version">v0.8<span class="ms" aria-hidden="true">expand_more</span></button>
   <div class="vm" id="vmenu" role="menu" aria-label="Docs version" hidden></div>
   <template id="vitem"><a role="menuitemradio" tabindex="-1"><span class="vl"></span><span class="ms" aria-hidden="true">check</span></a></template>
 </div>
 
   
-<div class="sw" role="radiogroup" aria-label="Colours" data-light="catppuccin-latte" data-dark="catppuccin-macchiato">
+<div class="sw" role="radiogroup" aria-label="Colours" data-light="neutral-light" data-dark="neutral-dark">
   <button type="button" role="radio" data-t="light" title="Light" aria-label="Light"><span class="ms" aria-hidden="true">light_mode</span><span>Light</span></button>
   <button type="button" role="radio" data-t="dark" title="Dark" aria-label="Dark"><span class="ms" aria-hidden="true">dark_mode</span><span>Dark</span></button>
   <button type="button" role="radio" data-t="auto" title="Follow the system" aria-label="Auto: follow the system"><span class="ms" aria-hidden="true">contrast</span><span>Auto</span></button>
@@ -57,7 +63,7 @@ Spectra</a>
   <div class="nest">
 <a href="https://spectra-org.github.io/configure"><span class="ms" aria-hidden="true">tune</span>All features</a>
 <h5>On your desktop</h5><a href="https://spectra-org.github.io/configure/bar"><span class="ms" aria-hidden="true">side_navigation</span>Bar</a><a href="https://spectra-org.github.io/configure/launcher"><span class="ms" aria-hidden="true">search</span>Launcher</a><a href="https://spectra-org.github.io/configure/lock"><span class="ms" aria-hidden="true">lock</span>Lock screen</a><a href="https://spectra-org.github.io/configure/notifications"><span class="ms" aria-hidden="true">notifications</span>Notifications</a><a href="https://spectra-org.github.io/configure/media"><span class="ms" aria-hidden="true">album</span>Media</a><a href="https://spectra-org.github.io/configure/weather"><span class="ms" aria-hidden="true">partly_cloudy_day</span>Weather</a><a href="https://spectra-org.github.io/configure/osd"><span class="ms" aria-hidden="true">volume_up</span>On-screen display</a>
-<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a>
+<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a><a href="https://spectra-org.github.io/configure/theming"><span class="ms" aria-hidden="true">format_paint</span>Other programs</a>
 <h5>Modes: games, sharing, away</h5><a href="https://spectra-org.github.io/configure/rules"><span class="ms" aria-hidden="true">contrast</span>Modes and rules</a><a href="https://spectra-org.github.io/configure/sharing"><span class="ms" aria-hidden="true">screen_share</span>Screen sharing</a><a href="https://spectra-org.github.io/configure/gaming" class="on" aria-current="page"><span class="ms f" aria-hidden="true">sports_esports</span>Gaming</a><a href="https://spectra-org.github.io/configure/stats"><span class="ms" aria-hidden="true">monitoring</span>System stats</a><a href="https://spectra-org.github.io/configure/idle"><span class="ms" aria-hidden="true">bedtime</span>Idle</a>
 <h5>Screens and devices</h5><a href="https://spectra-org.github.io/configure/brightness"><span class="ms" aria-hidden="true">brightness_6</span>Brightness</a><a href="https://spectra-org.github.io/configure/monitors"><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</a><a href="https://spectra-org.github.io/configure/capture"><span class="ms" aria-hidden="true">screenshot_region</span>Screenshots and recording</a>
 <h5>More</h5><a href="https://spectra-org.github.io/configure/other"><span class="ms" aria-hidden="true">more_horiz</span>Other settings</a>
@@ -69,7 +75,7 @@ Spectra</a>
 <div class="doc"><aside class="side" aria-label="Pages">
 <a href="https://spectra-org.github.io/configure"><span class="ms" aria-hidden="true">tune</span>All features</a>
 <h5>On your desktop</h5><a href="https://spectra-org.github.io/configure/bar"><span class="ms" aria-hidden="true">side_navigation</span>Bar</a><a href="https://spectra-org.github.io/configure/launcher"><span class="ms" aria-hidden="true">search</span>Launcher</a><a href="https://spectra-org.github.io/configure/lock"><span class="ms" aria-hidden="true">lock</span>Lock screen</a><a href="https://spectra-org.github.io/configure/notifications"><span class="ms" aria-hidden="true">notifications</span>Notifications</a><a href="https://spectra-org.github.io/configure/media"><span class="ms" aria-hidden="true">album</span>Media</a><a href="https://spectra-org.github.io/configure/weather"><span class="ms" aria-hidden="true">partly_cloudy_day</span>Weather</a><a href="https://spectra-org.github.io/configure/osd"><span class="ms" aria-hidden="true">volume_up</span>On-screen display</a>
-<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a>
+<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a><a href="https://spectra-org.github.io/configure/theming"><span class="ms" aria-hidden="true">format_paint</span>Other programs</a>
 <h5>Modes: games, sharing, away</h5><a href="https://spectra-org.github.io/configure/rules"><span class="ms" aria-hidden="true">contrast</span>Modes and rules</a><a href="https://spectra-org.github.io/configure/sharing"><span class="ms" aria-hidden="true">screen_share</span>Screen sharing</a><a href="https://spectra-org.github.io/configure/gaming" class="on" aria-current="page"><span class="ms f" aria-hidden="true">sports_esports</span>Gaming</a><a href="https://spectra-org.github.io/configure/stats"><span class="ms" aria-hidden="true">monitoring</span>System stats</a><a href="https://spectra-org.github.io/configure/idle"><span class="ms" aria-hidden="true">bedtime</span>Idle</a>
 <h5>Screens and devices</h5><a href="https://spectra-org.github.io/configure/brightness"><span class="ms" aria-hidden="true">brightness_6</span>Brightness</a><a href="https://spectra-org.github.io/configure/monitors"><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</a><a href="https://spectra-org.github.io/configure/capture"><span class="ms" aria-hidden="true">screenshot_region</span>Screenshots and recording</a>
 <h5>More</h5><a href="https://spectra-org.github.io/configure/other"><span class="ms" aria-hidden="true">more_horiz</span>Other settings</a>
@@ -85,69 +91,100 @@ overlay shows the time, your stats and what's playing.</p>
     <span>Settings in</span><span class="pill">config.toml</span><code>[gaming]</code>
   </div>
 </div>
+<div id="looks" class="parts-list"><section class="part" id="part-side-panel" data-part>
+<h3 class="sub-sect"><span class="ms" aria-hidden="true">side_navigation</span>Side panel</h3>
+<div class="try">
+  <div class="big">
+    <div class="stack">
+      <div class="view on" data-view="0">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneGaming-filled--panel-replace.webp" alt="The widget dock: replace" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneGaming-filled--panel-replace.webp" alt="The widget dock: replace" loading="lazy">
+      </div>
+      <div class="view" data-view="1">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneGaming-filled--panel-stack.webp" alt="The widget dock: stack" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneGaming-filled--panel-stack.webp" alt="The widget dock: stack" loading="lazy">
+      </div>
+    </div>
+    <div class="caps">
+      <p class="cap view on" data-view="0">The panel on the monitor beside the game; the widget dock on that edge slides out for it.</p>
+      <p class="cap view" data-view="1">The widget dock stays, moved beside the panel.</p>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="knob" data-header="[gaming]" data-name="dock" data-nix="programs.spectra.shell.settings.gaming.dock" data-title="The widget dock">
+      <span class="name" title="A dock on the stats panel&#39;s edge: slide out for it, or stay beside it.">The widget dock <code>dock</code></span>
+      <div class="chips">
+        <input type="radio" name="p1-1" id="p1-1-0" value="&quot;replace&quot;" data-nixv="&quot;replace&quot;" data-view="0" data-label="replace" data-default checked>
+        <label for="p1-1-0">replace <small>default</small></label>
+        <input type="radio" name="p1-1" id="p1-1-1" value="&quot;stack&quot;" data-nixv="&quot;stack&quot;" data-view="1" data-label="stack">
+        <label for="p1-1-1">stack</label>
+      </div>
+    </div>
+    <div class="changes tabs" style="--lines: 2">
+      <div class="head">
+        <b>Your changes</b>
+        <div class="chips">
+          <input type="radio" name="ch-1" id="ch-1-a" class="t1" checked><label for="ch-1-a">config.toml</label>
+          <input type="radio" name="ch-1" id="ch-1-b" class="t2"><label for="ch-1-b">Nix</label>
+        </div>
+        <button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button>
+      </div>
+      <pre class="pane p1"><code data-out="toml"># Nothing changed: the defaults apply.</code></pre>
+      <pre class="pane p2"><code data-out="nix"># Nothing changed: the defaults apply.</code></pre>
+    </div>
+  </div>
+</div>
+</section><section class="part" id="part-hud-strip" data-part>
+<h3 class="sub-sect"><span class="ms" aria-hidden="true">sports_esports</span>HUD strip</h3>
+<div class="try">
+  <div class="big">
+    <div class="stack">
+      <div class="view on" data-view="0">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneGameClose-filled--strip-top.webp" alt="Edge: top" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneGameClose-filled--strip-top.webp" alt="Edge: top" loading="lazy">
+      </div>
+      <div class="view" data-view="1">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneGameClose-filled--strip-bottom.webp" alt="Edge: bottom" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneGameClose-filled--strip-bottom.webp" alt="Edge: bottom" loading="lazy">
+      </div>
+    </div>
+    <div class="caps">
+      <p class="cap view on" data-view="0">With <code>place = "strip"</code>: a pill over the game on its own monitor (here the top half): frame rate, frame time, GPU temperature, the session and the replay dot.</p>
+      <p class="cap view" data-view="1">The strip at the bottom edge (here the bottom half of the game's monitor).</p>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="knob" data-header="[gaming.overlay]" data-name="strip_edge" data-nix="programs.spectra.shell.settings.gaming.overlay.strip_edge" data-title="Edge">
+      <span class="name" title="The strip&#39;s edge of the game&#39;s monitor.">Edge <code>overlay.strip_edge</code></span>
+      <div class="chips">
+        <input type="radio" name="p2-1" id="p2-1-0" value="&quot;top&quot;" data-nixv="&quot;top&quot;" data-view="0" data-label="top" data-default checked>
+        <label for="p2-1-0">top <small>default</small></label>
+        <input type="radio" name="p2-1" id="p2-1-1" value="&quot;bottom&quot;" data-nixv="&quot;bottom&quot;" data-view="1" data-label="bottom">
+        <label for="p2-1-1">bottom</label>
+      </div>
+    </div>
+    <div class="changes tabs" style="--lines: 2">
+      <div class="head">
+        <b>Your changes</b>
+        <div class="chips">
+          <input type="radio" name="ch-2" id="ch-2-a" class="t1" checked><label for="ch-2-a">config.toml</label>
+          <input type="radio" name="ch-2" id="ch-2-b" class="t2"><label for="ch-2-b">Nix</label>
+        </div>
+        <button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button>
+      </div>
+      <pre class="pane p1"><code data-out="toml"># Nothing changed: the defaults apply.</code></pre>
+      <pre class="pane p2"><code data-out="nix"># Nothing changed: the defaults apply.</code></pre>
+    </div>
+  </div>
+</div>
+</section>
+</div>
 
-<h2 class="sect" id="settings">Settings</h2>
+<h2 class="sect" id="settings">Other settings</h2>
 <div class="others" data-others>
   <div class="others-head">
     <label class="find"><span class="ms" aria-hidden="true">search</span><input type="search" placeholder="Find a setting on this page" aria-label="Find a setting on this page" data-find></label>
     <p class="muted">Each goes into <code>config.toml</code>; in Nix under <code class="nixpath">programs.spectra.shell.settings</code>.</p>
   </div>
-  <details class="grp" id="grp-gaming-clips" open data-open>
-    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[gaming.clips]</code><span class="pill">3</span></summary>
+  <details class="grp" id="grp-finding-the-game" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>Finding the game<span class="pill">4</span></summary>
     <div class="klist">
-      <details class="k" id="s-gaming-clips-dir" data-q="clips.dir where saved clips go: an absolute path or one starting with `~/`.">
-        <summary><code class="key">clips.dir</code><span class="def">&quot;/Videos/Clips&quot;</span><span class="one">Where saved clips go: an absolute path or one starting with <code>~/</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
-        <div class="more">
-          <p>Where saved clips go: an absolute path or one starting with <code>~/</code>.</p>
-
-          <div class="vals"><span class="pill">string</span>
-          </div>
-          <div class="copyline"><span class="muted">config.toml</span><pre><code>[gaming.clips]
-dir = &quot;/Videos/Clips&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
-          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.gaming.clips.dir = &quot;/Videos/Clips&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
-        </div>
-      </details>
-      <details class="k" id="s-gaming-clips-enable" data-q="clips.enable keep a replay buffer of the game&#39;s monitor while a game session lives.">
-        <summary><code class="key">clips.enable</code><span class="def">false</span><span class="one">Keep a replay buffer of the game's monitor while a game session lives.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
-        <div class="more">
-          <p>Keep a replay buffer of the game's monitor while a game session lives.</p>
-
-          <div class="vals"><span class="pill">bool</span>
-          </div>
-          <div class="copyline"><span class="muted">config.toml</span><pre><code>[gaming.clips]
-enable = false</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
-          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.gaming.clips.enable = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
-        </div>
-      </details>
-      <details class="k" id="s-gaming-clips-length-s" data-q="clips.length_s seconds kept, 5-300.">
-        <summary><code class="key">clips.length_s</code><span class="def">30</span><span class="one">Seconds kept, 5-300.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
-        <div class="more">
-          <p>Seconds kept, 5-300.</p>
-
-          <div class="vals"><span class="pill">int 5–300</span>
-          </div>
-          <div class="copyline"><span class="muted">config.toml</span><pre><code>[gaming.clips]
-length_s = 30</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
-          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.gaming.clips.length_s = 30;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
-        </div>
-      </details>
-    </div>
-  </details>
-  <details class="grp" id="grp-gaming" open data-open>
-    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[gaming]</code><span class="pill">5</span></summary>
-    <div class="klist">
-      <details class="k" id="s-gaming-dock" data-q="dock a dock on the stats panel&#39;s edge: slide out for it, or stay beside it.">
-        <summary><code class="key">dock</code><span class="def">&quot;replace&quot;</span><span class="one">A dock on the stats panel's edge: slide out for it, or stay beside it.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
-        <div class="more">
-          <p>A dock on the stats panel's edge: slide out for it, or stay beside it.</p>
-
-          <div class="vals"><span class="pill">enum</span><span class="pill on">replace</span><span class="pill">stack</span>
-          </div>
-          <div class="copyline"><span class="muted">config.toml</span><pre><code>[gaming]
-dock = &quot;replace&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
-          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.gaming.dock = &quot;replace&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
-        </div>
-      </details>
       <details class="k" id="s-gaming-games" data-q="games class patterns that are games.">
         <summary><code class="key">games</code><span class="def">[&quot;^steam_app_\\d+$&quot;, &quot;^gamescope…</span><span class="one">Class patterns that are games.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
         <div class="more">
@@ -200,25 +237,8 @@ session_grace_s = 300</code></pre><button class="copy" type="button" title="Copy
       </details>
     </div>
   </details>
-  <details class="grp" id="grp-gaming-mixer" open data-open>
-    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[gaming.mixer]</code><span class="pill">1</span></summary>
-    <div class="klist">
-      <details class="k" id="s-gaming-mixer-voice" data-q="mixer.voice voice chat apps whose streams the sound card controls, up to 32 names.">
-        <summary><code class="key">mixer.voice</code><span class="def">[&quot;vesktop&quot;, &quot;discord&quot;, &quot;webcord&quot;…</span><span class="one">Voice chat apps whose streams the Sound card controls, up to 32 names.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
-        <div class="more">
-          <p>Voice chat apps whose streams the Sound card controls, up to 32 names.</p>
-
-          <div class="vals"><span class="pill">list of string</span>
-          </div>
-          <div class="copyline"><span class="muted">config.toml</span><pre><code>[gaming.mixer]
-voice = [&quot;vesktop&quot;, &quot;discord&quot;, &quot;webcord&quot;, &quot;teamspeak&quot;, &quot;mumble&quot;]</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
-          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.gaming.mixer.voice = [ &quot;vesktop&quot; &quot;discord&quot; &quot;webcord&quot; &quot;teamspeak&quot; &quot;mumble&quot; ];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
-        </div>
-      </details>
-    </div>
-  </details>
-  <details class="grp" id="grp-gaming-overlay" open data-open>
-    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[gaming.overlay]</code><span class="pill">2</span></summary>
+  <details class="grp" id="grp-the-overlay" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>The overlay<span class="pill">1</span></summary>
     <div class="klist">
       <details class="k" id="s-gaming-overlay-place" data-q="overlay.place where the overlay lives: `panel` (side panel, default) or `strip` (a hud
 strip on the game&#39;s monitor); `card` (over the game) is not built yet.">
@@ -234,16 +254,102 @@ place = &quot;panel&quot;</code></pre><button class="copy" type="button" title="
           <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.gaming.overlay.place = &quot;panel&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
         </div>
       </details>
-      <details class="k" id="s-gaming-overlay-strip-edge" data-q="overlay.strip_edge the strip&#39;s edge of the game&#39;s monitor.">
-        <summary><code class="key">overlay.strip_edge</code><span class="def">&quot;top&quot;</span><span class="one">The strip's edge of the game's monitor.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+    </div>
+  </details>
+  <details class="grp" id="grp-clips" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>Clips<span class="pill">3</span></summary>
+    <div class="klist">
+      <details class="k" id="s-gaming-clips-dir" data-q="clips.dir where saved clips go: an absolute path or one starting with `~/`.">
+        <summary><code class="key">clips.dir</code><span class="def">&quot;/Videos/Clips&quot;</span><span class="one">Where saved clips go: an absolute path or one starting with <code>~/</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
         <div class="more">
-          <p>The strip's edge of the game's monitor.</p>
+          <p>Where saved clips go: an absolute path or one starting with <code>~/</code>.</p>
 
-          <div class="vals"><span class="pill">enum</span><span class="pill on">top</span><span class="pill">bottom</span>
+          <div class="vals"><span class="pill">string</span>
           </div>
-          <div class="copyline"><span class="muted">config.toml</span><pre><code>[gaming.overlay]
-strip_edge = &quot;top&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
-          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.gaming.overlay.strip_edge = &quot;top&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[gaming.clips]
+dir = &quot;/Videos/Clips&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.gaming.clips.dir = &quot;/Videos/Clips&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-gaming-clips-enable" data-q="clips.enable keep a replay buffer of the game&#39;s monitor while a game session lives.">
+        <summary><code class="key">clips.enable</code><span class="def">false</span><span class="one">Keep a replay buffer of the game's monitor while a game session lives.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Keep a replay buffer of the game's monitor while a game session lives.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[gaming.clips]
+enable = false</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.gaming.clips.enable = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-gaming-clips-length-s" data-q="clips.length_s seconds kept, 5-300.">
+        <summary><code class="key">clips.length_s</code><span class="def">30</span><span class="one">Seconds kept, 5-300.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Seconds kept, 5-300.</p>
+
+          <div class="vals"><span class="pill">int 5–300</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[gaming.clips]
+length_s = 30</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.gaming.clips.length_s = 30;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-sound" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>Sound<span class="pill">1</span></summary>
+    <div class="klist">
+      <details class="k" id="s-gaming-mixer-voice" data-q="mixer.voice voice chat apps whose streams the sound card controls, up to 32 names.">
+        <summary><code class="key">mixer.voice</code><span class="def">[&quot;vesktop&quot;, &quot;discord&quot;, &quot;webcord&quot;…</span><span class="one">Voice chat apps whose streams the Sound card controls, up to 32 names.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Voice chat apps whose streams the Sound card controls, up to 32 names.</p>
+
+          <div class="vals"><span class="pill">list of string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[gaming.mixer]
+voice = [&quot;vesktop&quot;, &quot;discord&quot;, &quot;webcord&quot;, &quot;teamspeak&quot;, &quot;mumble&quot;]</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.gaming.mixer.voice = [ &quot;vesktop&quot; &quot;discord&quot; &quot;webcord&quot; &quot;teamspeak&quot; &quot;mumble&quot; ];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-nixos-options" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>NixOS options<span class="muted where">in <code>configuration.nix</code></span><span class="pill">1</span></summary>
+    <div class="klist">
+      <details class="k" id="s-programs-spectra-recording-enable" data-q="recording.enable enable gpu-screen-recorder&#39;s capability wrapper, so recording and game clips start without asking for your password. without it the recorder asks polkit (pkexec) for the right to capture the screen every time a recording or the clip buffer starts. sets `programs.gpu-screen-recorder.enable`.">
+        <summary><code class="key">recording.enable</code><span class="def">false</span><span class="one">Enable gpu-screen-recorder's capability wrapper, so recording and game clips start without asking for your password.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Enable gpu-screen-recorder's capability wrapper, so recording and game clips start without asking for your password. Without it the recorder asks polkit (pkexec) for the right to capture the screen every time a recording or the clip buffer starts. Sets <code>programs.gpu-screen-recorder.enable</code>.</p>
+
+          <div class="vals"><span class="pill">boolean</span>
+          </div>
+          <div class="copyline"><span class="muted">configuration.nix</span><pre><code>programs.spectra.recording.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-home-manager-options" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>Home Manager options<span class="muted where">in <code>home.nix</code></span><span class="pill">2</span></summary>
+    <div class="klist">
+      <details class="k" id="s-programs-spectra-gaming-packages" data-q="gaming.packages packages whose programs and .desktop entries run under spectra-mangohud (vulkan and opengl): native games and launchers whose game inherits the environment. also installs the package.">
+        <summary><code class="key">gaming.packages</code><span class="def">[ ]</span><span class="one">Packages whose programs and .desktop entries run under spectra-mangohud (Vulkan and OpenGL): native games and launchers whose game inherits the environment.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Packages whose programs and .desktop entries run under spectra-mangohud (Vulkan and OpenGL): native games and launchers whose game inherits the environment. Also installs the package.</p>
+
+          <div class="vals"><span class="pill">list of package</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.gaming.packages = [ pkgs.vintagestory hytale-launcher ];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-gaming-vulkanpackages" data-q="gaming.vulkanpackages as `packages`, but only mangohud&#39;s vulkan layer (spectra-mangohud --vulkan, no ld_preload): for launchers like lutris whose games are proton/dxvk, so the launcher&#39;s own ui is not hooked.">
+        <summary><code class="key">gaming.vulkanPackages</code><span class="def">[ ]</span><span class="one">As <code>packages</code>, but only MangoHud's Vulkan layer (spectra-mangohud --vulkan, no LD_PRELOAD): for launchers like Lutris whose games are Proton/DXVK, so the launcher's own UI is not hooked.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>As <code>packages</code>, but only MangoHud's Vulkan layer (spectra-mangohud --vulkan, no LD_PRELOAD): for launchers like Lutris whose games are Proton/DXVK, so the launcher's own UI is not hooked.</p>
+
+          <div class="vals"><span class="pill">list of package</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.gaming.vulkanPackages = [ pkgs.lutris ];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
         </div>
       </details>
     </div>
@@ -295,13 +401,13 @@ strip_edge = &quot;top&quot;</code></pre><button class="copy" type="button" titl
 </div>
 </div>
   </main><nav class="toc" aria-label="On this page">
-  <b>On this page</b>
-  <a href="#settings">Settings</a><a class="in" href="#grp-gaming-clips">[gaming.clips]</a><a class="in" href="#grp-gaming">[gaming]</a><a class="in" href="#grp-gaming-mixer">[gaming.mixer]</a><a class="in" href="#grp-gaming-overlay">[gaming.overlay]</a>
+  <b>On this page</b><a href="#part-side-panel">Side panel</a><a href="#part-hud-strip">HUD strip</a>
+  <a href="#settings">Other settings</a><a class="in" href="#grp-finding-the-game">Finding the game</a><a class="in" href="#grp-the-overlay">The overlay</a><a class="in" href="#grp-clips">Clips</a><a class="in" href="#grp-sound">Sound</a><a class="in" href="#grp-nixos-options">NixOS options</a><a class="in" href="#grp-home-manager-options">Home Manager options</a>
   <a href="#defaults">All defaults</a>
 </nav>
 </div>
 <footer class="foot">
-  <span>GPL-3.0 · generated from the code at shell v0.7.5</span>
+  <span>GPL-3.0 · generated from the code at shell v0.8.0</span>
   <a href="https://github.com/spectra-org">github.com/spectra-org</a>
 </footer>
 

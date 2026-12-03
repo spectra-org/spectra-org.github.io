@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bar · Spectra</title>
 <meta name="description" content="A context-aware desktop shell for Hyprland: every setting, generated from the code.">
-<link rel="stylesheet" href="https://spectra-org.github.io/master/main.css?h=1c6279dd07a7132ad18b">
-<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"catppuccin-latte",dark:"catppuccin-macchiato"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
+<link rel="stylesheet" href="https://spectra-org.github.io/master/main.css?h=cafe5a27f01df6df9eef"><style>
+@font-face{font-family:Rubik;src:url("https://spectra-org.github.io/master/fonts/rubik.woff2?h=8f1000896190661bcbbe") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("https://spectra-org.github.io/master/fonts/jetbrains-mono.woff2?h=17f8439a32b0cf236a80") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/master/fonts/material-symbols.woff2?h=cf6f233b3251618c8c02") format("woff2");font-display:block}
+</style>
+<noscript><style>.ms{visibility:visible!important}</style></noscript>
+<script>document.fonts&&document.fonts.load('20px "Material Symbols Rounded"',"home").then(function(f){if(f.length)document.documentElement.classList.add("icons")})</script>
+<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"neutral-light",dark:"neutral-dark"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
 </head>
 <body><input type="checkbox" id="menu" class="menu-toggle" aria-hidden="true" hidden>
 <header class="top">
@@ -41,7 +47,7 @@ Spectra</a>
 </div>
 
   
-<div class="sw" role="radiogroup" aria-label="Colours" data-light="catppuccin-latte" data-dark="catppuccin-macchiato">
+<div class="sw" role="radiogroup" aria-label="Colours" data-light="neutral-light" data-dark="neutral-dark">
   <button type="button" role="radio" data-t="light" title="Light" aria-label="Light"><span class="ms" aria-hidden="true">light_mode</span><span>Light</span></button>
   <button type="button" role="radio" data-t="dark" title="Dark" aria-label="Dark"><span class="ms" aria-hidden="true">dark_mode</span><span>Dark</span></button>
   <button type="button" role="radio" data-t="auto" title="Follow the system" aria-label="Auto: follow the system"><span class="ms" aria-hidden="true">contrast</span><span>Auto</span></button>
@@ -57,7 +63,7 @@ Spectra</a>
   <div class="nest">
 <a href="https://spectra-org.github.io/master/configure"><span class="ms" aria-hidden="true">tune</span>All features</a>
 <h5>On your desktop</h5><a href="https://spectra-org.github.io/master/configure/bar" class="on" aria-current="page"><span class="ms f" aria-hidden="true">side_navigation</span>Bar</a><a href="https://spectra-org.github.io/master/configure/launcher"><span class="ms" aria-hidden="true">search</span>Launcher</a><a href="https://spectra-org.github.io/master/configure/lock"><span class="ms" aria-hidden="true">lock</span>Lock screen</a><a href="https://spectra-org.github.io/master/configure/notifications"><span class="ms" aria-hidden="true">notifications</span>Notifications</a><a href="https://spectra-org.github.io/master/configure/media"><span class="ms" aria-hidden="true">album</span>Media</a><a href="https://spectra-org.github.io/master/configure/weather"><span class="ms" aria-hidden="true">partly_cloudy_day</span>Weather</a><a href="https://spectra-org.github.io/master/configure/osd"><span class="ms" aria-hidden="true">volume_up</span>On-screen display</a>
-<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/master/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/master/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a>
+<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/master/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/master/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a><a href="https://spectra-org.github.io/master/configure/theming"><span class="ms" aria-hidden="true">format_paint</span>Other programs</a>
 <h5>Modes: games, sharing, away</h5><a href="https://spectra-org.github.io/master/configure/rules"><span class="ms" aria-hidden="true">contrast</span>Modes and rules</a><a href="https://spectra-org.github.io/master/configure/sharing"><span class="ms" aria-hidden="true">screen_share</span>Screen sharing</a><a href="https://spectra-org.github.io/master/configure/gaming"><span class="ms" aria-hidden="true">sports_esports</span>Gaming</a><a href="https://spectra-org.github.io/master/configure/stats"><span class="ms" aria-hidden="true">monitoring</span>System stats</a><a href="https://spectra-org.github.io/master/configure/idle"><span class="ms" aria-hidden="true">bedtime</span>Idle</a>
 <h5>Screens and devices</h5><a href="https://spectra-org.github.io/master/configure/brightness"><span class="ms" aria-hidden="true">brightness_6</span>Brightness</a><a href="https://spectra-org.github.io/master/configure/monitors"><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</a><a href="https://spectra-org.github.io/master/configure/capture"><span class="ms" aria-hidden="true">screenshot_region</span>Screenshots and recording</a>
 <h5>More</h5><a href="https://spectra-org.github.io/master/configure/other"><span class="ms" aria-hidden="true">more_horiz</span>Other settings</a>
@@ -69,7 +75,7 @@ Spectra</a>
 <div class="doc"><aside class="side" aria-label="Pages">
 <a href="https://spectra-org.github.io/master/configure"><span class="ms" aria-hidden="true">tune</span>All features</a>
 <h5>On your desktop</h5><a href="https://spectra-org.github.io/master/configure/bar" class="on" aria-current="page"><span class="ms f" aria-hidden="true">side_navigation</span>Bar</a><a href="https://spectra-org.github.io/master/configure/launcher"><span class="ms" aria-hidden="true">search</span>Launcher</a><a href="https://spectra-org.github.io/master/configure/lock"><span class="ms" aria-hidden="true">lock</span>Lock screen</a><a href="https://spectra-org.github.io/master/configure/notifications"><span class="ms" aria-hidden="true">notifications</span>Notifications</a><a href="https://spectra-org.github.io/master/configure/media"><span class="ms" aria-hidden="true">album</span>Media</a><a href="https://spectra-org.github.io/master/configure/weather"><span class="ms" aria-hidden="true">partly_cloudy_day</span>Weather</a><a href="https://spectra-org.github.io/master/configure/osd"><span class="ms" aria-hidden="true">volume_up</span>On-screen display</a>
-<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/master/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/master/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a>
+<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/master/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/master/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a><a href="https://spectra-org.github.io/master/configure/theming"><span class="ms" aria-hidden="true">format_paint</span>Other programs</a>
 <h5>Modes: games, sharing, away</h5><a href="https://spectra-org.github.io/master/configure/rules"><span class="ms" aria-hidden="true">contrast</span>Modes and rules</a><a href="https://spectra-org.github.io/master/configure/sharing"><span class="ms" aria-hidden="true">screen_share</span>Screen sharing</a><a href="https://spectra-org.github.io/master/configure/gaming"><span class="ms" aria-hidden="true">sports_esports</span>Gaming</a><a href="https://spectra-org.github.io/master/configure/stats"><span class="ms" aria-hidden="true">monitoring</span>System stats</a><a href="https://spectra-org.github.io/master/configure/idle"><span class="ms" aria-hidden="true">bedtime</span>Idle</a>
 <h5>Screens and devices</h5><a href="https://spectra-org.github.io/master/configure/brightness"><span class="ms" aria-hidden="true">brightness_6</span>Brightness</a><a href="https://spectra-org.github.io/master/configure/monitors"><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</a><a href="https://spectra-org.github.io/master/configure/capture"><span class="ms" aria-hidden="true">screenshot_region</span>Screenshots and recording</a>
 <h5>More</h5><a href="https://spectra-org.github.io/master/configure/other"><span class="ms" aria-hidden="true">more_horiz</span>Other settings</a>
@@ -96,47 +102,23 @@ entries and their order; each monitor can have its own.</p>
       <div class="view" data-view="1">
         <img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/SceneBar-filled--right.webp" alt="Edge: right" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/SceneBar-filled--right.webp" alt="Edge: right" loading="lazy">
       </div>
-      <div class="view" data-view="2">
-        <img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/SceneBar-filled--all.webp" alt="Corners: all" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/SceneBar-filled--all.webp" alt="Corners: all" loading="lazy">
-      </div>
-      <div class="view" data-view="3">
-        <img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/SceneBar-filled--round.webp" alt="Corners: round" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/SceneBar-filled--round.webp" alt="Corners: round" loading="lazy">
-      </div>
-      <div class="view" data-view="4">
-        <img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/SceneBar-filled--square.webp" alt="Corners: square" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/SceneBar-filled--square.webp" alt="Corners: square" loading="lazy">
-      </div>
     </div>
     <div class="caps">
       <p class="cap view on" data-view="0"></p>
       <p class="cap view" data-view="1">The bar on the right; the widget dock moves to the left.</p>
-      <p class="cap view" data-view="2">The bar's corners and the two screen corners away from it.</p>
-      <p class="cap view" data-view="3">Only the bar's own two corners.</p>
-      <p class="cap view" data-view="4">No rounding.</p>
     </div>
   </div>
   <div class="panel">
-    <div class="knob" data-header="[bar]" data-name="position" data-nix="programs.spectra.shell.settings.bar.position">
+    <div class="knob" data-header="[bar]" data-name="position" data-nix="programs.spectra.shell.settings.bar.position" data-title="Edge">
       <span class="name" title="Which screen edge the bar sits on.">Edge <code>position</code></span>
       <div class="chips">
-        <input type="radio" name="p1-1" id="p1-1-0" value="&quot;left&quot;" data-nixv="&quot;left&quot;" data-view="0" data-default checked>
+        <input type="radio" name="p1-1" id="p1-1-0" value="&quot;left&quot;" data-nixv="&quot;left&quot;" data-view="0" data-label="left" data-default checked>
         <label for="p1-1-0">left <small>default</small></label>
-        <input type="radio" name="p1-1" id="p1-1-1" value="&quot;right&quot;" data-nixv="&quot;right&quot;" data-view="1">
+        <input type="radio" name="p1-1" id="p1-1-1" value="&quot;right&quot;" data-nixv="&quot;right&quot;" data-view="1" data-label="right">
         <label for="p1-1-1">right</label>
       </div>
     </div>
-    <div class="knob" data-header="[bar]" data-name="corners" data-nix="programs.spectra.shell.settings.bar.corners">
-      <span class="name" title="How a flush bar meets the screen edges it touches: `all` also rounds
-the two screen corners away from it, `round` only its own two.">Corners <code>corners</code></span>
-      <div class="chips">
-        <input type="radio" name="p1-2" id="p1-2-0" value="&quot;all&quot;" data-nixv="&quot;all&quot;" data-view="2" data-default checked>
-        <label for="p1-2-0">all <small>default</small></label>
-        <input type="radio" name="p1-2" id="p1-2-1" value="&quot;round&quot;" data-nixv="&quot;round&quot;" data-view="3">
-        <label for="p1-2-1">round</label>
-        <input type="radio" name="p1-2" id="p1-2-2" value="&quot;square&quot;" data-nixv="&quot;square&quot;" data-view="4">
-        <label for="p1-2-2">square</label>
-      </div>
-    </div>
-    <div class="changes tabs" style="--lines: 3">
+    <div class="changes tabs" style="--lines: 2">
       <div class="head">
         <b>Your changes</b>
         <div class="chips">
@@ -170,6 +152,21 @@ the two screen corners away from it, `round` only its own two.">Corners <code>co
       <div class="view" data-view="4">
         <img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/SceneBarClose-filled--tint-none.webp" alt="Tint: none" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/SceneBarClose-filled--tint-none.webp" alt="Tint: none" loading="lazy">
       </div>
+      <div class="view" data-view="5">
+        <img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/SceneBarClose-filled--tray-pills.webp" alt="Groups: pills" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/SceneBarClose-filled--tray-pills.webp" alt="Groups: pills" loading="lazy">
+      </div>
+      <div class="view" data-view="6">
+        <img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/SceneBarClose-filled--tray-divider.webp" alt="Groups: divider" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/SceneBarClose-filled--tray-divider.webp" alt="Groups: divider" loading="lazy">
+      </div>
+      <div class="view" data-view="7">
+        <img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/SceneTrayClose-filled--menu-glyphs.webp" alt="Menu icons: glyphs" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/SceneTrayClose-filled--menu-glyphs.webp" alt="Menu icons: glyphs" loading="lazy">
+      </div>
+      <div class="view" data-view="8">
+        <img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/SceneTrayClose-filled--menu-tint.webp" alt="Menu icons: tint" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/SceneTrayClose-filled--menu-tint.webp" alt="Menu icons: tint" loading="lazy">
+      </div>
+      <div class="view" data-view="9">
+        <img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/SceneTrayClose-filled--menu-app.webp" alt="Menu icons: app" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/SceneTrayClose-filled--menu-app.webp" alt="Menu icons: app" loading="lazy">
+      </div>
     </div>
     <div class="caps">
       <p class="cap view on" data-view="0">Each icon in one of the theme's accents, picked far apart in hue.</p>
@@ -177,42 +174,47 @@ the two screen corners away from it, `round` only its own two.">Corners <code>co
       <p class="cap view" data-view="2">Every icon in the primary colour.</p>
       <p class="cap view" data-view="3">Every icon in one muted colour.</p>
       <p class="cap view" data-view="4">As the apps ship them.</p>
+      <p class="cap view" data-view="5">Here two groups: the chat apps, then the rest; each group its own pill.</p>
+      <p class="cap view" data-view="6">One pill, a thin line between the groups.</p>
+      <p class="cap view" data-view="7">A tray item's menu open: theme glyphs in place of the app's icons.</p>
+      <p class="cap view" data-view="8"></p>
+      <p class="cap view" data-view="9"></p>
     </div>
   </div>
   <div class="panel">
-    <div class="knob" data-header="[bar.tray]" data-name="tint" data-nix="programs.spectra.shell.settings.bar.tray.tint">
+    <div class="knob" data-header="[bar.tray]" data-name="tint" data-nix="programs.spectra.shell.settings.bar.tray.tint" data-title="Tint">
       <span class="name" title="How menu and bar icons are tinted.">Tint <code>tray.tint</code></span>
       <div class="chips">
-        <input type="radio" name="p2-1" id="p2-1-0" value="&quot;none&quot;" data-nixv="&quot;none&quot;" data-view="4">
+        <input type="radio" name="p2-1" id="p2-1-0" value="&quot;none&quot;" data-nixv="&quot;none&quot;" data-view="4" data-label="none">
         <label for="p2-1-0">none</label>
-        <input type="radio" name="p2-1" id="p2-1-1" value="&quot;accent&quot;" data-nixv="&quot;accent&quot;" data-view="1">
+        <input type="radio" name="p2-1" id="p2-1-1" value="&quot;accent&quot;" data-nixv="&quot;accent&quot;" data-view="1" data-label="accent">
         <label for="p2-1-1">accent</label>
-        <input type="radio" name="p2-1" id="p2-1-2" value="&quot;shade&quot;" data-nixv="&quot;shade&quot;" data-view="3">
+        <input type="radio" name="p2-1" id="p2-1-2" value="&quot;shade&quot;" data-nixv="&quot;shade&quot;" data-view="3" data-label="shade">
         <label for="p2-1-2">shade</label>
-        <input type="radio" name="p2-1" id="p2-1-3" value="&quot;primary&quot;" data-nixv="&quot;primary&quot;" data-view="2">
+        <input type="radio" name="p2-1" id="p2-1-3" value="&quot;primary&quot;" data-nixv="&quot;primary&quot;" data-view="2" data-label="primary">
         <label for="p2-1-3">primary</label>
-        <input type="radio" name="p2-1" id="p2-1-4" value="&quot;spread&quot;" data-nixv="&quot;spread&quot;" data-view="0" data-default checked>
+        <input type="radio" name="p2-1" id="p2-1-4" value="&quot;spread&quot;" data-nixv="&quot;spread&quot;" data-view="0" data-label="spread" data-default checked>
         <label for="p2-1-4">spread <small>default</small></label>
       </div>
     </div>
-    <div class="knob" data-header="[bar.tray]" data-name="look" data-nix="programs.spectra.shell.settings.bar.tray.look">
-      <span class="name" title="How tray groups are drawn: own pill each, or one pill with dividers.">Groups <code>tray.look</code><span class="nopic">no picture, changes only the lines</span></span>
+    <div class="knob" data-header="[bar.tray]" data-name="look" data-nix="programs.spectra.shell.settings.bar.tray.look" data-title="Groups">
+      <span class="name" title="How tray groups are drawn: own pill each, or one pill with dividers.">Groups <code>tray.look</code></span>
       <div class="chips">
-        <input type="radio" name="p2-2" id="p2-2-0" value="&quot;pills&quot;" data-nixv="&quot;pills&quot;" data-view="-1" data-default checked>
+        <input type="radio" name="p2-2" id="p2-2-0" value="&quot;pills&quot;" data-nixv="&quot;pills&quot;" data-view="5" data-label="pills" data-default checked>
         <label for="p2-2-0">pills <small>default</small></label>
-        <input type="radio" name="p2-2" id="p2-2-1" value="&quot;divider&quot;" data-nixv="&quot;divider&quot;" data-view="-1">
+        <input type="radio" name="p2-2" id="p2-2-1" value="&quot;divider&quot;" data-nixv="&quot;divider&quot;" data-view="6" data-label="divider">
         <label for="p2-2-1">divider</label>
       </div>
     </div>
-    <div class="knob" data-header="[bar.tray]" data-name="menu_icons" data-nix="programs.spectra.shell.settings.bar.tray.menu_icons">
+    <div class="knob" data-header="[bar.tray]" data-name="menu_icons" data-nix="programs.spectra.shell.settings.bar.tray.menu_icons" data-title="Menu icons">
       <span class="name" title="What a tray menu entry&#39;s icon shows: a theme glyph, the app&#39;s icon
-in one colour, or the app&#39;s icon as sent.">Menu icons <code>tray.menu_icons</code><span class="nopic">no picture, changes only the lines</span></span>
+in one colour, or the app&#39;s icon as sent.">Menu icons <code>tray.menu_icons</code></span>
       <div class="chips">
-        <input type="radio" name="p2-3" id="p2-3-0" value="&quot;glyphs&quot;" data-nixv="&quot;glyphs&quot;" data-view="-1" data-default checked>
+        <input type="radio" name="p2-3" id="p2-3-0" value="&quot;glyphs&quot;" data-nixv="&quot;glyphs&quot;" data-view="7" data-label="glyphs" data-default checked>
         <label for="p2-3-0">glyphs <small>default</small></label>
-        <input type="radio" name="p2-3" id="p2-3-1" value="&quot;tint&quot;" data-nixv="&quot;tint&quot;" data-view="-1">
+        <input type="radio" name="p2-3" id="p2-3-1" value="&quot;tint&quot;" data-nixv="&quot;tint&quot;" data-view="8" data-label="tint">
         <label for="p2-3-1">tint</label>
-        <input type="radio" name="p2-3" id="p2-3-2" value="&quot;app&quot;" data-nixv="&quot;app&quot;" data-view="-1">
+        <input type="radio" name="p2-3" id="p2-3-2" value="&quot;app&quot;" data-nixv="&quot;app&quot;" data-view="9" data-label="app">
         <label for="p2-3-2">app</label>
       </div>
     </div>
@@ -247,38 +249,50 @@ in one colour, or the app&#39;s icon as sent.">Menu icons <code>tray.menu_icons<
       <div class="view" data-view="3">
         <img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/SceneBarClose-filled--workspaces-numbers-merged.webp" alt="Look: numbers-merged" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/SceneBarClose-filled--workspaces-numbers-merged.webp" alt="Look: numbers-merged" loading="lazy">
       </div>
+      <div class="view" data-view="4">
+        <img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/SceneBarClose-filled--special-pill.webp" alt="Special workspaces: pill" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/SceneBarClose-filled--special-pill.webp" alt="Special workspaces: pill" loading="lazy">
+      </div>
+      <div class="view" data-view="5">
+        <img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/SceneBarClose-filled--special-inline.webp" alt="Special workspaces: inline" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/SceneBarClose-filled--special-inline.webp" alt="Special workspaces: inline" loading="lazy">
+      </div>
+      <div class="view" data-view="6">
+        <img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/SceneBarClose-filled--special-swap.webp" alt="Special workspaces: swap" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/SceneBarClose-filled--special-swap.webp" alt="Special workspaces: swap" loading="lazy">
+      </div>
     </div>
     <div class="caps">
       <p class="cap view on" data-view="0"></p>
       <p class="cap view" data-view="1"></p>
       <p class="cap view" data-view="2"></p>
       <p class="cap view" data-view="3"></p>
+      <p class="cap view" data-view="4">A special workspace (here: chat) open.</p>
+      <p class="cap view" data-view="5"></p>
+      <p class="cap view" data-view="6"></p>
     </div>
   </div>
   <div class="panel">
-    <div class="knob" data-header="[bar.workspaces]" data-name="look" data-nix="programs.spectra.shell.settings.bar.workspaces.look">
+    <div class="knob" data-header="[bar.workspaces]" data-name="look" data-nix="programs.spectra.shell.settings.bar.workspaces.look" data-title="Look">
       <span class="name" title="How the bar&#39;s workspaces are drawn: dot or number labels, with one
 window-symbol row per window, or merged backgrounds for runs of used ones.">Look <code>workspaces.look</code></span>
       <div class="chips">
-        <input type="radio" name="p3-1" id="p3-1-0" value="&quot;dots&quot;" data-nixv="&quot;dots&quot;" data-view="0" data-default checked>
+        <input type="radio" name="p3-1" id="p3-1-0" value="&quot;dots&quot;" data-nixv="&quot;dots&quot;" data-view="0" data-label="dots" data-default checked>
         <label for="p3-1-0">dots <small>default</small></label>
-        <input type="radio" name="p3-1" id="p3-1-1" value="&quot;numbers&quot;" data-nixv="&quot;numbers&quot;" data-view="1">
+        <input type="radio" name="p3-1" id="p3-1-1" value="&quot;numbers&quot;" data-nixv="&quot;numbers&quot;" data-view="1" data-label="numbers">
         <label for="p3-1-1">numbers</label>
-        <input type="radio" name="p3-1" id="p3-1-2" value="&quot;numbers-merged&quot;" data-nixv="&quot;numbers-merged&quot;" data-view="3">
+        <input type="radio" name="p3-1" id="p3-1-2" value="&quot;numbers-merged&quot;" data-nixv="&quot;numbers-merged&quot;" data-view="3" data-label="numbers-merged">
         <label for="p3-1-2">numbers-merged</label>
-        <input type="radio" name="p3-1" id="p3-1-3" value="&quot;dots-merged&quot;" data-nixv="&quot;dots-merged&quot;" data-view="2">
+        <input type="radio" name="p3-1" id="p3-1-3" value="&quot;dots-merged&quot;" data-nixv="&quot;dots-merged&quot;" data-view="2" data-label="dots-merged">
         <label for="p3-1-3">dots-merged</label>
       </div>
     </div>
-    <div class="knob" data-header="[bar.workspaces.special]" data-name="place" data-nix="programs.spectra.shell.settings.bar.workspaces.special.place">
+    <div class="knob" data-header="[bar.workspaces.special]" data-name="place" data-nix="programs.spectra.shell.settings.bar.workspaces.special.place" data-title="Special workspaces">
       <span class="name" title="Where special workspaces sit: their own pill under the workspaces,
-at the end of the workspace pill, or over the workspaces while one is open.">Special workspaces <code>workspaces.special.place</code><span class="nopic">no picture, changes only the lines</span></span>
+at the end of the workspace pill, or over the workspaces while one is open.">Special workspaces <code>workspaces.special.place</code></span>
       <div class="chips">
-        <input type="radio" name="p3-2" id="p3-2-0" value="&quot;pill&quot;" data-nixv="&quot;pill&quot;" data-view="-1" data-default checked>
+        <input type="radio" name="p3-2" id="p3-2-0" value="&quot;pill&quot;" data-nixv="&quot;pill&quot;" data-view="4" data-label="pill" data-default checked>
         <label for="p3-2-0">pill <small>default</small></label>
-        <input type="radio" name="p3-2" id="p3-2-1" value="&quot;inline&quot;" data-nixv="&quot;inline&quot;" data-view="-1">
+        <input type="radio" name="p3-2" id="p3-2-1" value="&quot;inline&quot;" data-nixv="&quot;inline&quot;" data-view="5" data-label="inline">
         <label for="p3-2-1">inline</label>
-        <input type="radio" name="p3-2" id="p3-2-2" value="&quot;swap&quot;" data-nixv="&quot;swap&quot;" data-view="-1">
+        <input type="radio" name="p3-2" id="p3-2-2" value="&quot;swap&quot;" data-nixv="&quot;swap&quot;" data-view="6" data-label="swap">
         <label for="p3-2-2">swap</label>
       </div>
     </div>
@@ -326,20 +340,20 @@ at the end of the workspace pill, or over the workspaces while one is open.">Spe
     </div>
   </div>
   <div class="panel">
-    <div class="knob" data-header="[bar.audio]" data-name="look" data-nix="programs.spectra.shell.settings.bar.audio.look">
+    <div class="knob" data-header="[bar.audio]" data-name="look" data-nix="programs.spectra.shell.settings.bar.audio.look" data-title="Look">
       <span class="name" title="How the bar&#39;s audio entry is drawn: the output&#39;s symbol in a volume
 ring (default), alone, a pill with every output, over a volume line, or
 a plain volume bar.">Look <code>audio.look</code></span>
       <div class="chips">
-        <input type="radio" name="p4-1" id="p4-1-0" value="&quot;output&quot;" data-nixv="&quot;output&quot;" data-view="1">
+        <input type="radio" name="p4-1" id="p4-1-0" value="&quot;output&quot;" data-nixv="&quot;output&quot;" data-view="1" data-label="output">
         <label for="p4-1-0">output</label>
-        <input type="radio" name="p4-1" id="p4-1-1" value="&quot;ring&quot;" data-nixv="&quot;ring&quot;" data-view="0" data-default checked>
+        <input type="radio" name="p4-1" id="p4-1-1" value="&quot;ring&quot;" data-nixv="&quot;ring&quot;" data-view="0" data-label="ring" data-default checked>
         <label for="p4-1-1">ring <small>default</small></label>
-        <input type="radio" name="p4-1" id="p4-1-2" value="&quot;outputs&quot;" data-nixv="&quot;outputs&quot;" data-view="2">
+        <input type="radio" name="p4-1" id="p4-1-2" value="&quot;outputs&quot;" data-nixv="&quot;outputs&quot;" data-view="2" data-label="outputs">
         <label for="p4-1-2">outputs</label>
-        <input type="radio" name="p4-1" id="p4-1-3" value="&quot;bar&quot;" data-nixv="&quot;bar&quot;" data-view="3">
+        <input type="radio" name="p4-1" id="p4-1-3" value="&quot;bar&quot;" data-nixv="&quot;bar&quot;" data-view="3" data-label="bar">
         <label for="p4-1-3">bar</label>
-        <input type="radio" name="p4-1" id="p4-1-4" value="&quot;volume&quot;" data-nixv="&quot;volume&quot;" data-view="4">
+        <input type="radio" name="p4-1" id="p4-1-4" value="&quot;volume&quot;" data-nixv="&quot;volume&quot;" data-view="4" data-label="volume">
         <label for="p4-1-4">volume</label>
       </div>
     </div>
@@ -375,12 +389,12 @@ a plain volume bar.">Look <code>audio.look</code></span>
     </div>
   </div>
   <div class="panel">
-    <div class="knob" data-header="[bar.privacy]" data-name="show" data-nix="programs.spectra.shell.settings.bar.privacy.show">
+    <div class="knob" data-header="[bar.privacy]" data-name="show" data-nix="programs.spectra.shell.settings.bar.privacy.show" data-title="When they show">
       <span class="name" title="When the privacy entry shows its microphone and camera chips.">When they show <code>privacy.show</code></span>
       <div class="chips">
-        <input type="radio" name="p5-1" id="p5-1-0" value="&quot;used&quot;" data-nixv="&quot;used&quot;" data-view="0" data-default checked>
+        <input type="radio" name="p5-1" id="p5-1-0" value="&quot;used&quot;" data-nixv="&quot;used&quot;" data-view="0" data-label="used" data-default checked>
         <label for="p5-1-0">used <small>default</small></label>
-        <input type="radio" name="p5-1" id="p5-1-1" value="&quot;always&quot;" data-nixv="&quot;always&quot;" data-view="1">
+        <input type="radio" name="p5-1" id="p5-1-1" value="&quot;always&quot;" data-nixv="&quot;always&quot;" data-view="1" data-label="always">
         <label for="p5-1-1">always</label>
       </div>
     </div>
@@ -408,7 +422,7 @@ a plain volume bar.">Look <code>audio.look</code></span>
     <p class="muted">Each goes into <code>config.toml</code>; in Nix under <code class="nixpath">programs.spectra.shell.settings</code>.</p>
   </div>
   <details class="grp" id="grp-the-bar" open data-open>
-    <summary><span class="ms" aria-hidden="true">chevron_right</span>The bar<span class="pill">3</span></summary>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>The bar<span class="pill">4</span></summary>
     <div class="klist">
       <details class="k" id="s-bar-clock-format" data-q="clock.format a qt date-time format (`hh`, `mm`, `ddd` …); a newline breaks the
 line. default: hours over minutes.">
@@ -422,6 +436,20 @@ line. Default: hours over minutes.</p>
           <div class="copyline"><span class="muted">config.toml</span><pre><code>[bar.clock]
 format = &quot;hh\nmm&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
           <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.bar.clock.format = &quot;hh\nmm&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-bar-corners" data-q="corners how a flush bar meets the screen edges it touches: `all` also rounds
+the two screen corners away from it, `round` only its own two.">
+        <summary><code class="key">corners</code><span class="def">&quot;all&quot;</span><span class="one">How a flush bar meets the screen edges it touches: <code>all</code> also rounds the two screen corners away from it, <code>round</code> only its own two.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>How a flush bar meets the screen edges it touches: <code>all</code> also rounds
+the two screen corners away from it, <code>round</code> only its own two.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">all</span><span class="pill">round</span><span class="pill">square</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[bar]
+corners = &quot;all&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.bar.corners = &quot;all&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
         </div>
       </details>
       <details class="k" id="s-bar-enable" data-q="enable show the bar (on every monitor unless a `[[bar.monitors]]` entry says otherwise).">
@@ -932,7 +960,7 @@ skip_inputs = []</code></pre><button class="copy" type="button" title="Copy" ari
 </nav>
 </div>
 <footer class="foot">
-  <span>GPL-3.0 · generated from the code at shell v0.7.5</span>
+  <span>GPL-3.0 · generated from the code at shell v0.8.0</span>
   <a href="https://github.com/spectra-org">github.com/spectra-org</a>
 </footer>
 

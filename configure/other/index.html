@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Other settings · Spectra</title>
 <meta name="description" content="A context-aware desktop shell for Hyprland: every setting, generated from the code.">
-<link rel="stylesheet" href="https://spectra-org.github.io/main.css?h=1c6279dd07a7132ad18b">
-<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"catppuccin-latte",dark:"catppuccin-macchiato"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
+<link rel="stylesheet" href="https://spectra-org.github.io/main.css?h=cafe5a27f01df6df9eef"><style>
+@font-face{font-family:Rubik;src:url("https://spectra-org.github.io/fonts/rubik.woff2?h=8f1000896190661bcbbe") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("https://spectra-org.github.io/fonts/jetbrains-mono.woff2?h=17f8439a32b0cf236a80") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/fonts/material-symbols.woff2?h=cf6f233b3251618c8c02") format("woff2");font-display:block}
+</style>
+<noscript><style>.ms{visibility:visible!important}</style></noscript>
+<script>document.fonts&&document.fonts.load('20px "Material Symbols Rounded"',"home").then(function(f){if(f.length)document.documentElement.classList.add("icons")})</script>
+<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"neutral-light",dark:"neutral-dark"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
 </head>
 <body><input type="checkbox" id="menu" class="menu-toggle" aria-hidden="true" hidden>
 <header class="top">
@@ -34,14 +40,14 @@ Spectra</a>
     <div class="hits" id="hits" hidden></div>
   </div>
   
-<div class="vp" data-version="v0.7" data-base="https://spectra-org.github.io" hidden>
-  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version v0.7" title="Docs version">v0.7<span class="ms" aria-hidden="true">expand_more</span></button>
+<div class="vp" data-version="v0.8" data-base="https://spectra-org.github.io" hidden>
+  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version v0.8" title="Docs version">v0.8<span class="ms" aria-hidden="true">expand_more</span></button>
   <div class="vm" id="vmenu" role="menu" aria-label="Docs version" hidden></div>
   <template id="vitem"><a role="menuitemradio" tabindex="-1"><span class="vl"></span><span class="ms" aria-hidden="true">check</span></a></template>
 </div>
 
   
-<div class="sw" role="radiogroup" aria-label="Colours" data-light="catppuccin-latte" data-dark="catppuccin-macchiato">
+<div class="sw" role="radiogroup" aria-label="Colours" data-light="neutral-light" data-dark="neutral-dark">
   <button type="button" role="radio" data-t="light" title="Light" aria-label="Light"><span class="ms" aria-hidden="true">light_mode</span><span>Light</span></button>
   <button type="button" role="radio" data-t="dark" title="Dark" aria-label="Dark"><span class="ms" aria-hidden="true">dark_mode</span><span>Dark</span></button>
   <button type="button" role="radio" data-t="auto" title="Follow the system" aria-label="Auto: follow the system"><span class="ms" aria-hidden="true">contrast</span><span>Auto</span></button>
@@ -57,7 +63,7 @@ Spectra</a>
   <div class="nest">
 <a href="https://spectra-org.github.io/configure"><span class="ms" aria-hidden="true">tune</span>All features</a>
 <h5>On your desktop</h5><a href="https://spectra-org.github.io/configure/bar"><span class="ms" aria-hidden="true">side_navigation</span>Bar</a><a href="https://spectra-org.github.io/configure/launcher"><span class="ms" aria-hidden="true">search</span>Launcher</a><a href="https://spectra-org.github.io/configure/lock"><span class="ms" aria-hidden="true">lock</span>Lock screen</a><a href="https://spectra-org.github.io/configure/notifications"><span class="ms" aria-hidden="true">notifications</span>Notifications</a><a href="https://spectra-org.github.io/configure/media"><span class="ms" aria-hidden="true">album</span>Media</a><a href="https://spectra-org.github.io/configure/weather"><span class="ms" aria-hidden="true">partly_cloudy_day</span>Weather</a><a href="https://spectra-org.github.io/configure/osd"><span class="ms" aria-hidden="true">volume_up</span>On-screen display</a>
-<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a>
+<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a><a href="https://spectra-org.github.io/configure/theming"><span class="ms" aria-hidden="true">format_paint</span>Other programs</a>
 <h5>Modes: games, sharing, away</h5><a href="https://spectra-org.github.io/configure/rules"><span class="ms" aria-hidden="true">contrast</span>Modes and rules</a><a href="https://spectra-org.github.io/configure/sharing"><span class="ms" aria-hidden="true">screen_share</span>Screen sharing</a><a href="https://spectra-org.github.io/configure/gaming"><span class="ms" aria-hidden="true">sports_esports</span>Gaming</a><a href="https://spectra-org.github.io/configure/stats"><span class="ms" aria-hidden="true">monitoring</span>System stats</a><a href="https://spectra-org.github.io/configure/idle"><span class="ms" aria-hidden="true">bedtime</span>Idle</a>
 <h5>Screens and devices</h5><a href="https://spectra-org.github.io/configure/brightness"><span class="ms" aria-hidden="true">brightness_6</span>Brightness</a><a href="https://spectra-org.github.io/configure/monitors"><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</a><a href="https://spectra-org.github.io/configure/capture"><span class="ms" aria-hidden="true">screenshot_region</span>Screenshots and recording</a>
 <h5>More</h5><a href="https://spectra-org.github.io/configure/other" class="on" aria-current="page"><span class="ms f" aria-hidden="true">more_horiz</span>Other settings</a>
@@ -69,7 +75,7 @@ Spectra</a>
 <div class="doc"><aside class="side" aria-label="Pages">
 <a href="https://spectra-org.github.io/configure"><span class="ms" aria-hidden="true">tune</span>All features</a>
 <h5>On your desktop</h5><a href="https://spectra-org.github.io/configure/bar"><span class="ms" aria-hidden="true">side_navigation</span>Bar</a><a href="https://spectra-org.github.io/configure/launcher"><span class="ms" aria-hidden="true">search</span>Launcher</a><a href="https://spectra-org.github.io/configure/lock"><span class="ms" aria-hidden="true">lock</span>Lock screen</a><a href="https://spectra-org.github.io/configure/notifications"><span class="ms" aria-hidden="true">notifications</span>Notifications</a><a href="https://spectra-org.github.io/configure/media"><span class="ms" aria-hidden="true">album</span>Media</a><a href="https://spectra-org.github.io/configure/weather"><span class="ms" aria-hidden="true">partly_cloudy_day</span>Weather</a><a href="https://spectra-org.github.io/configure/osd"><span class="ms" aria-hidden="true">volume_up</span>On-screen display</a>
-<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a>
+<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a><a href="https://spectra-org.github.io/configure/theming"><span class="ms" aria-hidden="true">format_paint</span>Other programs</a>
 <h5>Modes: games, sharing, away</h5><a href="https://spectra-org.github.io/configure/rules"><span class="ms" aria-hidden="true">contrast</span>Modes and rules</a><a href="https://spectra-org.github.io/configure/sharing"><span class="ms" aria-hidden="true">screen_share</span>Screen sharing</a><a href="https://spectra-org.github.io/configure/gaming"><span class="ms" aria-hidden="true">sports_esports</span>Gaming</a><a href="https://spectra-org.github.io/configure/stats"><span class="ms" aria-hidden="true">monitoring</span>System stats</a><a href="https://spectra-org.github.io/configure/idle"><span class="ms" aria-hidden="true">bedtime</span>Idle</a>
 <h5>Screens and devices</h5><a href="https://spectra-org.github.io/configure/brightness"><span class="ms" aria-hidden="true">brightness_6</span>Brightness</a><a href="https://spectra-org.github.io/configure/monitors"><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</a><a href="https://spectra-org.github.io/configure/capture"><span class="ms" aria-hidden="true">screenshot_region</span>Screenshots and recording</a>
 <h5>More</h5><a href="https://spectra-org.github.io/configure/other" class="on" aria-current="page"><span class="ms f" aria-hidden="true">more_horiz</span>Other settings</a>
@@ -153,6 +159,433 @@ renderer = &quot;gl&quot;</code></pre><button class="copy" type="button" title="
       </details>
     </div>
   </details>
+  <details class="grp" id="grp-nixos-options" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>NixOS options<span class="muted where">in <code>configuration.nix</code></span><span class="pill">3</span></summary>
+    <div class="klist">
+      <details class="k" id="s-programs-spectra-theming-portal-desktops" data-q="theming.portal.desktops the `xdg.portal.config` desktops (xdg_current_desktop) that get `spectra` first for settings.">
+        <summary><code class="key">theming.portal.desktops</code><span class="def">[   &quot;hyprland&quot; ]</span><span class="one">The <code>xdg.portal.config</code> desktops (XDG_CURRENT_DESKTOP) that get <code>spectra</code> first for Settings.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The <code>xdg.portal.config</code> desktops (XDG_CURRENT_DESKTOP) that get <code>spectra</code> first for Settings.</p>
+
+          <div class="vals"><span class="pill">list of string</span>
+          </div>
+          <div class="copyline"><span class="muted">configuration.nix</span><pre><code>programs.spectra.theming.portal.desktops = [
+  &quot;hyprland&quot;
+];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-theming-portal-enable" data-q="theming.portal.enable enable spectra-theming as the first settings backend of xdg-desktop-portal, for home-manager&#39;s `programs.spectra.theming.apps = [ &quot;gtk&quot; ]`: gtk 4 and libadwaita apps then recolour live and follow spectra&#39;s light/dark. runtime only (nothing saved, no dconf); while the service is not running the next backends answer (or, with home-manager&#39;s `programs.spectra.theming.portal.activation`, `spectra-theming portal` from what the service left). takes effect when xdg-desktop-portal restarts (the next login).">
+        <summary><code class="key">theming.portal.enable</code><span class="def">false</span><span class="one">Enable spectra-theming as the first Settings backend of xdg-desktop-portal, for home-manager's <code>programs.spectra.theming.apps = [ "gtk" ]</code>: GTK 4 and libadwaita apps then recolour live and follow Spectra's light/dark.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Enable spectra-theming as the first Settings backend of xdg-desktop-portal, for home-manager's <code>programs.spectra.theming.apps = [ "gtk" ]</code>: GTK 4 and libadwaita apps then recolour live and follow Spectra's light/dark. Runtime only (nothing saved, no dconf); while the service is not running the next backends answer (or, with home-manager's <code>programs.spectra.theming.portal.activation</code>, <code>spectra-theming portal</code> from what the service left). Takes effect when xdg-desktop-portal restarts (the next login).</p>
+
+          <div class="vals"><span class="pill">boolean</span>
+          </div>
+          <div class="copyline"><span class="muted">configuration.nix</span><pre><code>programs.spectra.theming.portal.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-theming-portal-next" data-q="theming.portal.next the settings backends after `spectra`: what answers everything it does not say, and everything while it is not running (your dconf settings through xdg-desktop-portal-gtk by default).">
+        <summary><code class="key">theming.portal.next</code><span class="def">[   &quot;gtk&quot; ]</span><span class="one">The Settings backends after <code>spectra</code>: what answers everything it does not say, and everything while it is not running (your dconf settings through xdg-desktop-portal-gtk by default).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The Settings backends after <code>spectra</code>: what answers everything it does not say, and everything while it is not running (your dconf settings through xdg-desktop-portal-gtk by default).</p>
+
+          <div class="vals"><span class="pill">list of string</span>
+          </div>
+          <div class="copyline"><span class="muted">configuration.nix</span><pre><code>programs.spectra.theming.portal.next = [
+  &quot;gtk&quot;
+];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-home-manager-options">
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>Home Manager options<span class="muted where">in <code>home.nix</code></span><span class="pill">36</span></summary>
+    <div class="klist">
+      <details class="k" id="s-programs-spectra-advanced-checkconfig" data-q="advanced.checkconfig check every written file with `spectra config check` while building (ranges, urls, names: what the types alone do not catch), so a bad value fails `home-manager switch` instead of the session. needs the shell (`shell.enable`); app-only setups are not checked.">
+        <summary><code class="key">advanced.checkConfig</code><span class="def">true</span><span class="one">Check every written file with <code>spectra config check</code> while building (ranges, URLs, names: what the types alone do not catch), so a bad value fails <code>home-manager switch</code> instead of the session.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Check every written file with <code>spectra config check</code> while building (ranges, URLs, names: what the types alone do not catch), so a bad value fails <code>home-manager switch</code> instead of the session. Needs the shell (<code>shell.enable</code>); app-only setups are not checked.</p>
+
+          <div class="vals"><span class="pill">boolean</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.advanced.checkConfig = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-advanced-quickshell" data-q="advanced.quickshell quickshell package used to run the shell. keep it from the same nixpkgs as the system (egl).">
+        <summary><code class="key">advanced.quickshell</code><span class="def">pkgs.quickshell</span><span class="one">Quickshell package used to run the shell.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Quickshell package used to run the shell. Keep it from the same nixpkgs as the system (EGL).</p>
+
+          <div class="vals"><span class="pill">package</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.advanced.quickshell = pkgs.quickshell;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-advanced-services-manage" data-q="advanced.services.manage run each enabled app&#39;s service (music, calendar, home, vault) as its own systemd user unit (`spectra-music`, `spectra-calendar`, `spectra-home`, `spectra-vault`) instead of a detached process the daemon or the app spawns. sets spectra_services=systemd for the units and the session; `spectra-org/shell/tools/dev` overrides it. a switch to a new package restarts a running unit; the music unit is reloaded instead (`spectra-music handover`: the new build takes over and plays on), as is `spectra-music restart`.">
+        <summary><code class="key">advanced.services.manage</code><span class="def">true</span><span class="one">Run each enabled app's service (music, calendar, home, vault) as its own systemd user unit (<code>spectra-music</code>, <code>spectra-calendar</code>, <code>spectra-home</code>, <code>spectra-vault</code>) instead of a detached process the daemon or the app spawns.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Run each enabled app's service (music, calendar, home, vault) as its own systemd user unit (<code>spectra-music</code>, <code>spectra-calendar</code>, <code>spectra-home</code>, <code>spectra-vault</code>) instead of a detached process the daemon or the app spawns. Sets SPECTRA_SERVICES=systemd for the units and the session; <code>spectra-org/shell/tools/dev</code> overrides it. A switch to a new package restarts a running unit; the music unit is reloaded instead (<code>spectra-music handover</code>: the new build takes over and plays on), as is <code>spectra-music restart</code>.</p>
+
+          <div class="vals"><span class="pill">boolean</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.advanced.services.manage = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-hyprland-binds" data-q="hyprland.binds binds by `hl.bind`&#39;s key string, on top of the recommended ones (launcher, history, wallpaper, lock, screenshot, record, brightness, volume and media keys; music and home when enabled). `null` drops one.">
+        <summary><code class="key">hyprland.binds</code><span class="def">{ }</span><span class="one">Binds by <code>hl.bind</code>'s key string, on top of the recommended ones (launcher, history, wallpaper, lock, screenshot, record, brightness, volume and media keys; music and home when enabled).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Binds by <code>hl.bind</code>'s key string, on top of the recommended ones (launcher, history, wallpaper, lock, screenshot, record, brightness, volume and media keys; music and home when enabled). <code>null</code> drops one.</p>
+
+          <div class="vals"><span class="pill">attribute set of (null or (submodule))</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.hyprland.binds = { &quot;SUPER + N&quot; = null; &quot;SUPER + A&quot; = { global = &quot;spectra:history&quot;; }; };</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-hyprland-binds-name-exec" data-q="hyprland.binds.&lt;name&gt;.exec a command to run instead (`hl.dsp.exec_cmd`).">
+        <summary><code class="key">hyprland.binds.&lt;name&gt;.exec</code><span class="def">null</span><span class="one">A command to run instead (<code>hl.dsp.exec_cmd</code>).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>A command to run instead (<code>hl.dsp.exec_cmd</code>).</p>
+
+          <div class="vals"><span class="pill">null or string</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.hyprland.binds.&lt;name&gt;.exec = &quot;spectra record&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-hyprland-binds-name-global" data-q="hyprland.binds.&lt;name&gt;.global a hyprland global shortcut spectra answers (`hl.dsp.global`).">
+        <summary><code class="key">hyprland.binds.&lt;name&gt;.global</code><span class="def">null</span><span class="one">A Hyprland global shortcut Spectra answers (<code>hl.dsp.global</code>).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>A Hyprland global shortcut Spectra answers (<code>hl.dsp.global</code>).</p>
+
+          <div class="vals"><span class="pill">null or string</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.hyprland.binds.&lt;name&gt;.global = &quot;spectra:history&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-hyprland-binds-name-locked" data-q="hyprland.binds.&lt;name&gt;.locked also while the session is locked.">
+        <summary><code class="key">hyprland.binds.&lt;name&gt;.locked</code><span class="def">false</span><span class="one">Also while the session is locked.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Also while the session is locked.</p>
+
+          <div class="vals"><span class="pill">boolean</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.hyprland.binds.&lt;name&gt;.locked = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-hyprland-binds-name-repeating" data-q="hyprland.binds.&lt;name&gt;.repeating repeats while the key is held (the volume keys).">
+        <summary><code class="key">hyprland.binds.&lt;name&gt;.repeating</code><span class="def">false</span><span class="one">Repeats while the key is held (the volume keys).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Repeats while the key is held (the volume keys).</p>
+
+          <div class="vals"><span class="pill">boolean</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.hyprland.binds.&lt;name&gt;.repeating = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-hyprland-enable" data-q="hyprland.enable enable ~/.config/spectra/hyprland.lua with spectra&#39;s binds and layer rules (your own hyprland.lua loads it; nothing else is changed).">
+        <summary><code class="key">hyprland.enable</code><span class="def">false</span><span class="one">Enable ~/.config/spectra/hyprland.lua with Spectra's binds and layer rules (your own hyprland.lua loads it; nothing else is changed).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Enable ~/.config/spectra/hyprland.lua with Spectra's binds and layer rules (your own hyprland.lua loads it; nothing else is changed).</p>
+
+          <div class="vals"><span class="pill">boolean</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.hyprland.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-hyprland-extralua" data-q="hyprland.extralua lua appended to the file (theming adds its colour line, 116).">
+        <summary><code class="key">hyprland.extraLua</code><span class="def">&quot;&quot;</span><span class="one">Lua appended to the file (theming adds its colour line, 116).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Lua appended to the file (theming adds its colour line, 116).</p>
+
+          <div class="vals"><span class="pill">strings concatenated with &quot;\n&quot;</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.hyprland.extraLua = &quot;&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-hyprland-file" data-q="hyprland.file the text of ~/.config/spectra/hyprland.lua.">
+        <summary><code class="key">hyprland.file</code><span class="def">the generated Lua</span><span class="one">The text of ~/.config/spectra/hyprland.lua.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The text of ~/.config/spectra/hyprland.lua.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.hyprland.file = the generated Lua;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-hyprland-layerrules" data-q="hyprland.layerrules layer rules by namespace, on top of the recommended ones (no hyprland animation over the windows that move by themselves and map only while shown: launcher, area picker, bar popout, notification history, osd, stats panel, docks). `null` drops one.">
+        <summary><code class="key">hyprland.layerRules</code><span class="def">{ }</span><span class="one">Layer rules by namespace, on top of the recommended ones (no Hyprland animation over the windows that move by themselves and map only while shown: launcher, area picker, bar popout, notification history, OSD, stats panel, docks).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Layer rules by namespace, on top of the recommended ones (no Hyprland animation over the windows that move by themselves and map only while shown: launcher, area picker, bar popout, notification history, OSD, stats panel, docks). <code>null</code> drops one.</p>
+
+          <div class="vals">
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.hyprland.layerRules = { spectra-launcher = null; };</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-hyprland-supertap" data-q="hyprland.supertap tapping super alone toggles the launcher (two binds on `super_l`). off by default: hyprland then consumes a bare super press. when and how long a tap may be: `settings.launcher.super_tap`.">
+        <summary><code class="key">hyprland.superTap</code><span class="def">false</span><span class="one">Tapping SUPER alone toggles the launcher (two binds on <code>SUPER_L</code>).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Tapping SUPER alone toggles the launcher (two binds on <code>SUPER_L</code>). Off by default: Hyprland then consumes a bare SUPER press. When and how long a tap may be: <code>settings.launcher.super_tap</code>.</p>
+
+          <div class="vals"><span class="pill">boolean</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.hyprland.superTap = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-shell-design" data-q="shell.design which design the shell loads (spectra_design). extend the enum list in this file whenever a design is added under shell/designs/.">
+        <summary><code class="key">shell.design</code><span class="def">&quot;minimal&quot;</span><span class="one">Which design the shell loads (SPECTRA_DESIGN).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Which design the shell loads (SPECTRA_DESIGN). Extend the enum list in this file whenever a design is added under shell/designs/.</p>
+
+          <div class="vals"><span class="pill">value &quot;minimal&quot; (singular enum)</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.shell.design = &quot;minimal&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-shell-enable" data-q="shell.enable enable the spectra desktop shell (daemon + quickshell shell).">
+        <summary><code class="key">shell.enable</code><span class="def">false</span><span class="one">Enable the Spectra desktop shell (daemon + Quickshell shell).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Enable the Spectra desktop shell (daemon + Quickshell shell).</p>
+
+          <div class="vals"><span class="pill">boolean</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.shell.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-shell-extrasettings" data-q="shell.extrasettings raw toml merged over `settings` into config.toml, unchecked by the types: for keys a newer spectra knows and these options do not yet.">
+        <summary><code class="key">shell.extraSettings</code><span class="def">{ }</span><span class="one">Raw TOML merged over <code>settings</code> into config.toml, unchecked by the types: for keys a newer Spectra knows and these options do not yet.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Raw TOML merged over <code>settings</code> into config.toml, unchecked by the types: for keys a newer Spectra knows and these options do not yet.</p>
+
+          <div class="vals"><span class="pill">TOML value</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.shell.extraSettings = { some_new_key = true; };</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-shell-package" data-q="shell.package the spectra package (daemon, cli and shell files).">
+        <summary><code class="key">shell.package</code><span class="def">pkgs.callPackage ./package.nix {…</span><span class="one">The spectra package (daemon, CLI and shell files).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The spectra package (daemon, CLI and shell files).</p>
+
+          <div class="vals"><span class="pill">package</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.shell.package = pkgs.callPackage ./package.nix { spectra-music = config.programs.spectra.music.package; spectra-calendar = (when calendar.enable) config.programs.spectra.calendar.package; spectra-home = (when home.enable) config.programs.spectra.home.package; spectra-vault = (when vault.enable) config.programs.spectra.vault.package; };</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-theming-apps" data-q="theming.apps the built-in targets to run (each becomes `settings.targets.&lt;name&gt;`). home manager adds what it can reach: btop&#39;s `color_theme`, the kitty/tmux includes when `programs.kitty`/`programs.tmux` are used, vesktop&#39;s `enabledthemes` (nixcord), the fish prompt hook (fish and starship) when `programs.fish` is used, starship&#39;s template from `programs.starship.settings`, the nvim loader when `programs.neovim` is used, the obsidian vaults (`obsidian.vaults`), the gtk.css `@import` (stylix&#39;s gtk target, else home manager&#39;s gtk), and for `zen-web` the pinned catppuccin userstyles and lessc (`settings.web`), element&#39;s loader (`programs.element-desktop`), the qutebrowser hook at the end of config.py (`programs.qutebrowser`). signal needs its package through `signal.withloader`; prism its theme picked (and, for live changes, `prism.withloader`). hyprland needs no line (runtime; `hyprland.inconfig`). `icons`: spectra&#39;s app icons in the theme&#39;s colours, an icon theme in theming&#39;s `share`, which home manager puts first in `xdg_data_dirs` (`xdg.systemdirs.data`; next login; other launchers pick up new colours at their restart, spectra&#39;s own at once). `palette`: the live base16 colours as `palette.yaml` and `palette.json` for other tools (`files.palette.path`). `dconf` (experimental): writes `color-scheme` and, with `settings.icons.variants` (default: stylix&#39;s `icons.light`/`icons.dark`), `icon-theme` at each light/dark switch; your values come back with `off` and when theming is turned off. `kvantum` (experimental): a kvantum theme `spectra` from the live colours in `~/.config/kvantum/spectra`, named in kvantum.kvconfig (`qt.kvantum`); qt apps take it at their start (kvantum never re-reads). other configs: one line each, in `files.&lt;target&gt;.includeline`.">
+        <summary><code class="key">theming.apps</code><span class="def">[ ]</span><span class="one">The built-in targets to run (each becomes <code>settings.targets.&lt;name&gt;</code>).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The built-in targets to run (each becomes <code>settings.targets.&lt;name&gt;</code>). Home Manager adds what it can reach: btop's <code>color_theme</code>, the kitty/tmux includes when <code>programs.kitty</code>/<code>programs.tmux</code> are used, Vesktop's <code>enabledThemes</code> (nixcord), the fish prompt hook (fish and starship) when <code>programs.fish</code> is used, starship's template from <code>programs.starship.settings</code>, the nvim loader when <code>programs.neovim</code> is used, the Obsidian vaults (<code>obsidian.vaults</code>), the gtk.css <code>@import</code> (Stylix's gtk target, else Home Manager's gtk), and for <code>zen-web</code> the pinned Catppuccin userstyles and lessc (<code>settings.web</code>), Element's loader (<code>programs.element-desktop</code>), the qutebrowser hook at the end of config.py (<code>programs.qutebrowser</code>). Signal needs its package through <code>signal.withLoader</code>; Prism its theme picked (and, for live changes, <code>prism.withLoader</code>). Hyprland needs no line (runtime; <code>hyprland.inConfig</code>). <code>icons</code>: Spectra's app icons in the theme's colours, an icon theme in theming's <code>share</code>, which Home Manager puts first in <code>XDG_DATA_DIRS</code> (<code>xdg.systemDirs.data</code>; next login; other launchers pick up new colours at their restart, Spectra's own at once). <code>palette</code>: the live base16 colours as <code>palette.yaml</code> and <code>palette.json</code> for other tools (<code>files.palette.path</code>). <code>dconf</code> (experimental): writes <code>color-scheme</code> and, with <code>settings.icons.variants</code> (default: Stylix's <code>icons.light</code>/<code>icons.dark</code>), <code>icon-theme</code> at each light/dark switch; your values come back with <code>off</code> and when theming is turned off. <code>kvantum</code> (experimental): a Kvantum theme <code>Spectra</code> from the live colours in <code>~/.config/Kvantum/Spectra</code>, named in kvantum.kvconfig (<code>qt.kvantum</code>); Qt apps take it at their start (Kvantum never re-reads). Other configs: one line each, in <code>files.&lt;target&gt;.includeLine</code>.</p>
+
+          <div class="vals">
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.theming.apps = [
+  &quot;kitty&quot;
+  &quot;btop&quot;
+  &quot;tmux&quot;
+  &quot;hyprland&quot;
+  &quot;vesktop&quot;
+  &quot;fish&quot;
+  &quot;nvim&quot;
+  &quot;starship&quot;
+  &quot;zen&quot;
+];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-theming-element-withloader" data-q="theming.element.withloader as `signal.withloader`, for element desktop (`element.css`). set for `programs.element-desktop` already; for an element installed another way.">
+        <summary><code class="key">theming.element.withLoader</code><span class="def">a function adding the Electron l…</span><span class="one">As <code>signal.withLoader</code>, for Element Desktop (<code>element.css</code>).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>As <code>signal.withLoader</code>, for Element Desktop (<code>element.css</code>). Set for <code>programs.element-desktop</code> already; for an Element installed another way.</p>
+
+          <div class="vals"><span class="pill">function that evaluates to a(n) package</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.theming.element.withLoader = a function adding the Electron loader to an Element Desktop package;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-theming-enable" data-q="theming.enable enable theming (116): kitty, btop, tmux, hyprland, vesktop, fish, neovim and starship follow spectra&#39;s colours live (`apps`); everything lives in $xdg_state_home/spectra/theming, `spectra-theming off` hands the apps their stylix colours back, and turning this off removes it all.">
+        <summary><code class="key">theming.enable</code><span class="def">false</span><span class="one">Enable theming (116): kitty, btop, tmux, Hyprland, Vesktop, fish, Neovim and starship follow Spectra's colours live (<code>apps</code>); everything lives in $XDG_STATE_HOME/spectra/theming, <code>spectra-theming off</code> hands the apps their Stylix colours back, and turning this off removes it all.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Enable theming (116): kitty, btop, tmux, Hyprland, Vesktop, fish, Neovim and starship follow Spectra's colours live (<code>apps</code>); everything lives in $XDG_STATE_HOME/spectra/theming, <code>spectra-theming off</code> hands the apps their Stylix colours back, and turning this off removes it all.</p>
+
+          <div class="vals"><span class="pill">boolean</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.theming.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-theming-extrasettings" data-q="theming.extrasettings raw toml merged over `settings` into theming.toml, unchecked by the types: for keys a newer spectra knows and these options do not yet.">
+        <summary><code class="key">theming.extraSettings</code><span class="def">{ }</span><span class="one">Raw TOML merged over <code>settings</code> into theming.toml, unchecked by the types: for keys a newer Spectra knows and these options do not yet.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Raw TOML merged over <code>settings</code> into theming.toml, unchecked by the types: for keys a newer Spectra knows and these options do not yet.</p>
+
+          <div class="vals"><span class="pill">TOML value</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.theming.extraSettings = { some_new_key = true; };</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-theming-files" data-q="theming.files each built-in target&#39;s file and the line that reads it, for app configs home manager doesn&#39;t write (wrapped kitty or tmux, your own hyprland.lua). `path` is `$xdg_state_home/spectra/theming/&lt;file&gt;`, a stable contract. `includeline`, after your own colours: kitty `include …`, tmux `source-file -q …`, hyprland `pcall(dofile, …)`, fish `source &lt;hook&gt;` and nvim `dofile(&lt;hook&gt;)` are fine without the file; btop `color_theme = …` and gtk `@import …` are pointers that need it (`off` leaves your fallback in it; drop them before a revert).">
+        <summary><code class="key">theming.files</code><span class="def">every built-in target under `$XD…</span><span class="one">Each built-in target's file and the line that reads it, for app configs Home Manager doesn't write (wrapped kitty or tmux, your own hyprland.lua).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Each built-in target's file and the line that reads it, for app configs Home Manager doesn't write (wrapped kitty or tmux, your own hyprland.lua). <code>path</code> is <code>$XDG_STATE_HOME/spectra/theming/&lt;file&gt;</code>, a stable contract. <code>includeLine</code>, after your own colours: kitty <code>include …</code>, tmux <code>source-file -q …</code>, Hyprland <code>pcall(dofile, …)</code>, fish <code>source &lt;hook&gt;</code> and nvim <code>dofile(&lt;hook&gt;)</code> are fine without the file; btop <code>color_theme = …</code> and GTK <code>@import …</code> are pointers that need it (<code>off</code> leaves your fallback in it; drop them before a revert).</p>
+
+          <div class="vals"><span class="pill">attribute set of (submodule)</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.theming.files = # a kitty or tmux built with wrapper modules, not programs.kitty/tmux:
+extraConfig = config.programs.spectra.theming.files.kitty.includeLine;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-theming-files-name-includeline" data-q="theming.files.&lt;name&gt;.includeline the line your config of that app needs to read it (null: no single line; see readme.md).">
+        <summary><code class="key">theming.files.&lt;name&gt;.includeLine</code><span class="def">null</span><span class="one">The line your config of that app needs to read it (null: no single line; see README.md).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The line your config of that app needs to read it (null: no single line; see README.md).</p>
+
+          <div class="vals"><span class="pill">null or string</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.theming.files.&lt;name&gt;.includeLine = null;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-theming-files-name-path" data-q="theming.files.&lt;name&gt;.path the target&#39;s file (it exists only while the target is live; `vesktop`, `obsidian`, `prism`: the source the service copies into vencord&#39;s themes folder, your vaults and prism&#39;s themes folder).">
+        <summary><code class="key">theming.files.&lt;name&gt;.path</code><span class="def">unset</span><span class="one">The target's file (it exists only while the target is live; <code>vesktop</code>, <code>obsidian</code>, <code>prism</code>: the source the service copies into Vencord's themes folder, your vaults and Prism's themes folder).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The target's file (it exists only while the target is live; <code>vesktop</code>, <code>obsidian</code>, <code>prism</code>: the source the service copies into Vencord's themes folder, your vaults and Prism's themes folder).</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.theming.files.&lt;name&gt;.path = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-theming-hyprland-inconfig" data-q="theming.hyprland.inconfig add `includeline` to ~/.config/spectra/hyprland.lua (needs `programs.spectra.hyprland.enable`). off: the colours are applied at runtime only, and nothing in your hyprland config names spectra&#39;s file.">
+        <summary><code class="key">theming.hyprland.inConfig</code><span class="def">false</span><span class="one">Add <code>includeLine</code> to ~/.config/spectra/hyprland.lua (needs <code>programs.spectra.hyprland.enable</code>).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Add <code>includeLine</code> to ~/.config/spectra/hyprland.lua (needs <code>programs.spectra.hyprland.enable</code>). Off: the colours are applied at runtime only, and nothing in your Hyprland config names Spectra's file.</p>
+
+          <div class="vals"><span class="pill">boolean</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.theming.hyprland.inConfig = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-theming-hyprland-includeline" data-q="theming.hyprland.includeline the line for your hyprland.lua, after your own colours. optional: the service applies the colours at runtime (`hyprctl eval`) and again after every config reload; the line only covers the moment between hyprland&#39;s start and the service&#39;s.">
+        <summary><code class="key">theming.hyprland.includeLine</code><span class="def">pcall(dofile, &quot;${config.xdg.stat…</span><span class="one">The line for your hyprland.lua, after your own colours.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The line for your hyprland.lua, after your own colours. Optional: the service applies the colours at runtime (<code>hyprctl eval</code>) and again after every config reload; the line only covers the moment between Hyprland's start and the service's.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.theming.hyprland.includeLine = pcall(dofile, &quot;${config.xdg.stateHome}/spectra/theming/hyprland.lua&quot;);</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-theming-obsidian-vaults" data-q="theming.obsidian.vaults vaults (relative to your home) that get the snippet: the service keeps a copy of theming&#39;s file at `&lt;vault&gt;/.obsidian/snippets/spectra.css` (`settings.obsidian.vaults`; a real file, as obsidian sees no change through a link). optional: `spectra-theming obsidian add &lt;vault&gt;` does the same at runtime (remembered in spectra&#39;s state), so no vault path has to be in your config. both are undone by `off` and a revert. switch the `spectra` snippet on once per vault (settings → appearance → css snippets; obsidian&#39;s own setting, which theming never writes); `spectra-theming status` says where it is still off.">
+        <summary><code class="key">theming.obsidian.vaults</code><span class="def">the targets of the enabled progr…</span><span class="one">Vaults (relative to your home) that get the snippet: the service keeps a copy of theming's file at <code>&lt;vault&gt;/.obsidian/snippets/spectra.css</code> (<code>settings.obsidian.vaults</code>; a real file, as Obsidian sees no change through a link).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Vaults (relative to your home) that get the snippet: the service keeps a copy of theming's file at <code>&lt;vault&gt;/.obsidian/snippets/spectra.css</code> (<code>settings.obsidian.vaults</code>; a real file, as Obsidian sees no change through a link). Optional: <code>spectra-theming obsidian add &lt;vault&gt;</code> does the same at runtime (remembered in Spectra's state), so no vault path has to be in your config. Both are undone by <code>off</code> and a revert. Switch the <code>spectra</code> snippet on once per vault (Settings → Appearance → CSS snippets; Obsidian's own setting, which theming never writes); <code>spectra-theming status</code> says where it is still off.</p>
+
+          <div class="vals"><span class="pill">list of string</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.theming.obsidian.vaults = [
+  &quot;Obsidian/main&quot;
+  &quot;Obsidian/work&quot;
+];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-theming-package" data-q="theming.package the spectra-theming package.">
+        <summary><code class="key">theming.package</code><span class="def">pkgs.callPackage &lt;spectra&gt;/apps/…</span><span class="one">The spectra-theming package.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The spectra-theming package.</p>
+
+          <div class="vals"><span class="pill">package</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.theming.package = pkgs.callPackage &lt;spectra&gt;/apps/theming/nix/package.nix { };</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-theming-portal-activation" data-q="theming.portal.activation enable d-bus activation of `spectra-theming portal` (experimental): while the service is not running (at login before it, after it stopped), the settings portal still says the last light/dark and accent theming left, instead of falling back to dconf. needs `gtk` in `apps` and `programs.spectra.theming.portal` (nixos); the activation goes when this or theming is turned off.">
+        <summary><code class="key">theming.portal.activation</code><span class="def">false</span><span class="one">Enable D-Bus activation of <code>spectra-theming portal</code> (experimental): while the service is not running (at login before it, after it stopped), the settings portal still says the last light/dark and accent theming left, instead of falling back to dconf.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Enable D-Bus activation of <code>spectra-theming portal</code> (experimental): while the service is not running (at login before it, after it stopped), the settings portal still says the last light/dark and accent theming left, instead of falling back to dconf. Needs <code>gtk</code> in <code>apps</code> and <code>programs.spectra.theming.portal</code> (NixOS); the activation goes when this or theming is turned off.</p>
+
+          <div class="vals"><span class="pill">boolean</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.theming.portal.activation = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-theming-prism-withloader" data-q="theming.prism.withloader prism launcher with a small patch (prism): when the current theme&#39;s folder changes, prism reads it again and applies it, so spectra&#39;s theme follows live. rebuilds prism from source. without it the `spectra` theme applies at prism&#39;s start (or when picked again). returns the package unchanged while `prism` is not in `apps`.">
+        <summary><code class="key">theming.prism.withLoader</code><span class="def">a function patching Prism Launch…</span><span class="one">Prism Launcher with a small patch (prism): when the current theme's folder changes, Prism reads it again and applies it, so Spectra's theme follows live.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Prism Launcher with a small patch (prism): when the current theme's folder changes, Prism reads it again and applies it, so Spectra's theme follows live. Rebuilds Prism from source. Without it the <code>Spectra</code> theme applies at Prism's start (or when picked again). Returns the package unchanged while <code>prism</code> is not in <code>apps</code>.</p>
+
+          <div class="vals"><span class="pill">function that evaluates to a(n) package</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.theming.prism.withLoader = a function patching Prism Launcher to re-read its current theme;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-theming-signal-withloader" data-q="theming.signal.withloader adds spectra&#39;s electron loader to a signal desktop package (your own build too, e.g. one with a catppuccin patch): signal then follows `signal.css` live and shows its own look without it. the package is linked, only its app.asar is new (no rebuild). returns the package unchanged while `signal` is not in `apps`, so turning theming off removes the loader with the next switch.">
+        <summary><code class="key">theming.signal.withLoader</code><span class="def">a function adding the Electron l…</span><span class="one">Adds Spectra's Electron loader to a Signal Desktop package (your own build too, e.g. one with a Catppuccin patch): Signal then follows <code>signal.css</code> live and shows its own look without it.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Adds Spectra's Electron loader to a Signal Desktop package (your own build too, e.g. one with a Catppuccin patch): Signal then follows <code>signal.css</code> live and shows its own look without it. The package is linked, only its app.asar is new (no rebuild). Returns the package unchanged while <code>signal</code> is not in <code>apps</code>, so turning theming off removes the loader with the next switch.</p>
+
+          <div class="vals"><span class="pill">function that evaluates to a(n) package</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.theming.signal.withLoader = a function adding the Electron loader to a Signal Desktop package;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-theming-stylixtargetsoff" data-q="theming.stylixtargetsoff apps in `apps` whose stylix colour targets go off (`&quot;all&quot;`: every app in `apps` that has one), so spectra is their one colour source and stylix keeps fonts, cursor, icons and the base gtk/qt theme. the targets per app: btop → btop, fish → fish, hyprland → hyprland, kitty → kitty, nvim → neovim/nixvim/nvf/vim, obsidian → obsidian, qutebrowser → qutebrowser, starship → starship, tmux → tmux, vesktop → vesktop/nixcord, zen → zen-browser; gtk stays on (theming&#39;s import comes after it). each is a default, so your own `stylix.targets.&lt;x&gt;.enable` wins. with a hook target (fish, nvim, starship, zen, qutebrowser) off, `spectra-theming off` then shows the app&#39;s own colours, not stylix&#39;s.">
+        <summary><code class="key">theming.stylixTargetsOff</code><span class="def">[ ]</span><span class="one">Apps in <code>apps</code> whose Stylix colour targets go off (<code>"all"</code>: every app in <code>apps</code> that has one), so Spectra is their one colour source and Stylix keeps fonts, cursor, icons and the base GTK/Qt theme.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Apps in <code>apps</code> whose Stylix colour targets go off (<code>"all"</code>: every app in <code>apps</code> that has one), so Spectra is their one colour source and Stylix keeps fonts, cursor, icons and the base GTK/Qt theme. The targets per app: btop → btop, fish → fish, hyprland → hyprland, kitty → kitty, nvim → neovim/nixvim/nvf/vim, obsidian → obsidian, qutebrowser → qutebrowser, starship → starship, tmux → tmux, vesktop → vesktop/nixcord, zen → zen-browser; gtk stays on (theming's import comes after it). Each is a default, so your own <code>stylix.targets.&lt;x&gt;.enable</code> wins. With a hook target (fish, nvim, starship, zen, qutebrowser) off, <code>spectra-theming off</code> then shows the app's own colours, not Stylix's.</p>
+
+          <div class="vals">
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.theming.stylixTargetsOff = [
+  &quot;all&quot;
+];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-theming-teams-withloader" data-q="theming.teams.withloader as `signal.withloader`, for teams-for-linux (`teams.css`: only spectra&#39;s light/dark; electron reads no settings portal, so this is the live route). teams follows it with teams-for-linux&#39;s `appearance.followsystemtheme = true` in its config.json.">
+        <summary><code class="key">theming.teams.withLoader</code><span class="def">a function adding the Electron l…</span><span class="one">As <code>signal.withLoader</code>, for teams-for-linux (<code>teams.css</code>: only Spectra's light/dark; Electron reads no settings portal, so this is the live route).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>As <code>signal.withLoader</code>, for teams-for-linux (<code>teams.css</code>: only Spectra's light/dark; Electron reads no settings portal, so this is the live route). Teams follows it with teams-for-linux's <code>appearance.followSystemTheme = true</code> in its config.json.</p>
+
+          <div class="vals"><span class="pill">function that evaluates to a(n) package</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.theming.teams.withLoader = a function adding the Electron loader to a teams-for-linux package;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-theming-terminalapps" data-q="theming.terminalapps terminal apps put on the terminal&#39;s palette while theming is on, so kitty&#39;s live palette recolours them (no file, no reload). each only when its home manager module is on (`programs.&lt;app&gt;.enable`): stylix&#39;s hex target for it goes off, then yazi: its preset theme (palette names) and bat&#39;s `base16-256` for code previews; bat and delta: `base16-256`; fzf: `--color=16`; atuin: the `spectra` theme; lsd: a palette colors.yaml. all back with theming off.">
+        <summary><code class="key">theming.terminalApps</code><span class="def">[   &quot;yazi&quot;   &quot;bat&quot;   &quot;delta&quot;   &quot;…</span><span class="one">Terminal apps put on the terminal's palette while theming is on, so kitty's live palette recolours them (no file, no reload).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Terminal apps put on the terminal's palette while theming is on, so kitty's live palette recolours them (no file, no reload). Each only when its Home Manager module is on (<code>programs.&lt;app&gt;.enable</code>): Stylix's hex target for it goes off, then yazi: its preset theme (palette names) and bat's <code>base16-256</code> for code previews; bat and delta: <code>base16-256</code>; fzf: <code>--color=16</code>; atuin: the <code>spectra</code> theme; lsd: a palette colors.yaml. All back with theming off.</p>
+
+          <div class="vals">
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.theming.terminalApps = [
+  &quot;yazi&quot;
+  &quot;bat&quot;
+  &quot;delta&quot;
+  &quot;fzf&quot;
+  &quot;atuin&quot;
+  &quot;lsd&quot;
+];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-theming-wrap" data-q="theming.wrap `wrap &quot;&lt;target&gt;&quot; pkg`: the loader of that target (`zen`, `signal`, `element`, `teams`, `prism`) applied to `pkg` while the target is in `apps`; `pkg` unchanged when it is off, when the target has no loader, and for an unknown name. for consumers that look loaders up by target name, e.g. `theming.wrap &quot;signal&quot; pkgs.signal-desktop`.">
+        <summary><code class="key">theming.wrap</code><span class="def">`target: pkg:` the target&#39;s load…</span><span class="one"><code>wrap "&lt;target&gt;" pkg</code>: the loader of that target (<code>zen</code>, <code>signal</code>, <code>element</code>, <code>teams</code>, <code>prism</code>) applied to <code>pkg</code> while the target is in <code>apps</code>; <code>pkg</code> unchanged when it is off, when the target has no loader, and for an unknown name.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p><code>wrap "&lt;target&gt;" pkg</code>: the loader of that target (<code>zen</code>, <code>signal</code>, <code>element</code>, <code>teams</code>, <code>prism</code>) applied to <code>pkg</code> while the target is in <code>apps</code>; <code>pkg</code> unchanged when it is off, when the target has no loader, and for an unknown name. For consumers that look loaders up by target name, e.g. <code>theming.wrap "signal" pkgs.signal-desktop</code>.</p>
+
+          <div class="vals">
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.theming.wrap = `target: pkg:` the target&#39;s loader applied to `pkg`;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-theming-zen-withloader" data-q="theming.zen.withloader adds spectra&#39;s zen loader to an unwrapped zen package (it follows `zen.css`, `zen-web.css` and `vimium.css` live and drops each when its file is gone); returns the package unchanged while none of `zen`, `zen-web` and `vimium` is in `apps`, so turning theming off removes the loader with the next switch. use it for zen-browser-flake&#39;s `programs.zen-browser.unwrappedpackage` (not with its sine mods: both claim zen&#39;s autoconfig). see readme.md.">
+        <summary><code class="key">theming.zen.withLoader</code><span class="def">a function adding the loader to …</span><span class="one">Adds Spectra's Zen loader to an unwrapped Zen package (it follows <code>zen.css</code>, <code>zen-web.css</code> and <code>vimium.css</code> live and drops each when its file is gone); returns the package unchanged while none of <code>zen</code>, <code>zen-web</code> and <code>vimium</code> is in <code>apps</code>, so turning theming off removes the loader with the next switch.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Adds Spectra's Zen loader to an unwrapped Zen package (it follows <code>zen.css</code>, <code>zen-web.css</code> and <code>vimium.css</code> live and drops each when its file is gone); returns the package unchanged while none of <code>zen</code>, <code>zen-web</code> and <code>vimium</code> is in <code>apps</code>, so turning theming off removes the loader with the next switch. Use it for zen-browser-flake's <code>programs.zen-browser.unwrappedPackage</code> (not with its Sine mods: both claim Zen's autoconfig). See README.md.</p>
+
+          <div class="vals"><span class="pill">function that evaluates to a(n) package</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.theming.zen.withLoader = a function adding the loader to an unwrapped Zen;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
   <p class="muted none" hidden>No setting on this page matches.</p>
 </div>
 
@@ -187,12 +620,12 @@ renderer = &quot;gl&quot;</code></pre><button class="copy" type="button" title="
 </div>
   </main><nav class="toc" aria-label="On this page">
   <b>On this page</b>
-  <a href="#settings">Settings</a><a class="in" href="#grp-compat">[compat]</a><a class="in" href="#grp-dock">[dock]</a><a class="in" href="#grp-shell">[shell]</a>
+  <a href="#settings">Settings</a><a class="in" href="#grp-compat">[compat]</a><a class="in" href="#grp-dock">[dock]</a><a class="in" href="#grp-shell">[shell]</a><a class="in" href="#grp-nixos-options">NixOS options</a><a class="in" href="#grp-home-manager-options">Home Manager options</a>
   <a href="#defaults">All defaults</a>
 </nav>
 </div>
 <footer class="foot">
-  <span>GPL-3.0 · generated from the code at shell v0.7.5</span>
+  <span>GPL-3.0 · generated from the code at shell v0.8.0</span>
   <a href="https://github.com/spectra-org">github.com/spectra-org</a>
 </footer>
 

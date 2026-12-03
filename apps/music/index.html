@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Music · Spectra</title>
 <meta name="description" content="A context-aware desktop shell for Hyprland: every setting, generated from the code.">
-<link rel="stylesheet" href="https://spectra-org.github.io/main.css?h=1c6279dd07a7132ad18b">
-<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"catppuccin-latte",dark:"catppuccin-macchiato"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
+<link rel="stylesheet" href="https://spectra-org.github.io/main.css?h=cafe5a27f01df6df9eef"><style>
+@font-face{font-family:Rubik;src:url("https://spectra-org.github.io/fonts/rubik.woff2?h=8f1000896190661bcbbe") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("https://spectra-org.github.io/fonts/jetbrains-mono.woff2?h=17f8439a32b0cf236a80") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/fonts/material-symbols.woff2?h=cf6f233b3251618c8c02") format("woff2");font-display:block}
+</style>
+<noscript><style>.ms{visibility:visible!important}</style></noscript>
+<script>document.fonts&&document.fonts.load('20px "Material Symbols Rounded"',"home").then(function(f){if(f.length)document.documentElement.classList.add("icons")})</script>
+<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"neutral-light",dark:"neutral-dark"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
 </head>
 <body><input type="checkbox" id="menu" class="menu-toggle" aria-hidden="true" hidden>
 <header class="top">
@@ -34,14 +40,14 @@ Spectra</a>
     <div class="hits" id="hits" hidden></div>
   </div>
   
-<div class="vp" data-version="v0.7" data-base="https://spectra-org.github.io" hidden>
-  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version v0.7" title="Docs version">v0.7<span class="ms" aria-hidden="true">expand_more</span></button>
+<div class="vp" data-version="v0.8" data-base="https://spectra-org.github.io" hidden>
+  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version v0.8" title="Docs version">v0.8<span class="ms" aria-hidden="true">expand_more</span></button>
   <div class="vm" id="vmenu" role="menu" aria-label="Docs version" hidden></div>
   <template id="vitem"><a role="menuitemradio" tabindex="-1"><span class="vl"></span><span class="ms" aria-hidden="true">check</span></a></template>
 </div>
 
   
-<div class="sw" role="radiogroup" aria-label="Colours" data-light="catppuccin-latte" data-dark="catppuccin-macchiato">
+<div class="sw" role="radiogroup" aria-label="Colours" data-light="neutral-light" data-dark="neutral-dark">
   <button type="button" role="radio" data-t="light" title="Light" aria-label="Light"><span class="ms" aria-hidden="true">light_mode</span><span>Light</span></button>
   <button type="button" role="radio" data-t="dark" title="Dark" aria-label="Dark"><span class="ms" aria-hidden="true">dark_mode</span><span>Dark</span></button>
   <button type="button" role="radio" data-t="auto" title="Follow the system" aria-label="Auto: follow the system"><span class="ms" aria-hidden="true">contrast</span><span>Auto</span></button>
@@ -56,13 +62,13 @@ Spectra</a>
   <a class="sec" href="https://spectra-org.github.io/configure"><span class="ms" aria-hidden="true">tune</span>Configure</a>
   <a class="sec on" href="https://spectra-org.github.io/apps"><span class="ms f" aria-hidden="true">apps</span>Apps</a>
   <div class="nest">
-<a href="https://spectra-org.github.io/apps"><span class="ms" aria-hidden="true">apps</span>All apps</a><a href="https://spectra-org.github.io/apps/music" class="on" aria-current="page"><span class="ms f" aria-hidden="true">music_note</span>Music</a><a href="https://spectra-org.github.io/apps/calendar"><span class="ms" aria-hidden="true">calendar_month</span>Calendar</a><a href="https://spectra-org.github.io/apps/home"><span class="ms" aria-hidden="true">home</span>Home</a><a href="https://spectra-org.github.io/apps/vault"><span class="ms" aria-hidden="true">key</span>Passwords</a><a href="https://spectra-org.github.io/apps/theming"><span class="ms" aria-hidden="true">format_paint</span>Theming</a>
+<a href="https://spectra-org.github.io/apps"><span class="ms" aria-hidden="true">apps</span>All apps</a><a href="https://spectra-org.github.io/apps/music" class="on" aria-current="page"><span class="ms f" aria-hidden="true">music_note</span>Music</a><a href="https://spectra-org.github.io/apps/calendar"><span class="ms" aria-hidden="true">calendar_month</span>Calendar</a><a href="https://spectra-org.github.io/apps/home"><span class="ms" aria-hidden="true">home</span>Home</a><a href="https://spectra-org.github.io/apps/vault"><span class="ms" aria-hidden="true">key</span>Passwords</a><a href="https://spectra-org.github.io/apps/files"><span class="ms" aria-hidden="true">folder</span>Files</a>
 </div>
   <a class="sec" href="https://spectra-org.github.io/reference"><span class="ms" aria-hidden="true">menu_book</span>Reference</a>
 </nav>
 
 <div class="doc"><aside class="side" aria-label="Pages">
-<a href="https://spectra-org.github.io/apps"><span class="ms" aria-hidden="true">apps</span>All apps</a><a href="https://spectra-org.github.io/apps/music" class="on" aria-current="page"><span class="ms f" aria-hidden="true">music_note</span>Music</a><a href="https://spectra-org.github.io/apps/calendar"><span class="ms" aria-hidden="true">calendar_month</span>Calendar</a><a href="https://spectra-org.github.io/apps/home"><span class="ms" aria-hidden="true">home</span>Home</a><a href="https://spectra-org.github.io/apps/vault"><span class="ms" aria-hidden="true">key</span>Passwords</a><a href="https://spectra-org.github.io/apps/theming"><span class="ms" aria-hidden="true">format_paint</span>Theming</a>
+<a href="https://spectra-org.github.io/apps"><span class="ms" aria-hidden="true">apps</span>All apps</a><a href="https://spectra-org.github.io/apps/music" class="on" aria-current="page"><span class="ms f" aria-hidden="true">music_note</span>Music</a><a href="https://spectra-org.github.io/apps/calendar"><span class="ms" aria-hidden="true">calendar_month</span>Calendar</a><a href="https://spectra-org.github.io/apps/home"><span class="ms" aria-hidden="true">home</span>Home</a><a href="https://spectra-org.github.io/apps/vault"><span class="ms" aria-hidden="true">key</span>Passwords</a><a href="https://spectra-org.github.io/apps/files"><span class="ms" aria-hidden="true">folder</span>Files</a>
 </aside>
   <main class="page" id="top">
     <p class="vbanner" id="vbanner" role="note" hidden></p>
@@ -76,88 +82,186 @@ with or without it.</p>
     <span>Settings in</span><span class="pill">music.toml</span><span>or <code>[music]</code> in config.toml</span>
   </div>
 </div>
-<div id="looks" class="parts-list"><section class="part" id="part-the-library" data-part>
+<div id="looks" class="parts-list"><section class="part app" id="part-the-library" data-part>
 <h3 class="sub-sect"><span class="ms" aria-hidden="true">library_music</span>The library</h3>
-<div class="try">
+<div class="stepper">
+  <button type="button" class="nav" data-step="-1" aria-label="Previous value"><span class="ms" aria-hidden="true">chevron_left</span></button>
+  <button type="button" class="nav" data-step="1" aria-label="Next value"><span class="ms" aria-hidden="true">chevron_right</span></button>
+  <span class="now" aria-live="polite"><b data-now>Where it opens: window</b><small data-of>1 of 5</small></span>
+</div>
+<div class="try wide">
   <div class="big">
     <div class="stack">
       <div class="view on" data-view="0">
-        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/MusicWindow-filled--float.webp" alt="The library: Window" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/MusicWindow-filled--float.webp" alt="The library: Window" loading="lazy">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneMusicLayouts-filled--window.webp" alt="Where it opens: window" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneMusicLayouts-filled--window.webp" alt="Where it opens: window" loading="lazy">
+      </div>
+      <div class="view" data-view="1">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneMusicPlaces-filled--float.webp" alt="Where it opens: float" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneMusicPlaces-filled--float.webp" alt="Where it opens: float" loading="lazy">
+      </div>
+      <div class="view" data-view="2">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneMusicPlaces-filled--drawer.webp" alt="Where it opens: drawer" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneMusicPlaces-filled--drawer.webp" alt="Where it opens: drawer" loading="lazy">
+      </div>
+      <div class="view" data-view="3">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneMusicPlaces-filled--dock.webp" alt="Where it opens: dock" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneMusicPlaces-filled--dock.webp" alt="Where it opens: dock" loading="lazy">
+      </div>
+      <div class="view" data-view="4">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneMusicPlaces-filled--widget.webp" alt="Where it opens: widget" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneMusicPlaces-filled--widget.webp" alt="Where it opens: widget" loading="lazy">
+      </div>
+      <div class="view" data-view="5">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneMusicLayouts-filled--window.webp" alt="Navigation: sidebar" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneMusicLayouts-filled--window.webp" alt="Navigation: sidebar" loading="lazy">
+      </div>
+      <div class="view" data-view="6">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneMusicLayouts-filled--nav-rail.webp" alt="Navigation: rail" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneMusicLayouts-filled--nav-rail.webp" alt="Navigation: rail" loading="lazy">
+      </div>
+      <div class="view" data-view="7">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneMusicLayouts-filled--nav-tabs.webp" alt="Navigation: tabs" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneMusicLayouts-filled--nav-tabs.webp" alt="Navigation: tabs" loading="lazy">
+      </div>
+      <div class="view" data-view="8">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneMusicLayouts-filled--nav-bottom.webp" alt="Navigation: bottom" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneMusicLayouts-filled--nav-bottom.webp" alt="Navigation: bottom" loading="lazy">
+      </div>
+      <div class="view" data-view="9">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneMusicLayouts-filled--window.webp" alt="Now playing: panel" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneMusicLayouts-filled--window.webp" alt="Now playing: panel" loading="lazy">
+      </div>
+      <div class="view" data-view="10">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneMusicLayouts-filled--now-bar.webp" alt="Now playing: bar" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneMusicLayouts-filled--now-bar.webp" alt="Now playing: bar" loading="lazy">
+      </div>
+      <div class="view" data-view="11">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneMusicLayouts-filled--now-bar-panel.webp" alt="Now playing: bar+panel" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneMusicLayouts-filled--now-bar-panel.webp" alt="Now playing: bar+panel" loading="lazy">
+      </div>
+      <div class="view" data-view="12">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneMusicLayouts-filled--window.webp" alt="Home shelves: shelves" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneMusicLayouts-filled--window.webp" alt="Home shelves: shelves" loading="lazy">
+      </div>
+      <div class="view" data-view="13">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneMusicLayouts-filled--home-grid.webp" alt="Home shelves: grid" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneMusicLayouts-filled--home-grid.webp" alt="Home shelves: grid" loading="lazy">
       </div>
     </div>
     <div class="caps">
-      <p class="cap view on" data-view="0">The library as an app window, the navigation in a sidebar, now playing in the right panel.</p>
+      <p class="cap view on" data-view="0">An app window, here tiled: the navigation in a sidebar, now playing in the right panel.</p>
+      <p class="cap view" data-view="1">A box in the middle of the screen, over a dimmed desktop.</p>
+      <p class="cap view" data-view="2">A drawer out of the screen edge.</p>
+      <p class="cap view" data-view="3">A full-height panel on the screen edge; windows make room.</p>
+      <p class="cap view" data-view="4">A card on the desktop, always there.</p>
+      <p class="cap view" data-view="5"></p>
+      <p class="cap view" data-view="6"></p>
+      <p class="cap view" data-view="7"></p>
+      <p class="cap view" data-view="8"></p>
+      <p class="cap view" data-view="9"></p>
+      <p class="cap view" data-view="10"></p>
+      <p class="cap view" data-view="11"></p>
+      <p class="cap view" data-view="12"></p>
+      <p class="cap view" data-view="13"></p>
     </div>
   </div>
-  <div class="panel"><p class="nopic">No picture per value yet: the chips change only the lines below.</p>
-    <div class="knob" data-header="" data-name="place" data-nix="programs.spectra.music.settings.place">
+  <div class="panel">
+    <div class="knob" data-header="" data-name="place" data-nix="programs.spectra.music.settings.place" data-title="Where it opens">
       <span class="name" title="Where the library opens: an app window (the default), a shell
 overlay, an edge drawer, a dock panel
 or a desktop widget.">Where it opens <code>place</code></span>
       <div class="chips">
-        <input type="radio" name="p1-1" id="p1-1-0" value="&quot;window&quot;" data-nixv="&quot;window&quot;" data-view="-1" data-default checked>
-        <label for="p1-1-0">window <small>default</small></label>
-        <input type="radio" name="p1-1" id="p1-1-1" value="&quot;float&quot;" data-nixv="&quot;float&quot;" data-view="-1">
-        <label for="p1-1-1">float</label>
-        <input type="radio" name="p1-1" id="p1-1-2" value="&quot;drawer&quot;" data-nixv="&quot;drawer&quot;" data-view="-1">
-        <label for="p1-1-2">drawer</label>
-        <input type="radio" name="p1-1" id="p1-1-3" value="&quot;dock&quot;" data-nixv="&quot;dock&quot;" data-view="-1">
-        <label for="p1-1-3">dock</label>
-        <input type="radio" name="p1-1" id="p1-1-4" value="&quot;widget&quot;" data-nixv="&quot;widget&quot;" data-view="-1">
-        <label for="p1-1-4">widget</label>
+        <input type="radio" name="p1-1" id="p1-1-0" value="&quot;window&quot;" data-nixv="&quot;window&quot;" data-view="0" data-label="window" data-default checked>
+        <label for="p1-1-0"><span class="fp fp-full" aria-hidden="true"><i></i><i></i></span>window <small>default</small></label>
+        <input type="radio" name="p1-1" id="p1-1-1" value="&quot;float&quot;" data-nixv="&quot;float&quot;" data-view="1" data-label="float">
+        <label for="p1-1-1"><span class="fp fp-center" aria-hidden="true"><i></i><i></i></span>float</label>
+        <input type="radio" name="p1-1" id="p1-1-2" value="&quot;drawer&quot;" data-nixv="&quot;drawer&quot;" data-view="2" data-label="drawer">
+        <label for="p1-1-2"><span class="fp fp-edge" aria-hidden="true"><i></i><i></i></span>drawer</label>
+        <input type="radio" name="p1-1" id="p1-1-3" value="&quot;dock&quot;" data-nixv="&quot;dock&quot;" data-view="3" data-label="dock">
+        <label for="p1-1-3"><span class="fp fp-side" aria-hidden="true"><i></i><i></i></span>dock</label>
+        <input type="radio" name="p1-1" id="p1-1-4" value="&quot;widget&quot;" data-nixv="&quot;widget&quot;" data-view="4" data-label="widget">
+        <label for="p1-1-4"><span class="fp fp-corner" aria-hidden="true"><i></i><i></i></span>widget</label>
       </div>
     </div>
-    <div class="knob" data-header="[layout]" data-name="nav" data-nix="programs.spectra.music.settings.layout.nav">
+    <div class="knob" data-header="[layout]" data-name="nav" data-nix="programs.spectra.music.settings.layout.nav" data-title="Navigation">
       <span class="name" title="`sidebar` with playlists, `rail`, `tabs` or a `bottom` bar.">Navigation <code>layout.nav</code></span>
       <div class="chips">
-        <input type="radio" name="p1-2" id="p1-2-0" value="&quot;sidebar&quot;" data-nixv="&quot;sidebar&quot;" data-view="-1" data-default checked>
-        <label for="p1-2-0">sidebar <small>default</small></label>
-        <input type="radio" name="p1-2" id="p1-2-1" value="&quot;rail&quot;" data-nixv="&quot;rail&quot;" data-view="-1">
-        <label for="p1-2-1">rail</label>
-        <input type="radio" name="p1-2" id="p1-2-2" value="&quot;tabs&quot;" data-nixv="&quot;tabs&quot;" data-view="-1">
-        <label for="p1-2-2">tabs</label>
-        <input type="radio" name="p1-2" id="p1-2-3" value="&quot;bottom&quot;" data-nixv="&quot;bottom&quot;" data-view="-1">
-        <label for="p1-2-3">bottom</label>
+        <input type="radio" name="p1-2" id="p1-2-0" value="&quot;sidebar&quot;" data-nixv="&quot;sidebar&quot;" data-view="5" data-label="sidebar" data-default checked>
+        <label for="p1-2-0"><span class="fp fp-nav-side" aria-hidden="true"><i></i><i></i></span>sidebar <small>default</small></label>
+        <input type="radio" name="p1-2" id="p1-2-1" value="&quot;rail&quot;" data-nixv="&quot;rail&quot;" data-view="6" data-label="rail">
+        <label for="p1-2-1"><span class="fp fp-nav-rail" aria-hidden="true"><i></i><i></i></span>rail</label>
+        <input type="radio" name="p1-2" id="p1-2-2" value="&quot;tabs&quot;" data-nixv="&quot;tabs&quot;" data-view="7" data-label="tabs">
+        <label for="p1-2-2"><span class="fp fp-nav-top" aria-hidden="true"><i></i><i></i></span>tabs</label>
+        <input type="radio" name="p1-2" id="p1-2-3" value="&quot;bottom&quot;" data-nixv="&quot;bottom&quot;" data-view="8" data-label="bottom">
+        <label for="p1-2-3"><span class="fp fp-nav-bottom" aria-hidden="true"><i></i><i></i></span>bottom</label>
       </div>
     </div>
-    <div class="knob" data-header="[layout]" data-name="now_playing" data-nix="programs.spectra.music.settings.layout.now_playing">
+    <div class="knob" data-header="[layout]" data-name="now_playing" data-nix="programs.spectra.music.settings.layout.now_playing" data-title="Now playing">
       <span class="name" title="A right `panel`, a `bar`, or both.">Now playing <code>layout.now_playing</code></span>
       <div class="chips">
-        <input type="radio" name="p1-3" id="p1-3-0" value="&quot;panel&quot;" data-nixv="&quot;panel&quot;" data-view="-1" data-default checked>
-        <label for="p1-3-0">panel <small>default</small></label>
-        <input type="radio" name="p1-3" id="p1-3-1" value="&quot;bar&quot;" data-nixv="&quot;bar&quot;" data-view="-1">
-        <label for="p1-3-1">bar</label>
-        <input type="radio" name="p1-3" id="p1-3-2" value="&quot;bar+panel&quot;" data-nixv="&quot;bar+panel&quot;" data-view="-1">
-        <label for="p1-3-2">bar+panel</label>
+        <input type="radio" name="p1-3" id="p1-3-0" value="&quot;panel&quot;" data-nixv="&quot;panel&quot;" data-view="9" data-label="panel" data-default checked>
+        <label for="p1-3-0"><span class="fp fp-now-panel" aria-hidden="true"><i></i><i></i></span>panel <small>default</small></label>
+        <input type="radio" name="p1-3" id="p1-3-1" value="&quot;bar&quot;" data-nixv="&quot;bar&quot;" data-view="10" data-label="bar">
+        <label for="p1-3-1"><span class="fp fp-now-bar" aria-hidden="true"><i></i><i></i></span>bar</label>
+        <input type="radio" name="p1-3" id="p1-3-2" value="&quot;bar+panel&quot;" data-nixv="&quot;bar+panel&quot;" data-view="11" data-label="bar+panel">
+        <label for="p1-3-2"><span class="fp fp-now-both" aria-hidden="true"><i></i><i></i></span>bar+panel</label>
       </div>
     </div>
-    <div class="knob" data-header="" data-name="home_look" data-nix="programs.spectra.music.settings.home_look">
+    <div class="knob" data-header="" data-name="home_look" data-nix="programs.spectra.music.settings.home_look" data-title="Home shelves">
       <span class="name" title="How the `home` shelves look: `shelves` or `grid` (see `layout`).">Home shelves <code>home_look</code></span>
       <div class="chips">
-        <input type="radio" name="p1-4" id="p1-4-0" value="&quot;shelves&quot;" data-nixv="&quot;shelves&quot;" data-view="-1" data-default checked>
+        <input type="radio" name="p1-4" id="p1-4-0" value="&quot;shelves&quot;" data-nixv="&quot;shelves&quot;" data-view="12" data-label="shelves" data-default checked>
         <label for="p1-4-0">shelves <small>default</small></label>
-        <input type="radio" name="p1-4" id="p1-4-1" value="&quot;grid&quot;" data-nixv="&quot;grid&quot;" data-view="-1">
+        <input type="radio" name="p1-4" id="p1-4-1" value="&quot;grid&quot;" data-nixv="&quot;grid&quot;" data-view="13" data-label="grid">
         <label for="p1-4-1">grid</label>
       </div>
     </div>
-    <div class="knob" data-header="[lyrics]" data-name="look" data-nix="programs.spectra.music.settings.lyrics.look">
-      <span class="name" title="How now playing shows lyrics: the cover turns into them, a full view
-or a strip under the cover.">Lyrics <code>lyrics.look</code></span>
-      <div class="chips">
-        <input type="radio" name="p1-5" id="p1-5-0" value="&quot;cover&quot;" data-nixv="&quot;cover&quot;" data-view="-1" data-default checked>
-        <label for="p1-5-0">cover <small>default</small></label>
-        <input type="radio" name="p1-5" id="p1-5-1" value="&quot;full&quot;" data-nixv="&quot;full&quot;" data-view="-1">
-        <label for="p1-5-1">full</label>
-        <input type="radio" name="p1-5" id="p1-5-2" value="&quot;strip&quot;" data-nixv="&quot;strip&quot;" data-view="-1">
-        <label for="p1-5-2">strip</label>
-      </div>
-    </div>
-    <div class="changes tabs" style="--lines: 9">
+    <div class="changes tabs" style="--lines: 6">
       <div class="head">
         <b>Your changes</b>
         <div class="chips">
           <input type="radio" name="ch-1" id="ch-1-a" class="t1" checked><label for="ch-1-a">music.toml</label>
           <input type="radio" name="ch-1" id="ch-1-b" class="t2"><label for="ch-1-b">Nix</label>
+        </div>
+        <button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button>
+      </div>
+      <pre class="pane p1"><code data-out="toml"># Nothing changed: the defaults apply.</code></pre>
+      <pre class="pane p2"><code data-out="nix"># Nothing changed: the defaults apply.</code></pre>
+    </div>
+  </div>
+</div>
+</section><section class="part app" id="part-lyrics" data-part>
+<h3 class="sub-sect"><span class="ms" aria-hidden="true">lyrics</span>Lyrics</h3>
+<div class="stepper">
+  <button type="button" class="nav" data-step="-1" aria-label="Previous value"><span class="ms" aria-hidden="true">chevron_left</span></button>
+  <button type="button" class="nav" data-step="1" aria-label="Next value"><span class="ms" aria-hidden="true">chevron_right</span></button>
+  <span class="now" aria-live="polite"><b data-now>Lyrics: cover</b><small data-of>1 of 3</small></span>
+</div>
+<div class="try wide">
+  <div class="big">
+    <div class="stack">
+      <div class="view on" data-view="0">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneMusicLayouts-filled--lyrics-cover.webp" alt="Lyrics: cover" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneMusicLayouts-filled--lyrics-cover.webp" alt="Lyrics: cover" loading="lazy">
+      </div>
+      <div class="view" data-view="1">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneMusicLayouts-filled--lyrics-full.webp" alt="Lyrics: full" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneMusicLayouts-filled--lyrics-full.webp" alt="Lyrics: full" loading="lazy">
+      </div>
+      <div class="view" data-view="2">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneMusicLayouts-filled--lyrics-strip.webp" alt="Lyrics: strip" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneMusicLayouts-filled--lyrics-strip.webp" alt="Lyrics: strip" loading="lazy">
+      </div>
+    </div>
+    <div class="caps">
+      <p class="cap view on" data-view="0">Now playing in a narrow window with the lyrics on.</p>
+      <p class="cap view" data-view="1">Now playing in a narrow window with the lyrics on.</p>
+      <p class="cap view" data-view="2">Now playing in a narrow window.</p>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="knob" data-header="[lyrics]" data-name="look" data-nix="programs.spectra.music.settings.lyrics.look" data-title="Lyrics">
+      <span class="name" title="How now playing shows lyrics: the cover turns into them, a full view
+or a strip under the cover.">Lyrics <code>lyrics.look</code></span>
+      <div class="chips">
+        <input type="radio" name="p2-1" id="p2-1-0" value="&quot;cover&quot;" data-nixv="&quot;cover&quot;" data-view="0" data-label="cover" data-default checked>
+        <label for="p2-1-0">cover <small>default</small></label>
+        <input type="radio" name="p2-1" id="p2-1-1" value="&quot;full&quot;" data-nixv="&quot;full&quot;" data-view="1" data-label="full">
+        <label for="p2-1-1">full</label>
+        <input type="radio" name="p2-1" id="p2-1-2" value="&quot;strip&quot;" data-nixv="&quot;strip&quot;" data-view="2" data-label="strip">
+        <label for="p2-1-2">strip</label>
+      </div>
+    </div>
+    <div class="changes tabs" style="--lines: 2">
+      <div class="head">
+        <b>Your changes</b>
+        <div class="chips">
+          <input type="radio" name="ch-2" id="ch-2-a" class="t1" checked><label for="ch-2-a">music.toml</label>
+          <input type="radio" name="ch-2" id="ch-2-b" class="t2"><label for="ch-2-b">Nix</label>
         </div>
         <button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button>
       </div>
@@ -189,19 +293,57 @@ or a strip under the cover.">Lyrics <code>lyrics.look</code></span>
     <ul class="list"><li>Add a server on the app's <strong>Accounts</strong> page (at the foot of the sidebar) or with <code>spectra-music login &lt;url&gt;</code>; several servers are merged into one library.</li><li>Passwords and tokens go to the keyring, or come from <code>password_file</code> / <code>password_command</code> (<code>api_key_file</code> / <code>api_key_command</code>).</li></ul>
     <p class="muted">How accounts work in every app: <a href="https://spectra-org.github.io/apps#accounts">Apps › Accounts</a>.</p>
   </div>
-  <div class="c w6" id="supported">
-    <h3><span class="ms" aria-hidden="true">checklist</span>Supported</h3>
+</div>
+<h2 class="sect" id="providers">Services it talks to</h2>
+<div class="provs">
+  <section class="c prov" id="prov-music-library">
+    <h3>Music library</h3>
     <div class="scroll">
     <table class="opts matrix">
-      <thead><tr><th>Server</th><th>What works</th><th>Sign-in</th></tr></thead>
+      <thead><tr><th>Service</th><th>Reads from it</th><th>Sends to it</th><th>Sign-in</th></tr></thead>
       <tbody>
-        <tr><td>Navidrome and other Subsonic / OpenSubsonic servers</td><td>Library, playlists, stars, scrobbles, covers, lyrics, similar songs</td><td>User and password (token auth), or an OpenSubsonic API key (Navidrome 0.55+)</td></tr>
-        <tr><td>Audiobookshelf</td><td>Podcasts and audiobooks with their progress, authors, series, collections</td><td>OpenID Connect in the browser, or an API token</td></tr>
-        <tr><td>LRCLIB</td><td>Synced lyrics when the server has none (<code>[lyrics] online</code>)</td><td>None</td></tr>
+        <tr>
+          <td>Navidrome and other Subsonic / OpenSubsonic servers</td>
+          <td>Artists, albums, songs, genres, playlists, starred items, random, top and similar songs, covers, lyrics; the audio itself</td>
+          <td>Stars you set or clear; what you play (now playing and played, as scrobbles)</td>
+          <td>User and password (token auth), or an OpenSubsonic API key (Navidrome 0.55+)</td>
+        </tr>
       </tbody>
     </table>
     </div>
-  </div>
+  </section>
+  <section class="c prov" id="prov-podcasts-and-audiobooks">
+    <h3>Podcasts and audiobooks</h3>
+    <div class="scroll">
+    <table class="opts matrix">
+      <thead><tr><th>Service</th><th>Reads from it</th><th>Sends to it</th><th>Sign-in</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Audiobookshelf</td>
+          <td>Libraries, podcasts and episodes, audiobooks, authors, series, collections, playlists, covers, your listening progress; the audio itself</td>
+          <td>Listening sessions and progress (position, finished), items you remove from Continue listening; the client name Spectra</td>
+          <td>OpenID Connect in the browser, or an API token</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+  <section class="c prov" id="prov-lyrics">
+    <h3>Lyrics</h3>
+    <div class="scroll">
+    <table class="opts matrix">
+      <thead><tr><th>Service</th><th>Reads from it</th><th>Sends to it</th><th>Sign-in</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>LRCLIB (lrclib.net)<small>Only with <code>[lyrics] online = true</code> (off by default), for a song your server has no lyrics for</small></td>
+          <td>Synced or plain lyrics</td>
+          <td>The song's artist, title, album and length; no account, no key</td>
+          <td>None</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
 </div>
 
 
@@ -711,7 +853,42 @@ number, names unique; the first is the default.</p>
 
           <div class="vals"><span class="pill">list of tables</span>
           </div>
-          <ul class="valdocs"><li><code>[].api_key_command</code> <span class="pill">string</span> A shell command that prints the API key (Audiobookshelf: its API token); <code>api_key_file</code> goes first, then this, then the keyring.</li><li><code>[].api_key_file</code> <span class="pill">string</span> OpenSubsonic API key (Navidrome 0.55+), used instead of the password.</li><li><code>[].format</code> <span class="pill">string</span> Stream format (Subsonic <code>format</code>, e.g.</li><li><code>[].hide_libraries</code> <span class="pill">list of string</span> Audiobookshelf libraries (names or ids) left out entirely: never synced or listed; their stored items go at the next sync.</li><li><code>[].kind</code> <span class="pill">enum</span> The server type: only Subsonic/OpenSubsonic is built; the others parse so the error can say "not yet" instead of "unknown".</li><li><code>[].max_bit_rate</code> <span class="pill">int</span> Stream transcoding (Subsonic <code>maxBitRate</code>, kbit/s; 0 = as stored).</li><li><code>[].name</code> <span class="pill">string</span> The account's name: unique, used in ids and the keyring key (<code>music/&lt;name&gt;</code>).</li><li><code>[].password_command</code> <span class="pill">string</span> A shell command (<code>sh -c</code>) that prints the server password.</li><li><code>[].password_file</code> <span class="pill">string</span> A file holding the server password (trimmed); else <code>password_command</code>, else the keyring.</li><li><code>[].proxy_auth</code> <span class="pill">enum</span> A proxy in front of the server: <code>basic</code> sends HTTP Basic with every request (Authelia forward-auth on <code>/rest</code>).</li><li><code>[].proxy_password_command</code> <span class="pill">string</span> A shell command that prints the proxy password.</li><li><code>[].proxy_password_file</code> <span class="pill">string</span> A file holding the proxy password (with <code>proxy_auth = "basic"</code>).</li><li><code>[].proxy_same</code> <span class="pill">bool</span> The proxy takes the server's password (one secret, not two).</li><li><code>[].proxy_username</code> <span class="pill">string</span> The proxy's user (default: <code>username</code>).</li><li><code>[].separate_libraries</code> <span class="pill">list of string</span> Audiobookshelf libraries (names or ids) kept apart: their own sidebar entry and page, left out of the merged pages and Home.</li><li><code>[].url</code> <span class="pill">string</span> The server's base address (the one the web UI has), https.</li><li><code>[].username</code> <span class="pill">string</span> Subsonic user; not needed with an API key.</li></ul>
+          <ul class="valdocs"><li><code>[].api_key_command</code> <span class="pill">string</span> A shell command that prints the API key (Audiobookshelf: its API token); <code>api_key_file</code> goes first, then this, then the keyring.</li><li><code>[].api_key_file</code> <span class="pill">string</span> OpenSubsonic API key (Navidrome 0.55+), used instead of the password.</li><li><code>[].format</code> <span class="pill">string</span> Stream format (Subsonic <code>format</code>, e.g. "opus", "mp3", "raw").</li><li><code>[].hide_libraries</code> <span class="pill">list of string</span> Audiobookshelf libraries (names or ids) left out entirely: never synced or listed; their stored items go at the next sync.</li><li><code>[].kind</code> <span class="pill">enum</span> The server type: only Subsonic/OpenSubsonic is built; the others parse so the error can say "not yet" instead of "unknown".</li><li><code>[].max_bit_rate</code> <span class="pill">int</span> Stream transcoding (Subsonic <code>maxBitRate</code>, kbit/s; 0 = as stored).</li><li><code>[].name</code> <span class="pill">string</span> The account's name: unique, used in ids and the keyring key (<code>music/&lt;name&gt;</code>).</li><li><code>[].password_command</code> <span class="pill">string</span> A shell command (<code>sh -c</code>) that prints the server password.</li><li><code>[].password_file</code> <span class="pill">string</span> A file holding the server password (trimmed); else <code>password_command</code>, else the keyring.</li><li><code>[].proxy_auth</code> <span class="pill">enum</span> A proxy in front of the server: <code>basic</code> sends HTTP Basic with every request (Authelia forward-auth on <code>/rest</code>).</li><li><code>[].proxy_password_command</code> <span class="pill">string</span> A shell command that prints the proxy password.</li><li><code>[].proxy_password_file</code> <span class="pill">string</span> A file holding the proxy password (with <code>proxy_auth = "basic"</code>).</li><li><code>[].proxy_same</code> <span class="pill">bool</span> The proxy takes the server's password (one secret, not two).</li><li><code>[].proxy_username</code> <span class="pill">string</span> The proxy's user (default: <code>username</code>).</li><li><code>[].separate_libraries</code> <span class="pill">list of string</span> Audiobookshelf libraries (names or ids) kept apart: their own sidebar entry and page, left out of the merged pages and Home.</li><li><code>[].url</code> <span class="pill">string</span> The server's base address (the one the web UI has), https.</li><li><code>[].username</code> <span class="pill">string</span> Subsonic user; not needed with an API key.</li></ul>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-home-manager-options" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>Home Manager options<span class="muted where">in <code>home.nix</code></span><span class="pill">3</span></summary>
+    <div class="klist">
+      <details class="k" id="s-programs-spectra-music-enable" data-q="music.enable enable the spectra music app: spectra-music and its launcher entry &quot;spectra music&quot; (with or without the shell).">
+        <summary><code class="key">music.enable</code><span class="def">false</span><span class="one">Enable the Spectra Music app: spectra-music and its launcher entry "Spectra Music" (with or without the shell).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Enable the Spectra Music app: spectra-music and its launcher entry "Spectra Music" (with or without the shell).</p>
+
+          <div class="vals"><span class="pill">boolean</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.music.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-music-extrasettings" data-q="music.extrasettings raw toml merged over `settings` into music.toml, unchecked by the types: for keys a newer spectra knows and these options do not yet.">
+        <summary><code class="key">music.extraSettings</code><span class="def">{ }</span><span class="one">Raw TOML merged over <code>settings</code> into music.toml, unchecked by the types: for keys a newer Spectra knows and these options do not yet.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Raw TOML merged over <code>settings</code> into music.toml, unchecked by the types: for keys a newer Spectra knows and these options do not yet.</p>
+
+          <div class="vals"><span class="pill">TOML value</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.music.extraSettings = { some_new_key = true; };</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-music-package" data-q="music.package the spectra-music package.">
+        <summary><code class="key">music.package</code><span class="def">pkgs.callPackage &lt;spectra&gt;/apps/…</span><span class="one">The spectra-music package.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The spectra-music package.</p>
+
+          <div class="vals"><span class="pill">package</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.music.package = pkgs.callPackage &lt;spectra&gt;/apps/music/nix/package.nix { };</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
         </div>
       </details>
     </div>
@@ -817,15 +994,14 @@ number, names unique; the first is the default.</p>
 </div>
 </div>
   </main><nav class="toc" aria-label="On this page">
-  <b>On this page</b><a href="#part-the-library">The library</a>
-  <a href="#alone">On its own</a><a href="#shell">With the shell</a><a href="#accounts">Accounts</a>
-  <a href="#supported">Supported</a>
-  <a href="#settings">Other settings</a><a class="in" href="#grp-the-window-and-where-it-shows">The window and where it shows</a><a class="in" href="#grp-library-and-layout">Library and layout</a><a class="in" href="#grp-playback">Playback</a><a class="in" href="#grp-podcasts-and-books">Podcasts and books</a><a class="in" href="#grp-more">More</a>
+  <b>On this page</b><a href="#part-the-library">The library</a><a href="#part-lyrics">Lyrics</a>
+  <a href="#alone">On its own</a><a href="#shell">With the shell</a><a href="#accounts">Accounts</a><a href="#providers">Services it talks to</a>
+  <a href="#settings">Other settings</a><a class="in" href="#grp-the-window-and-where-it-shows">The window and where it shows</a><a class="in" href="#grp-library-and-layout">Library and layout</a><a class="in" href="#grp-playback">Playback</a><a class="in" href="#grp-podcasts-and-books">Podcasts and books</a><a class="in" href="#grp-more">More</a><a class="in" href="#grp-home-manager-options">Home Manager options</a>
   <a href="#defaults">All defaults</a>
 </nav>
 </div>
 <footer class="foot">
-  <span>GPL-3.0 · generated from the code at shell v0.7.5</span>
+  <span>GPL-3.0 · generated from the code at shell v0.8.0</span>
   <a href="https://github.com/spectra-org">github.com/spectra-org</a>
 </footer>
 

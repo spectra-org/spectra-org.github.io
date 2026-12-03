@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reference · Spectra</title>
 <meta name="description" content="A context-aware desktop shell for Hyprland: every setting, generated from the code.">
-<link rel="stylesheet" href="https://spectra-org.github.io/master/main.css?h=1c6279dd07a7132ad18b">
-<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"catppuccin-latte",dark:"catppuccin-macchiato"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
+<link rel="stylesheet" href="https://spectra-org.github.io/master/main.css?h=cafe5a27f01df6df9eef"><style>
+@font-face{font-family:Rubik;src:url("https://spectra-org.github.io/master/fonts/rubik.woff2?h=8f1000896190661bcbbe") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("https://spectra-org.github.io/master/fonts/jetbrains-mono.woff2?h=17f8439a32b0cf236a80") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/master/fonts/material-symbols.woff2?h=cf6f233b3251618c8c02") format("woff2");font-display:block}
+</style>
+<noscript><style>.ms{visibility:visible!important}</style></noscript>
+<script>document.fonts&&document.fonts.load('20px "Material Symbols Rounded"',"home").then(function(f){if(f.length)document.documentElement.classList.add("icons")})</script>
+<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"neutral-light",dark:"neutral-dark"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
 </head>
 <body><input type="checkbox" id="menu" class="menu-toggle" aria-hidden="true" hidden>
 <header class="top">
@@ -41,7 +47,7 @@ Spectra</a>
 </div>
 
   
-<div class="sw" role="radiogroup" aria-label="Colours" data-light="catppuccin-latte" data-dark="catppuccin-macchiato">
+<div class="sw" role="radiogroup" aria-label="Colours" data-light="neutral-light" data-dark="neutral-dark">
   <button type="button" role="radio" data-t="light" title="Light" aria-label="Light"><span class="ms" aria-hidden="true">light_mode</span><span>Light</span></button>
   <button type="button" role="radio" data-t="dark" title="Dark" aria-label="Dark"><span class="ms" aria-hidden="true">dark_mode</span><span>Dark</span></button>
   <button type="button" role="radio" data-t="auto" title="Follow the system" aria-label="Auto: follow the system"><span class="ms" aria-hidden="true">contrast</span><span>Auto</span></button>
@@ -242,30 +248,53 @@ Spectra</a>
   </table>
 </section>
 <section class="c ref">
-  <h3><a href="https://spectra-org.github.io/master/apps/theming">Theming</a> <span class="pill">theming.toml</span></h3>
+  <h3><a href="https://spectra-org.github.io/master/apps/files">Files</a> <span class="pill">files.toml</span></h3>
   <table class="opts">
     <thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead>
     <tbody>
-      <tr><td><code>dconf.command</code></td><td>string</td><td><code>unset</code></td></tr>
       <tr><td><code>enable</code></td><td>bool</td><td><code>true</code></td></tr>
-      <tr><td><code>fallback</code></td><td>string</td><td><code>unset</code></td></tr>
-      <tr><td><code>icons.style</code></td><td>enum</td><td><code>&quot;primary&quot;</code></td></tr>
-      <tr><td><code>icons.variants.dark</code></td><td>string</td><td><code>unset</code></td></tr>
-      <tr><td><code>icons.variants.light</code></td><td>string</td><td><code>unset</code></td></tr>
-      <tr><td><code>kvantum.dir</code></td><td>string</td><td><code>unset</code></td></tr>
-      <tr><td><code>obsidian.vaults</code></td><td>list of string</td><td><code>[]</code></td></tr>
-      <tr><td><code>preview</code></td><td>enum</td><td><code>&quot;all&quot;</code></td></tr>
-      <tr><td><code>preview_delay_ms</code></td><td>int 0–5000</td><td><code>unset</code></td></tr>
-      <tr><td><code>prism.themes</code></td><td>string</td><td><code>unset</code></td></tr>
-      <tr><td><code>theme</code></td><td>string</td><td><code>unset</code></td></tr>
-      <tr><td><code>vesktop.themes</code></td><td>string</td><td><code>unset</code></td></tr>
-      <tr><td><code>web.accent</code></td><td>string</td><td><code>&quot;blue&quot;</code></td></tr>
-      <tr><td><code>web.lessc</code></td><td>string</td><td><code>unset</code></td></tr>
-      <tr><td><code>web.mail</code></td><td>enum</td><td><code>&quot;theme&quot;</code></td></tr>
-      <tr><td><code>web.options</code></td><td>table</td><td><code>{}</code></td></tr>
-      <tr><td><code>web.styles</code></td><td>list of string</td><td><code>[]</code></td></tr>
-      <tr><td><code>web.userstyles</code></td><td>string</td><td><code>unset</code></td></tr>
-      <tr><td><code>zen.light_frames</code></td><td>list of string</td><td><code>[]</code></td></tr>
+      <tr><td><code>icons</code></td><td>table</td><td><code>{}</code></td></tr>
+      <tr><td><code>keymap.cmp.keymap</code></td><td>list of table</td><td><code>unset</code></td></tr>
+      <tr><td><code>keymap.confirm.keymap</code></td><td>list of table</td><td><code>unset</code></td></tr>
+      <tr><td><code>keymap.help.keymap</code></td><td>list of table</td><td><code>unset</code></td></tr>
+      <tr><td><code>keymap.input.keymap</code></td><td>list of table</td><td><code>unset</code></td></tr>
+      <tr><td><code>keymap.list.keymap</code></td><td>list of table</td><td><code>unset</code></td></tr>
+      <tr><td><code>keymap.mgr.keymap</code></td><td>list of table</td><td><code>unset</code></td></tr>
+      <tr><td><code>keymap.pick.keymap</code></td><td>list of table</td><td><code>unset</code></td></tr>
+      <tr><td><code>keymap.spot.keymap</code></td><td>list of table</td><td><code>unset</code></td></tr>
+      <tr><td><code>keymap.tasks.keymap</code></td><td>list of table</td><td><code>unset</code></td></tr>
+      <tr><td><code>mgr.groups</code></td><td>enum</td><td><code>&quot;off&quot;</code></td></tr>
+      <tr><td><code>mgr.linemode</code></td><td>enum</td><td><code>&quot;none&quot;</code></td></tr>
+      <tr><td><code>mgr.ratio</code></td><td>list of int</td><td><code>[1, 4, 3]</code></td></tr>
+      <tr><td><code>mgr.scrolloff</code></td><td>int 0–50</td><td><code>5</code></td></tr>
+      <tr><td><code>mgr.show_hidden</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>mgr.show_symlink</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>mgr.sort_by</code></td><td>enum</td><td><code>&quot;alphabetical&quot;</code></td></tr>
+      <tr><td><code>mgr.sort_dir_first</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>mgr.sort_reverse</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>mgr.sort_sensitive</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>modes.sharing</code></td><td>enum</td><td><code>&quot;hide&quot;</code></td></tr>
+      <tr><td><code>notify.failed</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>notify.mounted</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>notify.safe_to_remove</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>notify.servers</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>notify.task_secs</code></td><td>int 0–3600</td><td><code>5</code></td></tr>
+      <tr><td><code>notify.tasks</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>notify.tasks_focused</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>open.rules</code></td><td>list of table</td><td><code>unset</code></td></tr>
+      <tr><td><code>opener</code></td><td>table</td><td><code>{}</code></td></tr>
+      <tr><td><code>places.recent_max</code></td><td>int 0–50</td><td><code>5</code></td></tr>
+      <tr><td><code>places.ssh_hosts</code></td><td>enum</td><td><code>&quot;suggest&quot;</code></td></tr>
+      <tr><td><code>remote.poll_secs</code></td><td>int 1–600</td><td><code>5</code></td></tr>
+      <tr><td><code>remote.preview_max</code></td><td>int</td><td><code>67108864</code></td></tr>
+      <tr><td><code>remote.reconnect_tries</code></td><td>int 0–50</td><td><code>5</code></td></tr>
+      <tr><td><code>sort.remember</code></td><td>enum</td><td><code>&quot;state&quot;</code></td></tr>
+      <tr><td><code>tasks.file_workers</code></td><td>int 1–16</td><td><code>3</code></td></tr>
+      <tr><td><code>terminal</code></td><td>list of string</td><td><code>[&quot;xdg-terminal-exec&quot;]</code></td></tr>
+      <tr><td><code>window.close</code></td><td>enum</td><td><code>&quot;hide&quot;</code></td></tr>
+      <tr><td><code>window.window</code></td><td>enum</td><td><code>&quot;float&quot;</code></td></tr>
+      <tr><td><code>yazi_config</code></td><td>enum</td><td><code>&quot;off&quot;</code></td></tr>
+      <tr><td><code>zoxide.update_db</code></td><td>bool</td><td><code>true</code></td></tr>
     </tbody>
   </table>
 </section>
@@ -496,6 +525,34 @@ Spectra</a>
   </table>
 </section>
 <section class="c ref">
+  <h3><a href="https://spectra-org.github.io/master/configure/theming">Other programs</a> <span class="pill">theming.toml</span></h3>
+  <table class="opts">
+    <thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>dconf.command</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>enable</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>fallback</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>icons.style</code></td><td>enum</td><td><code>&quot;primary&quot;</code></td></tr>
+      <tr><td><code>icons.variants.dark</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>icons.variants.light</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>kvantum.dir</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>obsidian.vaults</code></td><td>list of string</td><td><code>[]</code></td></tr>
+      <tr><td><code>preview</code></td><td>enum</td><td><code>&quot;all&quot;</code></td></tr>
+      <tr><td><code>preview_delay_ms</code></td><td>int 0–5000</td><td><code>unset</code></td></tr>
+      <tr><td><code>prism.themes</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>theme</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>vesktop.themes</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>web.accent</code></td><td>string</td><td><code>&quot;blue&quot;</code></td></tr>
+      <tr><td><code>web.lessc</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>web.mail</code></td><td>enum</td><td><code>&quot;theme&quot;</code></td></tr>
+      <tr><td><code>web.options</code></td><td>table</td><td><code>{}</code></td></tr>
+      <tr><td><code>web.styles</code></td><td>list of string</td><td><code>[]</code></td></tr>
+      <tr><td><code>web.userstyles</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>zen.light_frames</code></td><td>list of string</td><td><code>[]</code></td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="c ref">
   <h3><a href="https://spectra-org.github.io/master/configure/rules">Modes and rules</a> <span class="pill">config.toml</span></h3>
   <table class="opts">
     <thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead>
@@ -660,7 +717,7 @@ Spectra</a>
   </main>
 </div>
 <footer class="foot">
-  <span>GPL-3.0 · generated from the code at shell v0.7.5</span>
+  <span>GPL-3.0 · generated from the code at shell v0.8.0</span>
   <a href="https://github.com/spectra-org">github.com/spectra-org</a>
 </footer>
 

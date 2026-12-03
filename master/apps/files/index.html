@@ -1,0 +1,1199 @@
+<!doctype html>
+<html lang="en" data-spectra-docs>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Files · Spectra</title>
+<meta name="description" content="A context-aware desktop shell for Hyprland: every setting, generated from the code.">
+<link rel="stylesheet" href="https://spectra-org.github.io/master/main.css?h=cafe5a27f01df6df9eef"><style>
+@font-face{font-family:Rubik;src:url("https://spectra-org.github.io/master/fonts/rubik.woff2?h=8f1000896190661bcbbe") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("https://spectra-org.github.io/master/fonts/jetbrains-mono.woff2?h=17f8439a32b0cf236a80") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/master/fonts/material-symbols.woff2?h=cf6f233b3251618c8c02") format("woff2");font-display:block}
+</style>
+<noscript><style>.ms{visibility:visible!important}</style></noscript>
+<script>document.fonts&&document.fonts.load('20px "Material Symbols Rounded"',"home").then(function(f){if(f.length)document.documentElement.classList.add("icons")})</script>
+<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"neutral-light",dark:"neutral-dark"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
+</head>
+<body><input type="checkbox" id="menu" class="menu-toggle" aria-hidden="true" hidden>
+<header class="top">
+  <a class="logo" href="https://spectra-org.github.io/master"><svg class="mark" viewBox="0 0 128 128" width="28" height="28" aria-hidden="true">
+  <rect x="8" y="8" width="112" height="112" rx="28" class="m-tile"/>
+  <g transform="translate(64 64) scale(0.64) translate(-64 -64)">
+    <path d="M57.3 63.0 A23 23 0 1 1 83.9 29.5" class="accent" fill="none" stroke-width="22"/>
+    <circle cx="83.9" cy="29.5" r="11" class="accent-f"/>
+    <path d="M70.7 65.0 A23 23 0 1 1 44.1 98.5" class="ink" fill="none" stroke-width="22"/>
+    <circle cx="44.1" cy="98.5" r="11" class="ink-f"/>
+  </g>
+</svg>
+Spectra</a>
+  <nav class="parts" aria-label="Sections">
+    <a href="https://spectra-org.github.io/master">Overview</a>
+    <a href="https://spectra-org.github.io/master/start">Get started</a>
+    <a href="https://spectra-org.github.io/master/configure">Configure</a>
+    <a href="https://spectra-org.github.io/master/apps" class="on" aria-current="page">Apps</a>
+    <a href="https://spectra-org.github.io/master/reference">Reference</a>
+  </nav>
+  <div class="search" role="search">
+    <span class="ms" aria-hidden="true">search</span>
+    <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+    <kbd>/</kbd>
+    <div class="hits" id="hits" hidden></div>
+  </div>
+  
+<div class="vp" data-version="master" data-base="https://spectra-org.github.io/master" hidden>
+  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version master" title="Docs version">master<span class="ms" aria-hidden="true">expand_more</span></button>
+  <div class="vm" id="vmenu" role="menu" aria-label="Docs version" hidden></div>
+  <template id="vitem"><a role="menuitemradio" tabindex="-1"><span class="vl"></span><span class="ms" aria-hidden="true">check</span></a></template>
+</div>
+
+  
+<div class="sw" role="radiogroup" aria-label="Colours" data-light="neutral-light" data-dark="neutral-dark">
+  <button type="button" role="radio" data-t="light" title="Light" aria-label="Light"><span class="ms" aria-hidden="true">light_mode</span><span>Light</span></button>
+  <button type="button" role="radio" data-t="dark" title="Dark" aria-label="Dark"><span class="ms" aria-hidden="true">dark_mode</span><span>Dark</span></button>
+  <button type="button" role="radio" data-t="auto" title="Follow the system" aria-label="Auto: follow the system"><span class="ms" aria-hidden="true">contrast</span><span>Auto</span></button>
+</div>
+
+  <a class="src" href="https://github.com/spectra-org/shell" title="Source code" aria-label="Source code"><span class="ms" aria-hidden="true">code</span></a>
+  <label class="menu" for="menu" title="Menu" aria-label="Menu"><span class="ms" aria-hidden="true">menu</span></label>
+</header>
+<nav class="drawer" aria-label="Menu">
+  <a class="sec" href="https://spectra-org.github.io/master"><span class="ms" aria-hidden="true">home</span>Overview</a>
+  <a class="sec" href="https://spectra-org.github.io/master/start"><span class="ms" aria-hidden="true">rocket_launch</span>Get started</a>
+  <a class="sec" href="https://spectra-org.github.io/master/configure"><span class="ms" aria-hidden="true">tune</span>Configure</a>
+  <a class="sec on" href="https://spectra-org.github.io/master/apps"><span class="ms f" aria-hidden="true">apps</span>Apps</a>
+  <div class="nest">
+<a href="https://spectra-org.github.io/master/apps"><span class="ms" aria-hidden="true">apps</span>All apps</a><a href="https://spectra-org.github.io/master/apps/music"><span class="ms" aria-hidden="true">music_note</span>Music</a><a href="https://spectra-org.github.io/master/apps/calendar"><span class="ms" aria-hidden="true">calendar_month</span>Calendar</a><a href="https://spectra-org.github.io/master/apps/home"><span class="ms" aria-hidden="true">home</span>Home</a><a href="https://spectra-org.github.io/master/apps/vault"><span class="ms" aria-hidden="true">key</span>Passwords</a><a href="https://spectra-org.github.io/master/apps/files" class="on" aria-current="page"><span class="ms f" aria-hidden="true">folder</span>Files</a>
+</div>
+  <a class="sec" href="https://spectra-org.github.io/master/reference"><span class="ms" aria-hidden="true">menu_book</span>Reference</a>
+</nav>
+
+<div class="doc"><aside class="side" aria-label="Pages">
+<a href="https://spectra-org.github.io/master/apps"><span class="ms" aria-hidden="true">apps</span>All apps</a><a href="https://spectra-org.github.io/master/apps/music"><span class="ms" aria-hidden="true">music_note</span>Music</a><a href="https://spectra-org.github.io/master/apps/calendar"><span class="ms" aria-hidden="true">calendar_month</span>Calendar</a><a href="https://spectra-org.github.io/master/apps/home"><span class="ms" aria-hidden="true">home</span>Home</a><a href="https://spectra-org.github.io/master/apps/vault"><span class="ms" aria-hidden="true">key</span>Passwords</a><a href="https://spectra-org.github.io/master/apps/files" class="on" aria-current="page"><span class="ms f" aria-hidden="true">folder</span>Files</a>
+</aside>
+  <main class="page" id="top">
+    <p class="vbanner" id="vbanner" role="note" hidden></p>
+    <div class="hello">
+  <h1>Files</h1>
+  <p>A file manager that works like yazi: its keys, its modes and its three
+columns, in a window drawn like the rest of Spectra. It is also the file
+chooser for other apps: the Open and Save dialogs of Firefox, GTK, Qt and
+Flatpak apps open as a Files window.</p>
+  <div class="where">
+    <span>Settings in</span><span class="pill">files.toml</span><span>or <code>[files]</code> in config.toml</span>
+  </div>
+</div><div class="bento">
+  <div class="c w6" id="alone">
+    <h3><span class="ms" aria-hidden="true">deployed_code</span>On its own</h3>
+    <ul class="list"><li>The window (<code>spectra-files app</code>): yazi's three columns, tabs, selection and visual mode, yank, cut, paste, links, trash and delete, create and rename, undo and redo, the task list (<code>w</code>) and help (<code>~</code>).</li><li>Search by name (fd) or content (ripgrep), jumps with zoxide; each folder keeps its own sort, Downloads newest first in date groups.</li><li>Drives, phones and servers (sftp, smb, WebDAV, ftp) through GVfs (<code>services.gvfs.enable</code> on NixOS); root over ssh and sudo.</li><li>Every app's Open and Save dialog as a Files window, with the NixOS module's <code>programs.spectra.files.portal.enable</code>.</li><li>Your yazi keys work: yazi's default keymap is the default table, and <code>[keymap]</code> takes yazi's own <code>prepend_keymap</code> / <code>append_keymap</code> entries.</li></ul>
+    <pre class="giallo z-code" ><code data-lang="nix"><span class="giallo-l"><span class="z-5 z-i"># alone, or beside the shell (the flake input as in Get started)</span></span>
+<span class="giallo-l"><span>home-manager</span><span class="z-3">.</span><span>sharedModules =</span><span class="z-5"> [</span></span>
+<span class="giallo-l"><span>  inputs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>homeManagerModules</span><span class="z-3">.</span><span>spectra-files</span></span>
+<span class="giallo-l"><span class="z-5">]</span><span>;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5 z-i"># in your home-manager config</span></span>
+<span class="giallo-l"><span>programs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>files</span><span class="z-3">.</span><span>enable =</span><span class="z-10"> true</span><span>;</span></span></code></pre>
+  </div>
+  <div class="c w6" id="shell">
+    <h3><span class="ms" aria-hidden="true">dashboard</span>With the Spectra shell</h3>
+    <ul class="list"><li>Nothing yet: the shell does not start or show Files.</li></ul>
+    <p class="muted">Both modules together: <code>homeManagerModules.default</code>, or this one next to <code>spectra-shell</code>.</p>
+  </div>
+  <div class="c w6" id="accounts">
+    <h3><span class="ms" aria-hidden="true">account_circle</span>Accounts</h3>
+    <ul class="list"><li>Connect to a server with <code>g n</code> (or pin it in <code>[places] servers</code>); a password is asked for in the window and kept in the keyring if you choose so.</li></ul>
+    <p class="muted">How accounts work in every app: <a href="https://spectra-org.github.io/master/apps#accounts">Apps › Accounts</a>.</p>
+  </div>
+</div>
+<h2 class="sect" id="providers">Services it talks to</h2>
+<div class="provs">
+  <section class="c prov" id="prov-file-servers">
+    <h3>File servers</h3>
+    <div class="scroll">
+    <table class="opts matrix">
+      <thead><tr><th>Service</th><th>Reads from it</th><th>Sends to it</th><th>Sign-in</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>sftp, smb, WebDAV and ftp servers (through GVfs)</td>
+          <td>The folders you open and the files you preview, copy or open; on sftp the owners' names (one <code>getent passwd; getent group</code> over ssh per connection)</td>
+          <td>Files you copy, move, rename, create or delete there</td>
+          <td>Your ssh keys and agent, or a user and password asked for in the window (kept until logout or in the keyring)</td>
+        </tr>
+        <tr>
+          <td>Root over ssh (`sftp+sudo://`)</td>
+          <td>The server's files as root, through sudo's sftp-server; its user and group names</td>
+          <td>Files you change there, as root</td>
+          <td>Your ssh keys and agent, then sudo's password if the server asks for one</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+</div>
+
+
+<h2 class="sect" id="settings">Settings</h2>
+<div class="others" data-others>
+  <div class="others-head">
+    <label class="find"><span class="ms" aria-hidden="true">search</span><input type="search" placeholder="Find a setting on this page" aria-label="Find a setting on this page" data-find></label>
+    <p class="muted">Each goes into <code>files.toml</code>; in Nix under <code class="nixpath">programs.spectra.files.settings</code>.</p>
+  </div>
+  <details class="grp" id="grp-general" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>General<span class="pill">5</span></summary>
+    <div class="klist">
+      <details class="k" id="s-enable" data-q="enable use the files app (on where it is installed unless set).">
+        <summary><code class="key">enable</code><span class="def">true</span><span class="one">Use the files app (on where it is installed unless set).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Use the files app (on where it is installed unless set).</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>enable = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-icons" data-q="icons folder icons of your own: a folder name (`vendor`) or path
+(`~/notes`) → a material symbols name (`inventory_2`, `edit_note`).">
+        <summary><code class="key">icons</code><span class="def">{}</span><span class="one">Folder icons of your own: a folder name (<code>vendor</code>) or path (<code>~/Notes</code>) → a Material Symbols name (<code>inventory_2</code>, <code>edit_note</code>).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Folder icons of your own: a folder name (<code>vendor</code>) or path
+(<code>~/Notes</code>) → a Material Symbols name (<code>inventory_2</code>, <code>edit_note</code>).</p>
+
+          <div class="vals"><span class="pill">table</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>icons = {}</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.icons = { };</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-opener" data-q="opener named openers, yazi&#39;s `[opener]` (`edit`, `open`, `reveal`, `play`,
+`extract`); a name set here replaces the default&#39;s list.">
+        <summary><code class="key">opener</code><span class="def">{}</span><span class="one">Named openers, yazi's <code>[opener]</code> (<code>edit</code>, <code>open</code>, <code>reveal</code>, <code>play</code>, <code>extract</code>); a name set here replaces the default's list.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Named openers, yazi's <code>[opener]</code> (<code>edit</code>, <code>open</code>, <code>reveal</code>, <code>play</code>,
+<code>extract</code>); a name set here replaces the default's list.</p>
+
+          <div class="vals"><span class="pill">table</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>opener = {}</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.opener = { };</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-terminal" data-q="terminal the terminal that runs blocking openers (`block = true`, e.g.
+`$editor`): its argv, the command follows.">
+        <summary><code class="key">terminal</code><span class="def">[&quot;xdg-terminal-exec&quot;]</span><span class="one">The terminal that runs blocking openers (<code>block = true</code>, e.g. <code>$EDITOR</code>): its argv, the command follows.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The terminal that runs blocking openers (<code>block = true</code>, e.g.
+<code>$EDITOR</code>): its argv, the command follows.</p>
+
+          <div class="vals"><span class="pill">list of string</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>terminal = [&quot;xdg-terminal-exec&quot;]</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.terminal = [ &quot;xdg-terminal-exec&quot; ];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-yazi-config" data-q="yazi_config whether yazi&#39;s own config (`~/.config/yazi`) is read too: `off`
+only so far (`read` comes later).">
+        <summary><code class="key">yazi_config</code><span class="def">&quot;off&quot;</span><span class="one">Whether yazi's own config (<code>~/.config/yazi</code>) is read too: <code>off</code> only so far (<code>read</code> comes later).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Whether yazi's own config (<code>~/.config/yazi</code>) is read too: <code>off</code>
+only so far (<code>read</code> comes later).</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">off</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>yazi_config = &quot;off&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.yazi_config = &quot;off&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-keymap-cmp" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[keymap.cmp]</code><span class="pill">3</span></summary>
+    <div class="klist">
+      <details class="k" id="s-keymap-cmp-append-keymap" data-q="keymap.cmp.append_keymap after the defaults.">
+        <summary><code class="key">keymap.cmp.append_keymap</code><span class="def">list of tables</span><span class="one">After the defaults.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>After the defaults.</p>
+
+          <div class="vals"><span class="pill">list of tables</span>
+          </div>
+          <ul class="valdocs"><li><code>[].desc</code> <span class="pill">string</span> Shown in help and in the which popup.</li><li><code>[].on</code> <span class="pill">list of string</span> The keys in yazi's notation (<code>g</code>, <code>&lt;C-a&gt;</code>, <code>&lt;S-Enter&gt;</code>, <code>&lt;Space&gt;</code>); a list is a sequence.</li><li><code>[].run</code> <span class="pill">list of string</span> The commands, as yazi's (<code>arrow next</code>, <code>cd ~/Projects</code>); <code>noop</code> unbinds a default.</li></ul>
+        </div>
+      </details>
+      <details class="k" id="s-keymap-cmp-keymap" data-q="keymap.cmp.keymap replaces the layer&#39;s defaults.">
+        <summary><code class="key">keymap.cmp.keymap</code><span class="def">unset</span><span class="one">Replaces the layer's defaults.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Replaces the layer's defaults.</p>
+
+          <div class="vals"><span class="pill">list of table</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[keymap.cmp]
+keymap = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.keymap.cmp.keymap = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-keymap-cmp-prepend-keymap" data-q="keymap.cmp.prepend_keymap before the defaults: these win.">
+        <summary><code class="key">keymap.cmp.prepend_keymap</code><span class="def">list of tables</span><span class="one">Before the defaults: these win.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Before the defaults: these win.</p>
+
+          <div class="vals"><span class="pill">list of tables</span>
+          </div>
+          <ul class="valdocs"><li><code>[].desc</code> <span class="pill">string</span> Shown in help and in the which popup.</li><li><code>[].on</code> <span class="pill">list of string</span> The keys in yazi's notation (<code>g</code>, <code>&lt;C-a&gt;</code>, <code>&lt;S-Enter&gt;</code>, <code>&lt;Space&gt;</code>); a list is a sequence.</li><li><code>[].run</code> <span class="pill">list of string</span> The commands, as yazi's (<code>arrow next</code>, <code>cd ~/Projects</code>); <code>noop</code> unbinds a default.</li></ul>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-keymap-confirm" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[keymap.confirm]</code><span class="pill">3</span></summary>
+    <div class="klist">
+      <details class="k" id="s-keymap-confirm-append-keymap" data-q="keymap.confirm.append_keymap after the defaults.">
+        <summary><code class="key">keymap.confirm.append_keymap</code><span class="def">list of tables</span><span class="one">After the defaults.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>After the defaults.</p>
+
+          <div class="vals"><span class="pill">list of tables</span>
+          </div>
+          <ul class="valdocs"><li><code>[].desc</code> <span class="pill">string</span> Shown in help and in the which popup.</li><li><code>[].on</code> <span class="pill">list of string</span> The keys in yazi's notation (<code>g</code>, <code>&lt;C-a&gt;</code>, <code>&lt;S-Enter&gt;</code>, <code>&lt;Space&gt;</code>); a list is a sequence.</li><li><code>[].run</code> <span class="pill">list of string</span> The commands, as yazi's (<code>arrow next</code>, <code>cd ~/Projects</code>); <code>noop</code> unbinds a default.</li></ul>
+        </div>
+      </details>
+      <details class="k" id="s-keymap-confirm-keymap" data-q="keymap.confirm.keymap replaces the layer&#39;s defaults.">
+        <summary><code class="key">keymap.confirm.keymap</code><span class="def">unset</span><span class="one">Replaces the layer's defaults.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Replaces the layer's defaults.</p>
+
+          <div class="vals"><span class="pill">list of table</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[keymap.confirm]
+keymap = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.keymap.confirm.keymap = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-keymap-confirm-prepend-keymap" data-q="keymap.confirm.prepend_keymap before the defaults: these win.">
+        <summary><code class="key">keymap.confirm.prepend_keymap</code><span class="def">list of tables</span><span class="one">Before the defaults: these win.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Before the defaults: these win.</p>
+
+          <div class="vals"><span class="pill">list of tables</span>
+          </div>
+          <ul class="valdocs"><li><code>[].desc</code> <span class="pill">string</span> Shown in help and in the which popup.</li><li><code>[].on</code> <span class="pill">list of string</span> The keys in yazi's notation (<code>g</code>, <code>&lt;C-a&gt;</code>, <code>&lt;S-Enter&gt;</code>, <code>&lt;Space&gt;</code>); a list is a sequence.</li><li><code>[].run</code> <span class="pill">list of string</span> The commands, as yazi's (<code>arrow next</code>, <code>cd ~/Projects</code>); <code>noop</code> unbinds a default.</li></ul>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-keymap-help" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[keymap.help]</code><span class="pill">3</span></summary>
+    <div class="klist">
+      <details class="k" id="s-keymap-help-append-keymap" data-q="keymap.help.append_keymap after the defaults.">
+        <summary><code class="key">keymap.help.append_keymap</code><span class="def">list of tables</span><span class="one">After the defaults.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>After the defaults.</p>
+
+          <div class="vals"><span class="pill">list of tables</span>
+          </div>
+          <ul class="valdocs"><li><code>[].desc</code> <span class="pill">string</span> Shown in help and in the which popup.</li><li><code>[].on</code> <span class="pill">list of string</span> The keys in yazi's notation (<code>g</code>, <code>&lt;C-a&gt;</code>, <code>&lt;S-Enter&gt;</code>, <code>&lt;Space&gt;</code>); a list is a sequence.</li><li><code>[].run</code> <span class="pill">list of string</span> The commands, as yazi's (<code>arrow next</code>, <code>cd ~/Projects</code>); <code>noop</code> unbinds a default.</li></ul>
+        </div>
+      </details>
+      <details class="k" id="s-keymap-help-keymap" data-q="keymap.help.keymap replaces the layer&#39;s defaults.">
+        <summary><code class="key">keymap.help.keymap</code><span class="def">unset</span><span class="one">Replaces the layer's defaults.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Replaces the layer's defaults.</p>
+
+          <div class="vals"><span class="pill">list of table</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[keymap.help]
+keymap = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.keymap.help.keymap = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-keymap-help-prepend-keymap" data-q="keymap.help.prepend_keymap before the defaults: these win.">
+        <summary><code class="key">keymap.help.prepend_keymap</code><span class="def">list of tables</span><span class="one">Before the defaults: these win.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Before the defaults: these win.</p>
+
+          <div class="vals"><span class="pill">list of tables</span>
+          </div>
+          <ul class="valdocs"><li><code>[].desc</code> <span class="pill">string</span> Shown in help and in the which popup.</li><li><code>[].on</code> <span class="pill">list of string</span> The keys in yazi's notation (<code>g</code>, <code>&lt;C-a&gt;</code>, <code>&lt;S-Enter&gt;</code>, <code>&lt;Space&gt;</code>); a list is a sequence.</li><li><code>[].run</code> <span class="pill">list of string</span> The commands, as yazi's (<code>arrow next</code>, <code>cd ~/Projects</code>); <code>noop</code> unbinds a default.</li></ul>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-keymap-input" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[keymap.input]</code><span class="pill">3</span></summary>
+    <div class="klist">
+      <details class="k" id="s-keymap-input-append-keymap" data-q="keymap.input.append_keymap after the defaults.">
+        <summary><code class="key">keymap.input.append_keymap</code><span class="def">list of tables</span><span class="one">After the defaults.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>After the defaults.</p>
+
+          <div class="vals"><span class="pill">list of tables</span>
+          </div>
+          <ul class="valdocs"><li><code>[].desc</code> <span class="pill">string</span> Shown in help and in the which popup.</li><li><code>[].on</code> <span class="pill">list of string</span> The keys in yazi's notation (<code>g</code>, <code>&lt;C-a&gt;</code>, <code>&lt;S-Enter&gt;</code>, <code>&lt;Space&gt;</code>); a list is a sequence.</li><li><code>[].run</code> <span class="pill">list of string</span> The commands, as yazi's (<code>arrow next</code>, <code>cd ~/Projects</code>); <code>noop</code> unbinds a default.</li></ul>
+        </div>
+      </details>
+      <details class="k" id="s-keymap-input-keymap" data-q="keymap.input.keymap replaces the layer&#39;s defaults.">
+        <summary><code class="key">keymap.input.keymap</code><span class="def">unset</span><span class="one">Replaces the layer's defaults.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Replaces the layer's defaults.</p>
+
+          <div class="vals"><span class="pill">list of table</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[keymap.input]
+keymap = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.keymap.input.keymap = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-keymap-input-prepend-keymap" data-q="keymap.input.prepend_keymap before the defaults: these win.">
+        <summary><code class="key">keymap.input.prepend_keymap</code><span class="def">list of tables</span><span class="one">Before the defaults: these win.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Before the defaults: these win.</p>
+
+          <div class="vals"><span class="pill">list of tables</span>
+          </div>
+          <ul class="valdocs"><li><code>[].desc</code> <span class="pill">string</span> Shown in help and in the which popup.</li><li><code>[].on</code> <span class="pill">list of string</span> The keys in yazi's notation (<code>g</code>, <code>&lt;C-a&gt;</code>, <code>&lt;S-Enter&gt;</code>, <code>&lt;Space&gt;</code>); a list is a sequence.</li><li><code>[].run</code> <span class="pill">list of string</span> The commands, as yazi's (<code>arrow next</code>, <code>cd ~/Projects</code>); <code>noop</code> unbinds a default.</li></ul>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-keymap-list" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[keymap.list]</code><span class="pill">3</span></summary>
+    <div class="klist">
+      <details class="k" id="s-keymap-list-append-keymap" data-q="keymap.list.append_keymap after the defaults.">
+        <summary><code class="key">keymap.list.append_keymap</code><span class="def">list of tables</span><span class="one">After the defaults.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>After the defaults.</p>
+
+          <div class="vals"><span class="pill">list of tables</span>
+          </div>
+          <ul class="valdocs"><li><code>[].desc</code> <span class="pill">string</span> Shown in help and in the which popup.</li><li><code>[].on</code> <span class="pill">list of string</span> The keys in yazi's notation (<code>g</code>, <code>&lt;C-a&gt;</code>, <code>&lt;S-Enter&gt;</code>, <code>&lt;Space&gt;</code>); a list is a sequence.</li><li><code>[].run</code> <span class="pill">list of string</span> The commands, as yazi's (<code>arrow next</code>, <code>cd ~/Projects</code>); <code>noop</code> unbinds a default.</li></ul>
+        </div>
+      </details>
+      <details class="k" id="s-keymap-list-keymap" data-q="keymap.list.keymap replaces the layer&#39;s defaults.">
+        <summary><code class="key">keymap.list.keymap</code><span class="def">unset</span><span class="one">Replaces the layer's defaults.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Replaces the layer's defaults.</p>
+
+          <div class="vals"><span class="pill">list of table</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[keymap.list]
+keymap = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.keymap.list.keymap = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-keymap-list-prepend-keymap" data-q="keymap.list.prepend_keymap before the defaults: these win.">
+        <summary><code class="key">keymap.list.prepend_keymap</code><span class="def">list of tables</span><span class="one">Before the defaults: these win.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Before the defaults: these win.</p>
+
+          <div class="vals"><span class="pill">list of tables</span>
+          </div>
+          <ul class="valdocs"><li><code>[].desc</code> <span class="pill">string</span> Shown in help and in the which popup.</li><li><code>[].on</code> <span class="pill">list of string</span> The keys in yazi's notation (<code>g</code>, <code>&lt;C-a&gt;</code>, <code>&lt;S-Enter&gt;</code>, <code>&lt;Space&gt;</code>); a list is a sequence.</li><li><code>[].run</code> <span class="pill">list of string</span> The commands, as yazi's (<code>arrow next</code>, <code>cd ~/Projects</code>); <code>noop</code> unbinds a default.</li></ul>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-keymap-mgr" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[keymap.mgr]</code><span class="pill">3</span></summary>
+    <div class="klist">
+      <details class="k" id="s-keymap-mgr-append-keymap" data-q="keymap.mgr.append_keymap after the defaults.">
+        <summary><code class="key">keymap.mgr.append_keymap</code><span class="def">list of tables</span><span class="one">After the defaults.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>After the defaults.</p>
+
+          <div class="vals"><span class="pill">list of tables</span>
+          </div>
+          <ul class="valdocs"><li><code>[].desc</code> <span class="pill">string</span> Shown in help and in the which popup.</li><li><code>[].on</code> <span class="pill">list of string</span> The keys in yazi's notation (<code>g</code>, <code>&lt;C-a&gt;</code>, <code>&lt;S-Enter&gt;</code>, <code>&lt;Space&gt;</code>); a list is a sequence.</li><li><code>[].run</code> <span class="pill">list of string</span> The commands, as yazi's (<code>arrow next</code>, <code>cd ~/Projects</code>); <code>noop</code> unbinds a default.</li></ul>
+        </div>
+      </details>
+      <details class="k" id="s-keymap-mgr-keymap" data-q="keymap.mgr.keymap replaces the layer&#39;s defaults.">
+        <summary><code class="key">keymap.mgr.keymap</code><span class="def">unset</span><span class="one">Replaces the layer's defaults.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Replaces the layer's defaults.</p>
+
+          <div class="vals"><span class="pill">list of table</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[keymap.mgr]
+keymap = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.keymap.mgr.keymap = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-keymap-mgr-prepend-keymap" data-q="keymap.mgr.prepend_keymap before the defaults: these win.">
+        <summary><code class="key">keymap.mgr.prepend_keymap</code><span class="def">list of tables</span><span class="one">Before the defaults: these win.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Before the defaults: these win.</p>
+
+          <div class="vals"><span class="pill">list of tables</span>
+          </div>
+          <ul class="valdocs"><li><code>[].desc</code> <span class="pill">string</span> Shown in help and in the which popup.</li><li><code>[].on</code> <span class="pill">list of string</span> The keys in yazi's notation (<code>g</code>, <code>&lt;C-a&gt;</code>, <code>&lt;S-Enter&gt;</code>, <code>&lt;Space&gt;</code>); a list is a sequence.</li><li><code>[].run</code> <span class="pill">list of string</span> The commands, as yazi's (<code>arrow next</code>, <code>cd ~/Projects</code>); <code>noop</code> unbinds a default.</li></ul>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-keymap-pick" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[keymap.pick]</code><span class="pill">3</span></summary>
+    <div class="klist">
+      <details class="k" id="s-keymap-pick-append-keymap" data-q="keymap.pick.append_keymap after the defaults.">
+        <summary><code class="key">keymap.pick.append_keymap</code><span class="def">list of tables</span><span class="one">After the defaults.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>After the defaults.</p>
+
+          <div class="vals"><span class="pill">list of tables</span>
+          </div>
+          <ul class="valdocs"><li><code>[].desc</code> <span class="pill">string</span> Shown in help and in the which popup.</li><li><code>[].on</code> <span class="pill">list of string</span> The keys in yazi's notation (<code>g</code>, <code>&lt;C-a&gt;</code>, <code>&lt;S-Enter&gt;</code>, <code>&lt;Space&gt;</code>); a list is a sequence.</li><li><code>[].run</code> <span class="pill">list of string</span> The commands, as yazi's (<code>arrow next</code>, <code>cd ~/Projects</code>); <code>noop</code> unbinds a default.</li></ul>
+        </div>
+      </details>
+      <details class="k" id="s-keymap-pick-keymap" data-q="keymap.pick.keymap replaces the layer&#39;s defaults.">
+        <summary><code class="key">keymap.pick.keymap</code><span class="def">unset</span><span class="one">Replaces the layer's defaults.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Replaces the layer's defaults.</p>
+
+          <div class="vals"><span class="pill">list of table</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[keymap.pick]
+keymap = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.keymap.pick.keymap = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-keymap-pick-prepend-keymap" data-q="keymap.pick.prepend_keymap before the defaults: these win.">
+        <summary><code class="key">keymap.pick.prepend_keymap</code><span class="def">list of tables</span><span class="one">Before the defaults: these win.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Before the defaults: these win.</p>
+
+          <div class="vals"><span class="pill">list of tables</span>
+          </div>
+          <ul class="valdocs"><li><code>[].desc</code> <span class="pill">string</span> Shown in help and in the which popup.</li><li><code>[].on</code> <span class="pill">list of string</span> The keys in yazi's notation (<code>g</code>, <code>&lt;C-a&gt;</code>, <code>&lt;S-Enter&gt;</code>, <code>&lt;Space&gt;</code>); a list is a sequence.</li><li><code>[].run</code> <span class="pill">list of string</span> The commands, as yazi's (<code>arrow next</code>, <code>cd ~/Projects</code>); <code>noop</code> unbinds a default.</li></ul>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-keymap-spot" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[keymap.spot]</code><span class="pill">3</span></summary>
+    <div class="klist">
+      <details class="k" id="s-keymap-spot-append-keymap" data-q="keymap.spot.append_keymap after the defaults.">
+        <summary><code class="key">keymap.spot.append_keymap</code><span class="def">list of tables</span><span class="one">After the defaults.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>After the defaults.</p>
+
+          <div class="vals"><span class="pill">list of tables</span>
+          </div>
+          <ul class="valdocs"><li><code>[].desc</code> <span class="pill">string</span> Shown in help and in the which popup.</li><li><code>[].on</code> <span class="pill">list of string</span> The keys in yazi's notation (<code>g</code>, <code>&lt;C-a&gt;</code>, <code>&lt;S-Enter&gt;</code>, <code>&lt;Space&gt;</code>); a list is a sequence.</li><li><code>[].run</code> <span class="pill">list of string</span> The commands, as yazi's (<code>arrow next</code>, <code>cd ~/Projects</code>); <code>noop</code> unbinds a default.</li></ul>
+        </div>
+      </details>
+      <details class="k" id="s-keymap-spot-keymap" data-q="keymap.spot.keymap replaces the layer&#39;s defaults.">
+        <summary><code class="key">keymap.spot.keymap</code><span class="def">unset</span><span class="one">Replaces the layer's defaults.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Replaces the layer's defaults.</p>
+
+          <div class="vals"><span class="pill">list of table</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[keymap.spot]
+keymap = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.keymap.spot.keymap = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-keymap-spot-prepend-keymap" data-q="keymap.spot.prepend_keymap before the defaults: these win.">
+        <summary><code class="key">keymap.spot.prepend_keymap</code><span class="def">list of tables</span><span class="one">Before the defaults: these win.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Before the defaults: these win.</p>
+
+          <div class="vals"><span class="pill">list of tables</span>
+          </div>
+          <ul class="valdocs"><li><code>[].desc</code> <span class="pill">string</span> Shown in help and in the which popup.</li><li><code>[].on</code> <span class="pill">list of string</span> The keys in yazi's notation (<code>g</code>, <code>&lt;C-a&gt;</code>, <code>&lt;S-Enter&gt;</code>, <code>&lt;Space&gt;</code>); a list is a sequence.</li><li><code>[].run</code> <span class="pill">list of string</span> The commands, as yazi's (<code>arrow next</code>, <code>cd ~/Projects</code>); <code>noop</code> unbinds a default.</li></ul>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-keymap-tasks" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[keymap.tasks]</code><span class="pill">3</span></summary>
+    <div class="klist">
+      <details class="k" id="s-keymap-tasks-append-keymap" data-q="keymap.tasks.append_keymap after the defaults.">
+        <summary><code class="key">keymap.tasks.append_keymap</code><span class="def">list of tables</span><span class="one">After the defaults.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>After the defaults.</p>
+
+          <div class="vals"><span class="pill">list of tables</span>
+          </div>
+          <ul class="valdocs"><li><code>[].desc</code> <span class="pill">string</span> Shown in help and in the which popup.</li><li><code>[].on</code> <span class="pill">list of string</span> The keys in yazi's notation (<code>g</code>, <code>&lt;C-a&gt;</code>, <code>&lt;S-Enter&gt;</code>, <code>&lt;Space&gt;</code>); a list is a sequence.</li><li><code>[].run</code> <span class="pill">list of string</span> The commands, as yazi's (<code>arrow next</code>, <code>cd ~/Projects</code>); <code>noop</code> unbinds a default.</li></ul>
+        </div>
+      </details>
+      <details class="k" id="s-keymap-tasks-keymap" data-q="keymap.tasks.keymap replaces the layer&#39;s defaults.">
+        <summary><code class="key">keymap.tasks.keymap</code><span class="def">unset</span><span class="one">Replaces the layer's defaults.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Replaces the layer's defaults.</p>
+
+          <div class="vals"><span class="pill">list of table</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[keymap.tasks]
+keymap = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.keymap.tasks.keymap = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-keymap-tasks-prepend-keymap" data-q="keymap.tasks.prepend_keymap before the defaults: these win.">
+        <summary><code class="key">keymap.tasks.prepend_keymap</code><span class="def">list of tables</span><span class="one">Before the defaults: these win.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Before the defaults: these win.</p>
+
+          <div class="vals"><span class="pill">list of tables</span>
+          </div>
+          <ul class="valdocs"><li><code>[].desc</code> <span class="pill">string</span> Shown in help and in the which popup.</li><li><code>[].on</code> <span class="pill">list of string</span> The keys in yazi's notation (<code>g</code>, <code>&lt;C-a&gt;</code>, <code>&lt;S-Enter&gt;</code>, <code>&lt;Space&gt;</code>); a list is a sequence.</li><li><code>[].run</code> <span class="pill">list of string</span> The commands, as yazi's (<code>arrow next</code>, <code>cd ~/Projects</code>); <code>noop</code> unbinds a default.</li></ul>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-mgr">
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[mgr]</code><span class="pill">10</span></summary>
+    <div class="klist">
+      <details class="k" id="s-mgr-groups" data-q="mgr.groups date groups where no folder sort says (`[[sort.folder]]`).">
+        <summary><code class="key">mgr.groups</code><span class="def">&quot;off&quot;</span><span class="one">Date groups where no folder sort says (<code>[[sort.folder]]</code>).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Date groups where no folder sort says (<code>[[sort.folder]]</code>).</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">off</span><span class="pill">date</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[mgr]
+groups = &quot;off&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.mgr.groups = &quot;off&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-mgr-linemode" data-q="mgr.linemode what a row shows at its end (yazi&#39;s `linemode`).">
+        <summary><code class="key">mgr.linemode</code><span class="def">&quot;none&quot;</span><span class="one">What a row shows at its end (yazi's <code>linemode</code>).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>What a row shows at its end (yazi's <code>linemode</code>).</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">none</span><span class="pill">size</span><span class="pill">btime</span><span class="pill">mtime</span><span class="pill">permissions</span><span class="pill">owner</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[mgr]
+linemode = &quot;none&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.mgr.linemode = &quot;none&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-mgr-ratio" data-q="mgr.ratio the widths of the parent, current and preview columns.">
+        <summary><code class="key">mgr.ratio</code><span class="def">[1, 4, 3]</span><span class="one">The widths of the parent, current and preview columns.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The widths of the parent, current and preview columns.</p>
+
+          <div class="vals"><span class="pill">list of int</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[mgr]
+ratio = [1, 4, 3]</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.mgr.ratio = [ 1 4 3 ];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-mgr-scrolloff" data-q="mgr.scrolloff rows kept between the cursor and the list&#39;s edge.">
+        <summary><code class="key">mgr.scrolloff</code><span class="def">5</span><span class="one">Rows kept between the cursor and the list's edge.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Rows kept between the cursor and the list's edge.</p>
+
+          <div class="vals"><span class="pill">int 0–50</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[mgr]
+scrolloff = 5</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.mgr.scrolloff = 5;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-mgr-show-hidden" data-q="mgr.show_hidden show dotfiles.">
+        <summary><code class="key">mgr.show_hidden</code><span class="def">false</span><span class="one">Show dotfiles.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Show dotfiles.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[mgr]
+show_hidden = false</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.mgr.show_hidden = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-mgr-show-symlink" data-q="mgr.show_symlink show a link&#39;s target in the status line.">
+        <summary><code class="key">mgr.show_symlink</code><span class="def">true</span><span class="one">Show a link's target in the status line.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Show a link's target in the status line.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[mgr]
+show_symlink = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.mgr.show_symlink = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-mgr-sort-by" data-q="mgr.sort_by how the list is sorted (yazi&#39;s `sort_by`).">
+        <summary><code class="key">mgr.sort_by</code><span class="def">&quot;alphabetical&quot;</span><span class="one">How the list is sorted (yazi's <code>sort_by</code>).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>How the list is sorted (yazi's <code>sort_by</code>).</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill">none</span><span class="pill">mtime</span><span class="pill">btime</span><span class="pill">extension</span><span class="pill on">alphabetical</span><span class="pill">natural</span><span class="pill">size</span><span class="pill">random</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[mgr]
+sort_by = &quot;alphabetical&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.mgr.sort_by = &quot;alphabetical&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-mgr-sort-dir-first" data-q="mgr.sort_dir_first folders before files.">
+        <summary><code class="key">mgr.sort_dir_first</code><span class="def">true</span><span class="one">Folders before files.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Folders before files.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[mgr]
+sort_dir_first = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.mgr.sort_dir_first = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-mgr-sort-reverse" data-q="mgr.sort_reverse the other way round.">
+        <summary><code class="key">mgr.sort_reverse</code><span class="def">false</span><span class="one">The other way round.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The other way round.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[mgr]
+sort_reverse = false</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.mgr.sort_reverse = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-mgr-sort-sensitive" data-q="mgr.sort_sensitive upper and lower case sort apart.">
+        <summary><code class="key">mgr.sort_sensitive</code><span class="def">false</span><span class="one">Upper and lower case sort apart.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Upper and lower case sort apart.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[mgr]
+sort_sensitive = false</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.mgr.sort_sensitive = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-modes" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[modes]</code><span class="pill">1</span></summary>
+    <div class="klist">
+      <details class="k" id="s-modes-sharing" data-q="modes.sharing what a screen share shows of the window: everything but the
+preview pane&#39;s content (not rendered at all), or all.">
+        <summary><code class="key">modes.sharing</code><span class="def">&quot;hide&quot;</span><span class="one">What a screen share shows of the window: everything but the preview pane's content (not rendered at all), or all.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>What a screen share shows of the window: everything but the
+preview pane's content (not rendered at all), or all.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">hide</span><span class="pill">shown</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[modes]
+sharing = &quot;hide&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.modes.sharing = &quot;hide&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-notify" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[notify]</code><span class="pill">7</span></summary>
+    <div class="klist">
+      <details class="k" id="s-notify-failed" data-q="notify.failed a task, mount or connection failed.">
+        <summary><code class="key">notify.failed</code><span class="def">true</span><span class="one">A task, mount or connection failed.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>A task, mount or connection failed.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[notify]
+failed = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.notify.failed = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-notify-mounted" data-q="notify.mounted a drive or phone was mounted.">
+        <summary><code class="key">notify.mounted</code><span class="def">true</span><span class="one">A drive or phone was mounted.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>A drive or phone was mounted.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[notify]
+mounted = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.notify.mounted = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-notify-safe-to-remove" data-q="notify.safe_to_remove a drive was ejected or unmounted: safe to remove.">
+        <summary><code class="key">notify.safe_to_remove</code><span class="def">true</span><span class="one">A drive was ejected or unmounted: safe to remove.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>A drive was ejected or unmounted: safe to remove.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[notify]
+safe_to_remove = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.notify.safe_to_remove = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-notify-servers" data-q="notify.servers a server went away, and came back.">
+        <summary><code class="key">notify.servers</code><span class="def">true</span><span class="one">A server went away, and came back.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>A server went away, and came back.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[notify]
+servers = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.notify.servers = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-notify-task-secs" data-q="notify.task_secs how long a task must have run to be told (seconds).">
+        <summary><code class="key">notify.task_secs</code><span class="def">5</span><span class="one">How long a task must have run to be told (seconds).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>How long a task must have run to be told (seconds).</p>
+
+          <div class="vals"><span class="pill">int 0–3600</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[notify]
+task_secs = 5</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.notify.task_secs = 5;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-notify-tasks" data-q="notify.tasks a copy, move or delete finished that took `task_secs` or longer,
+while the window was hidden or not focused.">
+        <summary><code class="key">notify.tasks</code><span class="def">true</span><span class="one">A copy, move or delete finished that took <code>task_secs</code> or longer, while the window was hidden or not focused.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>A copy, move or delete finished that took <code>task_secs</code> or longer,
+while the window was hidden or not focused.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[notify]
+tasks = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.notify.tasks = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-notify-tasks-focused" data-q="notify.tasks_focused also when the window is focused.">
+        <summary><code class="key">notify.tasks_focused</code><span class="def">false</span><span class="one">Also when the window is focused.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Also when the window is focused.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[notify]
+tasks_focused = false</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.notify.tasks_focused = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-open" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[open]</code><span class="pill">3</span></summary>
+    <div class="klist">
+      <details class="k" id="s-open-append-rules" data-q="open.append_rules tried after the defaults.">
+        <summary><code class="key">open.append_rules</code><span class="def">list of tables</span><span class="one">Tried after the defaults.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Tried after the defaults.</p>
+
+          <div class="vals"><span class="pill">list of tables</span>
+          </div>
+          <ul class="valdocs"><li><code>[].mime</code> <span class="pill">string</span> A mime glob (<code>text/*</code>, <code>{audio,video}/*</code>); folders are <code>folder/*</code>.</li><li><code>[].url</code> <span class="pill">string</span> A file name glob (<code>*.md</code>, <code>*</code> for every file).</li><li><code>[].use</code> <span class="pill">list of string</span> Opener names, in order.</li></ul>
+        </div>
+      </details>
+      <details class="k" id="s-open-prepend-rules" data-q="open.prepend_rules tried before the defaults.">
+        <summary><code class="key">open.prepend_rules</code><span class="def">list of tables</span><span class="one">Tried before the defaults.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Tried before the defaults.</p>
+
+          <div class="vals"><span class="pill">list of tables</span>
+          </div>
+          <ul class="valdocs"><li><code>[].mime</code> <span class="pill">string</span> A mime glob (<code>text/*</code>, <code>{audio,video}/*</code>); folders are <code>folder/*</code>.</li><li><code>[].url</code> <span class="pill">string</span> A file name glob (<code>*.md</code>, <code>*</code> for every file).</li><li><code>[].use</code> <span class="pill">list of string</span> Opener names, in order.</li></ul>
+        </div>
+      </details>
+      <details class="k" id="s-open-rules" data-q="open.rules replaces the default rules.">
+        <summary><code class="key">open.rules</code><span class="def">unset</span><span class="one">Replaces the default rules.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Replaces the default rules.</p>
+
+          <div class="vals"><span class="pill">list of table</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[open]
+rules = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.open.rules = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-places" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[places]</code><span class="pill">4</span></summary>
+    <div class="klist">
+      <details class="k" id="s-places-bookmarks" data-q="places.bookmarks ">
+        <summary><code class="key">places.bookmarks</code><span class="def">list of tables</span><span class="one"></span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          
+          <div class="vals"><span class="pill">list of tables</span>
+          </div>
+          <ul class="valdocs"><li><code>[].name</code> <span class="pill">string</span> Shown instead of the folder's name.</li><li><code>[].path</code> <span class="pill">string</span> <code>~/…</code> or an absolute path.</li></ul>
+        </div>
+      </details>
+      <details class="k" id="s-places-recent-max" data-q="places.recent_max how many recent servers network lists (`g n` suggests them all).">
+        <summary><code class="key">places.recent_max</code><span class="def">5</span><span class="one">How many recent servers Network lists (<code>g n</code> suggests them all).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>How many recent servers Network lists (<code>g n</code> suggests them all).</p>
+
+          <div class="vals"><span class="pill">int 0–50</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[places]
+recent_max = 5</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.places.recent_max = 5;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-places-servers" data-q="places.servers your servers: pinned first under network.">
+        <summary><code class="key">places.servers</code><span class="def">list of tables</span><span class="one">Your servers: pinned first under Network.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Your servers: pinned first under Network.</p>
+
+          <div class="vals"><span class="pill">list of tables</span>
+          </div>
+          <ul class="valdocs"><li><code>[].name</code> <span class="pill">string</span> </li><li><code>[].sftp_server</code> <span class="pill">string</span> As root only: the server's sftp-server program (<code>sudo</code> runs it), when it is not found by itself (<code>command -v</code>, the usual places, sshd_config's <code>Subsystem sftp</code>), e.g. a NAS's own path.</li><li><code>[].uri</code> <span class="pill">string</span> A GVfs location: <code>sftp://host/path</code>, <code>smb://nas/share</code>, <code>davs://host/dav</code>, <code>ftp://host</code>; no password in it.</li></ul>
+        </div>
+      </details>
+      <details class="k" id="s-places-ssh-hosts" data-q="places.ssh_hosts `host` entries of `~/.ssh/config` (read only, `include` followed).">
+        <summary><code class="key">places.ssh_hosts</code><span class="def">&quot;suggest&quot;</span><span class="one"><code>Host</code> entries of <code>~/.ssh/config</code> (read only, <code>Include</code> followed).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p><code>Host</code> entries of <code>~/.ssh/config</code> (read only, <code>Include</code> followed).</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">suggest</span><span class="pill">places</span><span class="pill">off</span>
+          </div>
+          <ul class="valdocs"><li><code>suggest</code> In Connect to server's suggestions (<code>g n</code>) only.</li><li><code>places</code> Also listed under Network in Places.</li><li><code>off</code> Not read.</li></ul>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[places]
+ssh_hosts = &quot;suggest&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.places.ssh_hosts = &quot;suggest&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-remote" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[remote]</code><span class="pill">3</span></summary>
+    <div class="klist">
+      <details class="k" id="s-remote-poll-secs" data-q="remote.poll_secs how often a remote folder on screen is read again (no change
+events come from a server).">
+        <summary><code class="key">remote.poll_secs</code><span class="def">5</span><span class="one">How often a remote folder on screen is read again (no change events come from a server).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>How often a remote folder on screen is read again (no change
+events come from a server).</p>
+
+          <div class="vals"><span class="pill">int 1–600</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[remote]
+poll_secs = 5</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.remote.poll_secs = 5;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-remote-preview-max" data-q="remote.preview_max the largest remote file previewed (bytes); bigger ones only open.">
+        <summary><code class="key">remote.preview_max</code><span class="def">67108864</span><span class="one">The largest remote file previewed (bytes); bigger ones only open.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The largest remote file previewed (bytes); bigger ones only open.</p>
+
+          <div class="vals"><span class="pill">int</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[remote]
+preview_max = 67108864</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.remote.preview_max = 67108864;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-remote-reconnect-tries" data-q="remote.reconnect_tries how often a lost server is connected again before giving up (`r`
+tries once more).">
+        <summary><code class="key">remote.reconnect_tries</code><span class="def">5</span><span class="one">How often a lost server is connected again before giving up (<code>R</code> tries once more).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>How often a lost server is connected again before giving up (<code>R</code>
+tries once more).</p>
+
+          <div class="vals"><span class="pill">int 0–50</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[remote]
+reconnect_tries = 5</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.remote.reconnect_tries = 5;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-sort" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[sort]</code><span class="pill">2</span></summary>
+    <div class="klist">
+      <details class="k" id="s-sort-folder" data-q="sort.folder sorts per folder, the first that matches wins; setting the list
+replaces the default (downloads newest first by when its files
+arrived, grouped by date).">
+        <summary><code class="key">sort.folder</code><span class="def">list of tables</span><span class="one">Sorts per folder, the first that matches wins; setting the list replaces the default (Downloads newest first by when its files arrived, grouped by date).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Sorts per folder, the first that matches wins; setting the list
+replaces the default (Downloads newest first by when its files
+arrived, grouped by date).</p>
+
+          <div class="vals"><span class="pill">list of tables</span>
+          </div>
+          <ul class="valdocs"><li><code>[].by</code> <span class="pill">enum</span> How the list is sorted (yazi's <code>sort_by</code>).</li><li><code>[].dir_first</code> <span class="pill">bool</span> Folders before files (inside each date group when grouped).</li><li><code>[].groups</code> <span class="pill">enum</span> Date groups (<code>date</code>) while sorted by a time.</li><li><code>[].linemode</code> <span class="pill">enum</span> What a row shows at its end (yazi's <code>linemode</code>).</li><li><code>[].path</code> <span class="pill">string</span> An XDG user dir's name (<code>download</code>, <code>documents</code>, <code>pictures</code>, <code>music</code>, <code>videos</code>, <code>desktop</code>), <code>~/…</code> or an absolute path.</li><li><code>[].reverse</code> <span class="pill">bool</span> The other way round (<code>true</code> with a time: newest first).</li><li><code>[].subfolders</code> <span class="pill">bool</span> The rule holds in the folder's subfolders too.</li></ul>
+        </div>
+      </details>
+      <details class="k" id="s-sort-remember" data-q="sort.remember where a sort you change with `,` (or the view menu) is kept for its
+folder: files&#39; state (`sort.json`, kept across restarts) or this
+run only. &quot;back to this folder&#39;s default&quot; drops it.">
+        <summary><code class="key">sort.remember</code><span class="def">&quot;state&quot;</span><span class="one">Where a sort you change with <code>,</code> (or the View menu) is kept for its folder: Files' state (<code>sort.json</code>, kept across restarts) or this run only.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Where a sort you change with <code>,</code> (or the View menu) is kept for its
+folder: Files' state (<code>sort.json</code>, kept across restarts) or this
+run only. "Back to this folder's default" drops it.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">state</span><span class="pill">session</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[sort]
+remember = &quot;state&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.sort.remember = &quot;state&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-tasks" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[tasks]</code><span class="pill">1</span></summary>
+    <div class="klist">
+      <details class="k" id="s-tasks-file-workers" data-q="tasks.file_workers ">
+        <summary><code class="key">tasks.file_workers</code><span class="def">3</span><span class="one"></span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          
+          <div class="vals"><span class="pill">int 1–16</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[tasks]
+file_workers = 3</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.tasks.file_workers = 3;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-window" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[window]</code><span class="pill">2</span></summary>
+    <div class="klist">
+      <details class="k" id="s-window-close" data-q="window.close closing hides the window (the process stays) or ends the app.">
+        <summary><code class="key">window.close</code><span class="def">&quot;hide&quot;</span><span class="one">Closing hides the window (the process stays) or ends the app.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Closing hides the window (the process stays) or ends the app.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">hide</span><span class="pill">quit</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[window]
+close = &quot;hide&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.window.close = &quot;hide&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-window-window" data-q="window.window how the window is placed: opened at its size so hyprland floats and
+centres it, left to hyprland (tiled), or to the user&#39;s rules.">
+        <summary><code class="key">window.window</code><span class="def">&quot;float&quot;</span><span class="one">How the window is placed: opened at its size so Hyprland floats and centres it, left to Hyprland (tiled), or to the user's rules.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>How the window is placed: opened at its size so Hyprland floats and
+centres it, left to Hyprland (tiled), or to the user's rules.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">float</span><span class="pill">tile</span><span class="pill">rules</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[window]
+window = &quot;float&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.window.window = &quot;float&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-zoxide" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[zoxide]</code><span class="pill">1</span></summary>
+    <div class="klist">
+      <details class="k" id="s-zoxide-update-db" data-q="zoxide.update_db every folder you enter is added to zoxide&#39;s list (`zoxide add`),
+so `z` and your shell&#39;s `z` learn from files too.">
+        <summary><code class="key">zoxide.update_db</code><span class="def">true</span><span class="one">Every folder you enter is added to zoxide's list (<code>zoxide add</code>), so <code>Z</code> and your shell's <code>z</code> learn from Files too.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Every folder you enter is added to zoxide's list (<code>zoxide add</code>),
+so <code>Z</code> and your shell's <code>z</code> learn from Files too.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[zoxide]
+update_db = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.zoxide.update_db = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-nixos-options" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>NixOS options<span class="muted where">in <code>configuration.nix</code></span><span class="pill">3</span></summary>
+    <div class="klist">
+      <details class="k" id="s-programs-spectra-files-portal-desktops" data-q="files.portal.desktops the `xdg.portal.config` desktops (xdg_current_desktop) that get `spectra-files` first for filechooser.">
+        <summary><code class="key">files.portal.desktops</code><span class="def">[   &quot;hyprland&quot; ]</span><span class="one">The <code>xdg.portal.config</code> desktops (XDG_CURRENT_DESKTOP) that get <code>spectra-files</code> first for FileChooser.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The <code>xdg.portal.config</code> desktops (XDG_CURRENT_DESKTOP) that get <code>spectra-files</code> first for FileChooser.</p>
+
+          <div class="vals"><span class="pill">list of string</span>
+          </div>
+          <div class="copyline"><span class="muted">configuration.nix</span><pre><code>programs.spectra.files.portal.desktops = [
+  &quot;hyprland&quot;
+];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-files-portal-enable" data-q="files.portal.enable enable spectra-files as the filechooser backend of xdg-desktop-portal: every app&#39;s open and save dialog (firefox, gtk and qt apps, flatpaks) becomes a files picker window. needs `programs.spectra.files.enable` in home-manager (the binary and its d-bus activation file). takes effect when xdg-desktop-portal restarts (the next login).">
+        <summary><code class="key">files.portal.enable</code><span class="def">false</span><span class="one">Enable spectra-files as the FileChooser backend of xdg-desktop-portal: every app's Open and Save dialog (Firefox, GTK and Qt apps, Flatpaks) becomes a Files picker window.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Enable spectra-files as the FileChooser backend of xdg-desktop-portal: every app's Open and Save dialog (Firefox, GTK and Qt apps, Flatpaks) becomes a Files picker window. Needs <code>programs.spectra.files.enable</code> in home-manager (the binary and its D-Bus activation file). Takes effect when xdg-desktop-portal restarts (the next login).</p>
+
+          <div class="vals"><span class="pill">boolean</span>
+          </div>
+          <div class="copyline"><span class="muted">configuration.nix</span><pre><code>programs.spectra.files.portal.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-files-portal-next" data-q="files.portal.next the filechooser backends after `spectra-files`, used when it is not installed for the user.">
+        <summary><code class="key">files.portal.next</code><span class="def">[   &quot;gtk&quot; ]</span><span class="one">The FileChooser backends after <code>spectra-files</code>, used when it is not installed for the user.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The FileChooser backends after <code>spectra-files</code>, used when it is not installed for the user.</p>
+
+          <div class="vals"><span class="pill">list of string</span>
+          </div>
+          <div class="copyline"><span class="muted">configuration.nix</span><pre><code>programs.spectra.files.portal.next = [
+  &quot;gtk&quot;
+];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-home-manager-options" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>Home Manager options<span class="muted where">in <code>home.nix</code></span><span class="pill">3</span></summary>
+    <div class="klist">
+      <details class="k" id="s-programs-spectra-files-enable" data-q="files.enable enable the files app: spectra-files (the service, the window and the filechooser portal backend; the portal also needs the nixos module&#39;s programs.spectra.files.portal).">
+        <summary><code class="key">files.enable</code><span class="def">false</span><span class="one">Enable the files app: spectra-files (the service, the window and the FileChooser portal backend; the portal also needs the NixOS module's programs.spectra.files.portal).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Enable the files app: spectra-files (the service, the window and the FileChooser portal backend; the portal also needs the NixOS module's programs.spectra.files.portal).</p>
+
+          <div class="vals"><span class="pill">boolean</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.files.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-files-extrasettings" data-q="files.extrasettings raw toml merged over `settings` into files.toml, unchecked by the types: for keys a newer spectra knows and these options do not yet.">
+        <summary><code class="key">files.extraSettings</code><span class="def">{ }</span><span class="one">Raw TOML merged over <code>settings</code> into files.toml, unchecked by the types: for keys a newer Spectra knows and these options do not yet.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Raw TOML merged over <code>settings</code> into files.toml, unchecked by the types: for keys a newer Spectra knows and these options do not yet.</p>
+
+          <div class="vals"><span class="pill">TOML value</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.files.extraSettings = { some_new_key = true; };</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-files-package" data-q="files.package the spectra-files package.">
+        <summary><code class="key">files.package</code><span class="def">pkgs.callPackage &lt;spectra&gt;/apps/…</span><span class="one">The spectra-files package.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The spectra-files package.</p>
+
+          <div class="vals"><span class="pill">package</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.files.package = pkgs.callPackage &lt;spectra&gt;/apps/files/nix/package.nix { };</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <p class="muted none" hidden>No setting on this page matches.</p>
+</div>
+
+
+<h2 class="sect" id="defaults">All defaults</h2>
+<div class="c">
+  <div class="tabs">
+  <div class="chips">
+    <input type="radio" name="defaults-tabs" id="defaults-tabs-a" class="t1" checked><label for="defaults-tabs-a">files.toml</label>
+    <input type="radio" name="defaults-tabs" id="defaults-tabs-b" class="t2"><label for="defaults-tabs-b">Nix (home-manager)</label>
+  </div>
+  <div class="pane p1"><pre class="giallo z-code" ><code data-lang="toml"><span class="giallo-l"><span class="z-5 z-i"># files.toml</span></span>
+<span class="giallo-l"><span>enable</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>icons</span><span class="z-3"> =</span><span class="z-5"> {}</span></span>
+<span class="giallo-l"><span>opener</span><span class="z-3"> =</span><span class="z-5"> {}</span></span>
+<span class="giallo-l"><span>terminal</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7">&quot;xdg-terminal-exec&quot;</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>yazi_config</span><span class="z-3"> =</span><span class="z-7"> &quot;off&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>mgr</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>groups</span><span class="z-3"> =</span><span class="z-7"> &quot;off&quot;</span></span>
+<span class="giallo-l"><span>linemode</span><span class="z-3"> =</span><span class="z-7"> &quot;none&quot;</span></span>
+<span class="giallo-l"><span>ratio</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-15">1</span><span class="z-5">,</span><span class="z-15"> 4</span><span class="z-5">,</span><span class="z-15"> 3</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>scrolloff</span><span class="z-3"> =</span><span class="z-15"> 5</span></span>
+<span class="giallo-l"><span>show_hidden</span><span class="z-3"> =</span><span class="z-15"> false</span></span>
+<span class="giallo-l"><span>show_symlink</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>sort_by</span><span class="z-3"> =</span><span class="z-7"> &quot;alphabetical&quot;</span></span>
+<span class="giallo-l"><span>sort_dir_first</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>sort_reverse</span><span class="z-3"> =</span><span class="z-15"> false</span></span>
+<span class="giallo-l"><span>sort_sensitive</span><span class="z-3"> =</span><span class="z-15"> false</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>modes</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>sharing</span><span class="z-3"> =</span><span class="z-7"> &quot;hide&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>notify</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>failed</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>mounted</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>safe_to_remove</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>servers</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>task_secs</span><span class="z-3"> =</span><span class="z-15"> 5</span></span>
+<span class="giallo-l"><span>tasks</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>tasks_focused</span><span class="z-3"> =</span><span class="z-15"> false</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>places</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>recent_max</span><span class="z-3"> =</span><span class="z-15"> 5</span></span>
+<span class="giallo-l"><span>ssh_hosts</span><span class="z-3"> =</span><span class="z-7"> &quot;suggest&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>remote</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>poll_secs</span><span class="z-3"> =</span><span class="z-15"> 5</span></span>
+<span class="giallo-l"><span>preview_max</span><span class="z-3"> =</span><span class="z-15"> 67108864</span></span>
+<span class="giallo-l"><span>reconnect_tries</span><span class="z-3"> =</span><span class="z-15"> 5</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>sort</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>remember</span><span class="z-3"> =</span><span class="z-7"> &quot;state&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>tasks</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>file_workers</span><span class="z-3"> =</span><span class="z-15"> 3</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>window</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>close</span><span class="z-3"> =</span><span class="z-7"> &quot;hide&quot;</span></span>
+<span class="giallo-l"><span>window</span><span class="z-3"> =</span><span class="z-7"> &quot;float&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>zoxide</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>update_db</span><span class="z-3"> =</span><span class="z-15"> true</span></span></code></pre></div>
+  <div class="pane p2"><pre class="giallo z-code" ><code data-lang="nix"><span class="giallo-l"><span>programs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>files</span><span class="z-3">.</span><span>settings =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">  enable</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  icons</span><span class="z-3"> =</span><span class="z-5"> { };</span></span>
+<span class="giallo-l"><span class="z-2">  mgr</span><span>.</span><span class="z-2">groups</span><span class="z-3"> =</span><span class="z-7"> &quot;off&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  mgr</span><span>.</span><span class="z-2">linemode</span><span class="z-3"> =</span><span class="z-7"> &quot;none&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  mgr</span><span>.</span><span class="z-2">ratio</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-15"> 1 4 3</span><span class="z-5"> ];</span></span>
+<span class="giallo-l"><span class="z-2">  mgr</span><span>.</span><span class="z-2">scrolloff</span><span class="z-3"> =</span><span class="z-15"> 5</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  mgr</span><span>.</span><span class="z-2">show_hidden</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  mgr</span><span>.</span><span class="z-2">show_symlink</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  mgr</span><span>.</span><span class="z-2">sort_by</span><span class="z-3"> =</span><span class="z-7"> &quot;alphabetical&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  mgr</span><span>.</span><span class="z-2">sort_dir_first</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  mgr</span><span>.</span><span class="z-2">sort_reverse</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  mgr</span><span>.</span><span class="z-2">sort_sensitive</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  modes</span><span>.</span><span class="z-2">sharing</span><span class="z-3"> =</span><span class="z-7"> &quot;hide&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  notify</span><span>.</span><span class="z-2">failed</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  notify</span><span>.</span><span class="z-2">mounted</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  notify</span><span>.</span><span class="z-2">safe_to_remove</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  notify</span><span>.</span><span class="z-2">servers</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  notify</span><span>.</span><span class="z-2">task_secs</span><span class="z-3"> =</span><span class="z-15"> 5</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  notify</span><span>.</span><span class="z-2">tasks</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  notify</span><span>.</span><span class="z-2">tasks_focused</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  opener</span><span class="z-3"> =</span><span class="z-5"> { };</span></span>
+<span class="giallo-l"><span class="z-2">  places</span><span>.</span><span class="z-2">recent_max</span><span class="z-3"> =</span><span class="z-15"> 5</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  places</span><span>.</span><span class="z-2">ssh_hosts</span><span class="z-3"> =</span><span class="z-7"> &quot;suggest&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  remote</span><span>.</span><span class="z-2">poll_secs</span><span class="z-3"> =</span><span class="z-15"> 5</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  remote</span><span>.</span><span class="z-2">preview_max</span><span class="z-3"> =</span><span class="z-15"> 67108864</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  remote</span><span>.</span><span class="z-2">reconnect_tries</span><span class="z-3"> =</span><span class="z-15"> 5</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  sort</span><span>.</span><span class="z-2">remember</span><span class="z-3"> =</span><span class="z-7"> &quot;state&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  tasks</span><span>.</span><span class="z-2">file_workers</span><span class="z-3"> =</span><span class="z-15"> 3</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  terminal</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7"> &quot;xdg-terminal-exec&quot;</span><span class="z-5"> ];</span></span>
+<span class="giallo-l"><span class="z-2">  window</span><span>.</span><span class="z-2">close</span><span class="z-3"> =</span><span class="z-7"> &quot;hide&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  window</span><span>.</span><span class="z-2">window</span><span class="z-3"> =</span><span class="z-7"> &quot;float&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  yazi_config</span><span class="z-3"> =</span><span class="z-7"> &quot;off&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  zoxide</span><span>.</span><span class="z-2">update_db</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-5">}</span><span>;</span></span></code></pre></div>
+</div>
+</div>
+  </main><nav class="toc" aria-label="On this page">
+  <b>On this page</b>
+  <a href="#alone">On its own</a><a href="#shell">With the shell</a><a href="#accounts">Accounts</a><a href="#providers">Services it talks to</a>
+  <a href="#settings">Settings</a><a class="in" href="#grp-general">General</a><a class="in" href="#grp-keymap-cmp">[keymap.cmp]</a><a class="in" href="#grp-keymap-confirm">[keymap.confirm]</a><a class="in" href="#grp-keymap-help">[keymap.help]</a><a class="in" href="#grp-keymap-input">[keymap.input]</a><a class="in" href="#grp-keymap-list">[keymap.list]</a><a class="in" href="#grp-keymap-mgr">[keymap.mgr]</a><a class="in" href="#grp-keymap-pick">[keymap.pick]</a><a class="in" href="#grp-keymap-spot">[keymap.spot]</a><a class="in" href="#grp-keymap-tasks">[keymap.tasks]</a><a class="in" href="#grp-mgr">[mgr]</a><a class="in" href="#grp-modes">[modes]</a><a class="in" href="#grp-notify">[notify]</a><a class="in" href="#grp-open">[open]</a><a class="in" href="#grp-places">[places]</a><a class="in" href="#grp-remote">[remote]</a><a class="in" href="#grp-sort">[sort]</a><a class="in" href="#grp-tasks">[tasks]</a><a class="in" href="#grp-window">[window]</a><a class="in" href="#grp-zoxide">[zoxide]</a><a class="in" href="#grp-nixos-options">NixOS options</a><a class="in" href="#grp-home-manager-options">Home Manager options</a>
+  <a href="#defaults">All defaults</a>
+</nav>
+</div>
+<footer class="foot">
+  <span>GPL-3.0 · generated from the code at shell v0.8.0</span>
+  <a href="https://github.com/spectra-org">github.com/spectra-org</a>
+</footer>
+
+<script src="https://spectra-org.github.io/master/js/theme.js" defer></script>
+<script src="https://spectra-org.github.io/master/js/settings.js" defer></script>
+<script src="https://spectra-org.github.io/master/js/versions.js" defer></script>
+<script src="https://spectra-org.github.io/master/js/search.js" data-index="https://spectra-org.github.io/master/search_index.en.js" data-lunr="https://spectra-org.github.io/master/elasticlunr.min.js" defer></script>
+</body>
+</html>

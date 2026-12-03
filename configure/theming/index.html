@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en" data-spectra-docs>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Other programs · Spectra</title>
+<meta name="description" content="A context-aware desktop shell for Hyprland: every setting, generated from the code.">
+<link rel="stylesheet" href="https://spectra-org.github.io/main.css?h=cafe5a27f01df6df9eef"><style>
+@font-face{font-family:Rubik;src:url("https://spectra-org.github.io/fonts/rubik.woff2?h=8f1000896190661bcbbe") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("https://spectra-org.github.io/fonts/jetbrains-mono.woff2?h=17f8439a32b0cf236a80") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/fonts/material-symbols.woff2?h=cf6f233b3251618c8c02") format("woff2");font-display:block}
+</style>
+<noscript><style>.ms{visibility:visible!important}</style></noscript>
+<script>document.fonts&&document.fonts.load('20px "Material Symbols Rounded"',"home").then(function(f){if(f.length)document.documentElement.classList.add("icons")})</script>
+<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"neutral-light",dark:"neutral-dark"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
+</head>
+<body><input type="checkbox" id="menu" class="menu-toggle" aria-hidden="true" hidden>
+<header class="top">
+  <a class="logo" href="https://spectra-org.github.io"><svg class="mark" viewBox="0 0 128 128" width="28" height="28" aria-hidden="true">
+  <rect x="8" y="8" width="112" height="112" rx="28" class="m-tile"/>
+  <g transform="translate(64 64) scale(0.64) translate(-64 -64)">
+    <path d="M57.3 63.0 A23 23 0 1 1 83.9 29.5" class="accent" fill="none" stroke-width="22"/>
+    <circle cx="83.9" cy="29.5" r="11" class="accent-f"/>
+    <path d="M70.7 65.0 A23 23 0 1 1 44.1 98.5" class="ink" fill="none" stroke-width="22"/>
+    <circle cx="44.1" cy="98.5" r="11" class="ink-f"/>
+  </g>
+</svg>
+Spectra</a>
+  <nav class="parts" aria-label="Sections">
+    <a href="https://spectra-org.github.io">Overview</a>
+    <a href="https://spectra-org.github.io/start">Get started</a>
+    <a href="https://spectra-org.github.io/configure" class="on" aria-current="page">Configure</a>
+    <a href="https://spectra-org.github.io/apps">Apps</a>
+    <a href="https://spectra-org.github.io/reference">Reference</a>
+  </nav>
+  <div class="search" role="search">
+    <span class="ms" aria-hidden="true">search</span>
+    <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+    <kbd>/</kbd>
+    <div class="hits" id="hits" hidden></div>
+  </div>
+  
+<div class="vp" data-version="v0.8" data-base="https://spectra-org.github.io" hidden>
+  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version v0.8" title="Docs version">v0.8<span class="ms" aria-hidden="true">expand_more</span></button>
+  <div class="vm" id="vmenu" role="menu" aria-label="Docs version" hidden></div>
+  <template id="vitem"><a role="menuitemradio" tabindex="-1"><span class="vl"></span><span class="ms" aria-hidden="true">check</span></a></template>
+</div>
+
+  
+<div class="sw" role="radiogroup" aria-label="Colours" data-light="neutral-light" data-dark="neutral-dark">
+  <button type="button" role="radio" data-t="light" title="Light" aria-label="Light"><span class="ms" aria-hidden="true">light_mode</span><span>Light</span></button>
+  <button type="button" role="radio" data-t="dark" title="Dark" aria-label="Dark"><span class="ms" aria-hidden="true">dark_mode</span><span>Dark</span></button>
+  <button type="button" role="radio" data-t="auto" title="Follow the system" aria-label="Auto: follow the system"><span class="ms" aria-hidden="true">contrast</span><span>Auto</span></button>
+</div>
+
+  <a class="src" href="https://github.com/spectra-org/shell" title="Source code" aria-label="Source code"><span class="ms" aria-hidden="true">code</span></a>
+  <label class="menu" for="menu" title="Menu" aria-label="Menu"><span class="ms" aria-hidden="true">menu</span></label>
+</header>
+<nav class="drawer" aria-label="Menu">
+  <a class="sec" href="https://spectra-org.github.io"><span class="ms" aria-hidden="true">home</span>Overview</a>
+  <a class="sec" href="https://spectra-org.github.io/start"><span class="ms" aria-hidden="true">rocket_launch</span>Get started</a>
+  <a class="sec on" href="https://spectra-org.github.io/configure"><span class="ms f" aria-hidden="true">tune</span>Configure</a>
+  <div class="nest">
+<a href="https://spectra-org.github.io/configure"><span class="ms" aria-hidden="true">tune</span>All features</a>
+<h5>On your desktop</h5><a href="https://spectra-org.github.io/configure/bar"><span class="ms" aria-hidden="true">side_navigation</span>Bar</a><a href="https://spectra-org.github.io/configure/launcher"><span class="ms" aria-hidden="true">search</span>Launcher</a><a href="https://spectra-org.github.io/configure/lock"><span class="ms" aria-hidden="true">lock</span>Lock screen</a><a href="https://spectra-org.github.io/configure/notifications"><span class="ms" aria-hidden="true">notifications</span>Notifications</a><a href="https://spectra-org.github.io/configure/media"><span class="ms" aria-hidden="true">album</span>Media</a><a href="https://spectra-org.github.io/configure/weather"><span class="ms" aria-hidden="true">partly_cloudy_day</span>Weather</a><a href="https://spectra-org.github.io/configure/osd"><span class="ms" aria-hidden="true">volume_up</span>On-screen display</a>
+<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a><a href="https://spectra-org.github.io/configure/theming" class="on" aria-current="page"><span class="ms f" aria-hidden="true">format_paint</span>Other programs</a>
+<h5>Modes: games, sharing, away</h5><a href="https://spectra-org.github.io/configure/rules"><span class="ms" aria-hidden="true">contrast</span>Modes and rules</a><a href="https://spectra-org.github.io/configure/sharing"><span class="ms" aria-hidden="true">screen_share</span>Screen sharing</a><a href="https://spectra-org.github.io/configure/gaming"><span class="ms" aria-hidden="true">sports_esports</span>Gaming</a><a href="https://spectra-org.github.io/configure/stats"><span class="ms" aria-hidden="true">monitoring</span>System stats</a><a href="https://spectra-org.github.io/configure/idle"><span class="ms" aria-hidden="true">bedtime</span>Idle</a>
+<h5>Screens and devices</h5><a href="https://spectra-org.github.io/configure/brightness"><span class="ms" aria-hidden="true">brightness_6</span>Brightness</a><a href="https://spectra-org.github.io/configure/monitors"><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</a><a href="https://spectra-org.github.io/configure/capture"><span class="ms" aria-hidden="true">screenshot_region</span>Screenshots and recording</a>
+<h5>More</h5><a href="https://spectra-org.github.io/configure/other"><span class="ms" aria-hidden="true">more_horiz</span>Other settings</a>
+</div>
+  <a class="sec" href="https://spectra-org.github.io/apps"><span class="ms" aria-hidden="true">apps</span>Apps</a>
+  <a class="sec" href="https://spectra-org.github.io/reference"><span class="ms" aria-hidden="true">menu_book</span>Reference</a>
+</nav>
+
+<div class="doc"><aside class="side" aria-label="Pages">
+<a href="https://spectra-org.github.io/configure"><span class="ms" aria-hidden="true">tune</span>All features</a>
+<h5>On your desktop</h5><a href="https://spectra-org.github.io/configure/bar"><span class="ms" aria-hidden="true">side_navigation</span>Bar</a><a href="https://spectra-org.github.io/configure/launcher"><span class="ms" aria-hidden="true">search</span>Launcher</a><a href="https://spectra-org.github.io/configure/lock"><span class="ms" aria-hidden="true">lock</span>Lock screen</a><a href="https://spectra-org.github.io/configure/notifications"><span class="ms" aria-hidden="true">notifications</span>Notifications</a><a href="https://spectra-org.github.io/configure/media"><span class="ms" aria-hidden="true">album</span>Media</a><a href="https://spectra-org.github.io/configure/weather"><span class="ms" aria-hidden="true">partly_cloudy_day</span>Weather</a><a href="https://spectra-org.github.io/configure/osd"><span class="ms" aria-hidden="true">volume_up</span>On-screen display</a>
+<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a><a href="https://spectra-org.github.io/configure/theming" class="on" aria-current="page"><span class="ms f" aria-hidden="true">format_paint</span>Other programs</a>
+<h5>Modes: games, sharing, away</h5><a href="https://spectra-org.github.io/configure/rules"><span class="ms" aria-hidden="true">contrast</span>Modes and rules</a><a href="https://spectra-org.github.io/configure/sharing"><span class="ms" aria-hidden="true">screen_share</span>Screen sharing</a><a href="https://spectra-org.github.io/configure/gaming"><span class="ms" aria-hidden="true">sports_esports</span>Gaming</a><a href="https://spectra-org.github.io/configure/stats"><span class="ms" aria-hidden="true">monitoring</span>System stats</a><a href="https://spectra-org.github.io/configure/idle"><span class="ms" aria-hidden="true">bedtime</span>Idle</a>
+<h5>Screens and devices</h5><a href="https://spectra-org.github.io/configure/brightness"><span class="ms" aria-hidden="true">brightness_6</span>Brightness</a><a href="https://spectra-org.github.io/configure/monitors"><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</a><a href="https://spectra-org.github.io/configure/capture"><span class="ms" aria-hidden="true">screenshot_region</span>Screenshots and recording</a>
+<h5>More</h5><a href="https://spectra-org.github.io/configure/other"><span class="ms" aria-hidden="true">more_horiz</span>Other settings</a>
+</aside>
+  <main class="page" id="top">
+    <p class="vbanner" id="vbanner" role="note" hidden></p>
+    <div class="hello">
+  <h1>Other programs</h1>
+  <p>Other programs follow Spectra's colours live: kitty, btop, tmux, Hyprland, GTK,
+Zen and its web pages, Signal, Discord and more. Every change can be taken
+back with one command.</p>
+  <div class="where">
+    <span>Settings in</span><span class="pill">theming.toml</span>
+  </div>
+</div>
+<div class="callout"><span class="ms" aria-hidden="true">public</span><p><b>Works without the shell.</b> Follows a theme.json of your own (<code>theme</code>). With the shell: follows the shell's colours and wallpaper live.</p></div><div class="bento">
+  <div class="c w6" id="alone">
+    <h3><span class="ms" aria-hidden="true">deployed_code</span>On its own</h3>
+    <ul class="list"><li>It follows a theme.json: Spectra's by default. Without the shell, point <code>theme</code> at a theme.json of your own.</li><li>Pick the programs with <code>programs.spectra.theming.apps</code> (none by default); <code>spectra-theming off</code> gives every program its own colours back, <code>revert</code> removes everything it wrote.</li></ul>
+    <pre class="giallo z-code" ><code data-lang="nix"><span class="giallo-l"><span class="z-5 z-i"># alone, or beside the shell (the flake input as in Get started)</span></span>
+<span class="giallo-l"><span>home-manager</span><span class="z-3">.</span><span>sharedModules =</span><span class="z-5"> [</span></span>
+<span class="giallo-l"><span>  inputs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>homeManagerModules</span><span class="z-3">.</span><span>spectra-theming</span></span>
+<span class="giallo-l"><span class="z-5">]</span><span>;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5 z-i"># in your home-manager config</span></span>
+<span class="giallo-l"><span>programs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>theming</span><span class="z-3">.</span><span>enable =</span><span class="z-10"> true</span><span>;</span></span></code></pre>
+  </div>
+  <div class="c w6" id="shell">
+    <h3><span class="ms" aria-hidden="true">dashboard</span>With the Spectra shell</h3>
+    <ul class="list"><li>Every program follows the shell's scheme, and the wallpaper's colours when the scheme comes from the wallpaper, live while you preview wallpapers.</li><li>Zen also recolours this site with the <code>spectra-docs</code> web style.</li></ul>
+    <p class="muted">Both modules together: <code>homeManagerModules.default</code>, or this one next to <code>spectra-shell</code>.</p>
+  </div>
+  <div class="c w6" id="supported">
+    <h3><span class="ms" aria-hidden="true">checklist</span>Supported</h3>
+    <div class="scroll">
+    <table class="opts matrix">
+      <thead><tr><th>Program</th><th>Target</th><th>How it updates</th></tr></thead>
+      <tbody>
+        <tr><td>kitty</td><td><code>kitty</code></td><td>Reloads live</td></tr>
+        <tr><td>btop</td><td><code>btop</code></td><td>Reloads live</td></tr>
+        <tr><td>tmux</td><td><code>tmux</code></td><td>Reloads live</td></tr>
+        <tr><td>fish (and starship with your template)</td><td><code>fish</code>, <code>starship</code></td><td>At the next prompt</td></tr>
+        <tr><td>Neovim</td><td><code>nvim</code></td><td>Reloads live</td></tr>
+        <tr><td>Obsidian</td><td><code>obsidian</code></td><td>Live, a snippet in each vault you add</td></tr>
+        <tr><td>Hyprland</td><td><code>hyprland</code></td><td>Live</td></tr>
+        <tr><td>GTK apps</td><td><code>gtk</code></td><td>Live for GTK 4.20+ (needs the NixOS part)</td></tr>
+        <tr><td>Qt apps (Kvantum), dconf</td><td><code>kvantum</code>, <code>dconf</code></td><td>At the app's start; experimental</td></tr>
+        <tr><td>Spectra's app icons</td><td><code>icons</code></td><td>With the colours</td></tr>
+        <tr><td>Zen and web pages</td><td><code>zen</code>, <code>zen-web</code>, <code>vimium</code></td><td>Live (Catppuccin userstyles for the sites you pick)</td></tr>
+        <tr><td>qutebrowser</td><td><code>qutebrowser</code></td><td>Live</td></tr>
+        <tr><td>Vesktop (Discord)</td><td><code>vesktop</code></td><td>Live</td></tr>
+        <tr><td>Signal, Element, Teams</td><td><code>signal</code>, <code>element</code>, <code>teams</code></td><td>Live, with the patched package</td></tr>
+        <tr><td>Prism Launcher</td><td><code>prism</code></td><td>Live with the patched package</td></tr>
+        <tr><td>Other tools (base16)</td><td><code>palette</code></td><td>A palette file; yazi, bat, delta, fzf, atuin and lsd follow the terminal</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>
+
+
+<h2 class="sect" id="settings">Settings</h2>
+<div class="others" data-others>
+  <div class="others-head">
+    <label class="find"><span class="ms" aria-hidden="true">search</span><input type="search" placeholder="Find a setting on this page" aria-label="Find a setting on this page" data-find></label>
+    <p class="muted">Each goes into <code>theming.toml</code>; in Nix under <code class="nixpath">programs.spectra.theming.settings</code>.</p>
+  </div>
+  <details class="grp" id="grp-dconf" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[dconf]</code><span class="pill">1</span></summary>
+    <div class="klist">
+      <details class="k" id="s-dconf-command" data-q="dconf.command the dconf command (`dconf read|write|reset`). default: `dconf` from
+path; home manager sets the packaged one.">
+        <summary><code class="key">dconf.command</code><span class="def">unset</span><span class="one">The dconf command (<code>dconf read|write|reset</code>).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The dconf command (<code>dconf read|write|reset</code>). Default: <code>dconf</code> from
+PATH; Home Manager sets the packaged one.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">theming.toml</span><pre><code>[dconf]
+command = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.theming.settings.dconf.command = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-general" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>General<span class="pill">6</span></summary>
+    <div class="klist">
+      <details class="k" id="s-enable" data-q="enable recolour other apps with spectra&#39;s theme (the targets below).
+default: on in theming.toml (its own file), off as `[theming]` in config.toml.">
+        <summary><code class="key">enable</code><span class="def">true</span><span class="one">Recolour other apps with Spectra's theme (the targets below).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Recolour other apps with Spectra's theme (the targets below).
+Default: on in theming.toml (its own file), off as <code>[theming]</code> in config.toml.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">theming.toml</span><pre><code>enable = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.theming.settings.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-fallback" data-q="fallback a directory with each target&#39;s file rendered with your own (stylix)
+colours, written back by `off` and on a revert. the home-manager module
+builds it from stylix&#39;s colours.">
+        <summary><code class="key">fallback</code><span class="def">unset</span><span class="one">A directory with each target's file rendered with your own (Stylix) colours, written back by <code>off</code> and on a revert.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>A directory with each target's file rendered with your own (Stylix)
+colours, written back by <code>off</code> and on a revert. The home-manager module
+builds it from Stylix's colours.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">theming.toml</span><pre><code>fallback = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.theming.settings.fallback = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-preview" data-q="preview while the wallpaper picker previews a picture: `all` (default) recolours
+every app once the selection rests `preview_delay_ms` (gtk and zen&#39;s
+web pages a little later), `fast` only the quick ones (gtk and web pages
+follow the pick), `none` no app (they all follow the pick).">
+        <summary><code class="key">preview</code><span class="def">&quot;all&quot;</span><span class="one">While the wallpaper picker previews a picture: <code>all</code> (default) recolours every app once the selection rests <code>preview_delay_ms</code> (GTK and Zen's web pages a little later), <code>fast</code> only the quick ones (GTK and web pages follow the pick), <code>none</code> no app (they all follow the pick).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>While the wallpaper picker previews a picture: <code>all</code> (default) recolours
+every app once the selection rests <code>preview_delay_ms</code> (GTK and Zen's
+web pages a little later), <code>fast</code> only the quick ones (GTK and web pages
+follow the pick), <code>none</code> no app (they all follow the pick).</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">all</span><span class="pill">fast</span><span class="pill">none</span>
+          </div>
+          <div class="copyline"><span class="muted">theming.toml</span><pre><code>preview = &quot;all&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.theming.settings.preview = &quot;all&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-preview-delay-ms" data-q="preview_delay_ms how long the picker&#39;s selection rests before apps follow its preview,
+in ms. default 300.">
+        <summary><code class="key">preview_delay_ms</code><span class="def">unset</span><span class="one">How long the picker's selection rests before apps follow its preview, in ms.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>How long the picker's selection rests before apps follow its preview,
+in ms. Default 300.</p>
+
+          <div class="vals"><span class="pill">int 0–5000</span>
+          </div>
+          <div class="copyline"><span class="muted">theming.toml</span><pre><code>preview_delay_ms = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.theming.settings.preview_delay_ms = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-targets" data-q="targets targets by name. built-in: `kitty`, `btop`, `tmux`, `hyprland`,
+`vesktop`, `fish`, `nvim`, `starship`, `obsidian`, `gtk`, `zen`,
+`zen-web`, `vimium`, `icons`, `palette` (palette.yaml and palette.json, the
+base16 colours for other tools), `kvantum` (a kvantum theme `spectra`,
+for qt apps at their start), `dconf` (only the ones listed and enabled run; `starship` needs
+`template`, your starship.toml with `palette = &quot;spectra&quot;`; `zen-web`
+needs `web`); any other name is your own and needs `template` and `file`.">
+        <summary><code class="key">targets</code><span class="def">table of tables</span><span class="one">Targets by name.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Targets by name. Built-in: <code>kitty</code>, <code>btop</code>, <code>tmux</code>, <code>hyprland</code>,
+<code>vesktop</code>, <code>fish</code>, <code>nvim</code>, <code>starship</code>, <code>obsidian</code>, <code>gtk</code>, <code>zen</code>,
+<code>zen-web</code>, <code>vimium</code>, <code>icons</code>, <code>palette</code> (palette.yaml and palette.json, the
+base16 colours for other tools), <code>kvantum</code> (a Kvantum theme <code>Spectra</code>,
+for Qt apps at their start), <code>dconf</code> (only the ones listed and enabled run; <code>starship</code> needs
+<code>template</code>, your starship.toml with <code>palette = "spectra"</code>; <code>zen-web</code>
+needs <code>web</code>); any other name is your own and needs <code>template</code> and <code>file</code>.</p>
+
+          <div class="vals"><span class="pill">table of tables</span>
+          </div>
+          <ul class="valdocs"><li><code>&lt;name&gt;.colours</code> <span class="pill">enum</span> <code>ansi</code> (terminal palette indices: what is already printed recolours with the terminal's live palette) or <code>truecolor</code> (hex).</li><li><code>&lt;name&gt;.enable</code> <span class="pill">bool</span> Render and reload this target.</li><li><code>&lt;name&gt;.fallback</code> <span class="pill">string</span> This target's fallback file instead of <code>&lt;fallback&gt;/&lt;file&gt;</code>.</li><li><code>&lt;name&gt;.file</code> <span class="pill">string</span> The file name inside <code>$XDG_STATE_HOME/spectra/theming/</code> (one directory deep at most).</li><li><code>&lt;name&gt;.kind</code> <span class="pill">enum</span> <code>include</code> (the app reads it as an extra; missing means your colours) or <code>pointer</code> (the app's theme setting names it).</li><li><code>&lt;name&gt;.reload</code> <span class="pill">list of string</span> A command run after each render (<code>{file}</code>: the rendered file).</li><li><code>&lt;name&gt;.template</code> <span class="pill">string</span> A template file (base16 and role tags, see the README); default: the built-in one.</li></ul>
+        </div>
+      </details>
+      <details class="k" id="s-theme" data-q="theme the theme.json to follow. default: spectra&#39;s
+(`$xdg_state_home/spectra/theme.json`).">
+        <summary><code class="key">theme</code><span class="def">unset</span><span class="one">The theme.json to follow.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The theme.json to follow. Default: Spectra's
+(<code>$XDG_STATE_HOME/spectra/theme.json</code>).</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">theming.toml</span><pre><code>theme = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.theming.settings.theme = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-icons" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[icons]</code><span class="pill">1</span></summary>
+    <div class="klist">
+      <details class="k" id="s-icons-style" data-q="icons.style which theme colours the icons take: `primary` (default) or `tonal`.">
+        <summary><code class="key">icons.style</code><span class="def">&quot;primary&quot;</span><span class="one">Which theme colours the icons take: <code>primary</code> (default) or <code>tonal</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Which theme colours the icons take: <code>primary</code> (default) or <code>tonal</code>.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">primary</span><span class="pill">tonal</span>
+          </div>
+          <ul class="valdocs"><li><code>primary</code> The packaged look in the theme's colours: a surface tile,
+primary strokes, a tertiary accent (with Catppuccin: the packaged
+icons exactly).</li><li><code>tonal</code> One hue: a primary-container tile, light strokes on it, the
+primary as the accent.</li></ul>
+          <div class="copyline"><span class="muted">theming.toml</span><pre><code>[icons]
+style = &quot;primary&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.theming.settings.icons.style = &quot;primary&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-icons-variants" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[icons.variants]</code><span class="pill">2</span></summary>
+    <div class="klist">
+      <details class="k" id="s-icons-variants-dark" data-q="icons.variants.dark the icon theme while spectra is dark.">
+        <summary><code class="key">icons.variants.dark</code><span class="def">unset</span><span class="one">The icon theme while Spectra is dark.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The icon theme while Spectra is dark.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">theming.toml</span><pre><code>[icons.variants]
+dark = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.theming.settings.icons.variants.dark = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-icons-variants-light" data-q="icons.variants.light the icon theme while spectra is light.">
+        <summary><code class="key">icons.variants.light</code><span class="def">unset</span><span class="one">The icon theme while Spectra is light.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The icon theme while Spectra is light.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">theming.toml</span><pre><code>[icons.variants]
+light = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.theming.settings.icons.variants.light = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-kvantum" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[kvantum]</code><span class="pill">1</span></summary>
+    <div class="klist">
+      <details class="k" id="s-kvantum-dir" data-q="kvantum.dir kvantum&#39;s config folder; the theme is copied to `&lt;dir&gt;/spectra/`
+(only while the folder exists). default: `$xdg_config_home/kvantum`.">
+        <summary><code class="key">kvantum.dir</code><span class="def">unset</span><span class="one">Kvantum's config folder; the theme is copied to <code>&lt;dir&gt;/Spectra/</code> (only while the folder exists).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Kvantum's config folder; the theme is copied to <code>&lt;dir&gt;/Spectra/</code>
+(only while the folder exists). Default: <code>$XDG_CONFIG_HOME/Kvantum</code>.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">theming.toml</span><pre><code>[kvantum]
+dir = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.theming.settings.kvantum.dir = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-obsidian" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[obsidian]</code><span class="pill">1</span></summary>
+    <div class="klist">
+      <details class="k" id="s-obsidian-vaults" data-q="obsidian.vaults vault folders (absolute, or relative to your home) that get the
+snippet, a copy at `&lt;vault&gt;/.obsidian/snippets/spectra.css`, besides
+the ones `spectra-theming obsidian add` chose. switch the `spectra`
+snippet on once per vault (settings → appearance → css snippets).">
+        <summary><code class="key">obsidian.vaults</code><span class="def">[]</span><span class="one">Vault folders (absolute, or relative to your home) that get the snippet, a copy at <code>&lt;vault&gt;/.obsidian/snippets/spectra.css</code>, besides the ones <code>spectra-theming obsidian add</code> chose.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Vault folders (absolute, or relative to your home) that get the
+snippet, a copy at <code>&lt;vault&gt;/.obsidian/snippets/spectra.css</code>, besides
+the ones <code>spectra-theming obsidian add</code> chose. Switch the <code>spectra</code>
+snippet on once per vault (Settings → Appearance → CSS snippets).</p>
+
+          <div class="vals"><span class="pill">list of string</span>
+          </div>
+          <div class="copyline"><span class="muted">theming.toml</span><pre><code>[obsidian]
+vaults = []</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.theming.settings.obsidian.vaults = [ ];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-prism" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[prism]</code><span class="pill">1</span></summary>
+    <div class="klist">
+      <details class="k" id="s-prism-themes" data-q="prism.themes prism launcher&#39;s themes folder, where the target&#39;s theme is copied as
+`spectra/theme.json` (only while the folder exists). default:
+`$xdg_data_home/prismlauncher/themes`.">
+        <summary><code class="key">prism.themes</code><span class="def">unset</span><span class="one">Prism Launcher's themes folder, where the target's theme is copied as <code>Spectra/theme.json</code> (only while the folder exists).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Prism Launcher's themes folder, where the target's theme is copied as
+<code>Spectra/theme.json</code> (only while the folder exists). Default:
+<code>$XDG_DATA_HOME/PrismLauncher/themes</code>.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">theming.toml</span><pre><code>[prism]
+themes = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.theming.settings.prism.themes = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-vesktop" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[vesktop]</code><span class="pill">1</span></summary>
+    <div class="klist">
+      <details class="k" id="s-vesktop-themes" data-q="vesktop.themes vencord&#39;s themes folder, where the target&#39;s `spectra.theme.css` is
+copied (vencord watches it). default: `$xdg_config_home/vesktop/themes`;
+discord with vencord: `~/.config/vencord/themes`.">
+        <summary><code class="key">vesktop.themes</code><span class="def">unset</span><span class="one">Vencord's themes folder, where the target's <code>spectra.theme.css</code> is copied (Vencord watches it).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Vencord's themes folder, where the target's <code>spectra.theme.css</code> is
+copied (Vencord watches it). Default: <code>$XDG_CONFIG_HOME/vesktop/themes</code>;
+Discord with Vencord: <code>~/.config/Vencord/themes</code>.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">theming.toml</span><pre><code>[vesktop]
+themes = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.theming.settings.vesktop.themes = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-web" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[web]</code><span class="pill">6</span></summary>
+    <div class="klist">
+      <details class="k" id="s-web-accent" data-q="web.accent the accent the styles use (a catppuccin colour name: `blue` is
+spectra&#39;s base0d, `mauve` base0e, …).">
+        <summary><code class="key">web.accent</code><span class="def">&quot;blue&quot;</span><span class="one">The accent the styles use (a Catppuccin colour name: <code>blue</code> is Spectra's base0D, <code>mauve</code> base0E, …).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The accent the styles use (a Catppuccin colour name: <code>blue</code> is
+Spectra's base0D, <code>mauve</code> base0E, …).</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">theming.toml</span><pre><code>[web]
+accent = &quot;blue&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.theming.settings.web.accent = &quot;blue&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-web-lessc" data-q="web.lessc the less compiler. default: `lessc` on path; the home-manager module
+sets nixpkgs&#39; lessc.">
+        <summary><code class="key">web.lessc</code><span class="def">unset</span><span class="one">The LESS compiler.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The LESS compiler. Default: <code>lessc</code> on PATH; the home-manager module
+sets nixpkgs' lessc.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">theming.toml</span><pre><code>[web]
+lessc = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.theming.settings.web.lessc = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-web-mail" data-q="web.mail mail bodies in proton mail (the `proton` style leaves them light, as
+sent): `filter` maps every mail&#39;s colours onto spectra&#39;s (white →
+background, black → text, hues kept, images toned back; like dark
+reader&#39;s filter mode), `theme` (default) colours only mails that set none
+and keeps the mail as designed (its own dark css never fires),
+`original` leaves them as sent.">
+        <summary><code class="key">web.mail</code><span class="def">&quot;theme&quot;</span><span class="one">Mail bodies in Proton Mail (the <code>proton</code> style leaves them light, as sent): <code>filter</code> maps every mail's colours onto Spectra's (white → background, black → text, hues kept, images toned back; like Dark Reader's filter mode), <code>theme</code> (default) colours only mails that set none and keeps the mail as designed (its own dark CSS never fires), <code>original</code> leaves them as sent.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Mail bodies in Proton Mail (the <code>proton</code> style leaves them light, as
+sent): <code>filter</code> maps every mail's colours onto Spectra's (white →
+background, black → text, hues kept, images toned back; like Dark
+Reader's filter mode), <code>theme</code> (default) colours only mails that set none
+and keeps the mail as designed (its own dark CSS never fires),
+<code>original</code> leaves them as sent.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill">filter</span><span class="pill on">theme</span><span class="pill">original</span>
+          </div>
+          <ul class="valdocs"><li><code>filter</code> Every mail's colours mapped onto Spectra's (white → background,
+black → text, hues kept, images toned back), like Dark Reader's
+filter mode: readable whatever colours the sender set.</li><li><code>theme</code> Spectra's colours only where the mail sets none; mails with their
+own backgrounds stay as sent, and its own dark-mode CSS never fires
+(the frame is light): the mail looks as designed.</li><li><code>original</code> As sent (Catppuccin's choice): light.</li></ul>
+          <div class="copyline"><span class="muted">theming.toml</span><pre><code>[web]
+mail = &quot;theme&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.theming.settings.web.mail = &quot;theme&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-web-options" data-q="web.options a style&#39;s own options (its `@var`s, as in stylus), by style, e.g.
+`{ github = { zen = &quot;1&quot; } }`. values are less. default: the style&#39;s.">
+        <summary><code class="key">web.options</code><span class="def">{}</span><span class="one">A style's own options (its <code>@var</code>s, as in Stylus), by style, e.g. <code>{ github = { zen = "1" } }</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>A style's own options (its <code>@var</code>s, as in Stylus), by style, e.g.
+<code>{ github = { zen = "1" } }</code>. Values are LESS. Default: the style's.</p>
+
+          <div class="vals"><span class="pill">table</span>
+          </div>
+          <div class="copyline"><span class="muted">theming.toml</span><pre><code>[web]
+options = {}</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.theming.settings.web.options = { };</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-web-styles" data-q="web.styles catppuccin userstyles to render for the `zen-web` target, by their
+folder in catppuccin/userstyles (`styles/&lt;name&gt;`), e.g. `proton`,
+`github`, `youtube`. each applies only to its own site. built in:
+`spectra-docs`, spectra&#39;s docs site in your theme&#39;s colours.">
+        <summary><code class="key">web.styles</code><span class="def">[]</span><span class="one">Catppuccin userstyles to render for the <code>zen-web</code> target, by their folder in catppuccin/userstyles (<code>styles/&lt;name&gt;</code>), e.g. <code>proton</code>, <code>github</code>, <code>youtube</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Catppuccin userstyles to render for the <code>zen-web</code> target, by their
+folder in catppuccin/userstyles (<code>styles/&lt;name&gt;</code>), e.g. <code>proton</code>,
+<code>github</code>, <code>youtube</code>. Each applies only to its own site. Built in:
+<code>spectra-docs</code>, Spectra's docs site in your theme's colours.</p>
+
+          <div class="vals"><span class="pill">list of string</span>
+          </div>
+          <div class="copyline"><span class="muted">theming.toml</span><pre><code>[web]
+styles = []</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.theming.settings.web.styles = [ ];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-web-userstyles" data-q="web.userstyles a catppuccin/userstyles checkout (with `lib/` and `styles/`). the
+home-manager module sets a pinned copy.">
+        <summary><code class="key">web.userstyles</code><span class="def">unset</span><span class="one">A catppuccin/userstyles checkout (with <code>lib/</code> and <code>styles/</code>).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>A catppuccin/userstyles checkout (with <code>lib/</code> and <code>styles/</code>). The
+home-manager module sets a pinned copy.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">theming.toml</span><pre><code>[web]
+userstyles = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.theming.settings.web.userstyles = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-zen" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[zen]</code><span class="pill">1</span></summary>
+    <div class="klist">
+      <details class="k" id="s-zen-light-frames" data-q="zen.light_frames sites (domains, with their subdomains) whose embedded frames keep a
+light `prefers-color-scheme` while the page itself follows spectra&#39;s
+mode: a webmail&#39;s message frame, so a newsletter looks as designed
+and only the page around it goes dark. every other frame follows the
+page. default: none (proton mail has `web.mail = &quot;theme&quot;`).">
+        <summary><code class="key">zen.light_frames</code><span class="def">[]</span><span class="one">Sites (domains, with their subdomains) whose embedded frames keep a light <code>prefers-color-scheme</code> while the page itself follows Spectra's mode: a webmail's message frame, so a newsletter looks as designed and only the page around it goes dark.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Sites (domains, with their subdomains) whose embedded frames keep a
+light <code>prefers-color-scheme</code> while the page itself follows Spectra's
+mode: a webmail's message frame, so a newsletter looks as designed
+and only the page around it goes dark. Every other frame follows the
+page. Default: none (Proton Mail has <code>web.mail = "theme"</code>).</p>
+
+          <div class="vals"><span class="pill">list of string</span>
+          </div>
+          <div class="copyline"><span class="muted">theming.toml</span><pre><code>[zen]
+light_frames = []</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.theming.settings.zen.light_frames = [ ];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <p class="muted none" hidden>No setting on this page matches.</p>
+</div>
+
+
+<h2 class="sect" id="defaults">All defaults</h2>
+<div class="c">
+  <div class="tabs">
+  <div class="chips">
+    <input type="radio" name="defaults-tabs" id="defaults-tabs-a" class="t1" checked><label for="defaults-tabs-a">theming.toml</label>
+    <input type="radio" name="defaults-tabs" id="defaults-tabs-b" class="t2"><label for="defaults-tabs-b">Nix (home-manager)</label>
+  </div>
+  <div class="pane p1"><pre class="giallo z-code" ><code data-lang="toml"><span class="giallo-l"><span class="z-5 z-i"># theming.toml</span></span>
+<span class="giallo-l"><span>enable</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>preview</span><span class="z-3"> =</span><span class="z-7"> &quot;all&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>icons</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>style</span><span class="z-3"> =</span><span class="z-7"> &quot;primary&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>obsidian</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>vaults</span><span class="z-3"> =</span><span class="z-5"> []</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>web</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>accent</span><span class="z-3"> =</span><span class="z-7"> &quot;blue&quot;</span></span>
+<span class="giallo-l"><span>mail</span><span class="z-3"> =</span><span class="z-7"> &quot;theme&quot;</span></span>
+<span class="giallo-l"><span>options</span><span class="z-3"> =</span><span class="z-5"> {}</span></span>
+<span class="giallo-l"><span>styles</span><span class="z-3"> =</span><span class="z-5"> []</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>zen</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>light_frames</span><span class="z-3"> =</span><span class="z-5"> []</span></span></code></pre></div>
+  <div class="pane p2"><pre class="giallo z-code" ><code data-lang="nix"><span class="giallo-l"><span>programs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>theming</span><span class="z-3">.</span><span>settings =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">  enable</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  icons</span><span>.</span><span class="z-2">style</span><span class="z-3"> =</span><span class="z-7"> &quot;primary&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  obsidian</span><span>.</span><span class="z-2">vaults</span><span class="z-3"> =</span><span class="z-5"> [ ];</span></span>
+<span class="giallo-l"><span class="z-2">  preview</span><span class="z-3"> =</span><span class="z-7"> &quot;all&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  web</span><span>.</span><span class="z-2">accent</span><span class="z-3"> =</span><span class="z-7"> &quot;blue&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  web</span><span>.</span><span class="z-2">mail</span><span class="z-3"> =</span><span class="z-7"> &quot;theme&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  web</span><span>.</span><span class="z-2">options</span><span class="z-3"> =</span><span class="z-5"> { };</span></span>
+<span class="giallo-l"><span class="z-2">  web</span><span>.</span><span class="z-2">styles</span><span class="z-3"> =</span><span class="z-5"> [ ];</span></span>
+<span class="giallo-l"><span class="z-2">  zen</span><span>.</span><span class="z-2">light_frames</span><span class="z-3"> =</span><span class="z-5"> [ ];</span></span>
+<span class="giallo-l"><span class="z-5">}</span><span>;</span></span></code></pre></div>
+</div>
+</div>
+  </main><nav class="toc" aria-label="On this page">
+  <b>On this page</b>
+  <a href="#alone">On its own</a><a href="#shell">With the shell</a><a href="#supported">Supported</a>
+  <a href="#settings">Settings</a><a class="in" href="#grp-dconf">[dconf]</a><a class="in" href="#grp-general">General</a><a class="in" href="#grp-icons">[icons]</a><a class="in" href="#grp-icons-variants">[icons.variants]</a><a class="in" href="#grp-kvantum">[kvantum]</a><a class="in" href="#grp-obsidian">[obsidian]</a><a class="in" href="#grp-prism">[prism]</a><a class="in" href="#grp-vesktop">[vesktop]</a><a class="in" href="#grp-web">[web]</a><a class="in" href="#grp-zen">[zen]</a>
+  <a href="#defaults">All defaults</a>
+</nav>
+</div>
+<footer class="foot">
+  <span>GPL-3.0 · generated from the code at shell v0.8.0</span>
+  <a href="https://github.com/spectra-org">github.com/spectra-org</a>
+</footer>
+
+<script src="https://spectra-org.github.io/js/theme.js" defer></script>
+<script src="https://spectra-org.github.io/js/settings.js" defer></script>
+<script src="https://spectra-org.github.io/js/versions.js" defer></script>
+<script src="https://spectra-org.github.io/js/search.js" data-index="https://spectra-org.github.io/search_index.en.js" data-lunr="https://spectra-org.github.io/elasticlunr.min.js" defer></script>
+</body>
+</html>

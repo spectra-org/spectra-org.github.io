@@ -10,13 +10,13 @@
         <loc>https://spectra-org.github.io/master/apps/calendar/</loc>
     </url>
     <url>
+        <loc>https://spectra-org.github.io/master/apps/files/</loc>
+    </url>
+    <url>
         <loc>https://spectra-org.github.io/master/apps/home/</loc>
     </url>
     <url>
         <loc>https://spectra-org.github.io/master/apps/music/</loc>
-    </url>
-    <url>
-        <loc>https://spectra-org.github.io/master/apps/theming/</loc>
     </url>
     <url>
         <loc>https://spectra-org.github.io/master/apps/vault/</loc>
@@ -71,6 +71,9 @@
     </url>
     <url>
         <loc>https://spectra-org.github.io/master/configure/theme/</loc>
+    </url>
+    <url>
+        <loc>https://spectra-org.github.io/master/configure/theming/</loc>
     </url>
     <url>
         <loc>https://spectra-org.github.io/master/configure/wallpaper/</loc>

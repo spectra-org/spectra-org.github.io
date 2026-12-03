@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Apps · Spectra</title>
 <meta name="description" content="A context-aware desktop shell for Hyprland: every setting, generated from the code.">
-<link rel="stylesheet" href="https://spectra-org.github.io/master/main.css?h=1c6279dd07a7132ad18b">
-<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"catppuccin-latte",dark:"catppuccin-macchiato"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
+<link rel="stylesheet" href="https://spectra-org.github.io/master/main.css?h=cafe5a27f01df6df9eef"><style>
+@font-face{font-family:Rubik;src:url("https://spectra-org.github.io/master/fonts/rubik.woff2?h=8f1000896190661bcbbe") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("https://spectra-org.github.io/master/fonts/jetbrains-mono.woff2?h=17f8439a32b0cf236a80") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/master/fonts/material-symbols.woff2?h=cf6f233b3251618c8c02") format("woff2");font-display:block}
+</style>
+<noscript><style>.ms{visibility:visible!important}</style></noscript>
+<script>document.fonts&&document.fonts.load('20px "Material Symbols Rounded"',"home").then(function(f){if(f.length)document.documentElement.classList.add("icons")})</script>
+<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"neutral-light",dark:"neutral-dark"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
 </head>
 <body><input type="checkbox" id="menu" class="menu-toggle" aria-hidden="true" hidden>
 <header class="top">
@@ -41,7 +47,7 @@ Spectra</a>
 </div>
 
   
-<div class="sw" role="radiogroup" aria-label="Colours" data-light="catppuccin-latte" data-dark="catppuccin-macchiato">
+<div class="sw" role="radiogroup" aria-label="Colours" data-light="neutral-light" data-dark="neutral-dark">
   <button type="button" role="radio" data-t="light" title="Light" aria-label="Light"><span class="ms" aria-hidden="true">light_mode</span><span>Light</span></button>
   <button type="button" role="radio" data-t="dark" title="Dark" aria-label="Dark"><span class="ms" aria-hidden="true">dark_mode</span><span>Dark</span></button>
   <button type="button" role="radio" data-t="auto" title="Follow the system" aria-label="Auto: follow the system"><span class="ms" aria-hidden="true">contrast</span><span>Auto</span></button>
@@ -56,13 +62,13 @@ Spectra</a>
   <a class="sec" href="https://spectra-org.github.io/master/configure"><span class="ms" aria-hidden="true">tune</span>Configure</a>
   <a class="sec on" href="https://spectra-org.github.io/master/apps"><span class="ms f" aria-hidden="true">apps</span>Apps</a>
   <div class="nest">
-<a href="https://spectra-org.github.io/master/apps" class="on" aria-current="page"><span class="ms f" aria-hidden="true">apps</span>All apps</a><a href="https://spectra-org.github.io/master/apps/music"><span class="ms" aria-hidden="true">music_note</span>Music</a><a href="https://spectra-org.github.io/master/apps/calendar"><span class="ms" aria-hidden="true">calendar_month</span>Calendar</a><a href="https://spectra-org.github.io/master/apps/home"><span class="ms" aria-hidden="true">home</span>Home</a><a href="https://spectra-org.github.io/master/apps/vault"><span class="ms" aria-hidden="true">key</span>Passwords</a><a href="https://spectra-org.github.io/master/apps/theming"><span class="ms" aria-hidden="true">format_paint</span>Theming</a>
+<a href="https://spectra-org.github.io/master/apps" class="on" aria-current="page"><span class="ms f" aria-hidden="true">apps</span>All apps</a><a href="https://spectra-org.github.io/master/apps/music"><span class="ms" aria-hidden="true">music_note</span>Music</a><a href="https://spectra-org.github.io/master/apps/calendar"><span class="ms" aria-hidden="true">calendar_month</span>Calendar</a><a href="https://spectra-org.github.io/master/apps/home"><span class="ms" aria-hidden="true">home</span>Home</a><a href="https://spectra-org.github.io/master/apps/vault"><span class="ms" aria-hidden="true">key</span>Passwords</a><a href="https://spectra-org.github.io/master/apps/files"><span class="ms" aria-hidden="true">folder</span>Files</a>
 </div>
   <a class="sec" href="https://spectra-org.github.io/master/reference"><span class="ms" aria-hidden="true">menu_book</span>Reference</a>
 </nav>
 
 <div class="doc"><aside class="side" aria-label="Pages">
-<a href="https://spectra-org.github.io/master/apps" class="on" aria-current="page"><span class="ms f" aria-hidden="true">apps</span>All apps</a><a href="https://spectra-org.github.io/master/apps/music"><span class="ms" aria-hidden="true">music_note</span>Music</a><a href="https://spectra-org.github.io/master/apps/calendar"><span class="ms" aria-hidden="true">calendar_month</span>Calendar</a><a href="https://spectra-org.github.io/master/apps/home"><span class="ms" aria-hidden="true">home</span>Home</a><a href="https://spectra-org.github.io/master/apps/vault"><span class="ms" aria-hidden="true">key</span>Passwords</a><a href="https://spectra-org.github.io/master/apps/theming"><span class="ms" aria-hidden="true">format_paint</span>Theming</a>
+<a href="https://spectra-org.github.io/master/apps" class="on" aria-current="page"><span class="ms f" aria-hidden="true">apps</span>All apps</a><a href="https://spectra-org.github.io/master/apps/music"><span class="ms" aria-hidden="true">music_note</span>Music</a><a href="https://spectra-org.github.io/master/apps/calendar"><span class="ms" aria-hidden="true">calendar_month</span>Calendar</a><a href="https://spectra-org.github.io/master/apps/home"><span class="ms" aria-hidden="true">home</span>Home</a><a href="https://spectra-org.github.io/master/apps/vault"><span class="ms" aria-hidden="true">key</span>Passwords</a><a href="https://spectra-org.github.io/master/apps/files"><span class="ms" aria-hidden="true">folder</span>Files</a>
 </aside>
   <main class="page" id="top">
     <p class="vbanner" id="vbanner" role="note" hidden></p>
@@ -110,17 +116,18 @@ cards. Each has its own settings file (<code>music.toml</code>, …).</p>
         <td><code>spectra-vault</code></td>
       </tr>
       <tr>
-        <td><a href="https://spectra-org.github.io/master/apps/theming"><span class="ms" aria-hidden="true">format_paint</span> Theming</a></td>
-        <td>Other programs follow Spectra's colours live: kitty, btop, tmux, Hyprland, GTK, Zen and its web pages, Signal, Discord and more.</td>
-        <td>Follows a theme.json of your own (<code>theme</code>)</td>
-        <td>Follows the shell's colours and wallpaper live</td>
-        <td><code>spectra-theming</code></td>
+        <td><a href="https://spectra-org.github.io/master/apps/files"><span class="ms" aria-hidden="true">folder</span> Files</a></td>
+        <td>A file manager that works like yazi: its keys, its modes and its three columns, in a window drawn like the rest of Spectra.</td>
+        <td>The window, the file chooser portal and the CLI</td>
+        <td>Nothing yet</td>
+        <td><code>spectra-files</code></td>
       </tr>
     </tbody>
   </table>
   </div>
   <p class="muted"><code>homeManagerModules.default</code> holds the shell's and every app's module, each off until you set its <code>enable</code>; the modules above hold one app alone.</p>
 </div>
+<a class="pointer" href="https://spectra-org.github.io/master/configure/theming"><span class="ms" aria-hidden="true">format_paint</span><span>Other programs follow Spectra&#39;s colours live: kitty, btop, tmux, Hyprland, GTK, Zen and its web pages, Signal, Discord and more. It has no window of its own and works with or without the shell: <b>Other programs</b>, under Configure.</span><span class="ms" aria-hidden="true">arrow_forward</span></a>
 <div class="c prose"><h2 id="accounts">Accounts</h2>
 <p>Music, Calendar, Home and Passwords sign in to your servers. Accounts are not
 part of the config: you add them in the app (its <strong>Accounts</strong> page) or with
@@ -133,7 +140,7 @@ still work; the app shows them locked, as "managed by config".</p>
   </main>
 </div>
 <footer class="foot">
-  <span>GPL-3.0 · generated from the code at shell v0.7.5</span>
+  <span>GPL-3.0 · generated from the code at shell v0.8.0</span>
   <a href="https://github.com/spectra-org">github.com/spectra-org</a>
 </footer>
 

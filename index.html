@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spectra</title>
 <meta name="description" content="A context-aware desktop shell for Hyprland: every setting, generated from the code.">
-<link rel="stylesheet" href="https://spectra-org.github.io/main.css?h=1c6279dd07a7132ad18b">
-<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"catppuccin-latte",dark:"catppuccin-macchiato"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
+<link rel="stylesheet" href="https://spectra-org.github.io/main.css?h=cafe5a27f01df6df9eef"><style>
+@font-face{font-family:Rubik;src:url("https://spectra-org.github.io/fonts/rubik.woff2?h=8f1000896190661bcbbe") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("https://spectra-org.github.io/fonts/jetbrains-mono.woff2?h=17f8439a32b0cf236a80") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/fonts/material-symbols.woff2?h=cf6f233b3251618c8c02") format("woff2");font-display:block}
+</style>
+<noscript><style>.ms{visibility:visible!important}</style></noscript>
+<script>document.fonts&&document.fonts.load('20px "Material Symbols Rounded"',"home").then(function(f){if(f.length)document.documentElement.classList.add("icons")})</script>
+<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"neutral-light",dark:"neutral-dark"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
 </head>
 <body><input type="checkbox" id="menu" class="menu-toggle" aria-hidden="true" hidden>
 <header class="top">
@@ -34,14 +40,14 @@ Spectra</a>
     <div class="hits" id="hits" hidden></div>
   </div>
   
-<div class="vp" data-version="v0.7" data-base="https://spectra-org.github.io" hidden>
-  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version v0.7" title="Docs version">v0.7<span class="ms" aria-hidden="true">expand_more</span></button>
+<div class="vp" data-version="v0.8" data-base="https://spectra-org.github.io" hidden>
+  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version v0.8" title="Docs version">v0.8<span class="ms" aria-hidden="true">expand_more</span></button>
   <div class="vm" id="vmenu" role="menu" aria-label="Docs version" hidden></div>
   <template id="vitem"><a role="menuitemradio" tabindex="-1"><span class="vl"></span><span class="ms" aria-hidden="true">check</span></a></template>
 </div>
 
   
-<div class="sw" role="radiogroup" aria-label="Colours" data-light="catppuccin-latte" data-dark="catppuccin-macchiato">
+<div class="sw" role="radiogroup" aria-label="Colours" data-light="neutral-light" data-dark="neutral-dark">
   <button type="button" role="radio" data-t="light" title="Light" aria-label="Light"><span class="ms" aria-hidden="true">light_mode</span><span>Light</span></button>
   <button type="button" role="radio" data-t="dark" title="Dark" aria-label="Dark"><span class="ms" aria-hidden="true">dark_mode</span><span>Dark</span></button>
   <button type="button" role="radio" data-t="auto" title="Follow the system" aria-label="Auto: follow the system"><span class="ms" aria-hidden="true">contrast</span><span>Auto</span></button>
@@ -96,6 +102,64 @@ Spectra</a>
     <span>Every piece and every app takes its colours from one scheme: built in or made from your wallpaper, light or dark.</span>
   </li>
 </ul>
+<h2 class="sect">It reacts</h2>
+<p class="muted">Spectra notices what is going on and switches a mode; the desktop reacts. Try it:</p>
+
+<div class="modes" data-part>
+  <div class="try single">
+    <div class="big">
+      <div class="seg chips knob" role="radiogroup" aria-label="Mode">
+        <input type="radio" name="ov" id="ov-none" value="none" data-view="0" checked>
+        <label for="ov-none"><span class="ms" aria-hidden="true">do_not_disturb_off</span>No mode</label>
+        <input type="radio" name="ov" id="ov-gaming" value="gaming" data-view="1">
+        <label for="ov-gaming"><span class="ms f" aria-hidden="true">sports_esports</span>Gaming</label>
+        <input type="radio" name="ov" id="ov-sharing" value="sharing" data-view="2">
+        <label for="ov-sharing"><span class="ms f" aria-hidden="true">screen_share</span>Sharing</label>
+        <input type="radio" name="ov" id="ov-locked" value="locked" data-view="3">
+        <label for="ov-locked"><span class="ms f" aria-hidden="true">lock</span>Locked</label>
+      </div>
+      <div class="stack">
+        <div class="view on" data-view="0"><img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneModes-filled--none.webp" alt="No mode" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneModes-filled--none.webp" alt="No mode" loading="lazy"></div>
+        <div class="view" data-view="1"><img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneModes-filled--gaming.webp" alt="Gaming" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneModes-filled--gaming.webp" alt="Gaming" loading="lazy"></div>
+        <div class="view" data-view="2"><img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneSharing-filled.webp" alt="Sharing" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneSharing-filled.webp" alt="Sharing" loading="lazy"></div>
+        <div class="view" data-view="3"><img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneLock-filled.webp" alt="Locked" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneLock-filled.webp" alt="Locked" loading="lazy"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <b class="name">What changes</b>
+      <div class="delta">
+        <ul class="view on" data-view="0">
+          <li><span class="ms" aria-hidden="true">info</span><span>Your desk as it is. Pick a mode to see what Spectra changes.</span></li>
+          <li><span class="ms" aria-hidden="true">sports_esports</span><span><strong>Gaming</strong> starts when a game is on screen</span></li>
+          <li><span class="ms" aria-hidden="true">screen_share</span><span><strong>Sharing</strong> starts when a screen share is on (after its show delay)</span></li>
+          <li><span class="ms" aria-hidden="true">lock</span><span><strong>Locked</strong> starts when the session is locked (as the shell reports it)</span></li>
+        </ul>
+        <ul class="view" data-view="1">
+          <li><span class="ms" aria-hidden="true">bolt</span><span><strong>When:</strong> A game is on screen</span></li>
+          <li><span class="ms" aria-hidden="true">bedtime</span><span>With <code>mode = "context"</code>: no idle actions<small><code>idle.hold</code> · from <code>idle.except_modes</code></small></span></li>
+          <li><span class="ms" aria-hidden="true">monitoring</span><span>The stats panel samples and shows (the gaming preset holds it on)<small><code>stats.panel</code></small></span></li>
+          <li><span class="ms" aria-hidden="true">touch_app</span><span>By hand: <code>spectra mode gaming on|off|auto</code></span></li>
+        </ul>
+        <ul class="view" data-view="2">
+          <li><span class="ms" aria-hidden="true">bolt</span><span><strong>When:</strong> A screen share is on (after its show delay)</span></li>
+          <li><span class="ms" aria-hidden="true">calendar_month</span><span><strong>Calendar</strong> · Event names (busy only)</span></li>
+          <li><span class="ms" aria-hidden="true">lock</span><span><strong>Lock screen</strong> · Its entries at a glance</span></li>
+          <li><span class="ms" aria-hidden="true">music_note</span><span><strong>Music</strong> · Track, artist and cover</span></li>
+          <li><span class="ms" aria-hidden="true">notifications</span><span><strong>Notifications</strong> · Popups, and quiet as do not disturb</span></li>
+          <li><span class="ms" aria-hidden="true">key</span><span><strong>Passwords</strong> · Vault rows and accounts</span></li>
+          <li><span class="ms" aria-hidden="true">wallpaper</span><span><strong>Wallpaper</strong> · Private wallpapers; a safe one instead</span></li>
+          <li><span class="ms" aria-hidden="true">bedtime</span><span>With <code>mode = "context"</code>: no idle actions<small><code>idle.hold</code> · from <code>idle.except_modes</code></small></span></li>
+          <li><span class="ms" aria-hidden="true">touch_app</span><span>By hand: <code>spectra mode sharing on|off|auto</code></span></li>
+        </ul>
+        <ul class="view" data-view="3">
+          <li><span class="ms" aria-hidden="true">bolt</span><span><strong>When:</strong> The session is locked (as the shell reports it)</span></li>
+          <li><span class="ms" aria-hidden="true">info</span><span>Nothing else is held by default.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <p class="prio"><span class="ms" aria-hidden="true">stacks</span><span>Two at once: the higher priority wins · Sharing 100 · Locked 90 · Gaming 10 · <a href="https://spectra-org.github.io/configure/rules">Modes and rules</a></span></p>
+</div>
 
 <h2 class="sect">The apps</h2>
 <p class="muted">Each works on its own or with the shell, which adds its widgets and bar entries.</p>
@@ -116,9 +180,9 @@ Spectra</a>
     <h3><span class="ms" aria-hidden="true">key</span>Passwords</h3>
     <p>A password manager for your Bitwarden or Vaultwarden account: the Passwords app, a fill hotkey, a bubble at login fields, one-time codes, an SSH agent and passkeys.</p>
   </a>
-  <a class="c" href="https://spectra-org.github.io/apps/theming">
-    <h3><span class="ms" aria-hidden="true">format_paint</span>Theming</h3>
-    <p>Other programs follow Spectra&#39;s colours live: kitty, btop, tmux, Hyprland, GTK, Zen and its web pages, Signal, Discord and more.</p>
+  <a class="c" href="https://spectra-org.github.io/apps/files">
+    <h3><span class="ms" aria-hidden="true">folder</span>Files</h3>
+    <p>A file manager that works like yazi: its keys, its modes and its three columns, in a window drawn like the rest of Spectra.</p>
   </a>
 </div>
 
@@ -137,7 +201,7 @@ Spectra</a>
   </main>
 </div>
 <footer class="foot">
-  <span>GPL-3.0 · generated from the code at shell v0.7.5</span>
+  <span>GPL-3.0 · generated from the code at shell v0.8.0</span>
   <a href="https://github.com/spectra-org">github.com/spectra-org</a>
 </footer>
 

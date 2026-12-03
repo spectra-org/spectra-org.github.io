@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en" data-spectra-docs>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallpaper · Spectra</title>
+<meta name="description" content="A context-aware desktop shell for Hyprland: every setting, generated from the code.">
+<link rel="stylesheet" href="https://spectra-org.github.io/v0.8/main.css?h=cafe5a27f01df6df9eef"><style>
+@font-face{font-family:Rubik;src:url("https://spectra-org.github.io/v0.8/fonts/rubik.woff2?h=8f1000896190661bcbbe") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("https://spectra-org.github.io/v0.8/fonts/jetbrains-mono.woff2?h=17f8439a32b0cf236a80") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/v0.8/fonts/material-symbols.woff2?h=cf6f233b3251618c8c02") format("woff2");font-display:block}
+</style>
+<noscript><style>.ms{visibility:visible!important}</style></noscript>
+<script>document.fonts&&document.fonts.load('20px "Material Symbols Rounded"',"home").then(function(f){if(f.length)document.documentElement.classList.add("icons")})</script>
+<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"neutral-light",dark:"neutral-dark"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
+</head>
+<body><input type="checkbox" id="menu" class="menu-toggle" aria-hidden="true" hidden>
+<header class="top">
+  <a class="logo" href="https://spectra-org.github.io/v0.8"><svg class="mark" viewBox="0 0 128 128" width="28" height="28" aria-hidden="true">
+  <rect x="8" y="8" width="112" height="112" rx="28" class="m-tile"/>
+  <g transform="translate(64 64) scale(0.64) translate(-64 -64)">
+    <path d="M57.3 63.0 A23 23 0 1 1 83.9 29.5" class="accent" fill="none" stroke-width="22"/>
+    <circle cx="83.9" cy="29.5" r="11" class="accent-f"/>
+    <path d="M70.7 65.0 A23 23 0 1 1 44.1 98.5" class="ink" fill="none" stroke-width="22"/>
+    <circle cx="44.1" cy="98.5" r="11" class="ink-f"/>
+  </g>
+</svg>
+Spectra</a>
+  <nav class="parts" aria-label="Sections">
+    <a href="https://spectra-org.github.io/v0.8">Overview</a>
+    <a href="https://spectra-org.github.io/v0.8/start">Get started</a>
+    <a href="https://spectra-org.github.io/v0.8/configure" class="on" aria-current="page">Configure</a>
+    <a href="https://spectra-org.github.io/v0.8/apps">Apps</a>
+    <a href="https://spectra-org.github.io/v0.8/reference">Reference</a>
+  </nav>
+  <div class="search" role="search">
+    <span class="ms" aria-hidden="true">search</span>
+    <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+    <kbd>/</kbd>
+    <div class="hits" id="hits" hidden></div>
+  </div>
+  
+<div class="vp" data-version="v0.8" data-base="https://spectra-org.github.io/v0.8" hidden>
+  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version v0.8" title="Docs version">v0.8<span class="ms" aria-hidden="true">expand_more</span></button>
+  <div class="vm" id="vmenu" role="menu" aria-label="Docs version" hidden></div>
+  <template id="vitem"><a role="menuitemradio" tabindex="-1"><span class="vl"></span><span class="ms" aria-hidden="true">check</span></a></template>
+</div>
+
+  
+<div class="sw" role="radiogroup" aria-label="Colours" data-light="neutral-light" data-dark="neutral-dark">
+  <button type="button" role="radio" data-t="light" title="Light" aria-label="Light"><span class="ms" aria-hidden="true">light_mode</span><span>Light</span></button>
+  <button type="button" role="radio" data-t="dark" title="Dark" aria-label="Dark"><span class="ms" aria-hidden="true">dark_mode</span><span>Dark</span></button>
+  <button type="button" role="radio" data-t="auto" title="Follow the system" aria-label="Auto: follow the system"><span class="ms" aria-hidden="true">contrast</span><span>Auto</span></button>
+</div>
+
+  <a class="src" href="https://github.com/spectra-org/shell" title="Source code" aria-label="Source code"><span class="ms" aria-hidden="true">code</span></a>
+  <label class="menu" for="menu" title="Menu" aria-label="Menu"><span class="ms" aria-hidden="true">menu</span></label>
+</header>
+<nav class="drawer" aria-label="Menu">
+  <a class="sec" href="https://spectra-org.github.io/v0.8"><span class="ms" aria-hidden="true">home</span>Overview</a>
+  <a class="sec" href="https://spectra-org.github.io/v0.8/start"><span class="ms" aria-hidden="true">rocket_launch</span>Get started</a>
+  <a class="sec on" href="https://spectra-org.github.io/v0.8/configure"><span class="ms f" aria-hidden="true">tune</span>Configure</a>
+  <div class="nest">
+<a href="https://spectra-org.github.io/v0.8/configure"><span class="ms" aria-hidden="true">tune</span>All features</a>
+<h5>On your desktop</h5><a href="https://spectra-org.github.io/v0.8/configure/bar"><span class="ms" aria-hidden="true">side_navigation</span>Bar</a><a href="https://spectra-org.github.io/v0.8/configure/launcher"><span class="ms" aria-hidden="true">search</span>Launcher</a><a href="https://spectra-org.github.io/v0.8/configure/lock"><span class="ms" aria-hidden="true">lock</span>Lock screen</a><a href="https://spectra-org.github.io/v0.8/configure/notifications"><span class="ms" aria-hidden="true">notifications</span>Notifications</a><a href="https://spectra-org.github.io/v0.8/configure/media"><span class="ms" aria-hidden="true">album</span>Media</a><a href="https://spectra-org.github.io/v0.8/configure/weather"><span class="ms" aria-hidden="true">partly_cloudy_day</span>Weather</a><a href="https://spectra-org.github.io/v0.8/configure/osd"><span class="ms" aria-hidden="true">volume_up</span>On-screen display</a>
+<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/v0.8/configure/wallpaper" class="on" aria-current="page"><span class="ms f" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/v0.8/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a><a href="https://spectra-org.github.io/v0.8/configure/theming"><span class="ms" aria-hidden="true">format_paint</span>Other programs</a>
+<h5>Modes: games, sharing, away</h5><a href="https://spectra-org.github.io/v0.8/configure/rules"><span class="ms" aria-hidden="true">contrast</span>Modes and rules</a><a href="https://spectra-org.github.io/v0.8/configure/sharing"><span class="ms" aria-hidden="true">screen_share</span>Screen sharing</a><a href="https://spectra-org.github.io/v0.8/configure/gaming"><span class="ms" aria-hidden="true">sports_esports</span>Gaming</a><a href="https://spectra-org.github.io/v0.8/configure/stats"><span class="ms" aria-hidden="true">monitoring</span>System stats</a><a href="https://spectra-org.github.io/v0.8/configure/idle"><span class="ms" aria-hidden="true">bedtime</span>Idle</a>
+<h5>Screens and devices</h5><a href="https://spectra-org.github.io/v0.8/configure/brightness"><span class="ms" aria-hidden="true">brightness_6</span>Brightness</a><a href="https://spectra-org.github.io/v0.8/configure/monitors"><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</a><a href="https://spectra-org.github.io/v0.8/configure/capture"><span class="ms" aria-hidden="true">screenshot_region</span>Screenshots and recording</a>
+<h5>More</h5><a href="https://spectra-org.github.io/v0.8/configure/other"><span class="ms" aria-hidden="true">more_horiz</span>Other settings</a>
+</div>
+  <a class="sec" href="https://spectra-org.github.io/v0.8/apps"><span class="ms" aria-hidden="true">apps</span>Apps</a>
+  <a class="sec" href="https://spectra-org.github.io/v0.8/reference"><span class="ms" aria-hidden="true">menu_book</span>Reference</a>
+</nav>
+
+<div class="doc"><aside class="side" aria-label="Pages">
+<a href="https://spectra-org.github.io/v0.8/configure"><span class="ms" aria-hidden="true">tune</span>All features</a>
+<h5>On your desktop</h5><a href="https://spectra-org.github.io/v0.8/configure/bar"><span class="ms" aria-hidden="true">side_navigation</span>Bar</a><a href="https://spectra-org.github.io/v0.8/configure/launcher"><span class="ms" aria-hidden="true">search</span>Launcher</a><a href="https://spectra-org.github.io/v0.8/configure/lock"><span class="ms" aria-hidden="true">lock</span>Lock screen</a><a href="https://spectra-org.github.io/v0.8/configure/notifications"><span class="ms" aria-hidden="true">notifications</span>Notifications</a><a href="https://spectra-org.github.io/v0.8/configure/media"><span class="ms" aria-hidden="true">album</span>Media</a><a href="https://spectra-org.github.io/v0.8/configure/weather"><span class="ms" aria-hidden="true">partly_cloudy_day</span>Weather</a><a href="https://spectra-org.github.io/v0.8/configure/osd"><span class="ms" aria-hidden="true">volume_up</span>On-screen display</a>
+<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/v0.8/configure/wallpaper" class="on" aria-current="page"><span class="ms f" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/v0.8/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a><a href="https://spectra-org.github.io/v0.8/configure/theming"><span class="ms" aria-hidden="true">format_paint</span>Other programs</a>
+<h5>Modes: games, sharing, away</h5><a href="https://spectra-org.github.io/v0.8/configure/rules"><span class="ms" aria-hidden="true">contrast</span>Modes and rules</a><a href="https://spectra-org.github.io/v0.8/configure/sharing"><span class="ms" aria-hidden="true">screen_share</span>Screen sharing</a><a href="https://spectra-org.github.io/v0.8/configure/gaming"><span class="ms" aria-hidden="true">sports_esports</span>Gaming</a><a href="https://spectra-org.github.io/v0.8/configure/stats"><span class="ms" aria-hidden="true">monitoring</span>System stats</a><a href="https://spectra-org.github.io/v0.8/configure/idle"><span class="ms" aria-hidden="true">bedtime</span>Idle</a>
+<h5>Screens and devices</h5><a href="https://spectra-org.github.io/v0.8/configure/brightness"><span class="ms" aria-hidden="true">brightness_6</span>Brightness</a><a href="https://spectra-org.github.io/v0.8/configure/monitors"><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</a><a href="https://spectra-org.github.io/v0.8/configure/capture"><span class="ms" aria-hidden="true">screenshot_region</span>Screenshots and recording</a>
+<h5>More</h5><a href="https://spectra-org.github.io/v0.8/configure/other"><span class="ms" aria-hidden="true">more_horiz</span>Other settings</a>
+</aside>
+  <main class="page" id="top">
+    <p class="vbanner" id="vbanner" role="note" hidden></p>
+    <div class="hello">
+  <h1>Wallpaper</h1>
+  <p>The shell draws the wallpapers itself: one per monitor, picked in the launcher,
+saved as sets of one per monitor, or rotated on a timer. A mode can swap in a
+safe picture, so a screen share never shows something private.</p>
+  <div class="where">
+    <span>Settings in</span><span class="pill">config.toml</span><code>[wallpaper]</code>
+  </div>
+</div>
+<div id="looks" class="parts-list"><section class="part" id="part-the-picker" data-part>
+<h3 class="sub-sect"><span class="ms" aria-hidden="true">wallpaper</span>The picker</h3>
+<div class="try single">
+  <div class="big">
+    <div class="stack">
+      <div class="view on" data-view="0">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.8/shots/catppuccin-macchiato/SceneWallpapers-filled--this-monitor.webp" alt="The picker: One monitor" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.8/shots/catppuccin-latte/SceneWallpapers-filled--this-monitor.webp" alt="The picker: One monitor" loading="lazy">
+      </div>
+    </div>
+    <div class="caps">
+      <p class="cap view on" data-view="0">A picture for the monitor picked in the chips; "All" puts one picture on every monitor.</p>
+    </div>
+  </div>
+</div>
+</section>
+</div>
+
+<h2 class="sect" id="settings">Other settings</h2>
+<div class="others" data-others>
+  <div class="others-head">
+    <label class="find"><span class="ms" aria-hidden="true">search</span><input type="search" placeholder="Find a setting on this page" aria-label="Find a setting on this page" data-find></label>
+    <p class="muted">Each goes into <code>config.toml</code>; in Nix under <code class="nixpath">programs.spectra.shell.settings</code>.</p>
+  </div>
+  <details class="grp" id="grp-wallpaper">
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[wallpaper]</code><span class="pill">11</span></summary>
+    <div class="klist">
+      <details class="k" id="s-wallpaper-default" data-q="default the wallpaper until the first pick (relative to `dir`, or absolute).
+optional: a pick in the picker is remembered.">
+        <summary><code class="key">default</code><span class="def">unset</span><span class="one">The wallpaper until the first pick (relative to <code>dir</code>, or absolute).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The wallpaper until the first pick (relative to <code>dir</code>, or absolute).
+Optional: a pick in the picker is remembered.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[wallpaper]
+default = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.wallpaper.default = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-wallpaper-dir" data-q="dir the wallpaper folder (picker, rotation, relative paths); `~/` is expanded.">
+        <summary><code class="key">dir</code><span class="def">&quot;~/Pictures/Wallpapers&quot;</span><span class="one">The wallpaper folder (picker, rotation, relative paths); <code>~/</code> is expanded.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The wallpaper folder (picker, rotation, relative paths); <code>~/</code> is expanded.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[wallpaper]
+dir = &quot;~/Pictures/Wallpapers&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.wallpaper.dir = &quot;~/Pictures/Wallpapers&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-wallpaper-enable" data-q="enable off: no wallpaper is drawn.">
+        <summary><code class="key">enable</code><span class="def">true</span><span class="one">Off: no wallpaper is drawn.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Off: no wallpaper is drawn.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[wallpaper]
+enable = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.wallpaper.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-wallpaper-fit" data-q="fit how a wallpaper fills its monitor.">
+        <summary><code class="key">fit</code><span class="def">&quot;cover&quot;</span><span class="one">How a wallpaper fills its monitor.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>How a wallpaper fills its monitor.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">cover</span><span class="pill">contain</span><span class="pill">center</span><span class="pill">tile</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[wallpaper]
+fit = &quot;cover&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.wallpaper.fit = &quot;cover&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-wallpaper-modes" data-q="modes a wallpaper per mode (`sharing`, `gaming`, `locked` or one of
+`[modes.&lt;name&gt;]`), relative to
+`dir` or absolute; `sharing` goes on every monitor during a share.
+with `picker_choices` on, &quot;sharing&quot; in the picker is remembered and
+wins.">
+        <summary><code class="key">modes</code><span class="def">{}</span><span class="one">A wallpaper per mode (<code>sharing</code>, <code>gaming</code>, <code>locked</code> or one of <code>[modes.&lt;name&gt;]</code>), relative to <code>dir</code> or absolute; <code>sharing</code> goes on every monitor during a share.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>A wallpaper per mode (<code>sharing</code>, <code>gaming</code>, <code>locked</code> or one of
+<code>[modes.&lt;name&gt;]</code>), relative to
+<code>dir</code> or absolute; <code>sharing</code> goes on every monitor during a share.
+With <code>picker_choices</code> on, "Sharing" in the picker is remembered and
+wins.</p>
+
+          <div class="vals"><span class="pill">table</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[wallpaper]
+modes = {}</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.wallpaper.modes = { };</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-wallpaper-monitors" data-q="monitors per-monitor overrides.">
+        <summary><code class="key">monitors</code><span class="def">list of tables</span><span class="one">Per-monitor overrides.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Per-monitor overrides.</p>
+
+          <div class="vals"><span class="pill">list of tables</span>
+          </div>
+          <ul class="valdocs"><li><code>[].fit</code> <span class="pill">enum</span> How a wallpaper fills its monitor.</li><li><code>[].match</code> <span class="pill">string</span> The monitor: a role, a port or <code>desc:&lt;start of description&gt;</code>.</li></ul>
+        </div>
+      </details>
+      <details class="k" id="s-wallpaper-picker-choices" data-q="picker_choices the picker&#39;s &quot;sharing&quot; and &quot;private · &lt;folder&gt;&quot; chips and the
+thumbnail badges, remembered in the state dir. off: `modes` and
+`private` alone apply, and choices made in the picker before are set
+aside (kept, not used).">
+        <summary><code class="key">picker_choices</code><span class="def">false</span><span class="one">The picker's "Sharing" and "Private · <folder>" chips and the thumbnail badges, remembered in the state dir.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The picker's "Sharing" and "Private · <folder>" chips and the
+thumbnail badges, remembered in the state dir. Off: <code>modes</code> and
+<code>private</code> alone apply, and choices made in the picker before are set
+aside (kept, not used).</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[wallpaper]
+picker_choices = false</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.wallpaper.picker_choices = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-wallpaper-private" data-q="private subfolders of `dir` hidden in the picker during a share and never
+used by rotation; one that does not exist is warned about. with
+`picker_choices` on, folders marked private in the picker add to
+these.">
+        <summary><code class="key">private</code><span class="def">[]</span><span class="one">Subfolders of <code>dir</code> hidden in the picker during a share and never used by rotation; one that does not exist is warned about.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Subfolders of <code>dir</code> hidden in the picker during a share and never
+used by rotation; one that does not exist is warned about. With
+<code>picker_choices</code> on, folders marked private in the picker add to
+these.</p>
+
+          <div class="vals"><span class="pill">list of string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[wallpaper]
+private = []</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.wallpaper.private = [ ];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-wallpaper-sets" data-q="sets wallpaper sets declared here; sets saved from the picker live in
+the state dir. a declared set wins over a saved one of the same name.">
+        <summary><code class="key">sets</code><span class="def">list of tables</span><span class="one">Wallpaper sets declared here; sets saved from the picker live in the state dir.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Wallpaper sets declared here; sets saved from the picker live in
+the state dir. A declared set wins over a saved one of the same name.</p>
+
+          <div class="vals"><span class="pill">list of tables</span>
+          </div>
+          <ul class="valdocs"><li><code>[].name</code> <span class="pill">string</span> The set's name (<code>spectra wallpaper set --set &lt;name&gt;</code>).</li><li><code>[].pictures</code> <span class="pill">table</span> Monitor -&gt; picture (relative to <code>dir</code>, or absolute).</li><li><code>[].seed</code> <span class="pill">string</span> Which picture drives the colours: a monitor (<code>left-of-main</code>, <code>main</code>, <code>right-of-main</code>, …) or <code>all</code> (all of them merged); unset: <code>[theme] wallpapers</code> decides.</li></ul>
+        </div>
+      </details>
+      <details class="k" id="s-wallpaper-share-linger-s" data-q="share_linger_s how long every monitor stays safe after the last share ends. bridges an
+app&#39;s preview stream and the real share (vesktop: off, then on again).">
+        <summary><code class="key">share_linger_s</code><span class="def">0</span><span class="one">How long every monitor stays safe after the last share ends.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>How long every monitor stays safe after the last share ends. Bridges an
+app's preview stream and the real share (Vesktop: off, then on again).</p>
+
+          <div class="vals"><span class="pill">int</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[wallpaper]
+share_linger_s = 0</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.wallpaper.share_linger_s = 0;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-wallpaper-thumbnails" data-q="thumbnails a thumbnail cache for the picker strip; off: the strip decodes the
+pictures itself.">
+        <summary><code class="key">thumbnails</code><span class="def">true</span><span class="one">A thumbnail cache for the picker strip; off: the strip decodes the pictures itself.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>A thumbnail cache for the picker strip; off: the strip decodes the
+pictures itself.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[wallpaper]
+thumbnails = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.wallpaper.thumbnails = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-wallpaper-rotation" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[wallpaper.rotation]</code><span class="pill">3</span></summary>
+    <div class="klist">
+      <details class="k" id="s-wallpaper-rotation-enable" data-q="rotation.enable rotate the wallpaper; a pick by hand restarts the timer.">
+        <summary><code class="key">rotation.enable</code><span class="def">false</span><span class="one">Rotate the wallpaper; a pick by hand restarts the timer.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Rotate the wallpaper; a pick by hand restarts the timer.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[wallpaper.rotation]
+enable = false</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.wallpaper.rotation.enable = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-wallpaper-rotation-folder" data-q="rotation.folder a subfolder of `dir` to pick from; empty: all of `dir`. never the
+current or a private one.">
+        <summary><code class="key">rotation.folder</code><span class="def">&quot;&quot;</span><span class="one">A subfolder of <code>dir</code> to pick from; empty: all of <code>dir</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>A subfolder of <code>dir</code> to pick from; empty: all of <code>dir</code>. Never the
+current or a private one.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[wallpaper.rotation]
+folder = &quot;&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.wallpaper.rotation.folder = &quot;&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-wallpaper-rotation-minutes" data-q="rotation.minutes minutes between changes, 1-1440.">
+        <summary><code class="key">rotation.minutes</code><span class="def">30</span><span class="one">Minutes between changes, 1-1440.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Minutes between changes, 1-1440.</p>
+
+          <div class="vals"><span class="pill">int 1–1440</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[wallpaper.rotation]
+minutes = 30</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.wallpaper.rotation.minutes = 30;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <p class="muted none" hidden>No setting on this page matches.</p>
+</div>
+
+
+<h2 class="sect" id="defaults">All defaults</h2>
+<div class="c">
+  <div class="tabs">
+  <div class="chips">
+    <input type="radio" name="defaults-tabs" id="defaults-tabs-a" class="t1" checked><label for="defaults-tabs-a">config.toml</label>
+    <input type="radio" name="defaults-tabs" id="defaults-tabs-b" class="t2"><label for="defaults-tabs-b">Nix (home-manager)</label>
+  </div>
+  <div class="pane p1"><pre class="giallo z-code" ><code data-lang="toml"><span class="giallo-l"><span class="z-5 z-i"># config.toml</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>wallpaper</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>dir</span><span class="z-3"> =</span><span class="z-7"> &quot;~/Pictures/Wallpapers&quot;</span></span>
+<span class="giallo-l"><span>enable</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>fit</span><span class="z-3"> =</span><span class="z-7"> &quot;cover&quot;</span></span>
+<span class="giallo-l"><span>modes</span><span class="z-3"> =</span><span class="z-5"> {}</span></span>
+<span class="giallo-l"><span>picker_choices</span><span class="z-3"> =</span><span class="z-15"> false</span></span>
+<span class="giallo-l"><span>private</span><span class="z-3"> =</span><span class="z-5"> []</span></span>
+<span class="giallo-l"><span>share_linger_s</span><span class="z-3"> =</span><span class="z-15"> 0</span></span>
+<span class="giallo-l"><span>thumbnails</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>wallpaper.rotation</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>enable</span><span class="z-3"> =</span><span class="z-15"> false</span></span>
+<span class="giallo-l"><span>folder</span><span class="z-3"> =</span><span class="z-7"> &quot;&quot;</span></span>
+<span class="giallo-l"><span>minutes</span><span class="z-3"> =</span><span class="z-15"> 30</span></span></code></pre></div>
+  <div class="pane p2"><pre class="giallo z-code" ><code data-lang="nix"><span class="giallo-l"><span>programs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>shell</span><span class="z-3">.</span><span>settings</span><span class="z-3">.</span><span>wallpaper =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">  dir</span><span class="z-3"> =</span><span class="z-7"> &quot;~/Pictures/Wallpapers&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  enable</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  fit</span><span class="z-3"> =</span><span class="z-7"> &quot;cover&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  modes</span><span class="z-3"> =</span><span class="z-5"> { };</span></span>
+<span class="giallo-l"><span class="z-2">  picker_choices</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  private</span><span class="z-3"> =</span><span class="z-5"> [ ];</span></span>
+<span class="giallo-l"><span class="z-2">  rotation</span><span>.</span><span class="z-2">enable</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  rotation</span><span>.</span><span class="z-2">folder</span><span class="z-3"> =</span><span class="z-7"> &quot;&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  rotation</span><span>.</span><span class="z-2">minutes</span><span class="z-3"> =</span><span class="z-15"> 30</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  share_linger_s</span><span class="z-3"> =</span><span class="z-15"> 0</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  thumbnails</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-5">}</span><span>;</span></span></code></pre></div>
+</div>
+</div>
+  </main><nav class="toc" aria-label="On this page">
+  <b>On this page</b><a href="#part-the-picker">The picker</a>
+  <a href="#settings">Other settings</a><a class="in" href="#grp-wallpaper">[wallpaper]</a><a class="in" href="#grp-wallpaper-rotation">[wallpaper.rotation]</a>
+  <a href="#defaults">All defaults</a>
+</nav>
+</div>
+<footer class="foot">
+  <span>GPL-3.0 · generated from the code at shell v0.8.0</span>
+  <a href="https://github.com/spectra-org">github.com/spectra-org</a>
+</footer>
+
+<script src="https://spectra-org.github.io/v0.8/js/theme.js" defer></script>
+<script src="https://spectra-org.github.io/v0.8/js/settings.js" defer></script>
+<script src="https://spectra-org.github.io/v0.8/js/versions.js" defer></script>
+<script src="https://spectra-org.github.io/v0.8/js/search.js" data-index="https://spectra-org.github.io/v0.8/search_index.en.js" data-lunr="https://spectra-org.github.io/v0.8/elasticlunr.min.js" defer></script>
+</body>
+</html>

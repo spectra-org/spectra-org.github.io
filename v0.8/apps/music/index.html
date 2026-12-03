@@ -1,0 +1,1013 @@
+<!doctype html>
+<html lang="en" data-spectra-docs>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music · Spectra</title>
+<meta name="description" content="A context-aware desktop shell for Hyprland: every setting, generated from the code.">
+<link rel="stylesheet" href="https://spectra-org.github.io/v0.8/main.css?h=cafe5a27f01df6df9eef"><style>
+@font-face{font-family:Rubik;src:url("https://spectra-org.github.io/v0.8/fonts/rubik.woff2?h=8f1000896190661bcbbe") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("https://spectra-org.github.io/v0.8/fonts/jetbrains-mono.woff2?h=17f8439a32b0cf236a80") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/v0.8/fonts/material-symbols.woff2?h=cf6f233b3251618c8c02") format("woff2");font-display:block}
+</style>
+<noscript><style>.ms{visibility:visible!important}</style></noscript>
+<script>document.fonts&&document.fonts.load('20px "Material Symbols Rounded"',"home").then(function(f){if(f.length)document.documentElement.classList.add("icons")})</script>
+<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"neutral-light",dark:"neutral-dark"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
+</head>
+<body><input type="checkbox" id="menu" class="menu-toggle" aria-hidden="true" hidden>
+<header class="top">
+  <a class="logo" href="https://spectra-org.github.io/v0.8"><svg class="mark" viewBox="0 0 128 128" width="28" height="28" aria-hidden="true">
+  <rect x="8" y="8" width="112" height="112" rx="28" class="m-tile"/>
+  <g transform="translate(64 64) scale(0.64) translate(-64 -64)">
+    <path d="M57.3 63.0 A23 23 0 1 1 83.9 29.5" class="accent" fill="none" stroke-width="22"/>
+    <circle cx="83.9" cy="29.5" r="11" class="accent-f"/>
+    <path d="M70.7 65.0 A23 23 0 1 1 44.1 98.5" class="ink" fill="none" stroke-width="22"/>
+    <circle cx="44.1" cy="98.5" r="11" class="ink-f"/>
+  </g>
+</svg>
+Spectra</a>
+  <nav class="parts" aria-label="Sections">
+    <a href="https://spectra-org.github.io/v0.8">Overview</a>
+    <a href="https://spectra-org.github.io/v0.8/start">Get started</a>
+    <a href="https://spectra-org.github.io/v0.8/configure">Configure</a>
+    <a href="https://spectra-org.github.io/v0.8/apps" class="on" aria-current="page">Apps</a>
+    <a href="https://spectra-org.github.io/v0.8/reference">Reference</a>
+  </nav>
+  <div class="search" role="search">
+    <span class="ms" aria-hidden="true">search</span>
+    <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+    <kbd>/</kbd>
+    <div class="hits" id="hits" hidden></div>
+  </div>
+  
+<div class="vp" data-version="v0.8" data-base="https://spectra-org.github.io/v0.8" hidden>
+  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version v0.8" title="Docs version">v0.8<span class="ms" aria-hidden="true">expand_more</span></button>
+  <div class="vm" id="vmenu" role="menu" aria-label="Docs version" hidden></div>
+  <template id="vitem"><a role="menuitemradio" tabindex="-1"><span class="vl"></span><span class="ms" aria-hidden="true">check</span></a></template>
+</div>
+
+  
+<div class="sw" role="radiogroup" aria-label="Colours" data-light="neutral-light" data-dark="neutral-dark">
+  <button type="button" role="radio" data-t="light" title="Light" aria-label="Light"><span class="ms" aria-hidden="true">light_mode</span><span>Light</span></button>
+  <button type="button" role="radio" data-t="dark" title="Dark" aria-label="Dark"><span class="ms" aria-hidden="true">dark_mode</span><span>Dark</span></button>
+  <button type="button" role="radio" data-t="auto" title="Follow the system" aria-label="Auto: follow the system"><span class="ms" aria-hidden="true">contrast</span><span>Auto</span></button>
+</div>
+
+  <a class="src" href="https://github.com/spectra-org/shell" title="Source code" aria-label="Source code"><span class="ms" aria-hidden="true">code</span></a>
+  <label class="menu" for="menu" title="Menu" aria-label="Menu"><span class="ms" aria-hidden="true">menu</span></label>
+</header>
+<nav class="drawer" aria-label="Menu">
+  <a class="sec" href="https://spectra-org.github.io/v0.8"><span class="ms" aria-hidden="true">home</span>Overview</a>
+  <a class="sec" href="https://spectra-org.github.io/v0.8/start"><span class="ms" aria-hidden="true">rocket_launch</span>Get started</a>
+  <a class="sec" href="https://spectra-org.github.io/v0.8/configure"><span class="ms" aria-hidden="true">tune</span>Configure</a>
+  <a class="sec on" href="https://spectra-org.github.io/v0.8/apps"><span class="ms f" aria-hidden="true">apps</span>Apps</a>
+  <div class="nest">
+<a href="https://spectra-org.github.io/v0.8/apps"><span class="ms" aria-hidden="true">apps</span>All apps</a><a href="https://spectra-org.github.io/v0.8/apps/music" class="on" aria-current="page"><span class="ms f" aria-hidden="true">music_note</span>Music</a><a href="https://spectra-org.github.io/v0.8/apps/calendar"><span class="ms" aria-hidden="true">calendar_month</span>Calendar</a><a href="https://spectra-org.github.io/v0.8/apps/home"><span class="ms" aria-hidden="true">home</span>Home</a><a href="https://spectra-org.github.io/v0.8/apps/vault"><span class="ms" aria-hidden="true">key</span>Passwords</a><a href="https://spectra-org.github.io/v0.8/apps/files"><span class="ms" aria-hidden="true">folder</span>Files</a>
+</div>
+  <a class="sec" href="https://spectra-org.github.io/v0.8/reference"><span class="ms" aria-hidden="true">menu_book</span>Reference</a>
+</nav>
+
+<div class="doc"><aside class="side" aria-label="Pages">
+<a href="https://spectra-org.github.io/v0.8/apps"><span class="ms" aria-hidden="true">apps</span>All apps</a><a href="https://spectra-org.github.io/v0.8/apps/music" class="on" aria-current="page"><span class="ms f" aria-hidden="true">music_note</span>Music</a><a href="https://spectra-org.github.io/v0.8/apps/calendar"><span class="ms" aria-hidden="true">calendar_month</span>Calendar</a><a href="https://spectra-org.github.io/v0.8/apps/home"><span class="ms" aria-hidden="true">home</span>Home</a><a href="https://spectra-org.github.io/v0.8/apps/vault"><span class="ms" aria-hidden="true">key</span>Passwords</a><a href="https://spectra-org.github.io/v0.8/apps/files"><span class="ms" aria-hidden="true">folder</span>Files</a>
+</aside>
+  <main class="page" id="top">
+    <p class="vbanner" id="vbanner" role="note" hidden></p>
+    <div class="hello">
+  <h1>Music</h1>
+  <p>An app of its own for your Navidrome (or any Subsonic) and Audiobookshelf
+servers: albums, playlists, lyrics, podcasts and audiobooks, with a service
+that keeps playing when the window is closed. It looks like the shell and runs
+with or without it.</p>
+  <div class="where">
+    <span>Settings in</span><span class="pill">music.toml</span><span>or <code>[music]</code> in config.toml</span>
+  </div>
+</div>
+<div id="looks" class="parts-list"><section class="part app" id="part-the-library" data-part>
+<h3 class="sub-sect"><span class="ms" aria-hidden="true">library_music</span>The library</h3>
+<div class="stepper">
+  <button type="button" class="nav" data-step="-1" aria-label="Previous value"><span class="ms" aria-hidden="true">chevron_left</span></button>
+  <button type="button" class="nav" data-step="1" aria-label="Next value"><span class="ms" aria-hidden="true">chevron_right</span></button>
+  <span class="now" aria-live="polite"><b data-now>Where it opens: window</b><small data-of>1 of 5</small></span>
+</div>
+<div class="try wide">
+  <div class="big">
+    <div class="stack">
+      <div class="view on" data-view="0">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.8/shots/catppuccin-macchiato/SceneMusicLayouts-filled--window.webp" alt="Where it opens: window" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.8/shots/catppuccin-latte/SceneMusicLayouts-filled--window.webp" alt="Where it opens: window" loading="lazy">
+      </div>
+      <div class="view" data-view="1">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.8/shots/catppuccin-macchiato/SceneMusicPlaces-filled--float.webp" alt="Where it opens: float" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.8/shots/catppuccin-latte/SceneMusicPlaces-filled--float.webp" alt="Where it opens: float" loading="lazy">
+      </div>
+      <div class="view" data-view="2">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.8/shots/catppuccin-macchiato/SceneMusicPlaces-filled--drawer.webp" alt="Where it opens: drawer" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.8/shots/catppuccin-latte/SceneMusicPlaces-filled--drawer.webp" alt="Where it opens: drawer" loading="lazy">
+      </div>
+      <div class="view" data-view="3">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.8/shots/catppuccin-macchiato/SceneMusicPlaces-filled--dock.webp" alt="Where it opens: dock" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.8/shots/catppuccin-latte/SceneMusicPlaces-filled--dock.webp" alt="Where it opens: dock" loading="lazy">
+      </div>
+      <div class="view" data-view="4">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.8/shots/catppuccin-macchiato/SceneMusicPlaces-filled--widget.webp" alt="Where it opens: widget" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.8/shots/catppuccin-latte/SceneMusicPlaces-filled--widget.webp" alt="Where it opens: widget" loading="lazy">
+      </div>
+      <div class="view" data-view="5">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.8/shots/catppuccin-macchiato/SceneMusicLayouts-filled--window.webp" alt="Navigation: sidebar" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.8/shots/catppuccin-latte/SceneMusicLayouts-filled--window.webp" alt="Navigation: sidebar" loading="lazy">
+      </div>
+      <div class="view" data-view="6">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.8/shots/catppuccin-macchiato/SceneMusicLayouts-filled--nav-rail.webp" alt="Navigation: rail" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.8/shots/catppuccin-latte/SceneMusicLayouts-filled--nav-rail.webp" alt="Navigation: rail" loading="lazy">
+      </div>
+      <div class="view" data-view="7">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.8/shots/catppuccin-macchiato/SceneMusicLayouts-filled--nav-tabs.webp" alt="Navigation: tabs" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.8/shots/catppuccin-latte/SceneMusicLayouts-filled--nav-tabs.webp" alt="Navigation: tabs" loading="lazy">
+      </div>
+      <div class="view" data-view="8">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.8/shots/catppuccin-macchiato/SceneMusicLayouts-filled--nav-bottom.webp" alt="Navigation: bottom" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.8/shots/catppuccin-latte/SceneMusicLayouts-filled--nav-bottom.webp" alt="Navigation: bottom" loading="lazy">
+      </div>
+      <div class="view" data-view="9">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.8/shots/catppuccin-macchiato/SceneMusicLayouts-filled--window.webp" alt="Now playing: panel" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.8/shots/catppuccin-latte/SceneMusicLayouts-filled--window.webp" alt="Now playing: panel" loading="lazy">
+      </div>
+      <div class="view" data-view="10">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.8/shots/catppuccin-macchiato/SceneMusicLayouts-filled--now-bar.webp" alt="Now playing: bar" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.8/shots/catppuccin-latte/SceneMusicLayouts-filled--now-bar.webp" alt="Now playing: bar" loading="lazy">
+      </div>
+      <div class="view" data-view="11">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.8/shots/catppuccin-macchiato/SceneMusicLayouts-filled--now-bar-panel.webp" alt="Now playing: bar+panel" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.8/shots/catppuccin-latte/SceneMusicLayouts-filled--now-bar-panel.webp" alt="Now playing: bar+panel" loading="lazy">
+      </div>
+      <div class="view" data-view="12">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.8/shots/catppuccin-macchiato/SceneMusicLayouts-filled--window.webp" alt="Home shelves: shelves" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.8/shots/catppuccin-latte/SceneMusicLayouts-filled--window.webp" alt="Home shelves: shelves" loading="lazy">
+      </div>
+      <div class="view" data-view="13">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.8/shots/catppuccin-macchiato/SceneMusicLayouts-filled--home-grid.webp" alt="Home shelves: grid" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.8/shots/catppuccin-latte/SceneMusicLayouts-filled--home-grid.webp" alt="Home shelves: grid" loading="lazy">
+      </div>
+    </div>
+    <div class="caps">
+      <p class="cap view on" data-view="0">An app window, here tiled: the navigation in a sidebar, now playing in the right panel.</p>
+      <p class="cap view" data-view="1">A box in the middle of the screen, over a dimmed desktop.</p>
+      <p class="cap view" data-view="2">A drawer out of the screen edge.</p>
+      <p class="cap view" data-view="3">A full-height panel on the screen edge; windows make room.</p>
+      <p class="cap view" data-view="4">A card on the desktop, always there.</p>
+      <p class="cap view" data-view="5"></p>
+      <p class="cap view" data-view="6"></p>
+      <p class="cap view" data-view="7"></p>
+      <p class="cap view" data-view="8"></p>
+      <p class="cap view" data-view="9"></p>
+      <p class="cap view" data-view="10"></p>
+      <p class="cap view" data-view="11"></p>
+      <p class="cap view" data-view="12"></p>
+      <p class="cap view" data-view="13"></p>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="knob" data-header="" data-name="place" data-nix="programs.spectra.music.settings.place" data-title="Where it opens">
+      <span class="name" title="Where the library opens: an app window (the default), a shell
+overlay, an edge drawer, a dock panel
+or a desktop widget.">Where it opens <code>place</code></span>
+      <div class="chips">
+        <input type="radio" name="p1-1" id="p1-1-0" value="&quot;window&quot;" data-nixv="&quot;window&quot;" data-view="0" data-label="window" data-default checked>
+        <label for="p1-1-0"><span class="fp fp-full" aria-hidden="true"><i></i><i></i></span>window <small>default</small></label>
+        <input type="radio" name="p1-1" id="p1-1-1" value="&quot;float&quot;" data-nixv="&quot;float&quot;" data-view="1" data-label="float">
+        <label for="p1-1-1"><span class="fp fp-center" aria-hidden="true"><i></i><i></i></span>float</label>
+        <input type="radio" name="p1-1" id="p1-1-2" value="&quot;drawer&quot;" data-nixv="&quot;drawer&quot;" data-view="2" data-label="drawer">
+        <label for="p1-1-2"><span class="fp fp-edge" aria-hidden="true"><i></i><i></i></span>drawer</label>
+        <input type="radio" name="p1-1" id="p1-1-3" value="&quot;dock&quot;" data-nixv="&quot;dock&quot;" data-view="3" data-label="dock">
+        <label for="p1-1-3"><span class="fp fp-side" aria-hidden="true"><i></i><i></i></span>dock</label>
+        <input type="radio" name="p1-1" id="p1-1-4" value="&quot;widget&quot;" data-nixv="&quot;widget&quot;" data-view="4" data-label="widget">
+        <label for="p1-1-4"><span class="fp fp-corner" aria-hidden="true"><i></i><i></i></span>widget</label>
+      </div>
+    </div>
+    <div class="knob" data-header="[layout]" data-name="nav" data-nix="programs.spectra.music.settings.layout.nav" data-title="Navigation">
+      <span class="name" title="`sidebar` with playlists, `rail`, `tabs` or a `bottom` bar.">Navigation <code>layout.nav</code></span>
+      <div class="chips">
+        <input type="radio" name="p1-2" id="p1-2-0" value="&quot;sidebar&quot;" data-nixv="&quot;sidebar&quot;" data-view="5" data-label="sidebar" data-default checked>
+        <label for="p1-2-0"><span class="fp fp-nav-side" aria-hidden="true"><i></i><i></i></span>sidebar <small>default</small></label>
+        <input type="radio" name="p1-2" id="p1-2-1" value="&quot;rail&quot;" data-nixv="&quot;rail&quot;" data-view="6" data-label="rail">
+        <label for="p1-2-1"><span class="fp fp-nav-rail" aria-hidden="true"><i></i><i></i></span>rail</label>
+        <input type="radio" name="p1-2" id="p1-2-2" value="&quot;tabs&quot;" data-nixv="&quot;tabs&quot;" data-view="7" data-label="tabs">
+        <label for="p1-2-2"><span class="fp fp-nav-top" aria-hidden="true"><i></i><i></i></span>tabs</label>
+        <input type="radio" name="p1-2" id="p1-2-3" value="&quot;bottom&quot;" data-nixv="&quot;bottom&quot;" data-view="8" data-label="bottom">
+        <label for="p1-2-3"><span class="fp fp-nav-bottom" aria-hidden="true"><i></i><i></i></span>bottom</label>
+      </div>
+    </div>
+    <div class="knob" data-header="[layout]" data-name="now_playing" data-nix="programs.spectra.music.settings.layout.now_playing" data-title="Now playing">
+      <span class="name" title="A right `panel`, a `bar`, or both.">Now playing <code>layout.now_playing</code></span>
+      <div class="chips">
+        <input type="radio" name="p1-3" id="p1-3-0" value="&quot;panel&quot;" data-nixv="&quot;panel&quot;" data-view="9" data-label="panel" data-default checked>
+        <label for="p1-3-0"><span class="fp fp-now-panel" aria-hidden="true"><i></i><i></i></span>panel <small>default</small></label>
+        <input type="radio" name="p1-3" id="p1-3-1" value="&quot;bar&quot;" data-nixv="&quot;bar&quot;" data-view="10" data-label="bar">
+        <label for="p1-3-1"><span class="fp fp-now-bar" aria-hidden="true"><i></i><i></i></span>bar</label>
+        <input type="radio" name="p1-3" id="p1-3-2" value="&quot;bar+panel&quot;" data-nixv="&quot;bar+panel&quot;" data-view="11" data-label="bar+panel">
+        <label for="p1-3-2"><span class="fp fp-now-both" aria-hidden="true"><i></i><i></i></span>bar+panel</label>
+      </div>
+    </div>
+    <div class="knob" data-header="" data-name="home_look" data-nix="programs.spectra.music.settings.home_look" data-title="Home shelves">
+      <span class="name" title="How the `home` shelves look: `shelves` or `grid` (see `layout`).">Home shelves <code>home_look</code></span>
+      <div class="chips">
+        <input type="radio" name="p1-4" id="p1-4-0" value="&quot;shelves&quot;" data-nixv="&quot;shelves&quot;" data-view="12" data-label="shelves" data-default checked>
+        <label for="p1-4-0">shelves <small>default</small></label>
+        <input type="radio" name="p1-4" id="p1-4-1" value="&quot;grid&quot;" data-nixv="&quot;grid&quot;" data-view="13" data-label="grid">
+        <label for="p1-4-1">grid</label>
+      </div>
+    </div>
+    <div class="changes tabs" style="--lines: 6">
+      <div class="head">
+        <b>Your changes</b>
+        <div class="chips">
+          <input type="radio" name="ch-1" id="ch-1-a" class="t1" checked><label for="ch-1-a">music.toml</label>
+          <input type="radio" name="ch-1" id="ch-1-b" class="t2"><label for="ch-1-b">Nix</label>
+        </div>
+        <button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button>
+      </div>
+      <pre class="pane p1"><code data-out="toml"># Nothing changed: the defaults apply.</code></pre>
+      <pre class="pane p2"><code data-out="nix"># Nothing changed: the defaults apply.</code></pre>
+    </div>
+  </div>
+</div>
+</section><section class="part app" id="part-lyrics" data-part>
+<h3 class="sub-sect"><span class="ms" aria-hidden="true">lyrics</span>Lyrics</h3>
+<div class="stepper">
+  <button type="button" class="nav" data-step="-1" aria-label="Previous value"><span class="ms" aria-hidden="true">chevron_left</span></button>
+  <button type="button" class="nav" data-step="1" aria-label="Next value"><span class="ms" aria-hidden="true">chevron_right</span></button>
+  <span class="now" aria-live="polite"><b data-now>Lyrics: cover</b><small data-of>1 of 3</small></span>
+</div>
+<div class="try wide">
+  <div class="big">
+    <div class="stack">
+      <div class="view on" data-view="0">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.8/shots/catppuccin-macchiato/SceneMusicLayouts-filled--lyrics-cover.webp" alt="Lyrics: cover" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.8/shots/catppuccin-latte/SceneMusicLayouts-filled--lyrics-cover.webp" alt="Lyrics: cover" loading="lazy">
+      </div>
+      <div class="view" data-view="1">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.8/shots/catppuccin-macchiato/SceneMusicLayouts-filled--lyrics-full.webp" alt="Lyrics: full" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.8/shots/catppuccin-latte/SceneMusicLayouts-filled--lyrics-full.webp" alt="Lyrics: full" loading="lazy">
+      </div>
+      <div class="view" data-view="2">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.8/shots/catppuccin-macchiato/SceneMusicLayouts-filled--lyrics-strip.webp" alt="Lyrics: strip" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.8/shots/catppuccin-latte/SceneMusicLayouts-filled--lyrics-strip.webp" alt="Lyrics: strip" loading="lazy">
+      </div>
+    </div>
+    <div class="caps">
+      <p class="cap view on" data-view="0">Now playing in a narrow window with the lyrics on.</p>
+      <p class="cap view" data-view="1">Now playing in a narrow window with the lyrics on.</p>
+      <p class="cap view" data-view="2">Now playing in a narrow window.</p>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="knob" data-header="[lyrics]" data-name="look" data-nix="programs.spectra.music.settings.lyrics.look" data-title="Lyrics">
+      <span class="name" title="How now playing shows lyrics: the cover turns into them, a full view
+or a strip under the cover.">Lyrics <code>lyrics.look</code></span>
+      <div class="chips">
+        <input type="radio" name="p2-1" id="p2-1-0" value="&quot;cover&quot;" data-nixv="&quot;cover&quot;" data-view="0" data-label="cover" data-default checked>
+        <label for="p2-1-0">cover <small>default</small></label>
+        <input type="radio" name="p2-1" id="p2-1-1" value="&quot;full&quot;" data-nixv="&quot;full&quot;" data-view="1" data-label="full">
+        <label for="p2-1-1">full</label>
+        <input type="radio" name="p2-1" id="p2-1-2" value="&quot;strip&quot;" data-nixv="&quot;strip&quot;" data-view="2" data-label="strip">
+        <label for="p2-1-2">strip</label>
+      </div>
+    </div>
+    <div class="changes tabs" style="--lines: 2">
+      <div class="head">
+        <b>Your changes</b>
+        <div class="chips">
+          <input type="radio" name="ch-2" id="ch-2-a" class="t1" checked><label for="ch-2-a">music.toml</label>
+          <input type="radio" name="ch-2" id="ch-2-b" class="t2"><label for="ch-2-b">Nix</label>
+        </div>
+        <button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button>
+      </div>
+      <pre class="pane p1"><code data-out="toml"># Nothing changed: the defaults apply.</code></pre>
+      <pre class="pane p2"><code data-out="nix"># Nothing changed: the defaults apply.</code></pre>
+    </div>
+  </div>
+</div>
+</section>
+</div><div class="bento">
+  <div class="c w6" id="alone">
+    <h3><span class="ms" aria-hidden="true">deployed_code</span>On its own</h3>
+    <ul class="list"><li>The window (<code>spectra-music app</code>, the launcher entry Spectra Music) and a service that keeps playing when it is closed.</li><li>Media keys and other players' controls through MPRIS; <code>spectra-music play|pause|next|…</code> from a terminal or a bind.</li><li>Its own look and scheme in music.toml (<code>[look]</code>, <code>[theme] scheme</code>).</li></ul>
+    <pre class="giallo z-code" ><code data-lang="nix"><span class="giallo-l"><span class="z-5 z-i"># alone, or beside the shell (the flake input as in Get started)</span></span>
+<span class="giallo-l"><span>home-manager</span><span class="z-3">.</span><span>sharedModules =</span><span class="z-5"> [</span></span>
+<span class="giallo-l"><span>  inputs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>homeManagerModules</span><span class="z-3">.</span><span>spectra-music</span></span>
+<span class="giallo-l"><span class="z-5">]</span><span>;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5 z-i"># in your home-manager config</span></span>
+<span class="giallo-l"><span>programs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>music</span><span class="z-3">.</span><span>enable =</span><span class="z-10"> true</span><span>;</span></span></code></pre>
+  </div>
+  <div class="c w6" id="shell">
+    <h3><span class="ms" aria-hidden="true">dashboard</span>With the Spectra shell</h3>
+    <ul class="list"><li>It can open inside the shell instead of a window: as a sheet, an edge drawer, a dock panel or a desktop widget (<code>place</code>).</li><li>The shell's media card and widget control it; the colours and look follow the shell live.</li><li>Sharing mode hides what's playing from a screen share (<code>[modes] sharing</code>).</li></ul>
+    <p class="muted">Both modules together: <code>homeManagerModules.default</code>, or this one next to <code>spectra-shell</code>.</p>
+  </div>
+  <div class="c w6" id="accounts">
+    <h3><span class="ms" aria-hidden="true">account_circle</span>Accounts</h3>
+    <ul class="list"><li>Add a server on the app's <strong>Accounts</strong> page (at the foot of the sidebar) or with <code>spectra-music login &lt;url&gt;</code>; several servers are merged into one library.</li><li>Passwords and tokens go to the keyring, or come from <code>password_file</code> / <code>password_command</code> (<code>api_key_file</code> / <code>api_key_command</code>).</li></ul>
+    <p class="muted">How accounts work in every app: <a href="https://spectra-org.github.io/v0.8/apps#accounts">Apps › Accounts</a>.</p>
+  </div>
+</div>
+<h2 class="sect" id="providers">Services it talks to</h2>
+<div class="provs">
+  <section class="c prov" id="prov-music-library">
+    <h3>Music library</h3>
+    <div class="scroll">
+    <table class="opts matrix">
+      <thead><tr><th>Service</th><th>Reads from it</th><th>Sends to it</th><th>Sign-in</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Navidrome and other Subsonic / OpenSubsonic servers</td>
+          <td>Artists, albums, songs, genres, playlists, starred items, random, top and similar songs, covers, lyrics; the audio itself</td>
+          <td>Stars you set or clear; what you play (now playing and played, as scrobbles)</td>
+          <td>User and password (token auth), or an OpenSubsonic API key (Navidrome 0.55+)</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+  <section class="c prov" id="prov-podcasts-and-audiobooks">
+    <h3>Podcasts and audiobooks</h3>
+    <div class="scroll">
+    <table class="opts matrix">
+      <thead><tr><th>Service</th><th>Reads from it</th><th>Sends to it</th><th>Sign-in</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Audiobookshelf</td>
+          <td>Libraries, podcasts and episodes, audiobooks, authors, series, collections, playlists, covers, your listening progress; the audio itself</td>
+          <td>Listening sessions and progress (position, finished), items you remove from Continue listening; the client name Spectra</td>
+          <td>OpenID Connect in the browser, or an API token</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+  <section class="c prov" id="prov-lyrics">
+    <h3>Lyrics</h3>
+    <div class="scroll">
+    <table class="opts matrix">
+      <thead><tr><th>Service</th><th>Reads from it</th><th>Sends to it</th><th>Sign-in</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>LRCLIB (lrclib.net)<small>Only with <code>[lyrics] online = true</code> (off by default), for a song your server has no lyrics for</small></td>
+          <td>Synced or plain lyrics</td>
+          <td>The song's artist, title, album and length; no account, no key</td>
+          <td>None</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+</div>
+
+
+<h2 class="sect" id="settings">Other settings</h2>
+<div class="others" data-others>
+  <div class="others-head">
+    <label class="find"><span class="ms" aria-hidden="true">search</span><input type="search" placeholder="Find a setting on this page" aria-label="Find a setting on this page" data-find></label>
+    <p class="muted">Each goes into <code>music.toml</code>; in Nix under <code class="nixpath">programs.spectra.music.settings</code>.</p>
+  </div>
+  <details class="grp" id="grp-the-window-and-where-it-shows">
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>The window and where it shows<span class="pill">9</span></summary>
+    <div class="klist">
+      <details class="k" id="s-close" data-q="close closing the app window: hide (default) or quit.">
+        <summary><code class="key">close</code><span class="def">&quot;hide&quot;</span><span class="one">Closing the app window: hide (default) or quit.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Closing the app window: hide (default) or quit.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">hide</span><span class="pill">quit</span>
+          </div>
+          <div class="copyline"><span class="muted">music.toml</span><pre><code>close = &quot;hide&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.music.settings.close = &quot;hide&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-enable" data-q="enable turns music on (the service, the app, the shell&#39;s music parts). default:
+on in music.toml (the app&#39;s own file), off as `[music]` in config.toml.">
+        <summary><code class="key">enable</code><span class="def">true</span><span class="one">Turns music on (the service, the app, the shell's music parts).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Turns music on (the service, the app, the shell's music parts). Default:
+on in music.toml (the app's own file), off as <code>[music]</code> in config.toml.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">music.toml</span><pre><code>enable = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.music.settings.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-look-font" data-q="look.font `rubik` | `inter` | `geist`.">
+        <summary><code class="key">look.font</code><span class="def">unset</span><span class="one"><code>rubik</code> | <code>inter</code> | <code>geist</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p><code>rubik</code> | <code>inter</code> | <code>geist</code>.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">music.toml</span><pre><code>[look]
+font = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.music.settings.look.font = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-look-style" data-q="look.style `filled` | `outlined` | `flat`.">
+        <summary><code class="key">look.style</code><span class="def">unset</span><span class="one"><code>filled</code> | <code>outlined</code> | <code>flat</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p><code>filled</code> | <code>outlined</code> | <code>flat</code>.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">music.toml</span><pre><code>[look]
+style = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.music.settings.look.style = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-modes-sharing" data-q="modes.sharing what a screen share shows of the own player.">
+        <summary><code class="key">modes.sharing</code><span class="def">&quot;hidden&quot;</span><span class="one">What a screen share shows of the own player.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>What a screen share shows of the own player.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">hidden</span><span class="pill">shown</span>
+          </div>
+          <div class="copyline"><span class="muted">music.toml</span><pre><code>[modes]
+sharing = &quot;hidden&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.music.settings.modes.sharing = &quot;hidden&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-monitor" data-q="monitor the monitor for the overlay places and the widget: a role (`main`,
+`secondary`, `left-of-main` ...), a `model:`/`serial:`/`make:`/`desc:`
+spec or a connector. with spectra, &quot;show on&quot; on the widget is
+remembered and wins.">
+        <summary><code class="key">monitor</code><span class="def">&quot;main&quot;</span><span class="one">The monitor for the overlay places and the widget: a role (<code>main</code>, <code>secondary</code>, <code>left-of-main</code> ...), a <code>model:</code>/<code>serial:</code>/<code>make:</code>/<code>desc:</code> spec or a connector.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The monitor for the overlay places and the widget: a role (<code>main</code>,
+<code>secondary</code>, <code>left-of-main</code> ...), a <code>model:</code>/<code>serial:</code>/<code>make:</code>/<code>desc:</code>
+spec or a connector. With Spectra, "Show on" on the widget is
+remembered and wins.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">music.toml</span><pre><code>monitor = &quot;main&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.music.settings.monitor = &quot;main&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-position" data-q="position an edge or a corner (drawer and dock: its edge; widget: its corner).">
+        <summary><code class="key">position</code><span class="def">&quot;right&quot;</span><span class="one">An edge or a corner (drawer and dock: its edge; widget: its corner).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>An edge or a corner (drawer and dock: its edge; widget: its corner).</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill">left</span><span class="pill on">right</span><span class="pill">top-left</span><span class="pill">top-right</span><span class="pill">bottom-left</span><span class="pill">bottom-right</span><span class="pill">center</span>
+          </div>
+          <div class="copyline"><span class="muted">music.toml</span><pre><code>position = &quot;right&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.music.settings.position = &quot;right&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-theme-scheme" data-q="theme.scheme a scheme name: `catppuccin-macchiato` (built in) or a file
+`~/.config/spectra/schemes/&lt;name&gt;.json` (as spectra&#39;s); or an
+absolute or `~/` path to a base16 yaml (light or dark from its
+`variant`). a bad file logs and the default applies.">
+        <summary><code class="key">theme.scheme</code><span class="def">unset</span><span class="one">A scheme name: <code>catppuccin-macchiato</code> (built in) or a file <code>~/.config/spectra/schemes/&lt;name&gt;.json</code> (as Spectra's); or an absolute or <code>~/</code> path to a base16 YAML (light or dark from its <code>variant</code>).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>A scheme name: <code>catppuccin-macchiato</code> (built in) or a file
+<code>~/.config/spectra/schemes/&lt;name&gt;.json</code> (as Spectra's); or an
+absolute or <code>~/</code> path to a base16 YAML (light or dark from its
+<code>variant</code>). A bad file logs and the default applies.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">music.toml</span><pre><code>[theme]
+scheme = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.music.settings.theme.scheme = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-window" data-q="window with place = &quot;window&quot;.">
+        <summary><code class="key">window</code><span class="def">&quot;float&quot;</span><span class="one">With place = "window".</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>With place = "window".</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">float</span><span class="pill">tile</span><span class="pill">rules</span>
+          </div>
+          <div class="copyline"><span class="muted">music.toml</span><pre><code>window = &quot;float&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.music.settings.window = &quot;float&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-library-and-layout">
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>Library and layout<span class="pill">12</span></summary>
+    <div class="klist">
+      <details class="k" id="s-cover-cache-mb" data-q="cover_cache_mb the cover cache&#39;s size limit in mb, 20-100000.">
+        <summary><code class="key">cover_cache_mb</code><span class="def">500</span><span class="one">The cover cache's size limit in MB, 20-100000.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The cover cache's size limit in MB, 20-100000.</p>
+
+          <div class="vals"><span class="pill">int 20–100000</span>
+          </div>
+          <div class="copyline"><span class="muted">music.toml</span><pre><code>cover_cache_mb = 500</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.music.settings.cover_cache_mb = 500;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-explicit" data-q="explicit explicit podcasts, episodes and books: `hide` (default) or `show`.">
+        <summary><code class="key">explicit</code><span class="def">&quot;hide&quot;</span><span class="one">Explicit podcasts, episodes and books: <code>hide</code> (default) or <code>show</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Explicit podcasts, episodes and books: <code>hide</code> (default) or <code>show</code>.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">hide</span><span class="pill">show</span>
+          </div>
+          <div class="copyline"><span class="muted">music.toml</span><pre><code>explicit = &quot;hide&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.music.settings.explicit = &quot;hide&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-home" data-q="home home&#39;s shelves (`[[music.layout.home]]` wins when set).">
+        <summary><code class="key">home</code><span class="def">[&quot;recent&quot;, &quot;newest&quot;, &quot;starred&quot;, …</span><span class="one">Home's shelves (<code>[[music.layout.home]]</code> wins when set).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Home's shelves (<code>[[music.layout.home]]</code> wins when set).</p>
+
+          <div class="vals"><span class="pill">list of enum</span>
+          </div>
+          <div class="copyline"><span class="muted">music.toml</span><pre><code>home = [&quot;recent&quot;, &quot;newest&quot;, &quot;starred&quot;, &quot;random&quot;]</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.music.settings.home = [ &quot;recent&quot; &quot;newest&quot; &quot;starred&quot; &quot;random&quot; ];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-layout-discs" data-q="layout.discs albums with two or more discs: a header row per disc, or &quot;1-01&quot;
+numbers with a divider.">
+        <summary><code class="key">layout.discs</code><span class="def">&quot;headers&quot;</span><span class="one">Albums with two or more discs: a header row per disc, or "1-01" numbers with a divider.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Albums with two or more discs: a header row per disc, or "1-01"
+numbers with a divider.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">headers</span><span class="pill">compact</span>
+          </div>
+          <div class="copyline"><span class="muted">music.toml</span><pre><code>[layout]
+discs = &quot;headers&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.music.settings.layout.discs = &quot;headers&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-layout-edit" data-q="layout.edit edit `inplace` or in a `sheet`.">
+        <summary><code class="key">layout.edit</code><span class="def">&quot;inplace&quot;</span><span class="one">Edit <code>inplace</code> or in a <code>sheet</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Edit <code>inplace</code> or in a <code>sheet</code>.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">inplace</span><span class="pill">sheet</span>
+          </div>
+          <div class="copyline"><span class="muted">music.toml</span><pre><code>[layout]
+edit = &quot;inplace&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.music.settings.layout.edit = &quot;inplace&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-layout-home" data-q="layout.home home&#39;s sections; empty: `[music] home` / `home_look`.">
+        <summary><code class="key">layout.home</code><span class="def">list of tables</span><span class="one">Home's sections; empty: <code>[music] home</code> / <code>home_look</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Home's sections; empty: <code>[music] home</code> / <code>home_look</code>.</p>
+
+          <div class="vals"><span class="pill">list of tables</span>
+          </div>
+          <ul class="valdocs"><li><code>[].all</code> <span class="pill">bool</span> An "All" button on the section header (unset: true).</li><li><code>[].count</code> <span class="pill">int 1–60</span> 1-60.</li><li><code>[].kind</code> <span class="pill">enum</span> What the section lists (<code>playlist</code> and <code>genre</code> need <code>source</code>).</li><li><code>[].look</code> <span class="pill">enum</span> Shelf, grid, list or playlist hero; unset: the kind's default.</li><li><code>[].rows</code> <span class="pill">int 1–3</span> 1-3.</li><li><code>[].size</code> <span class="pill">enum</span> Item size, <code>s</code> | <code>m</code> | <code>l</code> (unset: <code>m</code>).</li><li><code>[].source</code> <span class="pill">string</span> A playlist id (<code>playlist</code>) or a genre name (<code>genre</code>).</li><li><code>[].title</code> <span class="pill">string</span> At most 80 characters.</li></ul>
+        </div>
+      </details>
+      <details class="k" id="s-layout-library-switch" data-q="layout.library_switch how a spoken section with two or more libraries picks one: a menu on
+its `header` (default) or a `switch`.">
+        <summary><code class="key">layout.library_switch</code><span class="def">&quot;header&quot;</span><span class="one">How a spoken section with two or more libraries picks one: a menu on its <code>header</code> (default) or a <code>switch</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>How a spoken section with two or more libraries picks one: a menu on
+its <code>header</code> (default) or a <code>switch</code>.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">header</span><span class="pill">switch</span>
+          </div>
+          <div class="copyline"><span class="muted">music.toml</span><pre><code>[layout]
+library_switch = &quot;header&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.music.settings.layout.library_switch = &quot;header&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-layout-pages" data-q="layout.pages the navigation&#39;s pages in order; `none`: the shell&#39;s default set.">
+        <summary><code class="key">layout.pages</code><span class="def">unset</span><span class="one">The navigation's pages in order; <code>None</code>: the shell's default set.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The navigation's pages in order; <code>None</code>: the shell's default set.</p>
+
+          <div class="vals"><span class="pill">list of enum</span>
+          </div>
+          <div class="copyline"><span class="muted">music.toml</span><pre><code>[layout]
+pages = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.music.settings.layout.pages = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-layout-panel-head" data-q="layout.panel_head the right panel&#39;s top: `none` (default) or a `title` (&quot;now playing&quot;
+and a close button; only with `now_playing = &quot;bar+panel&quot;`).">
+        <summary><code class="key">layout.panel_head</code><span class="def">&quot;none&quot;</span><span class="one">The right panel's top: <code>none</code> (default) or a <code>title</code> ("Now playing" and a close button; only with <code>now_playing = "bar+panel"</code>).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The right panel's top: <code>none</code> (default) or a <code>title</code> ("Now playing"
+and a close button; only with <code>now_playing = "bar+panel"</code>).</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">none</span><span class="pill">title</span>
+          </div>
+          <div class="copyline"><span class="muted">music.toml</span><pre><code>[layout]
+panel_head = &quot;none&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.music.settings.layout.panel_head = &quot;none&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-layout-spoken-panel" data-q="layout.spoken_panel what now playing lists beside a book or an episode: its `chapters`
+only (default; nothing for an episode without), or
+`chapters+queue` (chapters | up next, an episode up next | lyrics).">
+        <summary><code class="key">layout.spoken_panel</code><span class="def">&quot;chapters&quot;</span><span class="one">What now playing lists beside a book or an episode: its <code>chapters</code> only (default; nothing for an episode without), or <code>chapters+queue</code> (Chapters | Up next, an episode Up next | Lyrics).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>What now playing lists beside a book or an episode: its <code>chapters</code>
+only (default; nothing for an episode without), or
+<code>chapters+queue</code> (Chapters | Up next, an episode Up next | Lyrics).</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">chapters</span><span class="pill">chapters+queue</span>
+          </div>
+          <div class="copyline"><span class="muted">music.toml</span><pre><code>[layout]
+spoken_panel = &quot;chapters&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.music.settings.layout.spoken_panel = &quot;chapters&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-refresh-min" data-q="refresh_min minutes between library syncs, 5-1440.">
+        <summary><code class="key">refresh_min</code><span class="def">60</span><span class="one">Minutes between library syncs, 5-1440.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Minutes between library syncs, 5-1440.</p>
+
+          <div class="vals"><span class="pill">int 5–1440</span>
+          </div>
+          <div class="copyline"><span class="muted">music.toml</span><pre><code>refresh_min = 60</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.music.settings.refresh_min = 60;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-search-history" data-q="search.history keep and show recent searches (in the shell, `music/search.json`).">
+        <summary><code class="key">search.history</code><span class="def">true</span><span class="one">Keep and show recent searches (in the shell, <code>music/search.json</code>).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Keep and show recent searches (in the shell, <code>music/search.json</code>).</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">music.toml</span><pre><code>[search]
+history = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.music.settings.search.history = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-playback">
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>Playback<span class="pill">9</span></summary>
+    <div class="klist">
+      <details class="k" id="s-audio-rate" data-q="audio_rate the output sample rate in hz: 0 (default) follows each file (joins
+within an album are bit-exact, pipewire resamples; a rate change
+between tracks reopens the output, about 20 ms of silence); a fixed
+rate (8000-384000) never reopens it, mpv resamples other rates with a
+small seam at their joins. takes effect when the player starts mpv
+again (`spectra music restart`, or idle).">
+        <summary><code class="key">audio_rate</code><span class="def">0</span><span class="one">The output sample rate in Hz: 0 (default) follows each file (joins within an album are bit-exact, PipeWire resamples; a rate change between tracks reopens the output, about 20 ms of silence); a fixed rate (8000-384000) never reopens it, mpv resamples other rates with a small seam at their joins.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The output sample rate in Hz: 0 (default) follows each file (joins
+within an album are bit-exact, PipeWire resamples; a rate change
+between tracks reopens the output, about 20 ms of silence); a fixed
+rate (8000-384000) never reopens it, mpv resamples other rates with a
+small seam at their joins. Takes effect when the player starts mpv
+again (<code>spectra music restart</code>, or idle).</p>
+
+          <div class="vals"><span class="pill">int</span>
+          </div>
+          <div class="copyline"><span class="muted">music.toml</span><pre><code>audio_rate = 0</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.music.settings.audio_rate = 0;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-autoplay-enable" data-q="autoplay.enable autoplay&#39;s starting value; the queue toggle overrides it until this
+changes in the config.">
+        <summary><code class="key">autoplay.enable</code><span class="def">true</span><span class="one">Autoplay's starting value; the queue toggle overrides it until this changes in the config.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Autoplay's starting value; the queue toggle overrides it until this
+changes in the config.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">music.toml</span><pre><code>[autoplay]
+enable = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.music.settings.autoplay.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-autoplay-history" data-q="autoplay.history tracks played this recently are not suggested again (0-1000).">
+        <summary><code class="key">autoplay.history</code><span class="def">50</span><span class="one">Tracks played this recently are not suggested again (0-1000).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Tracks played this recently are not suggested again (0-1000).</p>
+
+          <div class="vals"><span class="pill">int 0–1000</span>
+          </div>
+          <div class="copyline"><span class="muted">music.toml</span><pre><code>[autoplay]
+history = 50</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.music.settings.autoplay.history = 50;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-autoplay-source" data-q="autoplay.source where suggestions come from: the server&#39;s subsonic endpoints
+(`getsimilarsongs2`, `getsimilarsongs`, `gettopsongs`; an audiomuse
+navidrome plugin answers these too), or audiomuse-ai&#39;s own api
+(not built yet: rejected).">
+        <summary><code class="key">autoplay.source</code><span class="def">&quot;subsonic&quot;</span><span class="one">Where suggestions come from: the server's Subsonic endpoints (<code>getSimilarSongs2</code>, <code>getSimilarSongs</code>, <code>getTopSongs</code>; an AudioMuse Navidrome plugin answers these too), or AudioMuse-AI's own API (not built yet: rejected).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Where suggestions come from: the server's Subsonic endpoints
+(<code>getSimilarSongs2</code>, <code>getSimilarSongs</code>, <code>getTopSongs</code>; an AudioMuse
+Navidrome plugin answers these too), or AudioMuse-AI's own API
+(not built yet: rejected).</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">subsonic</span><span class="pill">audiomuse</span>
+          </div>
+          <div class="copyline"><span class="muted">music.toml</span><pre><code>[autoplay]
+source = &quot;subsonic&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.music.settings.autoplay.source = &quot;subsonic&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-lyrics-enable" data-q="lyrics.enable show lyrics (from the server; with `online` also lrclib).">
+        <summary><code class="key">lyrics.enable</code><span class="def">true</span><span class="one">Show lyrics (from the server; with <code>online</code> also LRCLIB).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Show lyrics (from the server; with <code>online</code> also LRCLIB).</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">music.toml</span><pre><code>[lyrics]
+enable = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.music.settings.lyrics.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-lyrics-offset-ms" data-q="lyrics.offset_ms shifts every line: positive shows lines earlier (as lrc&#39;s `[offset:]`).">
+        <summary><code class="key">lyrics.offset_ms</code><span class="def">0</span><span class="one">Shifts every line: positive shows lines earlier (as LRC's <code>[offset:]</code>).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Shifts every line: positive shows lines earlier (as LRC's <code>[offset:]</code>).</p>
+
+          <div class="vals"><span class="pill">int -60000–60000</span>
+          </div>
+          <div class="copyline"><span class="muted">music.toml</span><pre><code>[lyrics]
+offset_ms = 0</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.music.settings.lyrics.offset_ms = 0;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-lyrics-online" data-q="lyrics.online also ask lrclib (sends artist, title, album and length there).">
+        <summary><code class="key">lyrics.online</code><span class="def">false</span><span class="one">Also ask LRCLIB (sends artist, title, album and length there).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Also ask LRCLIB (sends artist, title, album and length there).</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">music.toml</span><pre><code>[lyrics]
+online = false</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.music.settings.lyrics.online = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-player-handover" data-q="player_handover `link` (default) or `build`.">
+        <summary><code class="key">player_handover</code><span class="def">&quot;link&quot;</span><span class="one"><code>link</code> (default) or <code>build</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p><code>link</code> (default) or <code>build</code>.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">link</span><span class="pill">build</span>
+          </div>
+          <div class="copyline"><span class="muted">music.toml</span><pre><code>player_handover = &quot;link&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.music.settings.player_handover = &quot;link&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-shuffle-button" data-q="shuffle_button a shuffle button in the playback controls (off by default; s, the
+queue header and the page buttons shuffle anyway).">
+        <summary><code class="key">shuffle_button</code><span class="def">false</span><span class="one">A shuffle button in the playback controls (off by default; S, the queue header and the page buttons shuffle anyway).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>A shuffle button in the playback controls (off by default; S, the
+queue header and the page buttons shuffle anyway).</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">music.toml</span><pre><code>shuffle_button = false</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.music.settings.shuffle_button = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-podcasts-and-books" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>Podcasts and books<span class="pill">5</span></summary>
+    <div class="klist">
+      <details class="k" id="s-podcasts-order" data-q="podcasts.order a show&#39;s episodes oldest first (from the first episode on, the
+default: how you listen) or newest first.">
+        <summary><code class="key">podcasts.order</code><span class="def">&quot;oldest&quot;</span><span class="one">A show's episodes oldest first (from the first episode on, the default: how you listen) or newest first.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>A show's episodes oldest first (from the first episode on, the
+default: how you listen) or newest first.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">oldest</span><span class="pill">newest</span>
+          </div>
+          <div class="copyline"><span class="muted">music.toml</span><pre><code>[podcasts]
+order = &quot;oldest&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.music.settings.podcasts.order = &quot;oldest&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-podcasts-play-next" data-q="podcasts.play_next while an episode plays and nothing comes after it, the show&#39;s next
+one (in its order) is queued.">
+        <summary><code class="key">podcasts.play_next</code><span class="def">true</span><span class="one">While an episode plays and nothing comes after it, the show's next one (in its order) is queued.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>While an episode plays and nothing comes after it, the show's next
+one (in its order) is queued.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">music.toml</span><pre><code>[podcasts]
+play_next = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.music.settings.podcasts.play_next = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-spoken-progress-refresh-s" data-q="spoken.progress_refresh_s seconds between reads of the provider&#39;s progress (another device
+listened) while nothing plays here; 0: only before playing
+(15-3600 otherwise).">
+        <summary><code class="key">spoken.progress_refresh_s</code><span class="def">60</span><span class="one">Seconds between reads of the provider's progress (another device listened) while nothing plays here; 0: only before playing (15-3600 otherwise).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Seconds between reads of the provider's progress (another device
+listened) while nothing plays here; 0: only before playing
+(15-3600 otherwise).</p>
+
+          <div class="vals"><span class="pill">int 0–3600</span>
+          </div>
+          <div class="copyline"><span class="muted">music.toml</span><pre><code>[spoken]
+progress_refresh_s = 60</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.music.settings.spoken.progress_refresh_s = 60;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-spoken-rewind-max-s" data-q="spoken.rewind_max_s the most smart rewind goes back, seconds (0-300).">
+        <summary><code class="key">spoken.rewind_max_s</code><span class="def">30</span><span class="one">The most smart rewind goes back, seconds (0-300).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The most smart rewind goes back, seconds (0-300).</p>
+
+          <div class="vals"><span class="pill">int 0–300</span>
+          </div>
+          <div class="copyline"><span class="muted">music.toml</span><pre><code>[spoken]
+rewind_max_s = 30</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.music.settings.spoken.rewind_max_s = 30;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-spoken-smart-rewind" data-q="spoken.smart_rewind resuming after a pause starts a little earlier: about 1 s after
+10 s, 5 s after a minute, 10 s after 10 minutes, 20 s after an
+hour, up to `rewind_max_s`; never into the chapter before. never
+for music.">
+        <summary><code class="key">spoken.smart_rewind</code><span class="def">true</span><span class="one">Resuming after a pause starts a little earlier: about 1 s after 10 s, 5 s after a minute, 10 s after 10 minutes, 20 s after an hour, up to <code>rewind_max_s</code>; never into the chapter before.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Resuming after a pause starts a little earlier: about 1 s after
+10 s, 5 s after a minute, 10 s after 10 minutes, 20 s after an
+hour, up to <code>rewind_max_s</code>; never into the chapter before. Never
+for music.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">music.toml</span><pre><code>[spoken]
+smart_rewind = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.music.settings.spoken.smart_rewind = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-more" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>More<span class="pill">1</span></summary>
+    <div class="klist">
+      <details class="k" id="s-accounts" data-q="accounts optional: accounts live in the app (its accounts page or
+`spectra-music login`). one declared here is read-only in the app;
+with `password_file` / `password_command` it needs no sign-in. any
+number, names unique; the first is the default.">
+        <summary><code class="key">accounts</code><span class="def">list of tables</span><span class="one">Optional: accounts live in the app (its Accounts page or <code>spectra-music login</code>).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Optional: accounts live in the app (its Accounts page or
+<code>spectra-music login</code>). One declared here is read-only in the app;
+with <code>password_file</code> / <code>password_command</code> it needs no sign-in. Any
+number, names unique; the first is the default.</p>
+
+          <div class="vals"><span class="pill">list of tables</span>
+          </div>
+          <ul class="valdocs"><li><code>[].api_key_command</code> <span class="pill">string</span> A shell command that prints the API key (Audiobookshelf: its API token); <code>api_key_file</code> goes first, then this, then the keyring.</li><li><code>[].api_key_file</code> <span class="pill">string</span> OpenSubsonic API key (Navidrome 0.55+), used instead of the password.</li><li><code>[].format</code> <span class="pill">string</span> Stream format (Subsonic <code>format</code>, e.g. "opus", "mp3", "raw").</li><li><code>[].hide_libraries</code> <span class="pill">list of string</span> Audiobookshelf libraries (names or ids) left out entirely: never synced or listed; their stored items go at the next sync.</li><li><code>[].kind</code> <span class="pill">enum</span> The server type: only Subsonic/OpenSubsonic is built; the others parse so the error can say "not yet" instead of "unknown".</li><li><code>[].max_bit_rate</code> <span class="pill">int</span> Stream transcoding (Subsonic <code>maxBitRate</code>, kbit/s; 0 = as stored).</li><li><code>[].name</code> <span class="pill">string</span> The account's name: unique, used in ids and the keyring key (<code>music/&lt;name&gt;</code>).</li><li><code>[].password_command</code> <span class="pill">string</span> A shell command (<code>sh -c</code>) that prints the server password.</li><li><code>[].password_file</code> <span class="pill">string</span> A file holding the server password (trimmed); else <code>password_command</code>, else the keyring.</li><li><code>[].proxy_auth</code> <span class="pill">enum</span> A proxy in front of the server: <code>basic</code> sends HTTP Basic with every request (Authelia forward-auth on <code>/rest</code>).</li><li><code>[].proxy_password_command</code> <span class="pill">string</span> A shell command that prints the proxy password.</li><li><code>[].proxy_password_file</code> <span class="pill">string</span> A file holding the proxy password (with <code>proxy_auth = "basic"</code>).</li><li><code>[].proxy_same</code> <span class="pill">bool</span> The proxy takes the server's password (one secret, not two).</li><li><code>[].proxy_username</code> <span class="pill">string</span> The proxy's user (default: <code>username</code>).</li><li><code>[].separate_libraries</code> <span class="pill">list of string</span> Audiobookshelf libraries (names or ids) kept apart: their own sidebar entry and page, left out of the merged pages and Home.</li><li><code>[].url</code> <span class="pill">string</span> The server's base address (the one the web UI has), https.</li><li><code>[].username</code> <span class="pill">string</span> Subsonic user; not needed with an API key.</li></ul>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-home-manager-options" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>Home Manager options<span class="muted where">in <code>home.nix</code></span><span class="pill">3</span></summary>
+    <div class="klist">
+      <details class="k" id="s-programs-spectra-music-enable" data-q="music.enable enable the spectra music app: spectra-music and its launcher entry &quot;spectra music&quot; (with or without the shell).">
+        <summary><code class="key">music.enable</code><span class="def">false</span><span class="one">Enable the Spectra Music app: spectra-music and its launcher entry "Spectra Music" (with or without the shell).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Enable the Spectra Music app: spectra-music and its launcher entry "Spectra Music" (with or without the shell).</p>
+
+          <div class="vals"><span class="pill">boolean</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.music.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-music-extrasettings" data-q="music.extrasettings raw toml merged over `settings` into music.toml, unchecked by the types: for keys a newer spectra knows and these options do not yet.">
+        <summary><code class="key">music.extraSettings</code><span class="def">{ }</span><span class="one">Raw TOML merged over <code>settings</code> into music.toml, unchecked by the types: for keys a newer Spectra knows and these options do not yet.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Raw TOML merged over <code>settings</code> into music.toml, unchecked by the types: for keys a newer Spectra knows and these options do not yet.</p>
+
+          <div class="vals"><span class="pill">TOML value</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.music.extraSettings = { some_new_key = true; };</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-music-package" data-q="music.package the spectra-music package.">
+        <summary><code class="key">music.package</code><span class="def">pkgs.callPackage &lt;spectra&gt;/apps/…</span><span class="one">The spectra-music package.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The spectra-music package.</p>
+
+          <div class="vals"><span class="pill">package</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.music.package = pkgs.callPackage &lt;spectra&gt;/apps/music/nix/package.nix { };</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <p class="muted none" hidden>No setting on this page matches.</p>
+</div>
+
+
+<h2 class="sect" id="defaults">All defaults</h2>
+<div class="c">
+  <div class="tabs">
+  <div class="chips">
+    <input type="radio" name="defaults-tabs" id="defaults-tabs-a" class="t1" checked><label for="defaults-tabs-a">music.toml</label>
+    <input type="radio" name="defaults-tabs" id="defaults-tabs-b" class="t2"><label for="defaults-tabs-b">Nix (home-manager)</label>
+  </div>
+  <div class="pane p1"><pre class="giallo z-code" ><code data-lang="toml"><span class="giallo-l"><span class="z-5 z-i"># music.toml</span></span>
+<span class="giallo-l"><span>audio_rate</span><span class="z-3"> =</span><span class="z-15"> 0</span></span>
+<span class="giallo-l"><span>close</span><span class="z-3"> =</span><span class="z-7"> &quot;hide&quot;</span></span>
+<span class="giallo-l"><span>cover_cache_mb</span><span class="z-3"> =</span><span class="z-15"> 500</span></span>
+<span class="giallo-l"><span>enable</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>explicit</span><span class="z-3"> =</span><span class="z-7"> &quot;hide&quot;</span></span>
+<span class="giallo-l"><span>home</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7">&quot;recent&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;newest&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;starred&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;random&quot;</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>home_look</span><span class="z-3"> =</span><span class="z-7"> &quot;shelves&quot;</span></span>
+<span class="giallo-l"><span>monitor</span><span class="z-3"> =</span><span class="z-7"> &quot;main&quot;</span></span>
+<span class="giallo-l"><span>place</span><span class="z-3"> =</span><span class="z-7"> &quot;window&quot;</span></span>
+<span class="giallo-l"><span>player_handover</span><span class="z-3"> =</span><span class="z-7"> &quot;link&quot;</span></span>
+<span class="giallo-l"><span>position</span><span class="z-3"> =</span><span class="z-7"> &quot;right&quot;</span></span>
+<span class="giallo-l"><span>refresh_min</span><span class="z-3"> =</span><span class="z-15"> 60</span></span>
+<span class="giallo-l"><span>shuffle_button</span><span class="z-3"> =</span><span class="z-15"> false</span></span>
+<span class="giallo-l"><span>window</span><span class="z-3"> =</span><span class="z-7"> &quot;float&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>autoplay</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>enable</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>history</span><span class="z-3"> =</span><span class="z-15"> 50</span></span>
+<span class="giallo-l"><span>source</span><span class="z-3"> =</span><span class="z-7"> &quot;subsonic&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>layout</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>discs</span><span class="z-3"> =</span><span class="z-7"> &quot;headers&quot;</span></span>
+<span class="giallo-l"><span>edit</span><span class="z-3"> =</span><span class="z-7"> &quot;inplace&quot;</span></span>
+<span class="giallo-l"><span>library_switch</span><span class="z-3"> =</span><span class="z-7"> &quot;header&quot;</span></span>
+<span class="giallo-l"><span>nav</span><span class="z-3"> =</span><span class="z-7"> &quot;sidebar&quot;</span></span>
+<span class="giallo-l"><span>now_playing</span><span class="z-3"> =</span><span class="z-7"> &quot;panel&quot;</span></span>
+<span class="giallo-l"><span>panel_head</span><span class="z-3"> =</span><span class="z-7"> &quot;none&quot;</span></span>
+<span class="giallo-l"><span>spoken_panel</span><span class="z-3"> =</span><span class="z-7"> &quot;chapters&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>lyrics</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>enable</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>look</span><span class="z-3"> =</span><span class="z-7"> &quot;cover&quot;</span></span>
+<span class="giallo-l"><span>offset_ms</span><span class="z-3"> =</span><span class="z-15"> 0</span></span>
+<span class="giallo-l"><span>online</span><span class="z-3"> =</span><span class="z-15"> false</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>modes</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>sharing</span><span class="z-3"> =</span><span class="z-7"> &quot;hidden&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>podcasts</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>order</span><span class="z-3"> =</span><span class="z-7"> &quot;oldest&quot;</span></span>
+<span class="giallo-l"><span>play_next</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>search</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>history</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>spoken</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>progress_refresh_s</span><span class="z-3"> =</span><span class="z-15"> 60</span></span>
+<span class="giallo-l"><span>rewind_max_s</span><span class="z-3"> =</span><span class="z-15"> 30</span></span>
+<span class="giallo-l"><span>smart_rewind</span><span class="z-3"> =</span><span class="z-15"> true</span></span></code></pre></div>
+  <div class="pane p2"><pre class="giallo z-code" ><code data-lang="nix"><span class="giallo-l"><span>programs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>music</span><span class="z-3">.</span><span>settings =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">  audio_rate</span><span class="z-3"> =</span><span class="z-15"> 0</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  autoplay</span><span>.</span><span class="z-2">enable</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  autoplay</span><span>.</span><span class="z-2">history</span><span class="z-3"> =</span><span class="z-15"> 50</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  autoplay</span><span>.</span><span class="z-2">source</span><span class="z-3"> =</span><span class="z-7"> &quot;subsonic&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  close</span><span class="z-3"> =</span><span class="z-7"> &quot;hide&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  cover_cache_mb</span><span class="z-3"> =</span><span class="z-15"> 500</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  enable</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  explicit</span><span class="z-3"> =</span><span class="z-7"> &quot;hide&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  home</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7"> &quot;recent&quot; &quot;newest&quot; &quot;starred&quot; &quot;random&quot;</span><span class="z-5"> ];</span></span>
+<span class="giallo-l"><span class="z-2">  home_look</span><span class="z-3"> =</span><span class="z-7"> &quot;shelves&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  layout</span><span>.</span><span class="z-2">discs</span><span class="z-3"> =</span><span class="z-7"> &quot;headers&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  layout</span><span>.</span><span class="z-2">edit</span><span class="z-3"> =</span><span class="z-7"> &quot;inplace&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  layout</span><span>.</span><span class="z-2">library_switch</span><span class="z-3"> =</span><span class="z-7"> &quot;header&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  layout</span><span>.</span><span class="z-2">nav</span><span class="z-3"> =</span><span class="z-7"> &quot;sidebar&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  layout</span><span>.</span><span class="z-2">now_playing</span><span class="z-3"> =</span><span class="z-7"> &quot;panel&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  layout</span><span>.</span><span class="z-2">panel_head</span><span class="z-3"> =</span><span class="z-7"> &quot;none&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  layout</span><span>.</span><span class="z-2">spoken_panel</span><span class="z-3"> =</span><span class="z-7"> &quot;chapters&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  lyrics</span><span>.</span><span class="z-2">enable</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  lyrics</span><span>.</span><span class="z-2">look</span><span class="z-3"> =</span><span class="z-7"> &quot;cover&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  lyrics</span><span>.</span><span class="z-2">offset_ms</span><span class="z-3"> =</span><span class="z-15"> 0</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  lyrics</span><span>.</span><span class="z-2">online</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  modes</span><span>.</span><span class="z-2">sharing</span><span class="z-3"> =</span><span class="z-7"> &quot;hidden&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  monitor</span><span class="z-3"> =</span><span class="z-7"> &quot;main&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  place</span><span class="z-3"> =</span><span class="z-7"> &quot;window&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  player_handover</span><span class="z-3"> =</span><span class="z-7"> &quot;link&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  podcasts</span><span>.</span><span class="z-2">order</span><span class="z-3"> =</span><span class="z-7"> &quot;oldest&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  podcasts</span><span>.</span><span class="z-2">play_next</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  position</span><span class="z-3"> =</span><span class="z-7"> &quot;right&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  refresh_min</span><span class="z-3"> =</span><span class="z-15"> 60</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  search</span><span>.</span><span class="z-2">history</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  shuffle_button</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  spoken</span><span>.</span><span class="z-2">progress_refresh_s</span><span class="z-3"> =</span><span class="z-15"> 60</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  spoken</span><span>.</span><span class="z-2">rewind_max_s</span><span class="z-3"> =</span><span class="z-15"> 30</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  spoken</span><span>.</span><span class="z-2">smart_rewind</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  window</span><span class="z-3"> =</span><span class="z-7"> &quot;float&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-5">}</span><span>;</span></span></code></pre></div>
+</div>
+</div>
+  </main><nav class="toc" aria-label="On this page">
+  <b>On this page</b><a href="#part-the-library">The library</a><a href="#part-lyrics">Lyrics</a>
+  <a href="#alone">On its own</a><a href="#shell">With the shell</a><a href="#accounts">Accounts</a><a href="#providers">Services it talks to</a>
+  <a href="#settings">Other settings</a><a class="in" href="#grp-the-window-and-where-it-shows">The window and where it shows</a><a class="in" href="#grp-library-and-layout">Library and layout</a><a class="in" href="#grp-playback">Playback</a><a class="in" href="#grp-podcasts-and-books">Podcasts and books</a><a class="in" href="#grp-more">More</a><a class="in" href="#grp-home-manager-options">Home Manager options</a>
+  <a href="#defaults">All defaults</a>
+</nav>
+</div>
+<footer class="foot">
+  <span>GPL-3.0 · generated from the code at shell v0.8.0</span>
+  <a href="https://github.com/spectra-org">github.com/spectra-org</a>
+</footer>
+
+<script src="https://spectra-org.github.io/v0.8/js/theme.js" defer></script>
+<script src="https://spectra-org.github.io/v0.8/js/settings.js" defer></script>
+<script src="https://spectra-org.github.io/v0.8/js/versions.js" defer></script>
+<script src="https://spectra-org.github.io/v0.8/js/search.js" data-index="https://spectra-org.github.io/v0.8/search_index.en.js" data-lunr="https://spectra-org.github.io/v0.8/elasticlunr.min.js" defer></script>
+</body>
+</html>

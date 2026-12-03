@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Theme and look · Spectra</title>
 <meta name="description" content="A context-aware desktop shell for Hyprland: every setting, generated from the code.">
-<link rel="stylesheet" href="https://spectra-org.github.io/main.css?h=1c6279dd07a7132ad18b">
-<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"catppuccin-latte",dark:"catppuccin-macchiato"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
+<link rel="stylesheet" href="https://spectra-org.github.io/main.css?h=cafe5a27f01df6df9eef"><style>
+@font-face{font-family:Rubik;src:url("https://spectra-org.github.io/fonts/rubik.woff2?h=8f1000896190661bcbbe") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("https://spectra-org.github.io/fonts/jetbrains-mono.woff2?h=17f8439a32b0cf236a80") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/fonts/material-symbols.woff2?h=cf6f233b3251618c8c02") format("woff2");font-display:block}
+</style>
+<noscript><style>.ms{visibility:visible!important}</style></noscript>
+<script>document.fonts&&document.fonts.load('20px "Material Symbols Rounded"',"home").then(function(f){if(f.length)document.documentElement.classList.add("icons")})</script>
+<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"neutral-light",dark:"neutral-dark"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
 </head>
 <body><input type="checkbox" id="menu" class="menu-toggle" aria-hidden="true" hidden>
 <header class="top">
@@ -34,14 +40,14 @@ Spectra</a>
     <div class="hits" id="hits" hidden></div>
   </div>
   
-<div class="vp" data-version="v0.7" data-base="https://spectra-org.github.io" hidden>
-  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version v0.7" title="Docs version">v0.7<span class="ms" aria-hidden="true">expand_more</span></button>
+<div class="vp" data-version="v0.8" data-base="https://spectra-org.github.io" hidden>
+  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version v0.8" title="Docs version">v0.8<span class="ms" aria-hidden="true">expand_more</span></button>
   <div class="vm" id="vmenu" role="menu" aria-label="Docs version" hidden></div>
   <template id="vitem"><a role="menuitemradio" tabindex="-1"><span class="vl"></span><span class="ms" aria-hidden="true">check</span></a></template>
 </div>
 
   
-<div class="sw" role="radiogroup" aria-label="Colours" data-light="catppuccin-latte" data-dark="catppuccin-macchiato">
+<div class="sw" role="radiogroup" aria-label="Colours" data-light="neutral-light" data-dark="neutral-dark">
   <button type="button" role="radio" data-t="light" title="Light" aria-label="Light"><span class="ms" aria-hidden="true">light_mode</span><span>Light</span></button>
   <button type="button" role="radio" data-t="dark" title="Dark" aria-label="Dark"><span class="ms" aria-hidden="true">dark_mode</span><span>Dark</span></button>
   <button type="button" role="radio" data-t="auto" title="Follow the system" aria-label="Auto: follow the system"><span class="ms" aria-hidden="true">contrast</span><span>Auto</span></button>
@@ -57,7 +63,7 @@ Spectra</a>
   <div class="nest">
 <a href="https://spectra-org.github.io/configure"><span class="ms" aria-hidden="true">tune</span>All features</a>
 <h5>On your desktop</h5><a href="https://spectra-org.github.io/configure/bar"><span class="ms" aria-hidden="true">side_navigation</span>Bar</a><a href="https://spectra-org.github.io/configure/launcher"><span class="ms" aria-hidden="true">search</span>Launcher</a><a href="https://spectra-org.github.io/configure/lock"><span class="ms" aria-hidden="true">lock</span>Lock screen</a><a href="https://spectra-org.github.io/configure/notifications"><span class="ms" aria-hidden="true">notifications</span>Notifications</a><a href="https://spectra-org.github.io/configure/media"><span class="ms" aria-hidden="true">album</span>Media</a><a href="https://spectra-org.github.io/configure/weather"><span class="ms" aria-hidden="true">partly_cloudy_day</span>Weather</a><a href="https://spectra-org.github.io/configure/osd"><span class="ms" aria-hidden="true">volume_up</span>On-screen display</a>
-<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/configure/theme" class="on" aria-current="page"><span class="ms f" aria-hidden="true">palette</span>Theme and look</a>
+<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/configure/theme" class="on" aria-current="page"><span class="ms f" aria-hidden="true">palette</span>Theme and look</a><a href="https://spectra-org.github.io/configure/theming"><span class="ms" aria-hidden="true">format_paint</span>Other programs</a>
 <h5>Modes: games, sharing, away</h5><a href="https://spectra-org.github.io/configure/rules"><span class="ms" aria-hidden="true">contrast</span>Modes and rules</a><a href="https://spectra-org.github.io/configure/sharing"><span class="ms" aria-hidden="true">screen_share</span>Screen sharing</a><a href="https://spectra-org.github.io/configure/gaming"><span class="ms" aria-hidden="true">sports_esports</span>Gaming</a><a href="https://spectra-org.github.io/configure/stats"><span class="ms" aria-hidden="true">monitoring</span>System stats</a><a href="https://spectra-org.github.io/configure/idle"><span class="ms" aria-hidden="true">bedtime</span>Idle</a>
 <h5>Screens and devices</h5><a href="https://spectra-org.github.io/configure/brightness"><span class="ms" aria-hidden="true">brightness_6</span>Brightness</a><a href="https://spectra-org.github.io/configure/monitors"><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</a><a href="https://spectra-org.github.io/configure/capture"><span class="ms" aria-hidden="true">screenshot_region</span>Screenshots and recording</a>
 <h5>More</h5><a href="https://spectra-org.github.io/configure/other"><span class="ms" aria-hidden="true">more_horiz</span>Other settings</a>
@@ -69,7 +75,7 @@ Spectra</a>
 <div class="doc"><aside class="side" aria-label="Pages">
 <a href="https://spectra-org.github.io/configure"><span class="ms" aria-hidden="true">tune</span>All features</a>
 <h5>On your desktop</h5><a href="https://spectra-org.github.io/configure/bar"><span class="ms" aria-hidden="true">side_navigation</span>Bar</a><a href="https://spectra-org.github.io/configure/launcher"><span class="ms" aria-hidden="true">search</span>Launcher</a><a href="https://spectra-org.github.io/configure/lock"><span class="ms" aria-hidden="true">lock</span>Lock screen</a><a href="https://spectra-org.github.io/configure/notifications"><span class="ms" aria-hidden="true">notifications</span>Notifications</a><a href="https://spectra-org.github.io/configure/media"><span class="ms" aria-hidden="true">album</span>Media</a><a href="https://spectra-org.github.io/configure/weather"><span class="ms" aria-hidden="true">partly_cloudy_day</span>Weather</a><a href="https://spectra-org.github.io/configure/osd"><span class="ms" aria-hidden="true">volume_up</span>On-screen display</a>
-<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/configure/theme" class="on" aria-current="page"><span class="ms f" aria-hidden="true">palette</span>Theme and look</a>
+<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/configure/theme" class="on" aria-current="page"><span class="ms f" aria-hidden="true">palette</span>Theme and look</a><a href="https://spectra-org.github.io/configure/theming"><span class="ms" aria-hidden="true">format_paint</span>Other programs</a>
 <h5>Modes: games, sharing, away</h5><a href="https://spectra-org.github.io/configure/rules"><span class="ms" aria-hidden="true">contrast</span>Modes and rules</a><a href="https://spectra-org.github.io/configure/sharing"><span class="ms" aria-hidden="true">screen_share</span>Screen sharing</a><a href="https://spectra-org.github.io/configure/gaming"><span class="ms" aria-hidden="true">sports_esports</span>Gaming</a><a href="https://spectra-org.github.io/configure/stats"><span class="ms" aria-hidden="true">monitoring</span>System stats</a><a href="https://spectra-org.github.io/configure/idle"><span class="ms" aria-hidden="true">bedtime</span>Idle</a>
 <h5>Screens and devices</h5><a href="https://spectra-org.github.io/configure/brightness"><span class="ms" aria-hidden="true">brightness_6</span>Brightness</a><a href="https://spectra-org.github.io/configure/monitors"><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</a><a href="https://spectra-org.github.io/configure/capture"><span class="ms" aria-hidden="true">screenshot_region</span>Screenshots and recording</a>
 <h5>More</h5><a href="https://spectra-org.github.io/configure/other"><span class="ms" aria-hidden="true">more_horiz</span>Other settings</a>
@@ -81,7 +87,7 @@ Spectra</a>
   <p>The colours come from a scheme file (Catppuccin Macchiato by default, Latte
 for light) or from your wallpaper, light or dark. The look (filled, outlined or
 flat) and the font apply to the shell and every Spectra app, and with the
-theming app other programs follow too.</p>
+theming app <a href="https://spectra-org.github.io/configure/theming/">other programs</a> follow too.</p>
   <div class="where">
     <span>Settings in</span><span class="pill">config.toml</span><code>[theme]</code><code>[look]</code>
   </div>
@@ -100,74 +106,49 @@ theming app other programs follow too.</p>
       <div class="view" data-view="2">
         <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneLauncher-flat.webp" alt="Style: flat" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneLauncher-flat.webp" alt="Style: flat" loading="lazy">
       </div>
+      <div class="view" data-view="3">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneLauncher-filled.webp" alt="Font: rubik" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneLauncher-filled.webp" alt="Font: rubik" loading="lazy">
+      </div>
+      <div class="view" data-view="4">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneFontInter-filled.webp" alt="Font: inter" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneFontInter-filled.webp" alt="Font: inter" loading="lazy">
+      </div>
+      <div class="view" data-view="5">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneFontGeist-filled.webp" alt="Font: geist" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneFontGeist-filled.webp" alt="Font: geist" loading="lazy">
+      </div>
     </div>
     <div class="caps">
       <p class="cap view on" data-view="0">Surfaces filled with the scheme's containers.</p>
       <p class="cap view" data-view="1">Surfaces drawn as outlines.</p>
       <p class="cap view" data-view="2">Flat surfaces with smaller corners.</p>
+      <p class="cap view" data-view="3"></p>
+      <p class="cap view" data-view="4"></p>
+      <p class="cap view" data-view="5"></p>
     </div>
   </div>
   <div class="panel">
-    <div class="knob" data-header="[look]" data-name="style" data-nix="programs.spectra.shell.settings.look.style">
+    <div class="knob" data-header="[look]" data-name="style" data-nix="programs.spectra.shell.settings.look.style" data-title="Style">
       <span class="name" title="The minimal design&#39;s style.">Style <code>style</code></span>
       <div class="chips">
-        <input type="radio" name="p1-1" id="p1-1-0" value="&quot;filled&quot;" data-nixv="&quot;filled&quot;" data-view="0" data-default checked>
+        <input type="radio" name="p1-1" id="p1-1-0" value="&quot;filled&quot;" data-nixv="&quot;filled&quot;" data-view="0" data-label="filled" data-default checked>
         <label for="p1-1-0">filled <small>default</small></label>
-        <input type="radio" name="p1-1" id="p1-1-1" value="&quot;outlined&quot;" data-nixv="&quot;outlined&quot;" data-view="1">
+        <input type="radio" name="p1-1" id="p1-1-1" value="&quot;outlined&quot;" data-nixv="&quot;outlined&quot;" data-view="1" data-label="outlined">
         <label for="p1-1-1">outlined</label>
-        <input type="radio" name="p1-1" id="p1-1-2" value="&quot;flat&quot;" data-nixv="&quot;flat&quot;" data-view="2">
+        <input type="radio" name="p1-1" id="p1-1-2" value="&quot;flat&quot;" data-nixv="&quot;flat&quot;" data-view="2" data-label="flat">
         <label for="p1-1-2">flat</label>
       </div>
     </div>
-    <div class="knob" data-header="[look]" data-name="font" data-nix="programs.spectra.shell.settings.look.font">
-      <span class="name" title="The shell&#39;s font; all ship with Spectra.">Font <code>font</code><span class="nopic">no picture, changes only the lines</span></span>
+    <div class="knob" data-header="[look]" data-name="font" data-nix="programs.spectra.shell.settings.look.font" data-title="Font">
+      <span class="name" title="The shell&#39;s font; all ship with Spectra.">Font <code>font</code></span>
       <div class="chips">
-        <input type="radio" name="p1-2" id="p1-2-0" value="&quot;rubik&quot;" data-nixv="&quot;rubik&quot;" data-view="-1" data-default checked>
+        <input type="radio" name="p1-2" id="p1-2-0" value="&quot;rubik&quot;" data-nixv="&quot;rubik&quot;" data-view="3" data-label="rubik" data-default checked>
         <label for="p1-2-0">rubik <small>default</small></label>
-        <input type="radio" name="p1-2" id="p1-2-1" value="&quot;inter&quot;" data-nixv="&quot;inter&quot;" data-view="-1">
+        <input type="radio" name="p1-2" id="p1-2-1" value="&quot;inter&quot;" data-nixv="&quot;inter&quot;" data-view="4" data-label="inter">
         <label for="p1-2-1">inter</label>
-        <input type="radio" name="p1-2" id="p1-2-2" value="&quot;geist&quot;" data-nixv="&quot;geist&quot;" data-view="-1">
+        <input type="radio" name="p1-2" id="p1-2-2" value="&quot;geist&quot;" data-nixv="&quot;geist&quot;" data-view="5" data-label="geist">
         <label for="p1-2-2">geist</label>
       </div>
     </div>
-    <div class="knob" data-header="[theme]" data-name="mode" data-nix="programs.spectra.shell.settings.theme.mode">
-      <span class="name" title="Dark or light; `Auto` follows the wallpaper&#39;s brightness (caelestia-cli).">Dark or light <code>mode</code><span class="nopic">no picture, changes only the lines</span></span>
-      <div class="chips">
-        <input type="radio" name="p1-3" id="p1-3-0" value="&quot;auto&quot;" data-nixv="&quot;auto&quot;" data-view="-1" data-default checked>
-        <label for="p1-3-0">auto <small>default</small></label>
-        <input type="radio" name="p1-3" id="p1-3-1" value="&quot;dark&quot;" data-nixv="&quot;dark&quot;" data-view="-1">
-        <label for="p1-3-1">dark</label>
-        <input type="radio" name="p1-3" id="p1-3-2" value="&quot;light&quot;" data-nixv="&quot;light&quot;" data-view="-1">
-        <label for="p1-3-2">light</label>
-      </div>
-    </div>
-    <div class="knob" data-header="[theme]" data-name="variant" data-nix="programs.spectra.shell.settings.theme.variant">
-      <span class="name" title="The Material scheme variant; `Auto` picks by how colourful the wallpaper
-is, as caelestia-cli&#39;s smart mode does.">Variant <code>variant</code><span class="nopic">no picture, changes only the lines</span></span>
-      <div class="chips">
-        <input type="radio" name="p1-4" id="p1-4-0" value="&quot;auto&quot;" data-nixv="&quot;auto&quot;" data-view="-1" data-default checked>
-        <label for="p1-4-0">auto <small>default</small></label>
-        <input type="radio" name="p1-4" id="p1-4-1" value="&quot;tonalspot&quot;" data-nixv="&quot;tonalspot&quot;" data-view="-1">
-        <label for="p1-4-1">tonalspot</label>
-        <input type="radio" name="p1-4" id="p1-4-2" value="&quot;vibrant&quot;" data-nixv="&quot;vibrant&quot;" data-view="-1">
-        <label for="p1-4-2">vibrant</label>
-        <input type="radio" name="p1-4" id="p1-4-3" value="&quot;expressive&quot;" data-nixv="&quot;expressive&quot;" data-view="-1">
-        <label for="p1-4-3">expressive</label>
-        <input type="radio" name="p1-4" id="p1-4-4" value="&quot;fidelity&quot;" data-nixv="&quot;fidelity&quot;" data-view="-1">
-        <label for="p1-4-4">fidelity</label>
-        <input type="radio" name="p1-4" id="p1-4-5" value="&quot;content&quot;" data-nixv="&quot;content&quot;" data-view="-1">
-        <label for="p1-4-5">content</label>
-        <input type="radio" name="p1-4" id="p1-4-6" value="&quot;neutral&quot;" data-nixv="&quot;neutral&quot;" data-view="-1">
-        <label for="p1-4-6">neutral</label>
-        <input type="radio" name="p1-4" id="p1-4-7" value="&quot;monochrome&quot;" data-nixv="&quot;monochrome&quot;" data-view="-1">
-        <label for="p1-4-7">monochrome</label>
-        <input type="radio" name="p1-4" id="p1-4-8" value="&quot;rainbow&quot;" data-nixv="&quot;rainbow&quot;" data-view="-1">
-        <label for="p1-4-8">rainbow</label>
-        <input type="radio" name="p1-4" id="p1-4-9" value="&quot;fruitsalad&quot;" data-nixv="&quot;fruitsalad&quot;" data-view="-1">
-        <label for="p1-4-9">fruitsalad</label>
-      </div>
-    </div>
-    <div class="changes tabs" style="--lines: 7">
+    <div class="changes tabs" style="--lines: 3">
       <div class="head">
         <b>Your changes</b>
         <div class="chips">
@@ -287,7 +268,7 @@ weight = &quot;equal&quot;</code></pre><button class="copy" type="button" title=
     </div>
   </details>
   <details class="grp" id="grp-colours" open data-open>
-    <summary><span class="ms" aria-hidden="true">chevron_right</span>Colours<span class="pill">2</span></summary>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>Colours<span class="pill">4</span></summary>
     <div class="klist">
       <details class="k" id="s-theme-contrast" data-q="contrast material&#39;s contrast level, -1 (less) to 1 (more).">
         <summary><code class="key">contrast</code><span class="def">0.0</span><span class="one">Material's contrast level, -1 (less) to 1 (more).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
@@ -301,6 +282,18 @@ contrast = 0.0</code></pre><button class="copy" type="button" title="Copy" aria-
           <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.theme.contrast = 0.0;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
         </div>
       </details>
+      <details class="k" id="s-theme-mode" data-q="mode dark or light; `auto` follows the wallpaper&#39;s brightness (caelestia-cli).">
+        <summary><code class="key">mode</code><span class="def">&quot;auto&quot;</span><span class="one">Dark or light; <code>Auto</code> follows the wallpaper's brightness (caelestia-cli).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Dark or light; <code>Auto</code> follows the wallpaper's brightness (caelestia-cli).</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">auto</span><span class="pill">dark</span><span class="pill">light</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[theme]
+mode = &quot;auto&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.theme.mode = &quot;auto&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
       <details class="k" id="s-theme-transition" data-q="transition cross-fade the colours when they change.">
         <summary><code class="key">transition</code><span class="def">true</span><span class="one">Cross-fade the colours when they change.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
         <div class="more">
@@ -311,6 +304,20 @@ contrast = 0.0</code></pre><button class="copy" type="button" title="Copy" aria-
           <div class="copyline"><span class="muted">config.toml</span><pre><code>[theme]
 transition = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
           <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.theme.transition = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-theme-variant" data-q="variant the material scheme variant; `auto` picks by how colourful the wallpaper
+is, as caelestia-cli&#39;s smart mode does.">
+        <summary><code class="key">variant</code><span class="def">&quot;auto&quot;</span><span class="one">The Material scheme variant; <code>Auto</code> picks by how colourful the wallpaper is, as caelestia-cli's smart mode does.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The Material scheme variant; <code>Auto</code> picks by how colourful the wallpaper
+is, as caelestia-cli's smart mode does.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">auto</span><span class="pill">tonalspot</span><span class="pill">vibrant</span><span class="pill">expressive</span><span class="pill">fidelity</span><span class="pill">content</span><span class="pill">neutral</span><span class="pill">monochrome</span><span class="pill">rainbow</span><span class="pill">fruitsalad</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[theme]
+variant = &quot;auto&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.theme.variant = &quot;auto&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
         </div>
       </details>
     </div>
@@ -368,7 +375,7 @@ transition = true</code></pre><button class="copy" type="button" title="Copy" ar
 </nav>
 </div>
 <footer class="foot">
-  <span>GPL-3.0 · generated from the code at shell v0.7.5</span>
+  <span>GPL-3.0 · generated from the code at shell v0.8.0</span>
   <a href="https://github.com/spectra-org">github.com/spectra-org</a>
 </footer>
 

@@ -1,5 +1,5 @@
 {
-  "latest": "v0.7",
+  "latest": "v0.8",
   "versions": [
     {
       "id": "master",
@@ -7,9 +7,23 @@
       "path": "master/"
     },
     {
-      "id": "v0.7",
-      "label": "v0.7 (latest)",
+      "id": "v0.8",
+      "label": "v0.8 (latest)",
       "path": "",
+      "tags": {
+        "shell": "v0.8.0",
+        "music": "v0.4.3",
+        "calendar": "v0.3.3",
+        "home": "v0.3.3",
+        "vault": "v0.4.5",
+        "theming": "v0.5.4",
+        "files": "v0.1.1"
+      }
+    },
+    {
+      "id": "v0.7",
+      "label": "v0.7",
+      "path": "v0.7/",
       "tags": {
         "shell": "v0.7.5",
         "music": "v0.4.2",
