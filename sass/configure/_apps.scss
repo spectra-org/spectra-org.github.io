@@ -73,12 +73,24 @@
         margin: 0 0 $sm;
         font-size: $title;
     }
+    // The same columns in every table, so the kinds line up; a phone scrolls.
+    table {
+        table-layout: fixed;
+        width: 100%;
+        min-width: 600px;
+    }
+    th:nth-child(1) {
+        width: 24%;
+    }
+    th:nth-child(2),
+    th:nth-child(3) {
+        width: 29%;
+    }
     td {
         vertical-align: top;
         color: var(--on-surface-variant);
     }
     td:first-child {
-        width: 22%;
         white-space: normal;
         color: var(--on-surface);
     }
