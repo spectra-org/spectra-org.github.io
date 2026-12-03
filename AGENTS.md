@@ -26,6 +26,11 @@ The brief for this repo (the docs site, 147); the project's rules: https://githu
   (popups and history, the bar and its close-ups) are separate parts with
   their own picture. A part's pictures are 16:9 (a scene or a close-up), so
   switching never moves the page; the check fails otherwise.
+- **Pictures show what the shell does:** a mode or setting picture comes
+  from a gallery page that sets the state (`galleryState(s)`) and lets the
+  shell's modules and the fake services react; never a page that fakes the
+  result (hidden titles, a busy calendar). A picture that contradicts the
+  text is fixed in the gallery, not in the text.
 - **Settings (SP2):** a visual setting of a part is a chip row beside its
   picture, and **every chip changes the picture**: one picture per value,
   showing the state where the value is visible (open the menu, float the
@@ -46,6 +51,10 @@ The brief for this repo (the docs site, 147); the project's rules: https://githu
   `func(...).field` doesn't parse (`func(...) | get(key="field")`).
 - **No Node, no npm, no CDN:** fonts are self-hosted subsets (`nix/fonts.nix`), the
   search is Zola's index.
+- **Icons:** Material Symbols names in `{{<icon …/>}}` only; the font is cut
+  from the names the built pages use (`gen/icons.py`): a name not in
+  Material Symbols fails the project build, and the site build fails on any
+  icon its font can't draw. Font URLs carry a hash (`base.html`).
 - Files under 300 lines, one concern per folder (`templates/<part>/`,
   `sass/<part>/`, `gen/`); formatted by treefmt (prettier for Sass and JS).
 - **Versions (147):** once published, a page's URL is for good: frozen
