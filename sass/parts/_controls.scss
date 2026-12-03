@@ -92,15 +92,14 @@
     }
 }
 .search {
+    @include header-control;
     position: relative;
     margin-left: auto;
     display: flex;
     align-items: center;
     gap: $sm;
-    height: $control-md;
     padding: 0 $lg;
     min-width: 260px;
-    border-radius: $radius-full;
     background: var(--surface-container-high);
     color: var(--on-surface-variant);
     input {
@@ -151,23 +150,24 @@
 // Light · Dark · Auto: the raised segment follows <html data-theme> (set in
 // <head>), Auto also when nothing is set; on a phone icons only.
 .sw {
+    @include header-control;
     display: flex;
     flex: none;
-    height: 36px;
-    padding: 3px;
-    border-radius: $radius-full;
+    gap: 2px;
+    padding: $xs;
     background: var(--surface-container-high);
     button {
         display: inline-flex;
         align-items: center;
         gap: $xs;
+        height: $control-sm;
         padding: 0 $md;
         border: 0;
         border-radius: $radius-full;
         cursor: pointer;
         background: none;
         font: inherit;
-        font-size: $label;
+        font-size: $body;
         font-weight: 500;
         color: var(--on-surface-variant);
         &:hover {

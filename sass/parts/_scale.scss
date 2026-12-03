@@ -23,5 +23,14 @@ $headline: 17px;
 $headline-large: 24px;
 $display: 40px;
 $hero: 64px;
+// The header's controls (the section links, the search, the version pill,
+// Light · Dark · Auto, the source and menu buttons): one height, shape and
+// type; a segmented control's segments sit $xs inside it ($control-sm).
+@mixin header-control {
+    box-sizing: border-box;
+    height: $control-md;
+    border-radius: $radius-full;
+    font-size: $body;
+}
 // Phones: the rail moves to the bottom.
 $phone: 700px;

@@ -19,9 +19,10 @@
         gap: $xs;
         margin-left: $lg;
         a {
-            padding: $sm $md;
-            border-radius: $radius-full;
-            font-size: $body;
+            @include header-control;
+            display: inline-flex;
+            align-items: center;
+            padding: 0 $lg;
             font-weight: 500;
             color: var(--on-surface-variant);
             white-space: nowrap;
@@ -35,25 +36,21 @@
             }
         }
     }
-    .src {
+    .src,
+    .menu {
+        @include header-control;
         display: grid;
         place-items: center;
         width: $control-md;
-        height: $control-md;
-        border-radius: $radius-full;
+        background: var(--surface-container-high);
         color: var(--on-surface-variant);
         &:hover {
-            background: var(--surface-container-high);
+            color: var(--on-surface);
         }
     }
     .menu {
         display: none;
         cursor: pointer;
-        place-items: center;
-        width: $control-md;
-        height: $control-md;
-        border-radius: $radius-full;
-        background: var(--surface-container-high);
     }
 }
 .logo {

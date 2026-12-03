@@ -1,5 +1,5 @@
 // The docs version (147): a "v0.7 ▾" pill between the search and Light · Dark
-// · Auto (the same height and shape), its menu overlaying the page, and the
+// · Auto (the header's one control size, _scale.scss), its menu overlaying the page, and the
 // banner on master and older versions.
 @use "scale" as *;
 
@@ -14,14 +14,12 @@
     display: flex;
     align-items: center;
     gap: 2px;
-    height: 36px;
-    padding: 0 $sm 0 14px;
+    padding: 0 $sm 0 $lg;
     border: 0;
-    border-radius: $radius-full;
     background: var(--surface-container-high);
     color: var(--on-surface);
     font: inherit;
-    font-size: $label;
+    @include header-control;
     font-weight: 500;
     cursor: pointer;
     .ms {
