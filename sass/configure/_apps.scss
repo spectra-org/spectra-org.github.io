@@ -121,7 +121,7 @@
         flex: none;
         color: var(--primary);
     }
-    span {
+    span:not(.ms) {
         flex: 1;
     }
     &:hover {

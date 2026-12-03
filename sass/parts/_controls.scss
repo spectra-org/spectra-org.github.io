@@ -140,7 +140,7 @@
                 background: var(--surface-container-highest);
             }
         }
-        span {
+        span:not(.ms) {
             display: block;
             font-size: $label;
             color: var(--on-surface-variant);

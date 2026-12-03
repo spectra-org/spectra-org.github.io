@@ -60,7 +60,7 @@
             color: var(--primary);
         }
     }
-    span {
+    span:not(.ms) {
         padding-left: 28px;
         font-size: $body;
         color: var(--on-surface-variant);
