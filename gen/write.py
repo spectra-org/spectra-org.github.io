@@ -3,7 +3,6 @@ page, the site's data, the scheme CSS and the gallery pictures it uses."""
 
 import json
 import os
-import re
 import shutil
 import tomllib
 
@@ -98,9 +97,6 @@ def everything(out, us, ps, show, schemas, schemes, palette, switch, a):
     with open(os.path.join(out, "sass", "_schemes.scss"), "w") as f:
         f.write(colours.scss(palette))
 
-    with open(os.path.join(out, "icons.txt"), "w") as f:
-        f.write("".join(f"{n}\n{n}.fill\n" for n in sorted(icons(out, us, switch))))
-
     wanted = set(overview_shots(show))
     for u in us:
         wanted |= set(units.shots_of(u))
@@ -124,20 +120,6 @@ def demo_video(out, src):
             shutil.copyfile(os.path.join(src, name), os.path.join(d, name))
             found[key] = "video/" + (name.replace(".png", ".webp") if key == "poster" else name)
     return found
-
-
-def icons(out, us, switch=None):
-    """Every Material Symbols name the pages may use: the units', cards' and
-    the mode switch's icons and every quoted snake_case word in the templates
-    (extra names cost nothing)."""
-    names = {u["icon"] for u in us} | {c.get("icon", "image") for u in us for c in u["cards"]}
-    for s in (switch or {}).get("states", []):
-        names |= {s["icon"]} | {x["icon"] for x in s["lines"]}
-    for root, _, files in os.walk(os.path.join(out, "templates")):
-        for f in files:
-            with open(os.path.join(root, f), encoding="utf-8") as fh:
-                names |= set(re.findall(r"[\"']([a-z][a-z0-9_]{2,})[\"']", fh.read()))
-    return names
 
 
 def fence(lang, text):

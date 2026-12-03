@@ -1,23 +1,6 @@
-// Fonts (self-hosted subsets, nix/fonts.nix), the page, text, icons.
+// The page, text, icons (the fonts' @font-face is in base.html: their URLs carry
+// the version's subpath and a hash, so a cached older icon cut is never used).
 @use "scale" as *;
-
-@font-face {
-    font-family: Rubik;
-    src: url("/fonts/rubik.woff2") format("woff2");
-    font-weight: 300 700;
-    font-display: swap;
-}
-@font-face {
-    font-family: "JetBrains Mono";
-    src: url("/fonts/jetbrains-mono.woff2") format("woff2");
-    font-weight: 400 700;
-    font-display: swap;
-}
-@font-face {
-    font-family: "Material Symbols Rounded";
-    src: url("/fonts/material-symbols.woff2") format("woff2");
-    font-display: block;
-}
 
 * {
     box-sizing: border-box;
@@ -68,9 +51,17 @@ kbd {
     vertical-align: middle;
     font-feature-settings: "liga";
     font-variation-settings: "FILL" 0;
+    // One icon wide, never a word: a name the font can't draw stays hidden.
+    width: 1em;
+    overflow: hidden;
+    white-space: nowrap;
     &.f {
         font-variation-settings: "FILL" 1;
     }
+}
+// Until the icon font is in (base.html), icons take their place but show nothing.
+:root:not(.icons) .ms {
+    visibility: hidden;
 }
 .kicker {
     font-size: $label;

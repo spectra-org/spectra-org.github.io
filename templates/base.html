@@ -6,6 +6,15 @@
 <title>{% block title %}{{ config.title }}{% endblock title %}</title>
 <meta name="description" content="{{ config.description }}">
 <link rel="stylesheet" href="{{ get_url(path='main.css', cachebust=true) }}">
+{#- The fonts (self-hosted cuts, nix/fonts.nix): hashed URLs, so a browser never
+    keeps an older icon cut; icons show once theirs is loaded (sass/parts/_base.scss). -#}
+<style>
+@font-face{font-family:Rubik;src:url("{{ get_url(path='fonts/rubik.woff2', cachebust=true) }}") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("{{ get_url(path='fonts/jetbrains-mono.woff2', cachebust=true) }}") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Material Symbols Rounded";src:url("{{ get_url(path='fonts/material-symbols.woff2', cachebust=true) }}") format("woff2");font-display:block}
+</style>
+<noscript><style>.ms{visibility:visible!important}</style></noscript>
+<script>document.fonts&&document.fonts.load('20px "Material Symbols Rounded"',"home").then(function(f){if(f.length)document.documentElement.classList.add("icons")})</script>
 {#- Light or Dark as stored, before the first paint (no flash); without a
     choice (Auto) the CSS follows prefers-color-scheme. theme.js does the rest. -#}
 {%- set site = load_data(path="data/site.json") %}

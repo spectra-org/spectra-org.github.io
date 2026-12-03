@@ -57,27 +57,28 @@
     # scheme CSS, fonts and pictures (tools/site/serve previews it).
     project =
         pkgs.runCommand "spectra-docs-project" {
-            nativeBuildInputs = with pkgs; [fonttools libwebp];
+            nativeBuildInputs = with pkgs; [fonttools libwebp zola];
+            SSL_CERT_FILE = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
         } ''
             ${gen "--out $out"}
             mkdir -p $out/static/fonts
             cp ${fonts}/*.woff2 $out/static/fonts/
-            # Material Symbols cut to the icons the pages use (gen writes icons.txt);
-            # the letters stay for the ligatures.
-            pyftsubset ${fonts}/material-symbols.ttf --glyphs-file=$out/icons.txt --ignore-missing-glyphs \
-              --unicodes=U+0030-0039,U+0041-005A,U+005F,U+0061-007A --no-layout-closure \
-              --layout-features=rlig,rclt --flavor=woff2 --output-file=$out/static/fonts/material-symbols.woff2
-            rm $out/icons.txt
             # The gallery's PNGs and the video poster as WebP (a tenth of the size).
             find $out/static -path '*/shots/*.png' -o -path '*/video/*.png' | while read -r p; do
               cwebp -quiet -q 82 "$p" -o "''${p%.png}.webp" && rm "$p"
             done
+            # Material Symbols cut to the icons the built pages use (gen/icons.py;
+            # an unknown name fails here).
+            touch $out/static/fonts/material-symbols.woff2 # for the first build's cachebust
+            (cd $out && zola build --base-url http://localhost --output-dir $TMPDIR/icons >/dev/null)
+            python3 ${src}/gen/icons.py subset $TMPDIR/icons ${fonts}/material-symbols.ttf \
+              $out/static/fonts/material-symbols.woff2
         '';
 in {
     inherit renders project;
     site =
         pkgs.runCommand "spectra-docs-site" {
-            nativeBuildInputs = [pkgs.zola];
+            nativeBuildInputs = [pkgs.zola fonttools];
             # Zola builds an HTTP client for load_data even when nothing is fetched.
             SSL_CERT_FILE = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
         } ''
@@ -85,6 +86,8 @@ in {
             zola build --base-url ${lib.escapeShellArg baseUrl} --output-dir $out
             # Zola's highlighter theme: unused, the colours are the scheme's (sass/parts/_code.scss).
             rm -f $out/giallo.css
+            # Every icon a page shows is in the font it gets.
+            python3 ${src}/gen/icons.py check $out $out/fonts/material-symbols.woff2
         '';
     # Fails on a picture that names a missing gallery page or cell, on a chip
     # without a picture and on two values of a setting that look the same
