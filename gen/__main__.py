@@ -27,7 +27,7 @@ import pages  # noqa: E402
 import units  # noqa: E402
 import write  # noqa: E402
 
-FILES = ["spectra", "music", "calendar", "home", "vault", "theming"]
+FILES = ["spectra", "music", "calendar", "home", "vault", "theming", "files"]
 
 
 def main():
@@ -47,9 +47,13 @@ def main():
 
     schemas = {}
     for f in FILES:
-        with open(os.path.join(a.schemas, f + ".json")) as fh:
+        p = os.path.join(a.schemas, f + ".json")
+        # An older shell (a frozen version's rebuild) has no schema for a newer app.
+        if f != "spectra" and not os.path.isfile(p):
+            continue
+        with open(p) as fh:
             schemas[f] = json.load(fh)
-    us = units.load(a.fragments)
+    us = [u for u in units.load(a.fragments) if u["file"] in schemas]
     with open(os.path.join(a.site, "overview.toml"), "rb") as fh:
         show = tomllib.load(fh)
 

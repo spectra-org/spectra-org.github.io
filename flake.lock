@@ -123,6 +123,54 @@
         "type": "github"
       }
     },
+    "crane_7": {
+      "locked": {
+        "lastModified": 1794962885,
+        "narHash": "sha256-zrweT2tXbcWiJMACOhOr2eYFJKVa6g59ouRaZ3BS5Do=",
+        "owner": "ipetkov",
+        "repo": "crane",
+        "rev": "95e62def851e9d650f0eab63cb4f59a3306e20bd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ipetkov",
+        "repo": "crane",
+        "type": "github"
+      }
+    },
+    "files": {
+      "inputs": {
+        "crane": "crane_2",
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "git-hooks": "git-hooks_2",
+        "import-tree": [
+          "import-tree"
+        ],
+        "kit": "kit_2",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "treefmt-nix": [
+          "treefmt-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796335774,
+        "narHash": "sha256-7HtyEaVQXiR95GLlK6NRGIUxgbQkY2N+PelcGurZ11I=",
+        "ref": "refs/tags/v0.1.0",
+        "rev": "3b47f413c7e173a289f204f680ec08c25bfb5af3",
+        "revCount": 1,
+        "type": "git",
+        "url": "https://github.com/spectra-org/files"
+      },
+      "original": {
+        "ref": "refs/tags/v0.1.0",
+        "type": "git",
+        "url": "https://github.com/spectra-org/files"
+      }
+    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": [
@@ -170,6 +218,30 @@
     "git-hooks_2": {
       "inputs": {
         "flake-compat": [
+          "files"
+        ],
+        "nixpkgs": [
+          "files",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793686154,
+        "narHash": "sha256-Zb/0L3soxrkfcrywpfp0J++0WFLB3tzh0Xtx9up+VNc=",
+        "owner": "cachix",
+        "repo": "git-hooks.nix",
+        "rev": "204b6977e00caac19e2313015a598543ca7be150",
+        "type": "github"
+      },
+      "original": {
+        "owner": "cachix",
+        "repo": "git-hooks.nix",
+        "type": "github"
+      }
+    },
+    "git-hooks_3": {
+      "inputs": {
+        "flake-compat": [
           "home"
         ],
         "nixpkgs": [
@@ -191,7 +263,7 @@
         "type": "github"
       }
     },
-    "git-hooks_3": {
+    "git-hooks_4": {
       "inputs": {
         "flake-compat": [
           "music"
@@ -215,7 +287,7 @@
         "type": "github"
       }
     },
-    "git-hooks_4": {
+    "git-hooks_5": {
       "inputs": {
         "flake-compat": [
           "shell"
@@ -239,7 +311,7 @@
         "type": "github"
       }
     },
-    "git-hooks_5": {
+    "git-hooks_6": {
       "inputs": {
         "flake-compat": [
           "theming"
@@ -263,7 +335,7 @@
         "type": "github"
       }
     },
-    "git-hooks_6": {
+    "git-hooks_7": {
       "inputs": {
         "flake-compat": [
           "vault"
@@ -289,15 +361,15 @@
     },
     "home": {
       "inputs": {
-        "crane": "crane_2",
+        "crane": "crane_3",
         "flake-parts": [
           "flake-parts"
         ],
-        "git-hooks": "git-hooks_2",
+        "git-hooks": "git-hooks_3",
         "import-tree": [
           "import-tree"
         ],
-        "kit": "kit_2",
+        "kit": "kit_3",
         "nixpkgs": [
           "nixpkgs"
         ],
@@ -380,27 +452,27 @@
     "kit_2": {
       "inputs": {
         "crane": [
-          "home",
+          "files",
           "crane"
         ],
         "flake-parts": [
-          "home",
+          "files",
           "flake-parts"
         ],
         "git-hooks": [
-          "home",
+          "files",
           "git-hooks"
         ],
         "import-tree": [
-          "home",
+          "files",
           "import-tree"
         ],
         "nixpkgs": [
-          "home",
+          "files",
           "nixpkgs"
         ],
         "treefmt-nix": [
-          "home",
+          "files",
           "treefmt-nix"
         ]
       },
@@ -422,27 +494,27 @@
     "kit_3": {
       "inputs": {
         "crane": [
-          "music",
+          "home",
           "crane"
         ],
         "flake-parts": [
-          "music",
+          "home",
           "flake-parts"
         ],
         "git-hooks": [
-          "music",
+          "home",
           "git-hooks"
         ],
         "import-tree": [
-          "music",
+          "home",
           "import-tree"
         ],
         "nixpkgs": [
-          "music",
+          "home",
           "nixpkgs"
         ],
         "treefmt-nix": [
-          "music",
+          "home",
           "treefmt-nix"
         ]
       },
@@ -464,6 +536,48 @@
     "kit_4": {
       "inputs": {
         "crane": [
+          "music",
+          "crane"
+        ],
+        "flake-parts": [
+          "music",
+          "flake-parts"
+        ],
+        "git-hooks": [
+          "music",
+          "git-hooks"
+        ],
+        "import-tree": [
+          "music",
+          "import-tree"
+        ],
+        "nixpkgs": [
+          "music",
+          "nixpkgs"
+        ],
+        "treefmt-nix": [
+          "music",
+          "treefmt-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796239624,
+        "narHash": "sha256-Orl3PiTNFPwhKs2mbDB5OBcn42qqK7cz0Q1KbzfyAjE=",
+        "ref": "refs/tags/v0.3.0",
+        "rev": "07c319991b331d5310abb2fbde07c07239b5d0bf",
+        "revCount": 1,
+        "type": "git",
+        "url": "https://github.com/spectra-org/kit"
+      },
+      "original": {
+        "ref": "refs/tags/v0.3.0",
+        "type": "git",
+        "url": "https://github.com/spectra-org/kit"
+      }
+    },
+    "kit_5": {
+      "inputs": {
+        "crane": [
           "shell",
           "crane"
         ],
@@ -503,7 +617,7 @@
         "url": "https://github.com/spectra-org/kit"
       }
     },
-    "kit_5": {
+    "kit_6": {
       "inputs": {
         "crane": [
           "theming",
@@ -545,7 +659,7 @@
         "url": "https://github.com/spectra-org/kit"
       }
     },
-    "kit_6": {
+    "kit_7": {
       "inputs": {
         "crane": [
           "vault",
@@ -589,15 +703,15 @@
     },
     "music": {
       "inputs": {
-        "crane": "crane_3",
+        "crane": "crane_4",
         "flake-parts": [
           "flake-parts"
         ],
-        "git-hooks": "git-hooks_3",
+        "git-hooks": "git-hooks_4",
         "import-tree": [
           "import-tree"
         ],
-        "kit": "kit_3",
+        "kit": "kit_4",
         "nixpkgs": [
           "nixpkgs"
         ],
@@ -639,6 +753,7 @@
     "root": {
       "inputs": {
         "calendar": "calendar",
+        "files": "files",
         "flake-parts": "flake-parts",
         "home": "home",
         "import-tree": "import-tree",
@@ -655,18 +770,18 @@
         "calendar": [
           "calendar"
         ],
-        "crane": "crane_4",
+        "crane": "crane_5",
         "flake-parts": [
           "flake-parts"
         ],
-        "git-hooks": "git-hooks_4",
+        "git-hooks": "git-hooks_5",
         "home": [
           "home"
         ],
         "import-tree": [
           "import-tree"
         ],
-        "kit": "kit_4",
+        "kit": "kit_5",
         "music": [
           "music"
         ],
@@ -700,15 +815,15 @@
     },
     "theming": {
       "inputs": {
-        "crane": "crane_5",
+        "crane": "crane_6",
         "flake-parts": [
           "flake-parts"
         ],
-        "git-hooks": "git-hooks_5",
+        "git-hooks": "git-hooks_6",
         "import-tree": [
           "import-tree"
         ],
-        "kit": "kit_5",
+        "kit": "kit_6",
         "nixpkgs": [
           "nixpkgs"
         ],
@@ -753,15 +868,15 @@
     },
     "vault": {
       "inputs": {
-        "crane": "crane_6",
+        "crane": "crane_7",
         "flake-parts": [
           "flake-parts"
         ],
-        "git-hooks": "git-hooks_6",
+        "git-hooks": "git-hooks_7",
         "import-tree": [
           "import-tree"
         ],
-        "kit": "kit_6",
+        "kit": "kit_7",
         "nixpkgs": [
           "nixpkgs"
         ],

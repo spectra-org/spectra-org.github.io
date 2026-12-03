@@ -5,9 +5,23 @@
     lib,
     ...
 }: let
-    apps = ["music" "calendar" "home" "vault" "theming"];
+    apps = ["music" "calendar" "home" "vault" "theming" "files"];
     shell = inputs.shell.lib.docs;
-    fragments = lib.foldl' (all: app: all // inputs.${app}.lib.docs.fragments) shell.fragments apps;
+    # Files' pictures are gallery pages of its own repo, which the shell's
+    # gallery does not render yet: its page goes without pictures.toml until then.
+    noPictures = dir:
+        builtins.path {
+            path = dir;
+            name = "docs";
+            filter = p: _: baseNameOf p != "pictures.toml";
+        };
+    fragmentsOf = app: let
+        f = inputs.${app}.lib.docs.fragments;
+    in
+        if app == "files"
+        then lib.mapAttrs (_: noPictures) f
+        else f;
+    fragments = lib.foldl' (all: app: all // fragmentsOf app) shell.fragments apps;
 in {
     perSystem = {
         pkgs,

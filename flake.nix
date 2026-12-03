@@ -25,6 +25,7 @@
                 home.follows = "home";
                 vault.follows = "vault";
                 theming.follows = "theming";
+                files.follows = "files";
             };
         };
         music = {
@@ -65,6 +66,15 @@
         };
         theming = {
             url = "git+https://github.com/spectra-org/theming?ref=refs/tags/v0.5.3";
+            inputs = {
+                nixpkgs.follows = "nixpkgs";
+                flake-parts.follows = "flake-parts";
+                import-tree.follows = "import-tree";
+                treefmt-nix.follows = "treefmt-nix";
+            };
+        };
+        files = {
+            url = "git+https://github.com/spectra-org/files?ref=refs/tags/v0.1.0";
             inputs = {
                 nixpkgs.follows = "nixpkgs";
                 flake-parts.follows = "flake-parts";

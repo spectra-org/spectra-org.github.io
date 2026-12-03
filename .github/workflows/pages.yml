@@ -22,7 +22,7 @@ concurrency:
 env:
     ORG: https://github.com/spectra-org
     SITE: https://spectra-org.github.io
-    REPOS: shell music calendar home vault theming
+    REPOS: shell music calendar home vault theming files
 jobs:
     build:
         runs-on: ubuntu-latest
