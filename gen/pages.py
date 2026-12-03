@@ -48,7 +48,7 @@ def blocks(unit, schemas, sections=None):
     return [(sec, f"{nix_root('spectra')}.{sec}", section_entries(root, "spectra", sec)) for sec in secs]
 
 
-def page(unit, schemas, sections=None):
+def page(unit, schemas, sections=None, nix=()):
     bl = blocks(unit, schemas, sections)
     by_key = {}
     groups = []
@@ -69,7 +69,7 @@ def page(unit, schemas, sections=None):
         "showcase": shot_id(unit["showcase"]) if unit["showcase"] else None,
         "parts": parts.parts(unit, by_key),
         "groups": groups,
-        "others": others.grouped(unit, groups, shown),
+        "others": others.grouped(unit, groups, shown) + list(nix),
         "unknown_groups": others.unknown(unit, groups),
         "count": sum(1 for e in by_key.values() if e["kind"] == "setting"),
         "defaults": {

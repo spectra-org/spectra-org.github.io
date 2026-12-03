@@ -5,6 +5,8 @@
 #   fragments   { <unit> = <its docs/ folder>; }: intro.md, pictures.toml
 #   gallery     the gallery's render function (spectra-org/shell/tools/gallery/renders.nix)
 #   example     the checked example config (home.nix, spectra/config.toml)
+#   nixOptions  optional: the NixOS and home-manager options (the shell's
+#               nix-options package, a JSON list), shown on their pages
 #   docVersion  which docs version this is (v0.7, master; empty: no picker)
 #   baseUrl     Zola's base_url, with the version's subpath (…/v0.7)
 #   demoVideo   optional: a folder with demo.webm, demo.mp4, poster.png (149;
@@ -17,6 +19,7 @@
     fragments,
     gallery,
     example,
+    nixOptions ? null,
     version ? "",
     docVersion ? "",
     demoVideo ? null,
@@ -45,7 +48,8 @@
     gen = extra: ''
         python3 ${src}/gen --site ${src} --schemas ${schemas} --colours ${colours} \
           --fragments ${fragmentDir} --gallery ${renders} --example ${example} \
-          --version ${lib.escapeShellArg version} --doc-version ${lib.escapeShellArg docVersion} ${lib.optionalString (demoVideo != null) "--video ${demoVideo}"} ${extra}
+          --version ${lib.escapeShellArg version} --doc-version ${lib.escapeShellArg docVersion} ${lib.optionalString (demoVideo != null) "--video ${demoVideo}"} \
+          ${lib.optionalString (nixOptions != null) "--nix-options ${nixOptions}"} ${extra}
     '';
     # The Zola project: the site's sources with the generated pages, data,
     # scheme CSS, fonts and pictures (tools/site/serve previews it).

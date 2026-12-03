@@ -13,7 +13,8 @@ OPEN_UP_TO = 8
 
 def first_sentence(text):
     flat = " ".join(text.split())
-    m = re.match(r"(.+?\.)(\s|$)", flat)
+    # Not at an abbreviation's dot ("e.g. the card").
+    m = re.match(r"(.+?(?<!e\.g)(?<!i\.e)\.)(\s|$)", flat)
     return m.group(1) if m else flat
 
 

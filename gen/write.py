@@ -39,6 +39,9 @@ def search_text(p):
         for e in g["entries"]:
             if not e["in_list"]:
                 out.append(f"- `{e['key']}`: {e['doc']}".replace("\n", " "))
+    for g in p["others"]:
+        if g.get("nixopts"):
+            out += [f"- `{x['qual']}`: {x['doc']}" for x in g["lines"]]
     return "\n<!-- more -->\n\n" + "\n".join(out) + "\n"
 
 

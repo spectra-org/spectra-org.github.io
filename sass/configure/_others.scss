@@ -60,6 +60,11 @@
     &[open] > summary .ms {
         transform: rotate(90deg);
     }
+    // A group of Nix options says which file its lines go into.
+    > summary .where {
+        font-size: $label;
+        font-weight: 400;
+    }
 }
 .klist {
     display: flex;

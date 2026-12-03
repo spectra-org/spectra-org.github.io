@@ -41,6 +41,8 @@ in {
             inherit (shell) colours version;
             example = inputs'.shell.packages.docs-example;
             schemas = inputs'.shell.packages.config-schemas;
+            # Shells before the docs' Nix options had no such package.
+            nixOptions = inputs'.shell.packages.nix-options or null;
             gallery = shell.gallery pkgs;
         };
     in {

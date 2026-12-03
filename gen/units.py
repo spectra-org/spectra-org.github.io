@@ -31,6 +31,8 @@ def load(fragments):
             "file": front.get("file", "spectra"),
             "sections": front.get("sections", []),
             "covers": front.get("covers", []),
+            # NixOS and home-manager option prefixes this page shows (nixopts.py).
+            "nix": front.get("nix", []),
             "order": front.get("order", 100),
             "group": front.get("group", "More"),
             "intro": body,

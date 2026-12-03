@@ -19,6 +19,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import chips  # noqa: E402
+import nixopts  # noqa: E402
 import colours  # noqa: E402
 import pages  # noqa: E402
 import units  # noqa: E402
@@ -36,6 +37,8 @@ def main():
     ap.add_argument("--doc-version", default="")
     # The demo video (149), optional: a folder with demo.webm, demo.mp4, poster.png.
     ap.add_argument("--video", default="")
+    # The NixOS and home-manager options (the shell's nix-options package), optional.
+    ap.add_argument("--nix-options", default="")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--compare", action="store_true")
     a = ap.parse_args()
@@ -48,14 +51,20 @@ def main():
     with open(os.path.join(a.site, "overview.toml"), "rb") as fh:
         show = tomllib.load(fh)
 
+    options = []
+    if a.nix_options:
+        with open(a.nix_options) as fh:
+            options = json.load(fh)
     claimed = {s for u in us for s in u["sections"] + u["covers"]}
     other = [s for s in schemas["spectra"]["properties"] if s not in claimed]
-    if other:
+    nix_rest = [o for o in options if o["name"] not in nixopts.claimed_names(us, options)]
+    if other or nix_rest:
         us.append({"name": "other", "title": "Other settings", "icon": "more_horiz", "kind": "feature", "group": "More",
                    "file": "spectra", "sections": other, "covers": [], "order": 1000,
                    "intro": "Settings no feature page claims yet, straight from the schema.\n",
-                   "showcase": None, "cards": [], "app": None})
-    ps = [pages.page(u, schemas) for u in us]
+                   "showcase": None, "cards": [], "app": None, "nix": [], "nix_rest": True})
+    claimed_opts = nixopts.claimed_names(us, options)
+    ps = [pages.page(u, schemas, nix=nixopts.groups(u, options, u.get("nix_rest", False), claimed_opts)) for u in us]
     schemes = colours.load(a.colours)
 
     errors, warnings = check(us, ps, show, a.gallery, [s["name"] for s in schemes])
