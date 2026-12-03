@@ -36,7 +36,8 @@ The brief for this repo (the docs site, 147); the project's rules: https://githu
   as another one here says `like = "<value>"`. A group naming no setting
   fails the check.
 - **Colours:** only the scheme's roles (`var(--primary)`, …); no colour literals
-  outside the generated `sass/_schemes.scss`. Sizes from `sass/parts/_scale.scss`
+  outside the scheme files (`schemes/`, the site's palette) and the generated
+  `sass/_schemes.scss`. Pictures stay in the shell's own schemes. Sizes from `sass/parts/_scale.scss`
   (Look.qml's scale).
 - **Zola 0.23 uses Tera 2:** components (`{% component name(arg) %}`, called as
   `{{<name arg={expr}/>}}`) instead of macros; components see only their

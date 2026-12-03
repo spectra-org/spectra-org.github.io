@@ -19,12 +19,14 @@ code, so a config change can't miss its docs.
   DS3's content: the page as a
   rounded surface, cards, the minimal design's scale (`sass/parts/_scale.scss`, from Look.qml) and
   only the scheme's colour roles as CSS variables.
-- **Colours:** `gen/colours.py` turns the scheme files
-  (`spectra-org/shell/crates/core/schemes*.json`: Catppuccin Macchiato, dark, the default;
-  Catppuccin Latte, light) into `sass/_schemes.scss`. The header's Light ·
-  Dark · Auto picks one (Auto, the default, follows the system); the choice
-  is kept in `localStorage` and applied by a few lines in `<head>` before the
-  first paint. Pictures come in both modes; CSS shows the scheme's.
+- **Colours:** `gen/colours.py` turns the site's own palette
+  (`schemes/neutral-dark.json`, `neutral-light.json`: neutral greys, one
+  Spectra accent; the check fails on a text role under 4.5:1) into
+  `sass/_schemes.scss`. The header's Light · Dark · Auto picks one (Auto, the
+  default, follows the system); the choice is kept in `localStorage` and
+  applied by a few lines in `<head>` before the first paint. Pictures come in
+  the shell's own schemes (`spectra-org/shell/crates/core/schemes`: Catppuccin
+  Macchiato and Latte), both modes; CSS shows the page mode's.
   With theming's `zen-web` target and the built-in style `spectra-docs`
   (`[theming.web] styles = ["spectra-docs"]`), Zen recolours the site live
   with the desktop's theme.
@@ -35,8 +37,9 @@ code, so a config change can't miss its docs.
   `config.toml` and as home-manager settings. Each unit that has a page owns
   a `docs/` folder beside its code:
   - `docs/intro.md`: front matter (`title`, `icon`, `sections` of config.toml
-    or `kind = "app"` and its `file`, `order`, `group` on the Configure list)
-    and 2–4 plain sentences.
+    or `kind = "app"` and its `file`, `order`, `group` on the Configure list;
+    `kind = "tool"`: an app without a window, its page in Configure and a
+    pointer line in Apps) and 2–4 plain sentences.
   - `docs/pictures.toml`: `showcase` (a gallery `Page` or `Page--cell`) and
     `[[card]]`s: a `setting` (`section.key`) with one `[[card.shot]]` per
     `value`, or a card without a setting and exactly one picture; `part` puts
@@ -58,7 +61,14 @@ code, so a config change can't miss its docs.
     `settings`: keys or prefixes) sort the other settings by purpose: one
     line each, opening to the description, values and lines to copy, with a
     search; without groups they go by TOML table, a group of more than eight
-    starts closed.
+    starts closed. On an app's page a part's picture takes the page's width
+    with a stepper over it (the values of the setting last touched) and the
+    chips under it; a value's `area` draws its footprint on the chip
+    (`gen/parts.py` lists the names, `sass/configure/_footprints.scss` draws
+    them). `[modes]` (the rules unit's): the mode switch's pictures, `none`
+    and one per shipped mode (`gen/modes.py`; the modes and what they hold
+    come from the shell's `reactions.json`), shown on that unit's page and the
+    Overview; the check wants a picture per shown mode, no two alike.
   - an app's `docs/app.toml`: its Home Manager `module`, what it does on its
     own and with the shell, its `accounts`, its `[services]` table (facts
     from the code; the Apps matrix and the app's page read it).
