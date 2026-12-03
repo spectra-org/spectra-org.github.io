@@ -12,6 +12,15 @@ The brief for this repo (the docs site, 147); the project's rules: https://githu
   `app.toml`), next to its code. Intros are 2–4 plain sentences; no option
   lists in them; no internal names (variant codes, decision numbers) on the
   site. `app.toml` claims only what the code does.
+- **Nix options** come from the shell's `nix-options` package (every
+  `programs.spectra.*` NixOS and home-manager option but `settings`). A page
+  shows the ones its intro's front matter claims (`nix = ["programs.spectra.recording"]`,
+  prefixes), an app also its own `programs.spectra.<file>.`; the rest land in
+  "Other settings". An unclear line is fixed in the module's description.
+- **Services (`docs/providers.toml`):** one `[[provider]]` per service a unit
+  talks to: `type` (the kind of data; one table per type), `name`, `reads`,
+  `sends`, `sign_in`, optional `when` and `setting` (a key the check verifies).
+  Facts from the client's code only.
 - **Pictures:** one value per picture, never a sheet of values or states; a
   chip only picks a value of a setting, and different parts of a feature
   (popups and history, the bar and its close-ups) are separate parts with
