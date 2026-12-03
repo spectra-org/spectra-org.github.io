@@ -4,6 +4,8 @@ the code's artifacts (all paths come from Nix, never from other units' folders):
   python3 gen --site DIR --schemas DIR --colours DIR --fragments DIR
                    --gallery DIR --example DIR --version V [--doc-version V] --out DIR
   python3 gen … --check   only the pictures check: warnings, exit 1 on errors
+  python3 gen … --check --compare   also compare the chips' pictures (chips.py;
+                                    needs ImageMagick)
 """
 
 import argparse
@@ -16,9 +18,9 @@ import tomllib
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+import chips  # noqa: E402
 import colours  # noqa: E402
 import pages  # noqa: E402
-import parts  # noqa: E402
 import units  # noqa: E402
 import write  # noqa: E402
 
@@ -35,6 +37,7 @@ def main():
     # The demo video (149), optional: a folder with demo.webm, demo.mp4, poster.png.
     ap.add_argument("--video", default="")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--compare", action="store_true")
     a = ap.parse_args()
 
     schemas = {}
@@ -56,6 +59,8 @@ def main():
     schemes = colours.load(a.colours)
 
     errors, warnings = check(us, ps, show, a.gallery, [s["name"] for s in schemes])
+    if a.compare and not errors:
+        errors = chips.compare(us, a.gallery, [s["name"] for s in schemes])
     for w in warnings:
         print("warning:", w, file=sys.stderr)
     for e in errors:
@@ -91,10 +96,10 @@ def check(us, ps, show, gallery, schemes):
                 errors.append(f"{where}: no setting, so exactly one picture (states are separate parts)")
             if c.get("setting") and any("value" not in s for s in c.get("shot", [])):
                 errors.append(f"{where}: every picture of a setting names its `value`")
-            # A setting without pictures is chips only: its values come from the schema.
+            # Every chip changes the picture (chips.py; the pixels with --compare).
             e = keys.get(c.get("setting", ""))
-            if e and not c.get("shot") and not parts.chip_values(e, []):
-                errors.append(f"{where}: no picture and no values to offer (an enum or a bool)")
+            if e and all("value" in s for s in c.get("shot", [])):
+                errors += chips.structure(c, e, where)
             # Every picture of a part fills the same 16:9 box: switching never moves the page.
             for i in [units.shot_id(s["shot"], s.get("style", "filled")) for s in c.get("shot", [])]:
                 size = png_size(os.path.join(gallery, schemes[0], i + ".png"))

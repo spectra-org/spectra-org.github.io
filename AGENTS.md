@@ -17,10 +17,15 @@ The brief for this repo (the docs site, 147); the project's rules: https://githu
   (popups and history, the bar and its close-ups) are separate parts with
   their own picture. A part's pictures are 16:9 (a scene or a close-up), so
   switching never moves the page; the check fails otherwise.
-- **Settings (SP2):** every visual setting of a part is a chip row beside its
-  picture (a card without `shot` when it has no picture); everything else is
-  a line under "Other settings", grouped with `[[group]]` in pictures.toml. A
-  group naming no setting fails the check.
+- **Settings (SP2):** a visual setting of a part is a chip row beside its
+  picture, and **every chip changes the picture**: one picture per value,
+  showing the state where the value is visible (open the menu, float the
+  widget). A setting no still can show (motion, a wallpaper-made scheme) is
+  no chip but a line under "Other settings", grouped with `[[group]]` in
+  pictures.toml. `docs-pictures` fails on a chip without a picture and on two
+  values whose pictures barely differ (`gen/chips.py`); a value that shows
+  as another one here says `like = "<value>"`. A group naming no setting
+  fails the check.
 - **Colours:** only the scheme's roles (`var(--primary)`, …); no colour literals
   outside the generated `sass/_schemes.scss`. Sizes from `sass/parts/_scale.scss`
   (Look.qml's scale).

@@ -80,10 +80,11 @@ in {
             # Zola's highlighter theme: unused, the colours are the scheme's (sass/parts/_code.scss).
             rm -f $out/giallo.css
         '';
-    # Fails on a picture that names a missing gallery page or cell; warns about a
-    # setting that changes a look and has no picture.
-    pictures = pkgs.runCommand "docs-pictures" {nativeBuildInputs = [pkgs.python3];} ''
+    # Fails on a picture that names a missing gallery page or cell, on a chip
+    # without a picture and on two values of a setting that look the same
+    # (gen/chips.py); warns about a setting that changes a look and has no picture.
+    pictures = pkgs.runCommand "docs-pictures" {nativeBuildInputs = [pkgs.python3 pkgs.imagemagick];} ''
         set -o pipefail
-        ${gen "--check"} 2>&1 | tee $out
+        ${gen "--check --compare"} 2>&1 | tee $out
     '';
 }

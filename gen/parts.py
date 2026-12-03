@@ -1,7 +1,7 @@
 """A page's parts (a section with one 16:9 picture): the pictures stacked as
-views, and every visual setting of the part as chips beside it. Chips of
-different settings combine; a chip with a picture switches the view, one
-without only changes the "Your changes" block (static/js/settings.js)."""
+views, and every visual setting of the part as chips beside it, each chip a
+picture of its value (chips.py checks it). Chips of different settings
+combine in the "Your changes" block (static/js/settings.js)."""
 
 import schema
 from units import shot_id
@@ -70,7 +70,6 @@ def parts(unit, by_key):
             "header": entry["header"],
             "name": entry["name"],
             "nix": entry["nix"],
-            "pictured": bool(shots),
             "chips": [{
                 "label": label(v),
                 "toml": schema.toml(v),
@@ -82,7 +81,6 @@ def parts(unit, by_key):
     for p in out:
         p.setdefault("view", 0)
         p["lines"] = block_lines(p["knobs"])
-        p["pictured"] = any(k["pictured"] for k in p["knobs"])
     return out
 
 

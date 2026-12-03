@@ -43,11 +43,14 @@ code, so a config change can't miss its docs.
     cards in a section of the page (the popups, the history, the bar…) with
     one picture whose chips are its settings' values (one value per picture,
     never a sheet of values or states); `motion` adds the CSS stand-in for
-    the later webm loop; `style` renders that shot in another look. A card
-    with a `setting` and no `shot` adds that setting's chips (values from the
-    schema) without a picture. Beside the part's picture every visual setting
-    of the part is a row of chips; they combine, the picture follows the last
-    chip that has one, and "Your changes" (config.toml / Nix, copy) collects
+    the later webm loop; `style` renders that shot in another look; `like`
+    marks a value that shows as another one here ("auto"). Every value of a
+    setting has its picture, and the check compares them (`gen/chips.py`:
+    two values differing in under 0.01 % of the pixels by more than 4 % fail,
+    in both schemes; a motion card's values differ in the CSS motion). Beside
+    the part's picture every visual setting of the part is a row of chips;
+    they combine, the picture follows the last clicked chip, and "Your
+    changes" (config.toml / Nix, copy) collects
     every value that differs from its default. Every picture of a part is
     16:9, stacked in a fixed box, cross-fading; the block's height is
     reserved for all of the part's settings changed at once, so a chip never

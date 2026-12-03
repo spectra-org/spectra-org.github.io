@@ -1,6 +1,7 @@
 {#- A part of the feature (the popups, the history, the bar…): its picture in a
     fixed 16:9 box and every visual setting of the part as chips beside it
-    (below on a phone). Chips of different settings combine; "Your changes"
+    (below on a phone), each chip a picture of its value (gen/chips.py
+    checks). Chips of different settings combine; "Your changes"
     collects every value that differs from its default (js/settings.js). The
     views (picture and caption per value) sit stacked and cross-fade; the
     block's height is reserved for every setting changed at once, so nothing
@@ -29,15 +30,13 @@
   </div>
   {%- if p.knobs %}
   <div class="panel">
-    {%- if not p.pictured %}<p class="nopic">No picture per value yet: the chips change only the lines below.</p>{% endif %}
     {%- for k in p.knobs %}{% set m = loop.index %}
     <div class="knob" data-header="{{ k.header }}" data-name="{{ k.name }}" data-nix="{{ k.nix }}">
-      <span class="name" title="{{ k.doc }}">{{ k.title }} <code>{{ k.key }}</code>
-        {%- if p.pictured and not k.pictured %}<span class="nopic">no picture, changes only the lines</span>{% endif %}</span>
+      <span class="name" title="{{ k.doc }}">{{ k.title }} <code>{{ k.key }}</code></span>
       <div class="chips">
         {%- for c in k.chips %}
         <input type="radio" name="p{{ n }}-{{ m }}" id="p{{ n }}-{{ m }}-{{ loop.index0 }}" value="{{ c.toml }}" data-nixv="{{ c.nix }}" data-view="{{ c.view }}"{% if c.default %} data-default checked{% endif %}>
-        <label for="p{{ n }}-{{ m }}-{{ loop.index0 }}"{% if k.pictured and c.view < 0 %} class="np" title="No picture: changes only the lines"{% endif %}>{{ c.label }}{% if c.default %} <small>default</small>{% endif %}</label>
+        <label for="p{{ n }}-{{ m }}-{{ loop.index0 }}">{{ c.label }}{% if c.default %} <small>default</small>{% endif %}</label>
         {%- endfor %}
       </div>
     </div>

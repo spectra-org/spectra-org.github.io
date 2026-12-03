@@ -1,6 +1,6 @@
 // A settings page: a part's chips combine and fill "Your changes" with every
-// value that differs from its default; the picture follows the last chip that
-// has one. The copy buttons, and the search over the other settings.
+// value that differs from its default; the picture follows the last clicked
+// chip (each has one). The copy buttons, and the search over the other settings.
 (() => {
     const NONE = "# Nothing changed: the defaults apply.";
 
@@ -38,7 +38,7 @@
         const c = e.target.closest(".knob input");
         if (!c || !c.checked) return;
         const part = c.closest("[data-part]");
-        if (c.dataset.view !== "-1") show(part, c.dataset.view);
+        show(part, c.dataset.view);
         fill(part);
     };
     // A chip's focus ring is for the keyboard only (_controls.scss).
