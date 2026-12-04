@@ -9,7 +9,11 @@ name: pages
 "on":
     schedule:
         - cron: "17 5 * * *"
-    workflow_dispatch: {}
+    workflow_dispatch:
+        inputs:
+            tag:
+                description: "A shell release whose video arrived after its docs were built (vX.Y.Z)"
+                required: false
     repository_dispatch:
         types: [released]
 permissions:
@@ -55,7 +59,7 @@ jobs:
             - name: new releases
               env:
                   GH_TOKEN: ${{ github.token }}
-                  VIDEO_TAG: ${{ github.event.client_payload.tag }}
+                  VIDEO_TAG: ${{ github.event.client_payload.tag || inputs.tag }}
               run: |
                   newest() { git ls-remote --tags --refs --sort=-v:refname "$ORG/$1" 'v*' | sed 's|.*refs/tags/||'; }
                   demo_for() {
