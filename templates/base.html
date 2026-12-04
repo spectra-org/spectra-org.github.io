@@ -6,6 +6,9 @@
 <title>{% block title %}{{ config.title }}{% endblock title %}</title>
 <meta name="description" content="{{ config.description }}">
 <link rel="stylesheet" href="{{ get_url(path='main.css', cachebust=true) }}">
+<link rel="icon" href="{{ get_url(path='favicon.svg', cachebust=true) }}" type="image/svg+xml">
+<link rel="icon" href="{{ get_url(path='favicon-32.png', cachebust=true) }}" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="{{ get_url(path='apple-touch-icon.png', cachebust=true) }}">
 {#- The fonts (self-hosted cuts, nix/fonts.nix): hashed URLs, so a browser never
     keeps an older icon cut; icons show once theirs is loaded (sass/parts/_base.scss). -#}
 <style>

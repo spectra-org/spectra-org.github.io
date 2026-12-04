@@ -6,6 +6,8 @@
 #   fragments   { <unit> = <its docs/ folder>; }: intro.md, pictures.toml
 #   gallery     the gallery's render function (spectra-org/shell/tools/gallery/renders.nix)
 #   example     the checked example config (home.nix, spectra/config.toml)
+#   brand       the shell's logo folder (spectra-org/shell/docs/brand): the
+#               favicons from spectra.svg, the touch icon from spectra-avatar.svg
 #   nixOptions  optional: the NixOS and home-manager options (the shell's
 #               nix-options package, a JSON list), shown on their pages
 #   docVersion  which docs version this is (v0.7, master; empty: no picker)
@@ -20,6 +22,7 @@
     fragments,
     gallery,
     example,
+    brand,
     nixOptions ? null,
     version ? "",
     docVersion ? "",
@@ -57,12 +60,18 @@
     # scheme CSS, fonts and pictures (tools/site/serve previews it).
     project =
         pkgs.runCommand "spectra-docs-project" {
-            nativeBuildInputs = with pkgs; [fonttools libwebp zola];
+            nativeBuildInputs = with pkgs; [fonttools imagemagick librsvg libwebp zola];
             SSL_CERT_FILE = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
         } ''
             ${gen "--out $out"}
             mkdir -p $out/static/fonts
             cp ${fonts}/*.woff2 $out/static/fonts/
+            # The favicons; the root's favicon.ico also serves the frozen versions,
+            # built before their pages linked one.
+            cp ${brand}/spectra.svg $out/static/favicon.svg
+            rsvg-convert -w 32 -h 32 ${brand}/spectra.svg -o $out/static/favicon-32.png
+            rsvg-convert -w 180 -h 180 ${brand}/spectra-avatar.svg -o $out/static/apple-touch-icon.png
+            magick $out/static/favicon-32.png $out/static/favicon.ico
             # The gallery's PNGs and the video poster as WebP (a tenth of the size).
             find $out/static -path '*/shots/*.png' -o -path '*/video/*.png' | while read -r p; do
               cwebp -quiet -q 82 "$p" -o "''${p%.png}.webp" && rm "$p"
