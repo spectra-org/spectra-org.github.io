@@ -3,7 +3,7 @@
 # updated by its patch releases.
 
 ["v0.8"]
-shell = "v0.8.0"
+shell = "v0.8.1"
 music = "v0.4.3"
 calendar = "v0.3.3"
 home = "v0.3.3"
