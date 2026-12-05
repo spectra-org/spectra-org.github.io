@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en" data-spectra-docs>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenshots and recording · Spectra</title>
+<meta name="description" content="A context-aware desktop shell for Hyprland: every setting, generated from the code.">
+<link rel="stylesheet" href="https://spectra-org.github.io/v0.9/main.css?h=cafe5a27f01df6df9eef">
+<link rel="icon" href="https://spectra-org.github.io/v0.9/favicon.svg?h=a299a0a76ea6b7788783" type="image/svg+xml">
+<link rel="icon" href="https://spectra-org.github.io/v0.9/favicon-32.png?h=a1d7cd50e079eb4b78dc" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://spectra-org.github.io/v0.9/apple-touch-icon.png?h=de038782777649a35874"><style>
+@font-face{font-family:Rubik;src:url("https://spectra-org.github.io/v0.9/fonts/rubik.woff2?h=8f1000896190661bcbbe") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("https://spectra-org.github.io/v0.9/fonts/jetbrains-mono.woff2?h=17f8439a32b0cf236a80") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/v0.9/fonts/material-symbols.woff2?h=cf6f233b3251618c8c02") format("woff2");font-display:block}
+</style>
+<noscript><style>.ms{visibility:visible!important}</style></noscript>
+<script>document.fonts&&document.fonts.load('20px "Material Symbols Rounded"',"home").then(function(f){if(f.length)document.documentElement.classList.add("icons")})</script>
+<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"neutral-light",dark:"neutral-dark"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
+</head>
+<body><input type="checkbox" id="menu" class="menu-toggle" aria-hidden="true" hidden>
+<header class="top">
+  <a class="logo" href="https://spectra-org.github.io/v0.9"><svg class="mark" viewBox="0 0 128 128" width="28" height="28" aria-hidden="true">
+  <rect x="8" y="8" width="112" height="112" rx="28" class="m-tile"/>
+  <g transform="translate(64 64) scale(0.64) translate(-64 -64)">
+    <path d="M57.3 63.0 A23 23 0 1 1 83.9 29.5" class="accent" fill="none" stroke-width="22"/>
+    <circle cx="83.9" cy="29.5" r="11" class="accent-f"/>
+    <path d="M70.7 65.0 A23 23 0 1 1 44.1 98.5" class="ink" fill="none" stroke-width="22"/>
+    <circle cx="44.1" cy="98.5" r="11" class="ink-f"/>
+  </g>
+</svg>
+Spectra</a>
+  <nav class="parts" aria-label="Sections">
+    <a href="https://spectra-org.github.io/v0.9">Overview</a>
+    <a href="https://spectra-org.github.io/v0.9/start">Get started</a>
+    <a href="https://spectra-org.github.io/v0.9/configure" class="on" aria-current="page">Configure</a>
+    <a href="https://spectra-org.github.io/v0.9/apps">Apps</a>
+    <a href="https://spectra-org.github.io/v0.9/reference">Reference</a>
+  </nav>
+  <div class="search" role="search">
+    <span class="ms" aria-hidden="true">search</span>
+    <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+    <kbd>/</kbd>
+    <div class="hits" id="hits" hidden></div>
+  </div>
+  
+<div class="vp" data-version="v0.9" data-base="https://spectra-org.github.io/v0.9" hidden>
+  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version v0.9" title="Docs version">v0.9<span class="ms" aria-hidden="true">expand_more</span></button>
+  <div class="vm" id="vmenu" role="menu" aria-label="Docs version" hidden></div>
+  <template id="vitem"><a role="menuitemradio" tabindex="-1"><span class="vl"></span><span class="ms" aria-hidden="true">check</span></a></template>
+</div>
+
+  
+<div class="sw" role="radiogroup" aria-label="Colours" data-light="neutral-light" data-dark="neutral-dark">
+  <button type="button" role="radio" data-t="light" title="Light" aria-label="Light"><span class="ms" aria-hidden="true">light_mode</span><span>Light</span></button>
+  <button type="button" role="radio" data-t="dark" title="Dark" aria-label="Dark"><span class="ms" aria-hidden="true">dark_mode</span><span>Dark</span></button>
+  <button type="button" role="radio" data-t="auto" title="Follow the system" aria-label="Auto: follow the system"><span class="ms" aria-hidden="true">contrast</span><span>Auto</span></button>
+</div>
+
+  <a class="src" href="https://github.com/spectra-org/shell" title="Source code" aria-label="Source code"><span class="ms" aria-hidden="true">code</span></a>
+  <label class="menu" for="menu" title="Menu" aria-label="Menu"><span class="ms" aria-hidden="true">menu</span></label>
+</header>
+<nav class="drawer" aria-label="Menu">
+  <a class="sec" href="https://spectra-org.github.io/v0.9"><span class="ms" aria-hidden="true">home</span>Overview</a>
+  <a class="sec" href="https://spectra-org.github.io/v0.9/start"><span class="ms" aria-hidden="true">rocket_launch</span>Get started</a>
+  <a class="sec on" href="https://spectra-org.github.io/v0.9/configure"><span class="ms f" aria-hidden="true">tune</span>Configure</a>
+  <div class="nest">
+<a href="https://spectra-org.github.io/v0.9/configure"><span class="ms" aria-hidden="true">tune</span>All features</a>
+<h5>On your desktop</h5><a href="https://spectra-org.github.io/v0.9/configure/bar"><span class="ms" aria-hidden="true">side_navigation</span>Bar</a><a href="https://spectra-org.github.io/v0.9/configure/launcher"><span class="ms" aria-hidden="true">search</span>Launcher</a><a href="https://spectra-org.github.io/v0.9/configure/lock"><span class="ms" aria-hidden="true">lock</span>Lock screen</a><a href="https://spectra-org.github.io/v0.9/configure/notifications"><span class="ms" aria-hidden="true">notifications</span>Notifications</a><a href="https://spectra-org.github.io/v0.9/configure/media"><span class="ms" aria-hidden="true">album</span>Media</a><a href="https://spectra-org.github.io/v0.9/configure/weather"><span class="ms" aria-hidden="true">partly_cloudy_day</span>Weather</a><a href="https://spectra-org.github.io/v0.9/configure/osd"><span class="ms" aria-hidden="true">volume_up</span>On-screen display</a>
+<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/v0.9/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/v0.9/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a><a href="https://spectra-org.github.io/v0.9/configure/theming"><span class="ms" aria-hidden="true">format_paint</span>Other programs</a>
+<h5>Modes: games, sharing, away</h5><a href="https://spectra-org.github.io/v0.9/configure/rules"><span class="ms" aria-hidden="true">contrast</span>Modes and rules</a><a href="https://spectra-org.github.io/v0.9/configure/sharing"><span class="ms" aria-hidden="true">screen_share</span>Screen sharing</a><a href="https://spectra-org.github.io/v0.9/configure/gaming"><span class="ms" aria-hidden="true">sports_esports</span>Gaming</a><a href="https://spectra-org.github.io/v0.9/configure/stats"><span class="ms" aria-hidden="true">monitoring</span>System stats</a><a href="https://spectra-org.github.io/v0.9/configure/idle"><span class="ms" aria-hidden="true">bedtime</span>Idle</a>
+<h5>Screens and devices</h5><a href="https://spectra-org.github.io/v0.9/configure/brightness"><span class="ms" aria-hidden="true">brightness_6</span>Brightness</a><a href="https://spectra-org.github.io/v0.9/configure/monitors"><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</a><a href="https://spectra-org.github.io/v0.9/configure/capture" class="on" aria-current="page"><span class="ms f" aria-hidden="true">screenshot_region</span>Screenshots and recording</a>
+<h5>More</h5><a href="https://spectra-org.github.io/v0.9/configure/other"><span class="ms" aria-hidden="true">more_horiz</span>Other settings</a>
+</div>
+  <a class="sec" href="https://spectra-org.github.io/v0.9/apps"><span class="ms" aria-hidden="true">apps</span>Apps</a>
+  <a class="sec" href="https://spectra-org.github.io/v0.9/reference"><span class="ms" aria-hidden="true">menu_book</span>Reference</a>
+</nav>
+
+<div class="doc"><aside class="side" aria-label="Pages">
+<a href="https://spectra-org.github.io/v0.9/configure"><span class="ms" aria-hidden="true">tune</span>All features</a>
+<h5>On your desktop</h5><a href="https://spectra-org.github.io/v0.9/configure/bar"><span class="ms" aria-hidden="true">side_navigation</span>Bar</a><a href="https://spectra-org.github.io/v0.9/configure/launcher"><span class="ms" aria-hidden="true">search</span>Launcher</a><a href="https://spectra-org.github.io/v0.9/configure/lock"><span class="ms" aria-hidden="true">lock</span>Lock screen</a><a href="https://spectra-org.github.io/v0.9/configure/notifications"><span class="ms" aria-hidden="true">notifications</span>Notifications</a><a href="https://spectra-org.github.io/v0.9/configure/media"><span class="ms" aria-hidden="true">album</span>Media</a><a href="https://spectra-org.github.io/v0.9/configure/weather"><span class="ms" aria-hidden="true">partly_cloudy_day</span>Weather</a><a href="https://spectra-org.github.io/v0.9/configure/osd"><span class="ms" aria-hidden="true">volume_up</span>On-screen display</a>
+<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/v0.9/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/v0.9/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a><a href="https://spectra-org.github.io/v0.9/configure/theming"><span class="ms" aria-hidden="true">format_paint</span>Other programs</a>
+<h5>Modes: games, sharing, away</h5><a href="https://spectra-org.github.io/v0.9/configure/rules"><span class="ms" aria-hidden="true">contrast</span>Modes and rules</a><a href="https://spectra-org.github.io/v0.9/configure/sharing"><span class="ms" aria-hidden="true">screen_share</span>Screen sharing</a><a href="https://spectra-org.github.io/v0.9/configure/gaming"><span class="ms" aria-hidden="true">sports_esports</span>Gaming</a><a href="https://spectra-org.github.io/v0.9/configure/stats"><span class="ms" aria-hidden="true">monitoring</span>System stats</a><a href="https://spectra-org.github.io/v0.9/configure/idle"><span class="ms" aria-hidden="true">bedtime</span>Idle</a>
+<h5>Screens and devices</h5><a href="https://spectra-org.github.io/v0.9/configure/brightness"><span class="ms" aria-hidden="true">brightness_6</span>Brightness</a><a href="https://spectra-org.github.io/v0.9/configure/monitors"><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</a><a href="https://spectra-org.github.io/v0.9/configure/capture" class="on" aria-current="page"><span class="ms f" aria-hidden="true">screenshot_region</span>Screenshots and recording</a>
+<h5>More</h5><a href="https://spectra-org.github.io/v0.9/configure/other"><span class="ms" aria-hidden="true">more_horiz</span>Other settings</a>
+</aside>
+  <main class="page" id="top">
+    <p class="vbanner" id="vbanner" role="note" hidden></p>
+    <div class="hello">
+  <h1>Screenshots and recording</h1>
+  <p>Screenshots of an area, a frozen screen or a monitor, screen recordings, and
+clips of the last moments of a game, saved where you say.</p>
+  <div class="where">
+    <span>Settings in</span><span class="pill">config.toml</span><code>[screenshot]</code><code>[record]</code>
+  </div>
+</div>
+<div id="looks" class="parts-list"><section class="part" id="part-after-a-screenshot" data-part>
+<h3 class="sub-sect"><span class="ms" aria-hidden="true">screenshot_region</span>After a screenshot</h3>
+<div class="try single">
+  <div class="big">
+    <div class="stack">
+      <div class="view on" data-view="0">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.9/shots/catppuccin-macchiato/SceneCaptureClose-filled--screenshot.webp" alt="The notification: " loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.9/shots/catppuccin-latte/SceneCaptureClose-filled--screenshot.webp" alt="The notification: " loading="lazy">
+      </div>
+    </div>
+    <div class="caps">
+      <p class="cap view on" data-view="0">With the default <code>after</code> (the clipboard): the shot, Edit to open it in the editor, Save to keep it as a file.</p>
+    </div>
+  </div>
+</div>
+</section>
+</div>
+
+<h2 class="sect" id="settings">Other settings</h2>
+<div class="others" data-others>
+  <div class="others-head">
+    <label class="find"><span class="ms" aria-hidden="true">search</span><input type="search" placeholder="Find a setting on this page" aria-label="Find a setting on this page" data-find></label>
+    <p class="muted">Each goes into <code>config.toml</code>; in Nix under <code class="nixpath">programs.spectra.shell.settings</code>.</p>
+  </div>
+  <details class="grp" id="grp-screenshots" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>Screenshots<span class="pill">3</span></summary>
+    <div class="klist">
+      <details class="k" id="s-screenshot-after" data-q="after what happens after a shot, in order (one value or a list); without
+`editor`, a notification offers edit and save.">
+        <summary><code class="key">after</code><span class="def">[&quot;clipboard&quot;]</span><span class="one">What happens after a shot, in order (one value or a list); without <code>editor</code>, a notification offers Edit and Save.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>What happens after a shot, in order (one value or a list); without
+<code>editor</code>, a notification offers Edit and Save.</p>
+
+          <div class="vals"><span class="pill">list of enum</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[screenshot]
+after = [&quot;clipboard&quot;]</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.screenshot.after = [ &quot;clipboard&quot; ];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-screenshot-dir" data-q="dir where shots are saved (`file`, the notification&#39;s save, swappy&#39;s
+default folder); `~/` is expanded.">
+        <summary><code class="key">dir</code><span class="def">&quot;/Pictures/Screenshots&quot;</span><span class="one">Where shots are saved (<code>file</code>, the notification's Save, swappy's default folder); <code>~/</code> is expanded.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Where shots are saved (<code>file</code>, the notification's Save, swappy's
+default folder); <code>~/</code> is expanded.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[screenshot]
+dir = &quot;/Pictures/Screenshots&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.screenshot.dir = &quot;/Pictures/Screenshots&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-screenshot-enable" data-q="enable off: screenshots do nothing.">
+        <summary><code class="key">enable</code><span class="def">true</span><span class="one">Off: screenshots do nothing.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Off: screenshots do nothing.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[screenshot]
+enable = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.screenshot.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-recording" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>Recording<span class="pill">4</span></summary>
+    <div class="klist">
+      <details class="k" id="s-record-dir" data-q="dir where recordings are saved; `~/` is expanded.">
+        <summary><code class="key">dir</code><span class="def">&quot;/Videos/Recordings&quot;</span><span class="one">Where recordings are saved; <code>~/</code> is expanded.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Where recordings are saved; <code>~/</code> is expanded.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[record]
+dir = &quot;/Videos/Recordings&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.record.dir = &quot;/Videos/Recordings&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-record-enable" data-q="enable off: `spectra record` does nothing.">
+        <summary><code class="key">enable</code><span class="def">true</span><span class="one">Off: <code>spectra record</code> does nothing.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Off: <code>spectra record</code> does nothing.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[record]
+enable = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.record.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-record-extra-args" data-q="extra_args more arguments for the recorder (after `-v no`, so not `-v`).">
+        <summary><code class="key">extra_args</code><span class="def">[]</span><span class="one">More arguments for the recorder (after <code>-v no</code>, so not <code>-v</code>).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>More arguments for the recorder (after <code>-v no</code>, so not <code>-v</code>).</p>
+
+          <div class="vals"><span class="pill">list of string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[record]
+extra_args = []</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.record.extra_args = [ ];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-record-recorder" data-q="recorder the recorder adapter; only `&quot;gpu-screen-recorder&quot;` so far.">
+        <summary><code class="key">recorder</code><span class="def">&quot;gpu-screen-recorder&quot;</span><span class="one">The recorder adapter; only <code>"gpu-screen-recorder"</code> so far.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The recorder adapter; only <code>"gpu-screen-recorder"</code> so far.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[record]
+recorder = &quot;gpu-screen-recorder&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.record.recorder = &quot;gpu-screen-recorder&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-nixos-options" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>NixOS options<span class="muted where">in <code>configuration.nix</code></span><span class="pill">1</span></summary>
+    <div class="klist">
+      <details class="k" id="s-programs-spectra-recording-enable" data-q="recording.enable enable gpu-screen-recorder&#39;s capability wrapper, so recording and game clips start without asking for your password. without it the recorder asks polkit (pkexec) for the right to capture the screen every time a recording or the clip buffer starts. sets `programs.gpu-screen-recorder.enable`.">
+        <summary><code class="key">recording.enable</code><span class="def">false</span><span class="one">Enable gpu-screen-recorder's capability wrapper, so recording and game clips start without asking for your password.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Enable gpu-screen-recorder's capability wrapper, so recording and game clips start without asking for your password. Without it the recorder asks polkit (pkexec) for the right to capture the screen every time a recording or the clip buffer starts. Sets <code>programs.gpu-screen-recorder.enable</code>.</p>
+
+          <div class="vals"><span class="pill">boolean</span>
+          </div>
+          <div class="copyline"><span class="muted">configuration.nix</span><pre><code>programs.spectra.recording.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <p class="muted none" hidden>No setting on this page matches.</p>
+</div>
+
+
+<h2 class="sect" id="defaults">All defaults</h2>
+<div class="c">
+  <div class="tabs">
+  <div class="chips">
+    <input type="radio" name="defaults-tabs" id="defaults-tabs-a" class="t1" checked><label for="defaults-tabs-a">config.toml</label>
+    <input type="radio" name="defaults-tabs" id="defaults-tabs-b" class="t2"><label for="defaults-tabs-b">Nix (home-manager)</label>
+  </div>
+  <div class="pane p1"><pre class="giallo z-code" ><code data-lang="toml"><span class="giallo-l"><span class="z-5 z-i"># config.toml</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>screenshot</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>after</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7">&quot;clipboard&quot;</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>dir</span><span class="z-3"> =</span><span class="z-7"> &quot;/Pictures/Screenshots&quot;</span></span>
+<span class="giallo-l"><span>enable</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>record</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>dir</span><span class="z-3"> =</span><span class="z-7"> &quot;/Videos/Recordings&quot;</span></span>
+<span class="giallo-l"><span>enable</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>extra_args</span><span class="z-3"> =</span><span class="z-5"> []</span></span>
+<span class="giallo-l"><span>recorder</span><span class="z-3"> =</span><span class="z-7"> &quot;gpu-screen-recorder&quot;</span></span></code></pre></div>
+  <div class="pane p2"><pre class="giallo z-code" ><code data-lang="nix"><span class="giallo-l"><span>programs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>shell</span><span class="z-3">.</span><span>settings</span><span class="z-3">.</span><span>screenshot =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">  after</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7"> &quot;clipboard&quot;</span><span class="z-5"> ];</span></span>
+<span class="giallo-l"><span class="z-2">  dir</span><span class="z-3"> =</span><span class="z-7"> &quot;/Pictures/Screenshots&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  enable</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-5">}</span><span>;</span></span>
+<span class="giallo-l"><span>programs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>shell</span><span class="z-3">.</span><span>settings</span><span class="z-3">.</span><span>record =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">  dir</span><span class="z-3"> =</span><span class="z-7"> &quot;/Videos/Recordings&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  enable</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  extra_args</span><span class="z-3"> =</span><span class="z-5"> [ ];</span></span>
+<span class="giallo-l"><span class="z-2">  recorder</span><span class="z-3"> =</span><span class="z-7"> &quot;gpu-screen-recorder&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-5">}</span><span>;</span></span></code></pre></div>
+</div>
+</div>
+  </main><nav class="toc" aria-label="On this page">
+  <b>On this page</b><a href="#part-after-a-screenshot">After a screenshot</a>
+  <a href="#settings">Other settings</a><a class="in" href="#grp-screenshots">Screenshots</a><a class="in" href="#grp-recording">Recording</a><a class="in" href="#grp-nixos-options">NixOS options</a>
+  <a href="#defaults">All defaults</a>
+</nav>
+</div>
+<footer class="foot">
+  <span>GPL-3.0 · generated from the code at shell v0.9.0</span>
+  <a href="https://github.com/spectra-org">github.com/spectra-org</a>
+</footer>
+
+<script src="https://spectra-org.github.io/v0.9/js/theme.js" defer></script>
+<script src="https://spectra-org.github.io/v0.9/js/settings.js" defer></script>
+<script src="https://spectra-org.github.io/v0.9/js/versions.js" defer></script>
+<script src="https://spectra-org.github.io/v0.9/js/search.js" data-index="https://spectra-org.github.io/v0.9/search_index.en.js" data-lunr="https://spectra-org.github.io/v0.9/elasticlunr.min.js" defer></script>
+</body>
+</html>

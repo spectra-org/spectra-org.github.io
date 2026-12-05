@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Files · Spectra</title>
 <meta name="description" content="A context-aware desktop shell for Hyprland: every setting, generated from the code.">
-<link rel="stylesheet" href="https://spectra-org.github.io/main.css?h=cafe5a27f01df6df9eef"><style>
+<link rel="stylesheet" href="https://spectra-org.github.io/main.css?h=cafe5a27f01df6df9eef">
+<link rel="icon" href="https://spectra-org.github.io/favicon.svg?h=a299a0a76ea6b7788783" type="image/svg+xml">
+<link rel="icon" href="https://spectra-org.github.io/favicon-32.png?h=a1d7cd50e079eb4b78dc" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://spectra-org.github.io/apple-touch-icon.png?h=de038782777649a35874"><style>
 @font-face{font-family:Rubik;src:url("https://spectra-org.github.io/fonts/rubik.woff2?h=8f1000896190661bcbbe") format("woff2");font-weight:300 700;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url("https://spectra-org.github.io/fonts/jetbrains-mono.woff2?h=17f8439a32b0cf236a80") format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/fonts/material-symbols.woff2?h=cf6f233b3251618c8c02") format("woff2");font-display:block}
@@ -40,8 +43,8 @@ Spectra</a>
     <div class="hits" id="hits" hidden></div>
   </div>
   
-<div class="vp" data-version="v0.8" data-base="https://spectra-org.github.io" hidden>
-  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version v0.8" title="Docs version">v0.8<span class="ms" aria-hidden="true">expand_more</span></button>
+<div class="vp" data-version="v0.9" data-base="https://spectra-org.github.io" hidden>
+  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version v0.9" title="Docs version">v0.9<span class="ms" aria-hidden="true">expand_more</span></button>
   <div class="vm" id="vmenu" role="menu" aria-label="Docs version" hidden></div>
   <template id="vitem"><a role="menuitemradio" tabindex="-1"><span class="vl"></span><span class="ms" aria-hidden="true">check</span></a></template>
 </div>
@@ -810,6 +813,31 @@ rules = …</code></pre><button class="copy" type="button" title="Copy" aria-lab
       </details>
     </div>
   </details>
+  <details class="grp" id="grp-picker" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[picker]</code><span class="pill">1</span></summary>
+    <div class="klist">
+      <details class="k" id="s-picker-remember" data-q="picker.remember where a picker opens when the app names no folder: the folder you
+last picked in from the same app (`app`: its portal id, else its
+window class; an app seen first opens where any app last picked),
+from any app (`shared`), or home (`off`). kept in files&#39; state
+(`picks.json`).">
+        <summary><code class="key">picker.remember</code><span class="def">&quot;app&quot;</span><span class="one">Where a picker opens when the app names no folder: the folder you last picked in from the same app (<code>app</code>: its portal id, else its window class; an app seen first opens where any app last picked), from any app (<code>shared</code>), or home (<code>off</code>).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Where a picker opens when the app names no folder: the folder you
+last picked in from the same app (<code>app</code>: its portal id, else its
+window class; an app seen first opens where any app last picked),
+from any app (<code>shared</code>), or home (<code>off</code>). Kept in Files' state
+(<code>picks.json</code>).</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">app</span><span class="pill">shared</span><span class="pill">off</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[picker]
+remember = &quot;app&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.picker.remember = &quot;app&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
   <details class="grp" id="grp-places" open data-open>
     <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[places]</code><span class="pill">4</span></summary>
     <div class="klist">
@@ -1121,6 +1149,9 @@ update_db = true</code></pre><button class="copy" type="button" title="Copy" ari
 <span class="giallo-l"><span>tasks</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
 <span class="giallo-l"><span>tasks_focused</span><span class="z-3"> =</span><span class="z-15"> false</span></span>
 <span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>picker</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>remember</span><span class="z-3"> =</span><span class="z-7"> &quot;app&quot;</span></span>
+<span class="giallo-l"></span>
 <span class="giallo-l"><span class="z-5">[</span><span>places</span><span class="z-5">]</span></span>
 <span class="giallo-l"><span>recent_max</span><span class="z-3"> =</span><span class="z-15"> 5</span></span>
 <span class="giallo-l"><span>ssh_hosts</span><span class="z-3"> =</span><span class="z-7"> &quot;suggest&quot;</span></span>
@@ -1164,6 +1195,7 @@ update_db = true</code></pre><button class="copy" type="button" title="Copy" ari
 <span class="giallo-l"><span class="z-2">  notify</span><span>.</span><span class="z-2">tasks</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  notify</span><span>.</span><span class="z-2">tasks_focused</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  opener</span><span class="z-3"> =</span><span class="z-5"> { };</span></span>
+<span class="giallo-l"><span class="z-2">  picker</span><span>.</span><span class="z-2">remember</span><span class="z-3"> =</span><span class="z-7"> &quot;app&quot;</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  places</span><span>.</span><span class="z-2">recent_max</span><span class="z-3"> =</span><span class="z-15"> 5</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  places</span><span>.</span><span class="z-2">ssh_hosts</span><span class="z-3"> =</span><span class="z-7"> &quot;suggest&quot;</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  remote</span><span>.</span><span class="z-2">poll_secs</span><span class="z-3"> =</span><span class="z-15"> 5</span><span class="z-5">;</span></span>
@@ -1182,12 +1214,12 @@ update_db = true</code></pre><button class="copy" type="button" title="Copy" ari
   </main><nav class="toc" aria-label="On this page">
   <b>On this page</b>
   <a href="#alone">On its own</a><a href="#shell">With the shell</a><a href="#accounts">Accounts</a><a href="#providers">Services it talks to</a>
-  <a href="#settings">Settings</a><a class="in" href="#grp-general">General</a><a class="in" href="#grp-keymap-cmp">[keymap.cmp]</a><a class="in" href="#grp-keymap-confirm">[keymap.confirm]</a><a class="in" href="#grp-keymap-help">[keymap.help]</a><a class="in" href="#grp-keymap-input">[keymap.input]</a><a class="in" href="#grp-keymap-list">[keymap.list]</a><a class="in" href="#grp-keymap-mgr">[keymap.mgr]</a><a class="in" href="#grp-keymap-pick">[keymap.pick]</a><a class="in" href="#grp-keymap-spot">[keymap.spot]</a><a class="in" href="#grp-keymap-tasks">[keymap.tasks]</a><a class="in" href="#grp-mgr">[mgr]</a><a class="in" href="#grp-modes">[modes]</a><a class="in" href="#grp-notify">[notify]</a><a class="in" href="#grp-open">[open]</a><a class="in" href="#grp-places">[places]</a><a class="in" href="#grp-remote">[remote]</a><a class="in" href="#grp-sort">[sort]</a><a class="in" href="#grp-tasks">[tasks]</a><a class="in" href="#grp-window">[window]</a><a class="in" href="#grp-zoxide">[zoxide]</a><a class="in" href="#grp-nixos-options">NixOS options</a><a class="in" href="#grp-home-manager-options">Home Manager options</a>
+  <a href="#settings">Settings</a><a class="in" href="#grp-general">General</a><a class="in" href="#grp-keymap-cmp">[keymap.cmp]</a><a class="in" href="#grp-keymap-confirm">[keymap.confirm]</a><a class="in" href="#grp-keymap-help">[keymap.help]</a><a class="in" href="#grp-keymap-input">[keymap.input]</a><a class="in" href="#grp-keymap-list">[keymap.list]</a><a class="in" href="#grp-keymap-mgr">[keymap.mgr]</a><a class="in" href="#grp-keymap-pick">[keymap.pick]</a><a class="in" href="#grp-keymap-spot">[keymap.spot]</a><a class="in" href="#grp-keymap-tasks">[keymap.tasks]</a><a class="in" href="#grp-mgr">[mgr]</a><a class="in" href="#grp-modes">[modes]</a><a class="in" href="#grp-notify">[notify]</a><a class="in" href="#grp-open">[open]</a><a class="in" href="#grp-picker">[picker]</a><a class="in" href="#grp-places">[places]</a><a class="in" href="#grp-remote">[remote]</a><a class="in" href="#grp-sort">[sort]</a><a class="in" href="#grp-tasks">[tasks]</a><a class="in" href="#grp-window">[window]</a><a class="in" href="#grp-zoxide">[zoxide]</a><a class="in" href="#grp-nixos-options">NixOS options</a><a class="in" href="#grp-home-manager-options">Home Manager options</a>
   <a href="#defaults">All defaults</a>
 </nav>
 </div>
 <footer class="foot">
-  <span>GPL-3.0 · generated from the code at shell v0.8.2</span>
+  <span>GPL-3.0 · generated from the code at shell v0.9.0</span>
   <a href="https://github.com/spectra-org">github.com/spectra-org</a>
 </footer>
 

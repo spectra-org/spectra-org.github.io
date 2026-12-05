@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calendar · Spectra</title>
 <meta name="description" content="A context-aware desktop shell for Hyprland: every setting, generated from the code.">
-<link rel="stylesheet" href="https://spectra-org.github.io/master/main.css?h=cafe5a27f01df6df9eef"><style>
+<link rel="stylesheet" href="https://spectra-org.github.io/master/main.css?h=cafe5a27f01df6df9eef">
+<link rel="icon" href="https://spectra-org.github.io/master/favicon.svg?h=a299a0a76ea6b7788783" type="image/svg+xml">
+<link rel="icon" href="https://spectra-org.github.io/master/favicon-32.png?h=a1d7cd50e079eb4b78dc" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://spectra-org.github.io/master/apple-touch-icon.png?h=de038782777649a35874"><style>
 @font-face{font-family:Rubik;src:url("https://spectra-org.github.io/master/fonts/rubik.woff2?h=8f1000896190661bcbbe") format("woff2");font-weight:300 700;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url("https://spectra-org.github.io/master/fonts/jetbrains-mono.woff2?h=17f8439a32b0cf236a80") format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/master/fonts/material-symbols.woff2?h=cf6f233b3251618c8c02") format("woff2");font-display:block}
@@ -74,8 +77,8 @@ Spectra</a>
     <p class="vbanner" id="vbanner" role="note" hidden></p>
     <div class="hello">
   <h1>Calendar</h1>
-  <p>Your CalDAV calendars (Nextcloud and others) in a window with week, month and
-year views, a widget on the desktop and your next events on the lock screen.
+  <p>Your CalDAV calendars (Nextcloud and others) in a window with day, week, month and
+agenda views, a widget on the desktop and your next events on the lock screen.
 Events can be added and changed from the shell.</p>
   <div class="where">
     <span>Settings in</span><span class="pill">calendar.toml</span><span>or <code>[calendar]</code> in config.toml</span>
@@ -86,7 +89,7 @@ Events can be added and changed from the shell.</p>
 <div class="stepper">
   <button type="button" class="nav" data-step="-1" aria-label="Previous value"><span class="ms" aria-hidden="true">chevron_left</span></button>
   <button type="button" class="nav" data-step="1" aria-label="Next value"><span class="ms" aria-hidden="true">chevron_right</span></button>
-  <span class="now" aria-live="polite"><b data-now>Opens on: week</b><small data-of>1 of 5</small></span>
+  <span class="now" aria-live="polite"><b data-now>Opens on: week</b><small data-of>4 of 4</small></span>
 </div>
 <div class="try wide">
   <div class="big">
@@ -104,24 +107,21 @@ Events can be added and changed from the shell.</p>
         <img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/SceneCalendarAgenda-filled.webp" alt="Opens on: agenda" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/SceneCalendarAgenda-filled.webp" alt="Opens on: agenda" loading="lazy">
       </div>
       <div class="view" data-view="4">
-        <img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/SceneCalendarYear-filled.webp" alt="Opens on: year" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/SceneCalendarYear-filled.webp" alt="Opens on: year" loading="lazy">
-      </div>
-      <div class="view" data-view="5">
         <img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/SceneCalendarWeek-filled.webp" alt="Sidebar: True" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/SceneCalendarWeek-filled.webp" alt="Sidebar: True" loading="lazy">
       </div>
-      <div class="view" data-view="6">
+      <div class="view" data-view="5">
         <img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/SceneCalendarNoSidebar-filled.webp" alt="Sidebar: False" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/SceneCalendarNoSidebar-filled.webp" alt="Sidebar: False" loading="lazy">
       </div>
-      <div class="view" data-view="7">
+      <div class="view" data-view="6">
         <img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/SceneCalendar24hClose-filled--24h.webp" alt="Times: 24h" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/SceneCalendar24hClose-filled--24h.webp" alt="Times: 24h" loading="lazy">
       </div>
-      <div class="view" data-view="8">
+      <div class="view" data-view="7">
         <img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/SceneCalendar12hClose-filled--12h.webp" alt="Times: 12h" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/SceneCalendar12hClose-filled--12h.webp" alt="Times: 12h" loading="lazy">
       </div>
-      <div class="view" data-view="9">
+      <div class="view" data-view="8">
         <img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/SceneCalendarWeek-filled.webp" alt="Week starts: monday" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/SceneCalendarWeek-filled.webp" alt="Week starts: monday" loading="lazy">
       </div>
-      <div class="view" data-view="10">
+      <div class="view" data-view="9">
         <img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/SceneCalendarSunday-filled.webp" alt="Week starts: sunday" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/SceneCalendarSunday-filled.webp" alt="Week starts: sunday" loading="lazy">
       </div>
     </div>
@@ -130,56 +130,53 @@ Events can be added and changed from the shell.</p>
       <p class="cap view" data-view="1"></p>
       <p class="cap view" data-view="2"></p>
       <p class="cap view" data-view="3"></p>
-      <p class="cap view" data-view="4"></p>
-      <p class="cap view" data-view="5">The month and your calendars beside the view.</p>
-      <p class="cap view" data-view="6">The view takes the whole window; the menu button brings the sidebar back.</p>
-      <p class="cap view" data-view="7">The agenda close up: 14:00.</p>
-      <p class="cap view" data-view="8">The agenda close up: 2:00p.</p>
-      <p class="cap view" data-view="9"></p>
-      <p class="cap view" data-view="10">The week and the sidebar's month start on Sunday.</p>
+      <p class="cap view" data-view="4">The month and your calendars beside the view.</p>
+      <p class="cap view" data-view="5">The view takes the whole window; the menu button brings the sidebar back.</p>
+      <p class="cap view" data-view="6">The agenda close up: 14:00.</p>
+      <p class="cap view" data-view="7">The agenda close up: 2:00p.</p>
+      <p class="cap view" data-view="8"></p>
+      <p class="cap view" data-view="9">The week and the sidebar's month start on Sunday.</p>
     </div>
   </div>
   <div class="panel">
     <div class="knob" data-header="[window]" data-name="view" data-nix="programs.spectra.calendar.settings.window.view" data-title="Opens on">
       <span class="name" title="The view the window opens with the first time (then it remembers).">Opens on <code>window.view</code></span>
       <div class="chips">
-        <input type="radio" name="p1-1" id="p1-1-0" value="&quot;week&quot;" data-nixv="&quot;week&quot;" data-view="0" data-label="week" data-default checked>
-        <label for="p1-1-0"><span class="fp fp-week" aria-hidden="true"><i></i><i></i></span>week <small>default</small></label>
-        <input type="radio" name="p1-1" id="p1-1-1" value="&quot;day&quot;" data-nixv="&quot;day&quot;" data-view="1" data-label="day">
-        <label for="p1-1-1"><span class="fp fp-day" aria-hidden="true"><i></i><i></i></span>day</label>
-        <input type="radio" name="p1-1" id="p1-1-2" value="&quot;month&quot;" data-nixv="&quot;month&quot;" data-view="2" data-label="month">
-        <label for="p1-1-2"><span class="fp fp-month" aria-hidden="true"><i></i><i></i></span>month</label>
-        <input type="radio" name="p1-1" id="p1-1-3" value="&quot;agenda&quot;" data-nixv="&quot;agenda&quot;" data-view="3" data-label="agenda">
-        <label for="p1-1-3"><span class="fp fp-agenda" aria-hidden="true"><i></i><i></i></span>agenda</label>
-        <input type="radio" name="p1-1" id="p1-1-4" value="&quot;year&quot;" data-nixv="&quot;year&quot;" data-view="4" data-label="year">
-        <label for="p1-1-4"><span class="fp fp-year" aria-hidden="true"><i></i><i></i></span>year</label>
+        <input type="radio" name="p1-1" id="p1-1-0" value="&quot;day&quot;" data-nixv="&quot;day&quot;" data-view="1" data-label="day">
+        <label for="p1-1-0"><span class="fp fp-day" aria-hidden="true"><i></i><i></i></span>day</label>
+        <input type="radio" name="p1-1" id="p1-1-1" value="&quot;month&quot;" data-nixv="&quot;month&quot;" data-view="2" data-label="month">
+        <label for="p1-1-1"><span class="fp fp-month" aria-hidden="true"><i></i><i></i></span>month</label>
+        <input type="radio" name="p1-1" id="p1-1-2" value="&quot;agenda&quot;" data-nixv="&quot;agenda&quot;" data-view="3" data-label="agenda">
+        <label for="p1-1-2"><span class="fp fp-agenda" aria-hidden="true"><i></i><i></i></span>agenda</label>
+        <input type="radio" name="p1-1" id="p1-1-3" value="&quot;week&quot;" data-nixv="&quot;week&quot;" data-view="0" data-label="week" data-default checked>
+        <label for="p1-1-3"><span class="fp fp-week" aria-hidden="true"><i></i><i></i></span>week <small>default</small></label>
       </div>
     </div>
     <div class="knob" data-header="[window]" data-name="sidebar" data-nix="programs.spectra.calendar.settings.window.sidebar" data-title="Sidebar">
       <span class="name" title="Whether the window opens with its sidebar the first time (then it
 remembers).">Sidebar <code>window.sidebar</code></span>
       <div class="chips">
-        <input type="radio" name="p1-2" id="p1-2-0" value="true" data-nixv="true" data-view="5" data-label="true" data-default checked>
+        <input type="radio" name="p1-2" id="p1-2-0" value="true" data-nixv="true" data-view="4" data-label="true" data-default checked>
         <label for="p1-2-0"><span class="fp fp-nav-side" aria-hidden="true"><i></i><i></i></span>true <small>default</small></label>
-        <input type="radio" name="p1-2" id="p1-2-1" value="false" data-nixv="false" data-view="6" data-label="false">
+        <input type="radio" name="p1-2" id="p1-2-1" value="false" data-nixv="false" data-view="5" data-label="false">
         <label for="p1-2-1"><span class="fp fp-plain" aria-hidden="true"><i></i><i></i></span>false</label>
       </div>
     </div>
     <div class="knob" data-header="" data-name="time_format" data-nix="programs.spectra.calendar.settings.time_format" data-title="Times">
       <span class="name" title="How times are shown: 24-hour or 12-hour (am/pm).">Times <code>time_format</code></span>
       <div class="chips">
-        <input type="radio" name="p1-3" id="p1-3-0" value="&quot;24h&quot;" data-nixv="&quot;24h&quot;" data-view="7" data-label="24h" data-default checked>
+        <input type="radio" name="p1-3" id="p1-3-0" value="&quot;24h&quot;" data-nixv="&quot;24h&quot;" data-view="6" data-label="24h" data-default checked>
         <label for="p1-3-0">24h <small>default</small></label>
-        <input type="radio" name="p1-3" id="p1-3-1" value="&quot;12h&quot;" data-nixv="&quot;12h&quot;" data-view="8" data-label="12h">
+        <input type="radio" name="p1-3" id="p1-3-1" value="&quot;12h&quot;" data-nixv="&quot;12h&quot;" data-view="7" data-label="12h">
         <label for="p1-3-1">12h</label>
       </div>
     </div>
     <div class="knob" data-header="" data-name="week_start" data-nix="programs.spectra.calendar.settings.week_start" data-title="Week starts">
       <span class="name" title="The first day of the week in month and week views.">Week starts <code>week_start</code></span>
       <div class="chips">
-        <input type="radio" name="p1-4" id="p1-4-0" value="&quot;monday&quot;" data-nixv="&quot;monday&quot;" data-view="9" data-label="monday" data-default checked>
+        <input type="radio" name="p1-4" id="p1-4-0" value="&quot;monday&quot;" data-nixv="&quot;monday&quot;" data-view="8" data-label="monday" data-default checked>
         <label for="p1-4-0">monday <small>default</small></label>
-        <input type="radio" name="p1-4" id="p1-4-1" value="&quot;sunday&quot;" data-nixv="&quot;sunday&quot;" data-view="10" data-label="sunday">
+        <input type="radio" name="p1-4" id="p1-4-1" value="&quot;sunday&quot;" data-nixv="&quot;sunday&quot;" data-view="9" data-label="sunday">
         <label for="p1-4-1">sunday</label>
       </div>
     </div>
@@ -201,7 +198,7 @@ remembers).">Sidebar <code>window.sidebar</code></span>
 </div><div class="bento">
   <div class="c w6" id="alone">
     <h3><span class="ms" aria-hidden="true">deployed_code</span>On its own</h3>
-    <ul class="list"><li>The window (<code>spectra-calendar app</code>): day, week, month, year and agenda views; add, change and delete events.</li><li>A service that syncs in the background and keeps a cache of your events.</li><li><code>spectra-calendar list|sync|status</code> from a terminal.</li></ul>
+    <ul class="list"><li>The window (<code>spectra-calendar app</code>): day, week, month and agenda views; add, change and delete events.</li><li>A service that syncs in the background and keeps a cache of your events.</li><li><code>spectra-calendar list|sync|status</code> from a terminal.</li></ul>
     <pre class="giallo z-code" ><code data-lang="nix"><span class="giallo-l"><span class="z-5 z-i"># alone, or beside the shell (the flake input as in Get started)</span></span>
 <span class="giallo-l"><span>home-manager</span><span class="z-3">.</span><span>sharedModules =</span><span class="z-5"> [</span></span>
 <span class="giallo-l"><span>  inputs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>homeManagerModules</span><span class="z-3">.</span><span>spectra-calendar</span></span>
@@ -735,7 +732,7 @@ app; with <code>password_file</code> / <code>password_command</code> it needs no
 </nav>
 </div>
 <footer class="foot">
-  <span>GPL-3.0 · generated from the code at shell v0.8.2</span>
+  <span>GPL-3.0 · generated from the code at shell v0.9.0</span>
   <a href="https://github.com/spectra-org">github.com/spectra-org</a>
 </footer>
 

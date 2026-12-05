@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-spectra-docs>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spectra</title>
+<meta name="description" content="A context-aware desktop shell for Hyprland: every setting, generated from the code.">
+<link rel="stylesheet" href="https://spectra-org.github.io/v0.9/main.css?h=cafe5a27f01df6df9eef">
+<link rel="icon" href="https://spectra-org.github.io/v0.9/favicon.svg?h=a299a0a76ea6b7788783" type="image/svg+xml">
+<link rel="icon" href="https://spectra-org.github.io/v0.9/favicon-32.png?h=a1d7cd50e079eb4b78dc" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://spectra-org.github.io/v0.9/apple-touch-icon.png?h=de038782777649a35874"><style>
+@font-face{font-family:Rubik;src:url("https://spectra-org.github.io/v0.9/fonts/rubik.woff2?h=8f1000896190661bcbbe") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("https://spectra-org.github.io/v0.9/fonts/jetbrains-mono.woff2?h=17f8439a32b0cf236a80") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/v0.9/fonts/material-symbols.woff2?h=cf6f233b3251618c8c02") format("woff2");font-display:block}
+</style>
+<noscript><style>.ms{visibility:visible!important}</style></noscript>
+<script>document.fonts&&document.fonts.load('20px "Material Symbols Rounded"',"home").then(function(f){if(f.length)document.documentElement.classList.add("icons")})</script>
+<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"neutral-light",dark:"neutral-dark"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
+</head>
+<body><input type="checkbox" id="menu" class="menu-toggle" aria-hidden="true" hidden>
+<header class="top">
+  <a class="logo" href="https://spectra-org.github.io/v0.9"><svg class="mark" viewBox="0 0 128 128" width="28" height="28" aria-hidden="true">
+  <rect x="8" y="8" width="112" height="112" rx="28" class="m-tile"/>
+  <g transform="translate(64 64) scale(0.64) translate(-64 -64)">
+    <path d="M57.3 63.0 A23 23 0 1 1 83.9 29.5" class="accent" fill="none" stroke-width="22"/>
+    <circle cx="83.9" cy="29.5" r="11" class="accent-f"/>
+    <path d="M70.7 65.0 A23 23 0 1 1 44.1 98.5" class="ink" fill="none" stroke-width="22"/>
+    <circle cx="44.1" cy="98.5" r="11" class="ink-f"/>
+  </g>
+</svg>
+Spectra</a>
+  <nav class="parts" aria-label="Sections">
+    <a href="https://spectra-org.github.io/v0.9" class="on" aria-current="page">Overview</a>
+    <a href="https://spectra-org.github.io/v0.9/start">Get started</a>
+    <a href="https://spectra-org.github.io/v0.9/configure">Configure</a>
+    <a href="https://spectra-org.github.io/v0.9/apps">Apps</a>
+    <a href="https://spectra-org.github.io/v0.9/reference">Reference</a>
+  </nav>
+  <div class="search" role="search">
+    <span class="ms" aria-hidden="true">search</span>
+    <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+    <kbd>/</kbd>
+    <div class="hits" id="hits" hidden></div>
+  </div>
+  
+<div class="vp" data-version="v0.9" data-base="https://spectra-org.github.io/v0.9" hidden>
+  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version v0.9" title="Docs version">v0.9<span class="ms" aria-hidden="true">expand_more</span></button>
+  <div class="vm" id="vmenu" role="menu" aria-label="Docs version" hidden></div>
+  <template id="vitem"><a role="menuitemradio" tabindex="-1"><span class="vl"></span><span class="ms" aria-hidden="true">check</span></a></template>
+</div>
+
+  
+<div class="sw" role="radiogroup" aria-label="Colours" data-light="neutral-light" data-dark="neutral-dark">
+  <button type="button" role="radio" data-t="light" title="Light" aria-label="Light"><span class="ms" aria-hidden="true">light_mode</span><span>Light</span></button>
+  <button type="button" role="radio" data-t="dark" title="Dark" aria-label="Dark"><span class="ms" aria-hidden="true">dark_mode</span><span>Dark</span></button>
+  <button type="button" role="radio" data-t="auto" title="Follow the system" aria-label="Auto: follow the system"><span class="ms" aria-hidden="true">contrast</span><span>Auto</span></button>
+</div>
+
+  <a class="src" href="https://github.com/spectra-org/shell" title="Source code" aria-label="Source code"><span class="ms" aria-hidden="true">code</span></a>
+  <label class="menu" for="menu" title="Menu" aria-label="Menu"><span class="ms" aria-hidden="true">menu</span></label>
+</header>
+<nav class="drawer" aria-label="Menu">
+  <a class="sec on" href="https://spectra-org.github.io/v0.9"><span class="ms f" aria-hidden="true">home</span>Overview</a>
+  <a class="sec" href="https://spectra-org.github.io/v0.9/start"><span class="ms" aria-hidden="true">rocket_launch</span>Get started</a>
+  <a class="sec" href="https://spectra-org.github.io/v0.9/configure"><span class="ms" aria-hidden="true">tune</span>Configure</a>
+  <a class="sec" href="https://spectra-org.github.io/v0.9/apps"><span class="ms" aria-hidden="true">apps</span>Apps</a>
+  <a class="sec" href="https://spectra-org.github.io/v0.9/reference"><span class="ms" aria-hidden="true">menu_book</span>Reference</a>
+</nav>
+
+<div class="doc wide">
+  <main class="page" id="top">
+    <p class="vbanner" id="vbanner" role="note" hidden></p>
+    <div class="hello" data-404>
+  <h1>Not here</h1>
+  <p>This page doesn't exist (any more). Try the search, or start at the <a href="https://spectra-org.github.io/v0.9">overview</a>.</p>
+</div>
+  </main>
+</div>
+<footer class="foot">
+  <span>GPL-3.0 · generated from the code at shell v0.9.0</span>
+  <a href="https://github.com/spectra-org">github.com/spectra-org</a>
+</footer>
+
+<script src="https://spectra-org.github.io/v0.9/js/theme.js" defer></script>
+<script src="https://spectra-org.github.io/v0.9/js/settings.js" defer></script>
+<script src="https://spectra-org.github.io/v0.9/js/versions.js" defer></script>
+<script src="https://spectra-org.github.io/v0.9/js/search.js" data-index="https://spectra-org.github.io/v0.9/search_index.en.js" data-lunr="https://spectra-org.github.io/v0.9/elasticlunr.min.js" defer></script>
+</body>
+</html>

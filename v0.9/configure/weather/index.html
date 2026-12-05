@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en" data-spectra-docs>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather · Spectra</title>
+<meta name="description" content="A context-aware desktop shell for Hyprland: every setting, generated from the code.">
+<link rel="stylesheet" href="https://spectra-org.github.io/v0.9/main.css?h=cafe5a27f01df6df9eef">
+<link rel="icon" href="https://spectra-org.github.io/v0.9/favicon.svg?h=a299a0a76ea6b7788783" type="image/svg+xml">
+<link rel="icon" href="https://spectra-org.github.io/v0.9/favicon-32.png?h=a1d7cd50e079eb4b78dc" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://spectra-org.github.io/v0.9/apple-touch-icon.png?h=de038782777649a35874"><style>
+@font-face{font-family:Rubik;src:url("https://spectra-org.github.io/v0.9/fonts/rubik.woff2?h=8f1000896190661bcbbe") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("https://spectra-org.github.io/v0.9/fonts/jetbrains-mono.woff2?h=17f8439a32b0cf236a80") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/v0.9/fonts/material-symbols.woff2?h=cf6f233b3251618c8c02") format("woff2");font-display:block}
+</style>
+<noscript><style>.ms{visibility:visible!important}</style></noscript>
+<script>document.fonts&&document.fonts.load('20px "Material Symbols Rounded"',"home").then(function(f){if(f.length)document.documentElement.classList.add("icons")})</script>
+<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"neutral-light",dark:"neutral-dark"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
+</head>
+<body><input type="checkbox" id="menu" class="menu-toggle" aria-hidden="true" hidden>
+<header class="top">
+  <a class="logo" href="https://spectra-org.github.io/v0.9"><svg class="mark" viewBox="0 0 128 128" width="28" height="28" aria-hidden="true">
+  <rect x="8" y="8" width="112" height="112" rx="28" class="m-tile"/>
+  <g transform="translate(64 64) scale(0.64) translate(-64 -64)">
+    <path d="M57.3 63.0 A23 23 0 1 1 83.9 29.5" class="accent" fill="none" stroke-width="22"/>
+    <circle cx="83.9" cy="29.5" r="11" class="accent-f"/>
+    <path d="M70.7 65.0 A23 23 0 1 1 44.1 98.5" class="ink" fill="none" stroke-width="22"/>
+    <circle cx="44.1" cy="98.5" r="11" class="ink-f"/>
+  </g>
+</svg>
+Spectra</a>
+  <nav class="parts" aria-label="Sections">
+    <a href="https://spectra-org.github.io/v0.9">Overview</a>
+    <a href="https://spectra-org.github.io/v0.9/start">Get started</a>
+    <a href="https://spectra-org.github.io/v0.9/configure" class="on" aria-current="page">Configure</a>
+    <a href="https://spectra-org.github.io/v0.9/apps">Apps</a>
+    <a href="https://spectra-org.github.io/v0.9/reference">Reference</a>
+  </nav>
+  <div class="search" role="search">
+    <span class="ms" aria-hidden="true">search</span>
+    <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+    <kbd>/</kbd>
+    <div class="hits" id="hits" hidden></div>
+  </div>
+  
+<div class="vp" data-version="v0.9" data-base="https://spectra-org.github.io/v0.9" hidden>
+  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version v0.9" title="Docs version">v0.9<span class="ms" aria-hidden="true">expand_more</span></button>
+  <div class="vm" id="vmenu" role="menu" aria-label="Docs version" hidden></div>
+  <template id="vitem"><a role="menuitemradio" tabindex="-1"><span class="vl"></span><span class="ms" aria-hidden="true">check</span></a></template>
+</div>
+
+  
+<div class="sw" role="radiogroup" aria-label="Colours" data-light="neutral-light" data-dark="neutral-dark">
+  <button type="button" role="radio" data-t="light" title="Light" aria-label="Light"><span class="ms" aria-hidden="true">light_mode</span><span>Light</span></button>
+  <button type="button" role="radio" data-t="dark" title="Dark" aria-label="Dark"><span class="ms" aria-hidden="true">dark_mode</span><span>Dark</span></button>
+  <button type="button" role="radio" data-t="auto" title="Follow the system" aria-label="Auto: follow the system"><span class="ms" aria-hidden="true">contrast</span><span>Auto</span></button>
+</div>
+
+  <a class="src" href="https://github.com/spectra-org/shell" title="Source code" aria-label="Source code"><span class="ms" aria-hidden="true">code</span></a>
+  <label class="menu" for="menu" title="Menu" aria-label="Menu"><span class="ms" aria-hidden="true">menu</span></label>
+</header>
+<nav class="drawer" aria-label="Menu">
+  <a class="sec" href="https://spectra-org.github.io/v0.9"><span class="ms" aria-hidden="true">home</span>Overview</a>
+  <a class="sec" href="https://spectra-org.github.io/v0.9/start"><span class="ms" aria-hidden="true">rocket_launch</span>Get started</a>
+  <a class="sec on" href="https://spectra-org.github.io/v0.9/configure"><span class="ms f" aria-hidden="true">tune</span>Configure</a>
+  <div class="nest">
+<a href="https://spectra-org.github.io/v0.9/configure"><span class="ms" aria-hidden="true">tune</span>All features</a>
+<h5>On your desktop</h5><a href="https://spectra-org.github.io/v0.9/configure/bar"><span class="ms" aria-hidden="true">side_navigation</span>Bar</a><a href="https://spectra-org.github.io/v0.9/configure/launcher"><span class="ms" aria-hidden="true">search</span>Launcher</a><a href="https://spectra-org.github.io/v0.9/configure/lock"><span class="ms" aria-hidden="true">lock</span>Lock screen</a><a href="https://spectra-org.github.io/v0.9/configure/notifications"><span class="ms" aria-hidden="true">notifications</span>Notifications</a><a href="https://spectra-org.github.io/v0.9/configure/media"><span class="ms" aria-hidden="true">album</span>Media</a><a href="https://spectra-org.github.io/v0.9/configure/weather" class="on" aria-current="page"><span class="ms f" aria-hidden="true">partly_cloudy_day</span>Weather</a><a href="https://spectra-org.github.io/v0.9/configure/osd"><span class="ms" aria-hidden="true">volume_up</span>On-screen display</a>
+<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/v0.9/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/v0.9/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a><a href="https://spectra-org.github.io/v0.9/configure/theming"><span class="ms" aria-hidden="true">format_paint</span>Other programs</a>
+<h5>Modes: games, sharing, away</h5><a href="https://spectra-org.github.io/v0.9/configure/rules"><span class="ms" aria-hidden="true">contrast</span>Modes and rules</a><a href="https://spectra-org.github.io/v0.9/configure/sharing"><span class="ms" aria-hidden="true">screen_share</span>Screen sharing</a><a href="https://spectra-org.github.io/v0.9/configure/gaming"><span class="ms" aria-hidden="true">sports_esports</span>Gaming</a><a href="https://spectra-org.github.io/v0.9/configure/stats"><span class="ms" aria-hidden="true">monitoring</span>System stats</a><a href="https://spectra-org.github.io/v0.9/configure/idle"><span class="ms" aria-hidden="true">bedtime</span>Idle</a>
+<h5>Screens and devices</h5><a href="https://spectra-org.github.io/v0.9/configure/brightness"><span class="ms" aria-hidden="true">brightness_6</span>Brightness</a><a href="https://spectra-org.github.io/v0.9/configure/monitors"><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</a><a href="https://spectra-org.github.io/v0.9/configure/capture"><span class="ms" aria-hidden="true">screenshot_region</span>Screenshots and recording</a>
+<h5>More</h5><a href="https://spectra-org.github.io/v0.9/configure/other"><span class="ms" aria-hidden="true">more_horiz</span>Other settings</a>
+</div>
+  <a class="sec" href="https://spectra-org.github.io/v0.9/apps"><span class="ms" aria-hidden="true">apps</span>Apps</a>
+  <a class="sec" href="https://spectra-org.github.io/v0.9/reference"><span class="ms" aria-hidden="true">menu_book</span>Reference</a>
+</nav>
+
+<div class="doc"><aside class="side" aria-label="Pages">
+<a href="https://spectra-org.github.io/v0.9/configure"><span class="ms" aria-hidden="true">tune</span>All features</a>
+<h5>On your desktop</h5><a href="https://spectra-org.github.io/v0.9/configure/bar"><span class="ms" aria-hidden="true">side_navigation</span>Bar</a><a href="https://spectra-org.github.io/v0.9/configure/launcher"><span class="ms" aria-hidden="true">search</span>Launcher</a><a href="https://spectra-org.github.io/v0.9/configure/lock"><span class="ms" aria-hidden="true">lock</span>Lock screen</a><a href="https://spectra-org.github.io/v0.9/configure/notifications"><span class="ms" aria-hidden="true">notifications</span>Notifications</a><a href="https://spectra-org.github.io/v0.9/configure/media"><span class="ms" aria-hidden="true">album</span>Media</a><a href="https://spectra-org.github.io/v0.9/configure/weather" class="on" aria-current="page"><span class="ms f" aria-hidden="true">partly_cloudy_day</span>Weather</a><a href="https://spectra-org.github.io/v0.9/configure/osd"><span class="ms" aria-hidden="true">volume_up</span>On-screen display</a>
+<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/v0.9/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/v0.9/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a><a href="https://spectra-org.github.io/v0.9/configure/theming"><span class="ms" aria-hidden="true">format_paint</span>Other programs</a>
+<h5>Modes: games, sharing, away</h5><a href="https://spectra-org.github.io/v0.9/configure/rules"><span class="ms" aria-hidden="true">contrast</span>Modes and rules</a><a href="https://spectra-org.github.io/v0.9/configure/sharing"><span class="ms" aria-hidden="true">screen_share</span>Screen sharing</a><a href="https://spectra-org.github.io/v0.9/configure/gaming"><span class="ms" aria-hidden="true">sports_esports</span>Gaming</a><a href="https://spectra-org.github.io/v0.9/configure/stats"><span class="ms" aria-hidden="true">monitoring</span>System stats</a><a href="https://spectra-org.github.io/v0.9/configure/idle"><span class="ms" aria-hidden="true">bedtime</span>Idle</a>
+<h5>Screens and devices</h5><a href="https://spectra-org.github.io/v0.9/configure/brightness"><span class="ms" aria-hidden="true">brightness_6</span>Brightness</a><a href="https://spectra-org.github.io/v0.9/configure/monitors"><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</a><a href="https://spectra-org.github.io/v0.9/configure/capture"><span class="ms" aria-hidden="true">screenshot_region</span>Screenshots and recording</a>
+<h5>More</h5><a href="https://spectra-org.github.io/v0.9/configure/other"><span class="ms" aria-hidden="true">more_horiz</span>Other settings</a>
+</aside>
+  <main class="page" id="top">
+    <p class="vbanner" id="vbanner" role="note" hidden></p>
+    <div class="hello">
+  <h1>Weather</h1>
+  <p>The weather for where you are: a widget on the desktop or in the dock, an
+entry on the lock screen and in the bar. It comes from Open-Meteo; your place
+is a city you set or, if you allow it, looked up from your IP address.</p>
+  <div class="where">
+    <span>Settings in</span><span class="pill">config.toml</span><code>[weather]</code>
+  </div>
+</div>
+<div id="looks" class="parts-list"><section class="part" id="part-the-widget" data-part>
+<h3 class="sub-sect"><span class="ms" aria-hidden="true">partly_cloudy_day</span>The widget</h3>
+<div class="try">
+  <div class="big">
+    <div class="stack">
+      <div class="view on" data-view="0">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.9/shots/catppuccin-macchiato/SceneDockClose-filled--weather.webp" alt="Look: tiles" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.9/shots/catppuccin-latte/SceneDockClose-filled--weather.webp" alt="Look: tiles" loading="lazy">
+      </div>
+      <div class="view" data-view="1">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.9/shots/catppuccin-macchiato/SceneDockClose-filled--weather-hero.webp" alt="Look: hero" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.9/shots/catppuccin-latte/SceneDockClose-filled--weather-hero.webp" alt="Look: hero" loading="lazy">
+      </div>
+      <div class="view" data-view="2">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.9/shots/catppuccin-macchiato/SceneDockClose-filled--weather-minimal.webp" alt="Look: minimal" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.9/shots/catppuccin-latte/SceneDockClose-filled--weather-minimal.webp" alt="Look: minimal" loading="lazy">
+      </div>
+      <div class="view" data-view="3">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.9/shots/catppuccin-macchiato/SceneDockClose-filled--weather.webp" alt="Hours and days: curve" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.9/shots/catppuccin-latte/SceneDockClose-filled--weather.webp" alt="Hours and days: curve" loading="lazy">
+      </div>
+      <div class="view" data-view="4">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.9/shots/catppuccin-macchiato/SceneDockClose-filled--weather-columns.webp" alt="Hours and days: columns" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.9/shots/catppuccin-latte/SceneDockClose-filled--weather-columns.webp" alt="Hours and days: columns" loading="lazy">
+      </div>
+      <div class="view" data-view="5">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.9/shots/catppuccin-macchiato/SceneDockClose-filled--weather-toggle.webp" alt="Hours and days: toggle" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.9/shots/catppuccin-latte/SceneDockClose-filled--weather-toggle.webp" alt="Hours and days: toggle" loading="lazy">
+      </div>
+      <div class="view" data-view="6">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.9/shots/catppuccin-macchiato/SceneWidgets-filled--weather-top-right.webp" alt="Place: float" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.9/shots/catppuccin-latte/SceneWidgets-filled--weather-top-right.webp" alt="Place: float" loading="lazy">
+      </div>
+      <div class="view" data-view="7">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.9/shots/catppuccin-macchiato/SceneDockClose-filled--weather.webp" alt="Place: dock" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.9/shots/catppuccin-latte/SceneDockClose-filled--weather.webp" alt="Place: dock" loading="lazy">
+      </div>
+      <div class="view" data-view="8">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.9/shots/catppuccin-macchiato/SceneWidgets-filled--weather-top-left.webp" alt="Corner: top-left" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.9/shots/catppuccin-latte/SceneWidgets-filled--weather-top-left.webp" alt="Corner: top-left" loading="lazy">
+      </div>
+      <div class="view" data-view="9">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.9/shots/catppuccin-macchiato/SceneWidgets-filled--weather-top-right.webp" alt="Corner: top-right" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.9/shots/catppuccin-latte/SceneWidgets-filled--weather-top-right.webp" alt="Corner: top-right" loading="lazy">
+      </div>
+      <div class="view" data-view="10">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.9/shots/catppuccin-macchiato/SceneWidgets-filled--weather-center.webp" alt="Corner: center" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.9/shots/catppuccin-latte/SceneWidgets-filled--weather-center.webp" alt="Corner: center" loading="lazy">
+      </div>
+      <div class="view" data-view="11">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.9/shots/catppuccin-macchiato/SceneWidgets-filled--weather-bottom-left.webp" alt="Corner: bottom-left" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.9/shots/catppuccin-latte/SceneWidgets-filled--weather-bottom-left.webp" alt="Corner: bottom-left" loading="lazy">
+      </div>
+      <div class="view" data-view="12">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.9/shots/catppuccin-macchiato/SceneWidgets-filled--weather-bottom-right.webp" alt="Corner: bottom-right" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.9/shots/catppuccin-latte/SceneWidgets-filled--weather-bottom-right.webp" alt="Corner: bottom-right" loading="lazy">
+      </div>
+      <div class="view" data-view="13">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.9/shots/catppuccin-macchiato/SceneDockClose-filled--weather-panel.webp" alt="Docked shape: panel" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.9/shots/catppuccin-latte/SceneDockClose-filled--weather-panel.webp" alt="Docked shape: panel" loading="lazy">
+      </div>
+      <div class="view" data-view="14">
+        <img class="pic pic-d " src="https://spectra-org.github.io/v0.9/shots/catppuccin-macchiato/SceneDockClose-filled--weather-card.webp" alt="Docked shape: card" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/v0.9/shots/catppuccin-latte/SceneDockClose-filled--weather-card.webp" alt="Docked shape: card" loading="lazy">
+      </div>
+    </div>
+    <div class="caps">
+      <p class="cap view on" data-view="0">The widget docked at the right edge: the facts as tiles.</p>
+      <p class="cap view" data-view="1">Condition-tinted hero.</p>
+      <p class="cap view" data-view="2">One line and the temperature curve.</p>
+      <p class="cap view" data-view="3">A temperature curve and three days with range bars (default).</p>
+      <p class="cap view" data-view="4">Hour columns and day rows.</p>
+      <p class="cap view" data-view="5">One strip with an Hours | Days switch.</p>
+      <p class="cap view" data-view="6">A card floating on the desktop, at its corner.</p>
+      <p class="cap view" data-view="7">Docked in the widget dock at the screen edge.</p>
+      <p class="cap view" data-view="8"></p>
+      <p class="cap view" data-view="9"></p>
+      <p class="cap view" data-view="10"></p>
+      <p class="cap view" data-view="11"></p>
+      <p class="cap view" data-view="12"></p>
+      <p class="cap view" data-view="13">The dock runs the full height of the screen.</p>
+      <p class="cap view" data-view="14">The dock is only as tall as the widget.</p>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="knob" data-header="[weather.widget]" data-name="look" data-nix="programs.spectra.shell.settings.weather.widget.look" data-title="Look">
+      <span class="name" title="The look.">Look <code>widget.look</code></span>
+      <div class="chips">
+        <input type="radio" name="p1-1" id="p1-1-0" value="&quot;hero&quot;" data-nixv="&quot;hero&quot;" data-view="1" data-label="hero">
+        <label for="p1-1-0">hero</label>
+        <input type="radio" name="p1-1" id="p1-1-1" value="&quot;tiles&quot;" data-nixv="&quot;tiles&quot;" data-view="0" data-label="tiles" data-default checked>
+        <label for="p1-1-1">tiles <small>default</small></label>
+        <input type="radio" name="p1-1" id="p1-1-2" value="&quot;minimal&quot;" data-nixv="&quot;minimal&quot;" data-view="2" data-label="minimal">
+        <label for="p1-1-2">minimal</label>
+      </div>
+    </div>
+    <div class="knob" data-header="[weather.widget]" data-name="hours" data-nix="programs.spectra.shell.settings.weather.widget.hours" data-title="Hours and days">
+      <span class="name" title="How the hours and days show.">Hours and days <code>widget.hours</code></span>
+      <div class="chips">
+        <input type="radio" name="p1-2" id="p1-2-0" value="&quot;curve&quot;" data-nixv="&quot;curve&quot;" data-view="3" data-label="curve" data-default checked>
+        <label for="p1-2-0">curve <small>default</small></label>
+        <input type="radio" name="p1-2" id="p1-2-1" value="&quot;columns&quot;" data-nixv="&quot;columns&quot;" data-view="4" data-label="columns">
+        <label for="p1-2-1">columns</label>
+        <input type="radio" name="p1-2" id="p1-2-2" value="&quot;toggle&quot;" data-nixv="&quot;toggle&quot;" data-view="5" data-label="toggle">
+        <label for="p1-2-2">toggle</label>
+      </div>
+    </div>
+    <div class="knob" data-header="[weather.widget]" data-name="place" data-nix="programs.spectra.shell.settings.weather.widget.place" data-title="Place">
+      <span class="name" title="On the desktop or docked to the edge of `position`.">Place <code>widget.place</code></span>
+      <div class="chips">
+        <input type="radio" name="p1-3" id="p1-3-0" value="&quot;float&quot;" data-nixv="&quot;float&quot;" data-view="6" data-label="float" data-default checked>
+        <label for="p1-3-0">float <small>default</small></label>
+        <input type="radio" name="p1-3" id="p1-3-1" value="&quot;dock&quot;" data-nixv="&quot;dock&quot;" data-view="7" data-label="dock">
+        <label for="p1-3-1">dock</label>
+      </div>
+    </div>
+    <div class="knob" data-header="[weather.widget]" data-name="position" data-nix="programs.spectra.shell.settings.weather.widget.position" data-title="Corner">
+      <span class="name" title="Widget corner on a monitor (media, weather).">Corner <code>widget.position</code></span>
+      <div class="chips">
+        <input type="radio" name="p1-4" id="p1-4-0" value="&quot;top-left&quot;" data-nixv="&quot;top-left&quot;" data-view="8" data-label="top-left">
+        <label for="p1-4-0">top-left</label>
+        <input type="radio" name="p1-4" id="p1-4-1" value="&quot;top-right&quot;" data-nixv="&quot;top-right&quot;" data-view="9" data-label="top-right" data-default checked>
+        <label for="p1-4-1">top-right <small>default</small></label>
+        <input type="radio" name="p1-4" id="p1-4-2" value="&quot;bottom-left&quot;" data-nixv="&quot;bottom-left&quot;" data-view="11" data-label="bottom-left">
+        <label for="p1-4-2">bottom-left</label>
+        <input type="radio" name="p1-4" id="p1-4-3" value="&quot;bottom-right&quot;" data-nixv="&quot;bottom-right&quot;" data-view="12" data-label="bottom-right">
+        <label for="p1-4-3">bottom-right</label>
+        <input type="radio" name="p1-4" id="p1-4-4" value="&quot;center&quot;" data-nixv="&quot;center&quot;" data-view="10" data-label="center">
+        <label for="p1-4-4">center</label>
+      </div>
+    </div>
+    <div class="knob" data-header="[weather.widget]" data-name="dock" data-nix="programs.spectra.shell.settings.weather.widget.dock" data-title="Docked shape">
+      <span class="name" title="The docked shape.">Docked shape <code>widget.dock</code></span>
+      <div class="chips">
+        <input type="radio" name="p1-5" id="p1-5-0" value="&quot;panel&quot;" data-nixv="&quot;panel&quot;" data-view="13" data-label="panel" data-default checked>
+        <label for="p1-5-0">panel <small>default</small></label>
+        <input type="radio" name="p1-5" id="p1-5-1" value="&quot;card&quot;" data-nixv="&quot;card&quot;" data-view="14" data-label="card">
+        <label for="p1-5-1">card</label>
+      </div>
+    </div>
+    <div class="changes tabs" style="--lines: 6">
+      <div class="head">
+        <b>Your changes</b>
+        <div class="chips">
+          <input type="radio" name="ch-1" id="ch-1-a" class="t1" checked><label for="ch-1-a">config.toml</label>
+          <input type="radio" name="ch-1" id="ch-1-b" class="t2"><label for="ch-1-b">Nix</label>
+        </div>
+        <button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button>
+      </div>
+      <pre class="pane p1"><code data-out="toml"># Nothing changed: the defaults apply.</code></pre>
+      <pre class="pane p2"><code data-out="nix"># Nothing changed: the defaults apply.</code></pre>
+    </div>
+  </div>
+</div>
+</section>
+</div><h2 class="sect" id="providers">Services it talks to</h2>
+<div class="provs">
+  <section class="c prov" id="prov-weather">
+    <h3>Weather</h3>
+    <div class="scroll">
+    <table class="opts matrix">
+      <thead><tr><th>Service</th><th>Reads from it</th><th>Sends to it</th><th>Sign-in</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Open-Meteo forecast (api.open-meteo.com)</td>
+          <td>Current weather, the hours and the next 7 days, sunrise and sunset</td>
+          <td>The place's latitude and longitude</td>
+          <td>None</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+  <section class="c prov" id="prov-place-and-location">
+    <h3>Place and location</h3>
+    <div class="scroll">
+    <table class="opts matrix">
+      <thead><tr><th>Service</th><th>Reads from it</th><th>Sends to it</th><th>Sign-in</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Open-Meteo geocoding (geocoding-api.open-meteo.com)<small>Once, when <code>location</code> is a place name</small></td>
+          <td>The place's coordinates</td>
+          <td>The place name</td>
+          <td>None</td>
+        </tr>
+        <tr>
+          <td>ip-api.com<small>When <code>location</code> is unset (<code>ip_lookup = false</code> turns it off)</small></td>
+          <td>Your approximate city and coordinates</td>
+          <td>Your IP address (the request itself, over plain HTTP)</td>
+          <td>None</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+</div>
+
+
+<h2 class="sect" id="settings">Other settings</h2>
+<div class="others" data-others>
+  <div class="others-head">
+    <label class="find"><span class="ms" aria-hidden="true">search</span><input type="search" placeholder="Find a setting on this page" aria-label="Find a setting on this page" data-find></label>
+    <p class="muted">Each goes into <code>config.toml</code>; in Nix under <code class="nixpath">programs.spectra.shell.settings</code>.</p>
+  </div>
+  <details class="grp" id="grp-where-and-how-often" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>Where and how often<span class="pill">8</span></summary>
+    <div class="klist">
+      <details class="k" id="s-weather-enable" data-q="enable off: no weather is fetched or shown.">
+        <summary><code class="key">enable</code><span class="def">true</span><span class="one">Off: no weather is fetched or shown.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Off: no weather is fetched or shown.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[weather]
+enable = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.weather.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-weather-ip-lookup" data-q="ip_lookup `&quot;ip-api&quot;` (a lookup over plain http) or `false` (none).">
+        <summary><code class="key">ip_lookup</code><span class="def">&quot;ip-api&quot;</span><span class="one"><code>"ip-api"</code> (a lookup over plain http) or <code>false</code> (none).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p><code>"ip-api"</code> (a lookup over plain http) or <code>false</code> (none).</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">ip-api</span><span class="pill">false</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[weather]
+ip_lookup = &quot;ip-api&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.weather.ip_lookup = &quot;ip-api&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-weather-location" data-q="location a place name (`&quot;vienna&quot;`, looked up once by the geocoder) or
+`&quot;lat,lon&quot;`; unset: located by ip (`ip_lookup`).">
+        <summary><code class="key">location</code><span class="def">unset</span><span class="one">A place name (<code>"Vienna"</code>, looked up once by the geocoder) or <code>"lat,lon"</code>; unset: located by IP (<code>ip_lookup</code>).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>A place name (<code>"Vienna"</code>, looked up once by the geocoder) or
+<code>"lat,lon"</code>; unset: located by IP (<code>ip_lookup</code>).</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[weather]
+location = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.weather.location = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-weather-modes" data-q="modes per mode (`gaming`, `sharing`, `locked` or one of `[modes.&lt;name&gt;]`):
+`&quot;normal&quot;` or `&quot;hidden&quot;`.">
+        <summary><code class="key">modes</code><span class="def">unset</span><span class="one">Per mode (<code>gaming</code>, <code>sharing</code>, <code>locked</code> or one of <code>[modes.&lt;name&gt;]</code>): <code>"normal"</code> or <code>"hidden"</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Per mode (<code>gaming</code>, <code>sharing</code>, <code>locked</code> or one of <code>[modes.&lt;name&gt;]</code>):
+<code>"normal"</code> or <code>"hidden"</code>.</p>
+
+          <div class="vals"><span class="pill">table</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[weather]
+modes = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.weather.modes = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-weather-name" data-q="name the shown place name (e.g. for coordinates).">
+        <summary><code class="key">name</code><span class="def">unset</span><span class="one">The shown place name (e.g. for coordinates).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The shown place name (e.g. for coordinates).</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[weather]
+name = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.weather.name = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-weather-provider" data-q="provider the weather source; only open-meteo so far.">
+        <summary><code class="key">provider</code><span class="def">unset</span><span class="one">The weather source; only Open-Meteo so far.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The weather source; only Open-Meteo so far.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill">open-meteo</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[weather]
+provider = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.weather.provider = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-weather-refresh-min" data-q="refresh_min minutes between fetches, 15-360.">
+        <summary><code class="key">refresh_min</code><span class="def">30</span><span class="one">Minutes between fetches, 15-360.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Minutes between fetches, 15-360.</p>
+
+          <div class="vals"><span class="pill">int 15–360</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[weather]
+refresh_min = 30</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.weather.refresh_min = 30;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-weather-units" data-q="units shown units; the cache stays metric, so a change needs no refetch.">
+        <summary><code class="key">units</code><span class="def">&quot;metric&quot;</span><span class="one">Shown units; the cache stays metric, so a change needs no refetch.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Shown units; the cache stays metric, so a change needs no refetch.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">metric</span><span class="pill">imperial</span>
+          </div>
+          <ul class="valdocs"><li><code>metric</code> °C and km/h.</li><li><code>imperial</code> °F and mph.</li></ul>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[weather]
+units = &quot;metric&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.weather.units = &quot;metric&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-the-widget" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>The widget<span class="pill">5</span></summary>
+    <div class="klist">
+      <details class="k" id="s-weather-widget-enable" data-q="widget.enable off: no weather widget.">
+        <summary><code class="key">widget.enable</code><span class="def">true</span><span class="one">Off: no weather widget.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Off: no weather widget.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[weather.widget]
+enable = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.weather.widget.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-weather-widget-follow" data-q="widget.follow whether a desktop widget moves away when its spot is covered.">
+        <summary><code class="key">widget.follow</code><span class="def">&quot;covered&quot;</span><span class="one">Whether a desktop widget moves away when its spot is covered.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Whether a desktop widget moves away when its spot is covered.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">covered</span><span class="pill">busy</span><span class="pill">off</span>
+          </div>
+          <ul class="valdocs"><li><code>covered</code> A window overlaps the widget's area on that monitor's workspace.</li><li><code>busy</code> Any window on that monitor's workspace.</li><li><code>off</code> It stays put.</li></ul>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[weather.widget]
+follow = &quot;covered&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.weather.widget.follow = &quot;covered&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-weather-widget-follow-monitors" data-q="widget.follow_monitors monitors (roles, ports or `desc:`) it may move to, in order; empty:
+home, then every monitor left to right.">
+        <summary><code class="key">widget.follow_monitors</code><span class="def">[]</span><span class="one">Monitors (roles, ports or <code>desc:</code>) it may move to, in order; empty: home, then every monitor left to right.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Monitors (roles, ports or <code>desc:</code>) it may move to, in order; empty:
+home, then every monitor left to right.</p>
+
+          <div class="vals"><span class="pill">list of string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[weather.widget]
+follow_monitors = []</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.weather.widget.follow_monitors = [ ];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-weather-widget-monitor" data-q="widget.monitor its home monitor: a role (`main`, `secondary`, `left-of-main` ...), a
+`model:`/`serial:`/`make:`/`desc:` spec or a connector. a default:
+&quot;show on&quot; (right-click) is remembered.">
+        <summary><code class="key">widget.monitor</code><span class="def">&quot;main&quot;</span><span class="one">Its home monitor: a role (<code>main</code>, <code>secondary</code>, <code>left-of-main</code> ...), a <code>model:</code>/<code>serial:</code>/<code>make:</code>/<code>desc:</code> spec or a connector.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Its home monitor: a role (<code>main</code>, <code>secondary</code>, <code>left-of-main</code> ...), a
+<code>model:</code>/<code>serial:</code>/<code>make:</code>/<code>desc:</code> spec or a connector. A default:
+"Show on" (right-click) is remembered.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[weather.widget]
+monitor = &quot;main&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.weather.widget.monitor = &quot;main&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-weather-widget-size" data-q="widget.size card width in px, 160-1200.">
+        <summary><code class="key">widget.size</code><span class="def">360</span><span class="one">Card width in px, 160-1200.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Card width in px, 160-1200.</p>
+
+          <div class="vals"><span class="pill">int 160–1200</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[weather.widget]
+size = 360</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.weather.widget.size = 360;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <p class="muted none" hidden>No setting on this page matches.</p>
+</div>
+
+
+<h2 class="sect" id="defaults">All defaults</h2>
+<div class="c">
+  <div class="tabs">
+  <div class="chips">
+    <input type="radio" name="defaults-tabs" id="defaults-tabs-a" class="t1" checked><label for="defaults-tabs-a">config.toml</label>
+    <input type="radio" name="defaults-tabs" id="defaults-tabs-b" class="t2"><label for="defaults-tabs-b">Nix (home-manager)</label>
+  </div>
+  <div class="pane p1"><pre class="giallo z-code" ><code data-lang="toml"><span class="giallo-l"><span class="z-5 z-i"># config.toml</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>weather</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>enable</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>ip_lookup</span><span class="z-3"> =</span><span class="z-7"> &quot;ip-api&quot;</span></span>
+<span class="giallo-l"><span>refresh_min</span><span class="z-3"> =</span><span class="z-15"> 30</span></span>
+<span class="giallo-l"><span>units</span><span class="z-3"> =</span><span class="z-7"> &quot;metric&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>weather.widget</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>dock</span><span class="z-3"> =</span><span class="z-7"> &quot;panel&quot;</span></span>
+<span class="giallo-l"><span>enable</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>follow</span><span class="z-3"> =</span><span class="z-7"> &quot;covered&quot;</span></span>
+<span class="giallo-l"><span>follow_monitors</span><span class="z-3"> =</span><span class="z-5"> []</span></span>
+<span class="giallo-l"><span>hours</span><span class="z-3"> =</span><span class="z-7"> &quot;curve&quot;</span></span>
+<span class="giallo-l"><span>look</span><span class="z-3"> =</span><span class="z-7"> &quot;tiles&quot;</span></span>
+<span class="giallo-l"><span>monitor</span><span class="z-3"> =</span><span class="z-7"> &quot;main&quot;</span></span>
+<span class="giallo-l"><span>place</span><span class="z-3"> =</span><span class="z-7"> &quot;float&quot;</span></span>
+<span class="giallo-l"><span>position</span><span class="z-3"> =</span><span class="z-7"> &quot;top-right&quot;</span></span>
+<span class="giallo-l"><span>size</span><span class="z-3"> =</span><span class="z-15"> 360</span></span></code></pre></div>
+  <div class="pane p2"><pre class="giallo z-code" ><code data-lang="nix"><span class="giallo-l"><span>programs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>shell</span><span class="z-3">.</span><span>settings</span><span class="z-3">.</span><span>weather =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">  enable</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  ip_lookup</span><span class="z-3"> =</span><span class="z-7"> &quot;ip-api&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  refresh_min</span><span class="z-3"> =</span><span class="z-15"> 30</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  units</span><span class="z-3"> =</span><span class="z-7"> &quot;metric&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">dock</span><span class="z-3"> =</span><span class="z-7"> &quot;panel&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">enable</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">follow</span><span class="z-3"> =</span><span class="z-7"> &quot;covered&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">follow_monitors</span><span class="z-3"> =</span><span class="z-5"> [ ];</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">hours</span><span class="z-3"> =</span><span class="z-7"> &quot;curve&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">look</span><span class="z-3"> =</span><span class="z-7"> &quot;tiles&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">monitor</span><span class="z-3"> =</span><span class="z-7"> &quot;main&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">place</span><span class="z-3"> =</span><span class="z-7"> &quot;float&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">position</span><span class="z-3"> =</span><span class="z-7"> &quot;top-right&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">size</span><span class="z-3"> =</span><span class="z-15"> 360</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-5">}</span><span>;</span></span></code></pre></div>
+</div>
+</div>
+  </main><nav class="toc" aria-label="On this page">
+  <b>On this page</b><a href="#part-the-widget">The widget</a><a href="#providers">Services it talks to</a>
+  <a href="#settings">Other settings</a><a class="in" href="#grp-where-and-how-often">Where and how often</a><a class="in" href="#grp-the-widget">The widget</a>
+  <a href="#defaults">All defaults</a>
+</nav>
+</div>
+<footer class="foot">
+  <span>GPL-3.0 · generated from the code at shell v0.9.0</span>
+  <a href="https://github.com/spectra-org">github.com/spectra-org</a>
+</footer>
+
+<script src="https://spectra-org.github.io/v0.9/js/theme.js" defer></script>
+<script src="https://spectra-org.github.io/v0.9/js/settings.js" defer></script>
+<script src="https://spectra-org.github.io/v0.9/js/versions.js" defer></script>
+<script src="https://spectra-org.github.io/v0.9/js/search.js" data-index="https://spectra-org.github.io/v0.9/search_index.en.js" data-lunr="https://spectra-org.github.io/v0.9/elasticlunr.min.js" defer></script>
+</body>
+</html>
