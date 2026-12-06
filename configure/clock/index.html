@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en" data-spectra-docs>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big clock · Spectra</title>
+<meta name="description" content="A context-aware desktop shell for Hyprland: every setting, generated from the code.">
+<link rel="stylesheet" href="https://spectra-org.github.io/main.css?h=cafe5a27f01df6df9eef">
+<link rel="icon" href="https://spectra-org.github.io/favicon.svg?h=a299a0a76ea6b7788783" type="image/svg+xml">
+<link rel="icon" href="https://spectra-org.github.io/favicon-32.png?h=a1d7cd50e079eb4b78dc" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://spectra-org.github.io/apple-touch-icon.png?h=de038782777649a35874"><style>
+@font-face{font-family:Rubik;src:url("https://spectra-org.github.io/fonts/rubik.woff2?h=8f1000896190661bcbbe") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("https://spectra-org.github.io/fonts/jetbrains-mono.woff2?h=17f8439a32b0cf236a80") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/fonts/material-symbols.woff2?h=3d30e601e50c96b6ca10") format("woff2");font-display:block}
+</style>
+<noscript><style>.ms{visibility:visible!important}</style></noscript>
+<script>document.fonts&&document.fonts.load('20px "Material Symbols Rounded"',"home").then(function(f){if(f.length)document.documentElement.classList.add("icons")})</script>
+<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"neutral-light",dark:"neutral-dark"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
+</head>
+<body><input type="checkbox" id="menu" class="menu-toggle" aria-hidden="true" hidden>
+<header class="top">
+  <a class="logo" href="https://spectra-org.github.io"><svg class="mark" viewBox="0 0 128 128" width="28" height="28" aria-hidden="true">
+  <rect x="8" y="8" width="112" height="112" rx="28" class="m-tile"/>
+  <g transform="translate(64 64) scale(0.64) translate(-64 -64)">
+    <path d="M57.3 63.0 A23 23 0 1 1 83.9 29.5" class="accent" fill="none" stroke-width="22"/>
+    <circle cx="83.9" cy="29.5" r="11" class="accent-f"/>
+    <path d="M70.7 65.0 A23 23 0 1 1 44.1 98.5" class="ink" fill="none" stroke-width="22"/>
+    <circle cx="44.1" cy="98.5" r="11" class="ink-f"/>
+  </g>
+</svg>
+Spectra</a>
+  <nav class="parts" aria-label="Sections">
+    <a href="https://spectra-org.github.io">Overview</a>
+    <a href="https://spectra-org.github.io/start">Get started</a>
+    <a href="https://spectra-org.github.io/configure" class="on" aria-current="page">Configure</a>
+    <a href="https://spectra-org.github.io/apps">Apps</a>
+    <a href="https://spectra-org.github.io/reference">Reference</a>
+  </nav>
+  <div class="search" role="search">
+    <span class="ms" aria-hidden="true">search</span>
+    <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+    <kbd>/</kbd>
+    <div class="hits" id="hits" hidden></div>
+  </div>
+  
+<div class="vp" data-version="v0.10" data-base="https://spectra-org.github.io" hidden>
+  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version v0.10" title="Docs version">v0.10<span class="ms" aria-hidden="true">expand_more</span></button>
+  <div class="vm" id="vmenu" role="menu" aria-label="Docs version" hidden></div>
+  <template id="vitem"><a role="menuitemradio" tabindex="-1"><span class="vl"></span><span class="ms" aria-hidden="true">check</span></a></template>
+</div>
+
+  
+<div class="sw" role="radiogroup" aria-label="Colours" data-light="neutral-light" data-dark="neutral-dark">
+  <button type="button" role="radio" data-t="light" title="Light" aria-label="Light"><span class="ms" aria-hidden="true">light_mode</span><span>Light</span></button>
+  <button type="button" role="radio" data-t="dark" title="Dark" aria-label="Dark"><span class="ms" aria-hidden="true">dark_mode</span><span>Dark</span></button>
+  <button type="button" role="radio" data-t="auto" title="Follow the system" aria-label="Auto: follow the system"><span class="ms" aria-hidden="true">contrast</span><span>Auto</span></button>
+</div>
+
+  <a class="src" href="https://github.com/spectra-org/shell" title="Source code" aria-label="Source code"><span class="ms" aria-hidden="true">code</span></a>
+  <label class="menu" for="menu" title="Menu" aria-label="Menu"><span class="ms" aria-hidden="true">menu</span></label>
+</header>
+<nav class="drawer" aria-label="Menu">
+  <a class="sec" href="https://spectra-org.github.io"><span class="ms" aria-hidden="true">home</span>Overview</a>
+  <a class="sec" href="https://spectra-org.github.io/start"><span class="ms" aria-hidden="true">rocket_launch</span>Get started</a>
+  <a class="sec on" href="https://spectra-org.github.io/configure"><span class="ms f" aria-hidden="true">tune</span>Configure</a>
+  <div class="nest">
+<a href="https://spectra-org.github.io/configure"><span class="ms" aria-hidden="true">tune</span>All features</a>
+<h5>On your desktop</h5><a href="https://spectra-org.github.io/configure/bar"><span class="ms" aria-hidden="true">side_navigation</span>Bar</a><a href="https://spectra-org.github.io/configure/launcher"><span class="ms" aria-hidden="true">search</span>Launcher</a><a href="https://spectra-org.github.io/configure/lock"><span class="ms" aria-hidden="true">lock</span>Lock screen</a><a href="https://spectra-org.github.io/configure/notifications"><span class="ms" aria-hidden="true">notifications</span>Notifications</a><a href="https://spectra-org.github.io/configure/media"><span class="ms" aria-hidden="true">album</span>Media</a><a href="https://spectra-org.github.io/configure/weather"><span class="ms" aria-hidden="true">partly_cloudy_day</span>Weather</a><a href="https://spectra-org.github.io/configure/clock" class="on" aria-current="page"><span class="ms f" aria-hidden="true">schedule</span>Big clock</a><a href="https://spectra-org.github.io/configure/osd"><span class="ms" aria-hidden="true">volume_up</span>On-screen display</a>
+<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a><a href="https://spectra-org.github.io/configure/theming"><span class="ms" aria-hidden="true">format_paint</span>Other programs</a>
+<h5>Modes: games, sharing, away</h5><a href="https://spectra-org.github.io/configure/rules"><span class="ms" aria-hidden="true">contrast</span>Modes and rules</a><a href="https://spectra-org.github.io/configure/sharing"><span class="ms" aria-hidden="true">screen_share</span>Screen sharing</a><a href="https://spectra-org.github.io/configure/gaming"><span class="ms" aria-hidden="true">sports_esports</span>Gaming</a><a href="https://spectra-org.github.io/configure/stats"><span class="ms" aria-hidden="true">monitoring</span>System stats</a><a href="https://spectra-org.github.io/configure/idle"><span class="ms" aria-hidden="true">bedtime</span>Idle</a>
+<h5>Screens and devices</h5><a href="https://spectra-org.github.io/configure/brightness"><span class="ms" aria-hidden="true">brightness_6</span>Brightness</a><a href="https://spectra-org.github.io/configure/monitors"><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</a><a href="https://spectra-org.github.io/configure/capture"><span class="ms" aria-hidden="true">screenshot_region</span>Screenshots and recording</a>
+<h5>More</h5><a href="https://spectra-org.github.io/configure/other"><span class="ms" aria-hidden="true">more_horiz</span>Other settings</a>
+</div>
+  <a class="sec" href="https://spectra-org.github.io/apps"><span class="ms" aria-hidden="true">apps</span>Apps</a>
+  <a class="sec" href="https://spectra-org.github.io/reference"><span class="ms" aria-hidden="true">menu_book</span>Reference</a>
+</nav>
+
+<div class="doc"><aside class="side" aria-label="Pages">
+<a href="https://spectra-org.github.io/configure"><span class="ms" aria-hidden="true">tune</span>All features</a>
+<h5>On your desktop</h5><a href="https://spectra-org.github.io/configure/bar"><span class="ms" aria-hidden="true">side_navigation</span>Bar</a><a href="https://spectra-org.github.io/configure/launcher"><span class="ms" aria-hidden="true">search</span>Launcher</a><a href="https://spectra-org.github.io/configure/lock"><span class="ms" aria-hidden="true">lock</span>Lock screen</a><a href="https://spectra-org.github.io/configure/notifications"><span class="ms" aria-hidden="true">notifications</span>Notifications</a><a href="https://spectra-org.github.io/configure/media"><span class="ms" aria-hidden="true">album</span>Media</a><a href="https://spectra-org.github.io/configure/weather"><span class="ms" aria-hidden="true">partly_cloudy_day</span>Weather</a><a href="https://spectra-org.github.io/configure/clock" class="on" aria-current="page"><span class="ms f" aria-hidden="true">schedule</span>Big clock</a><a href="https://spectra-org.github.io/configure/osd"><span class="ms" aria-hidden="true">volume_up</span>On-screen display</a>
+<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a><a href="https://spectra-org.github.io/configure/theming"><span class="ms" aria-hidden="true">format_paint</span>Other programs</a>
+<h5>Modes: games, sharing, away</h5><a href="https://spectra-org.github.io/configure/rules"><span class="ms" aria-hidden="true">contrast</span>Modes and rules</a><a href="https://spectra-org.github.io/configure/sharing"><span class="ms" aria-hidden="true">screen_share</span>Screen sharing</a><a href="https://spectra-org.github.io/configure/gaming"><span class="ms" aria-hidden="true">sports_esports</span>Gaming</a><a href="https://spectra-org.github.io/configure/stats"><span class="ms" aria-hidden="true">monitoring</span>System stats</a><a href="https://spectra-org.github.io/configure/idle"><span class="ms" aria-hidden="true">bedtime</span>Idle</a>
+<h5>Screens and devices</h5><a href="https://spectra-org.github.io/configure/brightness"><span class="ms" aria-hidden="true">brightness_6</span>Brightness</a><a href="https://spectra-org.github.io/configure/monitors"><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</a><a href="https://spectra-org.github.io/configure/capture"><span class="ms" aria-hidden="true">screenshot_region</span>Screenshots and recording</a>
+<h5>More</h5><a href="https://spectra-org.github.io/configure/other"><span class="ms" aria-hidden="true">more_horiz</span>Other settings</a>
+</aside>
+  <main class="page" id="top">
+    <p class="vbanner" id="vbanner" role="note" hidden></p>
+    <div class="hello">
+  <h1>Big clock</h1>
+  <p>The lock screen's clock and date on a monitor you leave empty, under your
+windows. It drifts slowly around the centre so it never burns in, and moves to
+a free monitor while you use its own.</p>
+  <div class="where">
+    <span>Settings in</span><span class="pill">config.toml</span><code>[clock]</code>
+  </div>
+</div>
+<div id="looks" class="parts-list"><section class="part" id="part-the-big-clock" data-part>
+<h3 class="sub-sect"><span class="ms" aria-hidden="true">open_with</span>The big clock</h3>
+<div class="try">
+  <div class="big">
+    <div class="stack">
+      <div class="view on" data-view="0">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneBigClock-filled--drift-15-min.webp" alt="Drift: True" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneBigClock-filled--drift-15-min.webp" alt="Drift: True" loading="lazy">
+      </div>
+      <div class="view" data-view="1">
+        <img class="pic pic-d " src="https://spectra-org.github.io/shots/catppuccin-macchiato/SceneBigClock-filled--centred.webp" alt="Drift: False" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/shots/catppuccin-latte/SceneBigClock-filled--centred.webp" alt="Drift: False" loading="lazy">
+      </div>
+    </div>
+    <div class="caps">
+      <p class="cap view on" data-view="0">A few pixels a minute along a slow figure-eight around the centre.</p>
+      <p class="cap view" data-view="1"></p>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="knob" data-header="[clock.widget]" data-name="drift" data-nix="programs.spectra.shell.settings.clock.widget.drift" data-title="Drift">
+      <span class="name" title="It moves a few pixels each minute along a slow figure-eight around
+the centre (against burn-in); off: centred.">Drift <code>widget.drift</code></span>
+      <div class="chips">
+        <input type="radio" name="p1-1" id="p1-1-0" value="true" data-nixv="true" data-view="0" data-label="true" data-default checked>
+        <label for="p1-1-0">true <small>default</small></label>
+        <input type="radio" name="p1-1" id="p1-1-1" value="false" data-nixv="false" data-view="1" data-label="false">
+        <label for="p1-1-1">false</label>
+      </div>
+    </div>
+    <div class="changes tabs" style="--lines: 2">
+      <div class="head">
+        <b>Your changes</b>
+        <div class="chips">
+          <input type="radio" name="ch-1" id="ch-1-a" class="t1" checked><label for="ch-1-a">config.toml</label>
+          <input type="radio" name="ch-1" id="ch-1-b" class="t2"><label for="ch-1-b">Nix</label>
+        </div>
+        <button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button>
+      </div>
+      <pre class="pane p1"><code data-out="toml"># Nothing changed: the defaults apply.</code></pre>
+      <pre class="pane p2"><code data-out="nix"># Nothing changed: the defaults apply.</code></pre>
+    </div>
+  </div>
+</div>
+</section>
+</div>
+
+<h2 class="sect" id="settings">Other settings</h2>
+<div class="others" data-others>
+  <div class="others-head">
+    <label class="find"><span class="ms" aria-hidden="true">search</span><input type="search" placeholder="Find a setting on this page" aria-label="Find a setting on this page" data-find></label>
+    <p class="muted">Each goes into <code>config.toml</code>; in Nix under <code class="nixpath">programs.spectra.shell.settings</code>.</p>
+  </div>
+  <details class="grp" id="grp-clock" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[clock]</code><span class="pill">1</span></summary>
+    <div class="klist">
+      <details class="k" id="s-clock-modes" data-q="modes per mode (`gaming`, `sharing`, `locked` or one of `[modes.&lt;name&gt;]`):
+`&quot;normal&quot;` or `&quot;hidden&quot;`. unset, `locked` is `&quot;hidden&quot;` (the lock
+draws its own clock).">
+        <summary><code class="key">modes</code><span class="def">unset</span><span class="one">Per mode (<code>gaming</code>, <code>sharing</code>, <code>locked</code> or one of <code>[modes.&lt;name&gt;]</code>): <code>"normal"</code> or <code>"hidden"</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Per mode (<code>gaming</code>, <code>sharing</code>, <code>locked</code> or one of <code>[modes.&lt;name&gt;]</code>):
+<code>"normal"</code> or <code>"hidden"</code>. Unset, <code>locked</code> is <code>"hidden"</code> (the lock
+draws its own clock).</p>
+
+          <div class="vals"><span class="pill">table</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[clock]
+modes = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.clock.modes = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-clock-widget" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[clock.widget]</code><span class="pill">4</span></summary>
+    <div class="klist">
+      <details class="k" id="s-clock-widget-enable" data-q="widget.enable on: the big clock shows. off by default.">
+        <summary><code class="key">widget.enable</code><span class="def">false</span><span class="one">On: the big clock shows.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>On: the big clock shows. Off by default.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[clock.widget]
+enable = false</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.clock.widget.enable = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-clock-widget-follow" data-q="widget.follow when it moves to another monitor and back: `busy` (default: any
+window on its monitor&#39;s workspace), `covered` (a window over it) or
+`off` (it stays).">
+        <summary><code class="key">widget.follow</code><span class="def">&quot;busy&quot;</span><span class="one">When it moves to another monitor and back: <code>busy</code> (default: any window on its monitor's workspace), <code>covered</code> (a window over it) or <code>off</code> (it stays).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>When it moves to another monitor and back: <code>busy</code> (default: any
+window on its monitor's workspace), <code>covered</code> (a window over it) or
+<code>off</code> (it stays).</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill">covered</span><span class="pill on">busy</span><span class="pill">off</span>
+          </div>
+          <ul class="valdocs"><li><code>covered</code> A window overlaps the widget's area on that monitor's workspace.</li><li><code>busy</code> Any window on that monitor's workspace.</li><li><code>off</code> It stays put.</li></ul>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[clock.widget]
+follow = &quot;busy&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.clock.widget.follow = &quot;busy&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-clock-widget-follow-monitors" data-q="widget.follow_monitors monitors (roles, ports or `desc:`) it may move to, in order; empty:
+home, then every monitor left to right.">
+        <summary><code class="key">widget.follow_monitors</code><span class="def">[]</span><span class="one">Monitors (roles, ports or <code>desc:</code>) it may move to, in order; empty: home, then every monitor left to right.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Monitors (roles, ports or <code>desc:</code>) it may move to, in order; empty:
+home, then every monitor left to right.</p>
+
+          <div class="vals"><span class="pill">list of string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[clock.widget]
+follow_monitors = []</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.clock.widget.follow_monitors = [ ];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-clock-widget-monitor" data-q="widget.monitor its home monitor: a role (`main`, `right-of-main` ...), a
+`model:`/`serial:`/`make:`/`desc:` spec or a connector; one that
+matches nothing: the main monitor.">
+        <summary><code class="key">widget.monitor</code><span class="def">&quot;main&quot;</span><span class="one">Its home monitor: a role (<code>main</code>, <code>right-of-main</code> ...), a <code>model:</code>/<code>serial:</code>/<code>make:</code>/<code>desc:</code> spec or a connector; one that matches nothing: the main monitor.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Its home monitor: a role (<code>main</code>, <code>right-of-main</code> ...), a
+<code>model:</code>/<code>serial:</code>/<code>make:</code>/<code>desc:</code> spec or a connector; one that
+matches nothing: the main monitor.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[clock.widget]
+monitor = &quot;main&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.clock.widget.monitor = &quot;main&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <p class="muted none" hidden>No setting on this page matches.</p>
+</div>
+
+
+<h2 class="sect" id="defaults">All defaults</h2>
+<div class="c">
+  <div class="tabs">
+  <div class="chips">
+    <input type="radio" name="defaults-tabs" id="defaults-tabs-a" class="t1" checked><label for="defaults-tabs-a">config.toml</label>
+    <input type="radio" name="defaults-tabs" id="defaults-tabs-b" class="t2"><label for="defaults-tabs-b">Nix (home-manager)</label>
+  </div>
+  <div class="pane p1"><pre class="giallo z-code" ><code data-lang="toml"><span class="giallo-l"><span class="z-5 z-i"># config.toml</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>clock.widget</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>drift</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>enable</span><span class="z-3"> =</span><span class="z-15"> false</span></span>
+<span class="giallo-l"><span>follow</span><span class="z-3"> =</span><span class="z-7"> &quot;busy&quot;</span></span>
+<span class="giallo-l"><span>follow_monitors</span><span class="z-3"> =</span><span class="z-5"> []</span></span>
+<span class="giallo-l"><span>monitor</span><span class="z-3"> =</span><span class="z-7"> &quot;main&quot;</span></span></code></pre></div>
+  <div class="pane p2"><pre class="giallo z-code" ><code data-lang="nix"><span class="giallo-l"><span>programs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>shell</span><span class="z-3">.</span><span>settings</span><span class="z-3">.</span><span>clock =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">drift</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">enable</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">follow</span><span class="z-3"> =</span><span class="z-7"> &quot;busy&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">follow_monitors</span><span class="z-3"> =</span><span class="z-5"> [ ];</span></span>
+<span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">monitor</span><span class="z-3"> =</span><span class="z-7"> &quot;main&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-5">}</span><span>;</span></span></code></pre></div>
+</div>
+</div>
+  </main><nav class="toc" aria-label="On this page">
+  <b>On this page</b><a href="#part-the-big-clock">The big clock</a>
+  <a href="#settings">Other settings</a><a class="in" href="#grp-clock">[clock]</a><a class="in" href="#grp-clock-widget">[clock.widget]</a>
+  <a href="#defaults">All defaults</a>
+</nav>
+</div>
+<footer class="foot">
+  <span>GPL-3.0 · generated from the code at shell v0.10.0</span>
+  <a href="https://github.com/spectra-org">github.com/spectra-org</a>
+</footer>
+
+<script src="https://spectra-org.github.io/js/theme.js" defer></script>
+<script src="https://spectra-org.github.io/js/settings.js" defer></script>
+<script src="https://spectra-org.github.io/js/versions.js" defer></script>
+<script src="https://spectra-org.github.io/js/search.js" data-index="https://spectra-org.github.io/search_index.en.js" data-lunr="https://spectra-org.github.io/elasticlunr.min.js" defer></script>
+</body>
+</html>

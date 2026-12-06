@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en" data-spectra-docs>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configure · Spectra</title>
+<meta name="description" content="A context-aware desktop shell for Hyprland: every setting, generated from the code.">
+<link rel="stylesheet" href="https://spectra-org.github.io/v0.10/main.css?h=cafe5a27f01df6df9eef">
+<link rel="icon" href="https://spectra-org.github.io/v0.10/favicon.svg?h=a299a0a76ea6b7788783" type="image/svg+xml">
+<link rel="icon" href="https://spectra-org.github.io/v0.10/favicon-32.png?h=a1d7cd50e079eb4b78dc" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://spectra-org.github.io/v0.10/apple-touch-icon.png?h=de038782777649a35874"><style>
+@font-face{font-family:Rubik;src:url("https://spectra-org.github.io/v0.10/fonts/rubik.woff2?h=8f1000896190661bcbbe") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("https://spectra-org.github.io/v0.10/fonts/jetbrains-mono.woff2?h=17f8439a32b0cf236a80") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/v0.10/fonts/material-symbols.woff2?h=3d30e601e50c96b6ca10") format("woff2");font-display:block}
+</style>
+<noscript><style>.ms{visibility:visible!important}</style></noscript>
+<script>document.fonts&&document.fonts.load('20px "Material Symbols Rounded"',"home").then(function(f){if(f.length)document.documentElement.classList.add("icons")})</script>
+<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"neutral-light",dark:"neutral-dark"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
+</head>
+<body><input type="checkbox" id="menu" class="menu-toggle" aria-hidden="true" hidden>
+<header class="top">
+  <a class="logo" href="https://spectra-org.github.io/v0.10"><svg class="mark" viewBox="0 0 128 128" width="28" height="28" aria-hidden="true">
+  <rect x="8" y="8" width="112" height="112" rx="28" class="m-tile"/>
+  <g transform="translate(64 64) scale(0.64) translate(-64 -64)">
+    <path d="M57.3 63.0 A23 23 0 1 1 83.9 29.5" class="accent" fill="none" stroke-width="22"/>
+    <circle cx="83.9" cy="29.5" r="11" class="accent-f"/>
+    <path d="M70.7 65.0 A23 23 0 1 1 44.1 98.5" class="ink" fill="none" stroke-width="22"/>
+    <circle cx="44.1" cy="98.5" r="11" class="ink-f"/>
+  </g>
+</svg>
+Spectra</a>
+  <nav class="parts" aria-label="Sections">
+    <a href="https://spectra-org.github.io/v0.10">Overview</a>
+    <a href="https://spectra-org.github.io/v0.10/start">Get started</a>
+    <a href="https://spectra-org.github.io/v0.10/configure" class="on" aria-current="page">Configure</a>
+    <a href="https://spectra-org.github.io/v0.10/apps">Apps</a>
+    <a href="https://spectra-org.github.io/v0.10/reference">Reference</a>
+  </nav>
+  <div class="search" role="search">
+    <span class="ms" aria-hidden="true">search</span>
+    <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+    <kbd>/</kbd>
+    <div class="hits" id="hits" hidden></div>
+  </div>
+  
+<div class="vp" data-version="v0.10" data-base="https://spectra-org.github.io/v0.10" hidden>
+  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version v0.10" title="Docs version">v0.10<span class="ms" aria-hidden="true">expand_more</span></button>
+  <div class="vm" id="vmenu" role="menu" aria-label="Docs version" hidden></div>
+  <template id="vitem"><a role="menuitemradio" tabindex="-1"><span class="vl"></span><span class="ms" aria-hidden="true">check</span></a></template>
+</div>
+
+  
+<div class="sw" role="radiogroup" aria-label="Colours" data-light="neutral-light" data-dark="neutral-dark">
+  <button type="button" role="radio" data-t="light" title="Light" aria-label="Light"><span class="ms" aria-hidden="true">light_mode</span><span>Light</span></button>
+  <button type="button" role="radio" data-t="dark" title="Dark" aria-label="Dark"><span class="ms" aria-hidden="true">dark_mode</span><span>Dark</span></button>
+  <button type="button" role="radio" data-t="auto" title="Follow the system" aria-label="Auto: follow the system"><span class="ms" aria-hidden="true">contrast</span><span>Auto</span></button>
+</div>
+
+  <a class="src" href="https://github.com/spectra-org/shell" title="Source code" aria-label="Source code"><span class="ms" aria-hidden="true">code</span></a>
+  <label class="menu" for="menu" title="Menu" aria-label="Menu"><span class="ms" aria-hidden="true">menu</span></label>
+</header>
+<nav class="drawer" aria-label="Menu">
+  <a class="sec" href="https://spectra-org.github.io/v0.10"><span class="ms" aria-hidden="true">home</span>Overview</a>
+  <a class="sec" href="https://spectra-org.github.io/v0.10/start"><span class="ms" aria-hidden="true">rocket_launch</span>Get started</a>
+  <a class="sec on" href="https://spectra-org.github.io/v0.10/configure"><span class="ms f" aria-hidden="true">tune</span>Configure</a>
+  <div class="nest">
+<a href="https://spectra-org.github.io/v0.10/configure" class="on" aria-current="page"><span class="ms f" aria-hidden="true">tune</span>All features</a>
+<h5>On your desktop</h5><a href="https://spectra-org.github.io/v0.10/configure/bar"><span class="ms" aria-hidden="true">side_navigation</span>Bar</a><a href="https://spectra-org.github.io/v0.10/configure/launcher"><span class="ms" aria-hidden="true">search</span>Launcher</a><a href="https://spectra-org.github.io/v0.10/configure/lock"><span class="ms" aria-hidden="true">lock</span>Lock screen</a><a href="https://spectra-org.github.io/v0.10/configure/notifications"><span class="ms" aria-hidden="true">notifications</span>Notifications</a><a href="https://spectra-org.github.io/v0.10/configure/media"><span class="ms" aria-hidden="true">album</span>Media</a><a href="https://spectra-org.github.io/v0.10/configure/weather"><span class="ms" aria-hidden="true">partly_cloudy_day</span>Weather</a><a href="https://spectra-org.github.io/v0.10/configure/clock"><span class="ms" aria-hidden="true">schedule</span>Big clock</a><a href="https://spectra-org.github.io/v0.10/configure/osd"><span class="ms" aria-hidden="true">volume_up</span>On-screen display</a>
+<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/v0.10/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/v0.10/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a><a href="https://spectra-org.github.io/v0.10/configure/theming"><span class="ms" aria-hidden="true">format_paint</span>Other programs</a>
+<h5>Modes: games, sharing, away</h5><a href="https://spectra-org.github.io/v0.10/configure/rules"><span class="ms" aria-hidden="true">contrast</span>Modes and rules</a><a href="https://spectra-org.github.io/v0.10/configure/sharing"><span class="ms" aria-hidden="true">screen_share</span>Screen sharing</a><a href="https://spectra-org.github.io/v0.10/configure/gaming"><span class="ms" aria-hidden="true">sports_esports</span>Gaming</a><a href="https://spectra-org.github.io/v0.10/configure/stats"><span class="ms" aria-hidden="true">monitoring</span>System stats</a><a href="https://spectra-org.github.io/v0.10/configure/idle"><span class="ms" aria-hidden="true">bedtime</span>Idle</a>
+<h5>Screens and devices</h5><a href="https://spectra-org.github.io/v0.10/configure/brightness"><span class="ms" aria-hidden="true">brightness_6</span>Brightness</a><a href="https://spectra-org.github.io/v0.10/configure/monitors"><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</a><a href="https://spectra-org.github.io/v0.10/configure/capture"><span class="ms" aria-hidden="true">screenshot_region</span>Screenshots and recording</a>
+<h5>More</h5><a href="https://spectra-org.github.io/v0.10/configure/other"><span class="ms" aria-hidden="true">more_horiz</span>Other settings</a>
+</div>
+  <a class="sec" href="https://spectra-org.github.io/v0.10/apps"><span class="ms" aria-hidden="true">apps</span>Apps</a>
+  <a class="sec" href="https://spectra-org.github.io/v0.10/reference"><span class="ms" aria-hidden="true">menu_book</span>Reference</a>
+</nav>
+
+<div class="doc"><aside class="side" aria-label="Pages">
+<a href="https://spectra-org.github.io/v0.10/configure" class="on" aria-current="page"><span class="ms f" aria-hidden="true">tune</span>All features</a>
+<h5>On your desktop</h5><a href="https://spectra-org.github.io/v0.10/configure/bar"><span class="ms" aria-hidden="true">side_navigation</span>Bar</a><a href="https://spectra-org.github.io/v0.10/configure/launcher"><span class="ms" aria-hidden="true">search</span>Launcher</a><a href="https://spectra-org.github.io/v0.10/configure/lock"><span class="ms" aria-hidden="true">lock</span>Lock screen</a><a href="https://spectra-org.github.io/v0.10/configure/notifications"><span class="ms" aria-hidden="true">notifications</span>Notifications</a><a href="https://spectra-org.github.io/v0.10/configure/media"><span class="ms" aria-hidden="true">album</span>Media</a><a href="https://spectra-org.github.io/v0.10/configure/weather"><span class="ms" aria-hidden="true">partly_cloudy_day</span>Weather</a><a href="https://spectra-org.github.io/v0.10/configure/clock"><span class="ms" aria-hidden="true">schedule</span>Big clock</a><a href="https://spectra-org.github.io/v0.10/configure/osd"><span class="ms" aria-hidden="true">volume_up</span>On-screen display</a>
+<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/v0.10/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/v0.10/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a><a href="https://spectra-org.github.io/v0.10/configure/theming"><span class="ms" aria-hidden="true">format_paint</span>Other programs</a>
+<h5>Modes: games, sharing, away</h5><a href="https://spectra-org.github.io/v0.10/configure/rules"><span class="ms" aria-hidden="true">contrast</span>Modes and rules</a><a href="https://spectra-org.github.io/v0.10/configure/sharing"><span class="ms" aria-hidden="true">screen_share</span>Screen sharing</a><a href="https://spectra-org.github.io/v0.10/configure/gaming"><span class="ms" aria-hidden="true">sports_esports</span>Gaming</a><a href="https://spectra-org.github.io/v0.10/configure/stats"><span class="ms" aria-hidden="true">monitoring</span>System stats</a><a href="https://spectra-org.github.io/v0.10/configure/idle"><span class="ms" aria-hidden="true">bedtime</span>Idle</a>
+<h5>Screens and devices</h5><a href="https://spectra-org.github.io/v0.10/configure/brightness"><span class="ms" aria-hidden="true">brightness_6</span>Brightness</a><a href="https://spectra-org.github.io/v0.10/configure/monitors"><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</a><a href="https://spectra-org.github.io/v0.10/configure/capture"><span class="ms" aria-hidden="true">screenshot_region</span>Screenshots and recording</a>
+<h5>More</h5><a href="https://spectra-org.github.io/v0.10/configure/other"><span class="ms" aria-hidden="true">more_horiz</span>Other settings</a>
+</aside>
+  <main class="page" id="top">
+    <p class="vbanner" id="vbanner" role="note" hidden></p>
+    <div class="hello">
+  <h1>Configure</h1>
+  <p>One page per feature: what it does, pictures of its looks, every setting with
+its default, as <code>config.toml</code> and as the home-manager option.</p>
+
+</div>
+<h2 class="sect">On your desktop</h2>
+<div class="bento">
+  <a class="c w2 tile" href="https://spectra-org.github.io/v0.10/configure/bar">
+    <h3><span class="ms" aria-hidden="true">side_navigation</span>Bar</h3>
+    <p>A slim bar along the left or right edge of every monitor: workspaces, the tray, the clock, volume, the mic and camera chips, and the current mode.</p>
+  </a>
+  <a class="c w2 tile" href="https://spectra-org.github.io/v0.10/configure/launcher">
+    <h3><span class="ms" aria-hidden="true">search</span>Launcher</h3>
+    <p>Type to find an app by its name, description or what it&#39;s for; the ones you use most come first.</p>
+  </a>
+  <a class="c w2 tile" href="https://spectra-org.github.io/v0.10/configure/lock">
+    <h3><span class="ms" aria-hidden="true">lock</span>Lock screen</h3>
+    <p>The session lock: a big clock, the date and the password field, with your day on cards beside them (weather, calendar, what&#39;s playing).</p>
+  </a>
+  <a class="c w2 tile" href="https://spectra-org.github.io/v0.10/configure/notifications">
+    <h3><span class="ms" aria-hidden="true">notifications</span>Notifications</h3>
+    <p>Spectra is the notification server: popups at the edge of the screen, a history you open from the bar, per-app rules and do not disturb.</p>
+  </a>
+  <a class="c w2 tile" href="https://spectra-org.github.io/v0.10/configure/media">
+    <h3><span class="ms" aria-hidden="true">album</span>Media</h3>
+    <p>One card for whatever plays: Spectra&#39;s own music app, Spotify, a browser tab, any MPRIS player.</p>
+  </a>
+  <a class="c w2 tile" href="https://spectra-org.github.io/v0.10/configure/weather">
+    <h3><span class="ms" aria-hidden="true">partly_cloudy_day</span>Weather</h3>
+    <p>The weather for where you are: a widget on the desktop or in the dock, an entry on the lock screen and in the bar.</p>
+  </a>
+  <a class="c w2 tile" href="https://spectra-org.github.io/v0.10/configure/clock">
+    <h3><span class="ms" aria-hidden="true">schedule</span>Big clock</h3>
+    <p>The lock screen&#39;s clock and date on a monitor you leave empty, under your windows.</p>
+  </a>
+  <a class="c w2 tile" href="https://spectra-org.github.io/v0.10/configure/osd">
+    <h3><span class="ms" aria-hidden="true">volume_up</span>On-screen display</h3>
+    <p>When the volume, the mic or the brightness changes, rings slide out of the screen edge and show the new values, then hide again.</p>
+  </a>
+</div>
+<h2 class="sect">Colours and wallpaper</h2>
+<div class="bento">
+  <a class="c w2 tile" href="https://spectra-org.github.io/v0.10/configure/wallpaper">
+    <h3><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</h3>
+    <p>The shell draws the wallpapers itself: one per monitor, picked in the launcher, saved as sets of one per monitor, or rotated on a timer.</p>
+  </a>
+  <a class="c w2 tile" href="https://spectra-org.github.io/v0.10/configure/theme">
+    <h3><span class="ms" aria-hidden="true">palette</span>Theme and look</h3>
+    <p>The colours come from a scheme file (Catppuccin Macchiato by default, Latte for light) or from your wallpaper, light or dark.</p>
+  </a>
+  <a class="c w2 tile" href="https://spectra-org.github.io/v0.10/configure/theming">
+    <h3><span class="ms" aria-hidden="true">format_paint</span>Other programs</h3>
+    <p>Other programs follow Spectra&#39;s colours live: kitty, btop, tmux, Hyprland, GTK, Zen and its web pages, Signal, Discord and more.</p>
+  </a>
+</div>
+<h2 class="sect">Modes: games, sharing, away</h2>
+<div class="bento">
+  <a class="c w2 tile" href="https://spectra-org.github.io/v0.10/configure/rules">
+    <h3><span class="ms" aria-hidden="true">contrast</span>Modes and rules</h3>
+    <p>A game on screen switches to gaming mode, a screen share to sharing mode, the lock to locked mode: each mode holds a set of settings, like popups waiting or private things hidden.</p>
+  </a>
+  <a class="c w2 tile" href="https://spectra-org.github.io/v0.10/configure/sharing">
+    <h3><span class="ms" aria-hidden="true">screen_share</span>Screen sharing</h3>
+    <p>Spectra knows when you share your screen and what: a monitor, a window or a region.</p>
+  </a>
+  <a class="c w2 tile" href="https://spectra-org.github.io/v0.10/configure/gaming">
+    <h3><span class="ms" aria-hidden="true">sports_esports</span>Gaming</h3>
+    <p>Spectra finds the game on screen (Steam, launchers, desktop files or windows you mark) and switches to gaming mode while it runs: notifications wait, and an overlay shows the time, your stats and what&#39;s playing.</p>
+  </a>
+  <a class="c w2 tile" href="https://spectra-org.github.io/v0.10/configure/stats">
+    <h3><span class="ms" aria-hidden="true">monitoring</span>System stats</h3>
+    <p>CPU, GPU, memory and the game&#39;s frame rate (from MangoHud&#39;s log) in the game overlay, read only while a game runs.</p>
+  </a>
+  <a class="c w2 tile" href="https://spectra-org.github.io/v0.10/configure/idle">
+    <h3><span class="ms" aria-hidden="true">bedtime</span>Idle</h3>
+    <p>What happens when you step away: lock and turn the screens off after a while, or not while a game runs or you share your screen.</p>
+  </a>
+</div>
+<h2 class="sect">Screens and devices</h2>
+<div class="bento">
+  <a class="c w2 tile" href="https://spectra-org.github.io/v0.10/configure/brightness">
+    <h3><span class="ms" aria-hidden="true">brightness_6</span>Brightness</h3>
+    <p>Brightness keys for every screen: external monitors over DDC/CI, laptop panels directly.</p>
+  </a>
+  <a class="c w2 tile" href="https://spectra-org.github.io/v0.10/configure/monitors">
+    <h3><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</h3>
+    <p>Give your monitors roles (main, comms, media, left of main) once, and every other setting names a role instead of a connector like DP-2.</p>
+  </a>
+  <a class="c w2 tile" href="https://spectra-org.github.io/v0.10/configure/capture">
+    <h3><span class="ms" aria-hidden="true">screenshot_region</span>Screenshots and recording</h3>
+    <p>Screenshots of an area, a frozen screen or a monitor, screen recordings, and clips of the last moments of a game, saved where you say.</p>
+  </a>
+</div>
+<h2 class="sect">More</h2>
+<div class="bento">
+  <a class="c w2 tile" href="https://spectra-org.github.io/v0.10/configure/other">
+    <h3><span class="ms" aria-hidden="true">more_horiz</span>Other settings</h3>
+    <p>Settings no feature page claims yet, straight from the schema.</p>
+  </a>
+</div>
+  </main>
+</div>
+<footer class="foot">
+  <span>GPL-3.0 · generated from the code at shell v0.10.0</span>
+  <a href="https://github.com/spectra-org">github.com/spectra-org</a>
+</footer>
+
+<script src="https://spectra-org.github.io/v0.10/js/theme.js" defer></script>
+<script src="https://spectra-org.github.io/v0.10/js/settings.js" defer></script>
+<script src="https://spectra-org.github.io/v0.10/js/versions.js" defer></script>
+<script src="https://spectra-org.github.io/v0.10/js/search.js" data-index="https://spectra-org.github.io/v0.10/search_index.en.js" data-lunr="https://spectra-org.github.io/v0.10/elasticlunr.min.js" defer></script>
+</body>
+</html>
