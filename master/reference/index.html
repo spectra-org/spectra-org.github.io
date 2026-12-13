@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="https://spectra-org.github.io/master/apple-touch-icon.png?h=de038782777649a35874"><style>
 @font-face{font-family:Rubik;src:url("https://spectra-org.github.io/master/fonts/rubik.woff2?h=8f1000896190661bcbbe") format("woff2");font-weight:300 700;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url("https://spectra-org.github.io/master/fonts/jetbrains-mono.woff2?h=17f8439a32b0cf236a80") format("woff2");font-weight:400 700;font-display:swap}
-@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/master/fonts/material-symbols.woff2?h=3d30e601e50c96b6ca10") format("woff2");font-display:block}
+@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/master/fonts/material-symbols.woff2?h=536ac5f35cf0ee703208") format("woff2");font-display:block}
 </style>
 <noscript><style>.ms{visibility:visible!important}</style></noscript>
 <script>document.fonts&&document.fonts.load('20px "Material Symbols Rounded"',"home").then(function(f){if(f.length)document.documentElement.classList.add("icons")})</script>
@@ -86,6 +86,7 @@ Spectra</a>
       <tr><td><code>autoplay.source</code></td><td>enum</td><td><code>&quot;subsonic&quot;</code></td></tr>
       <tr><td><code>close</code></td><td>enum</td><td><code>&quot;hide&quot;</code></td></tr>
       <tr><td><code>cover_cache_mb</code></td><td>int 20–100000</td><td><code>500</code></td></tr>
+      <tr><td><code>decorations</code></td><td>enum</td><td><code>&quot;auto&quot;</code></td></tr>
       <tr><td><code>enable</code></td><td>bool</td><td><code>true</code></td></tr>
       <tr><td><code>explicit</code></td><td>enum</td><td><code>&quot;hide&quot;</code></td></tr>
       <tr><td><code>home</code></td><td>list of enum</td><td><code>[&quot;recent&quot;, &quot;newest&quot;, &quot;starred&quot;, &quot;random&quot;]</code></td></tr>
@@ -229,6 +230,8 @@ Spectra</a>
       <tr><td><code>enable</code></td><td>bool</td><td><code>true</code></td></tr>
       <tr><td><code>fill.atspi</code></td><td>bool</td><td><code>true</code></td></tr>
       <tr><td><code>fill.enable</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>fill.request</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>fill.request_classes</code></td><td>list of string</td><td><code>[&quot;spectra&quot;, &quot;spectra-*&quot;]</code></td></tr>
       <tr><td><code>lock.idle_min</code></td><td>int 0–1440</td><td><code>15</code></td></tr>
       <tr><td><code>lock.on_screen_lock</code></td><td>bool</td><td><code>true</code></td></tr>
       <tr><td><code>lock.on_suspend</code></td><td>bool</td><td><code>true</code></td></tr>
@@ -237,6 +240,7 @@ Spectra</a>
       <tr><td><code>passkeys.enable</code></td><td>bool</td><td><code>false</code></td></tr>
       <tr><td><code>passkeys.socket</code></td><td>string</td><td><code>&quot;/run/spectra-fido/helper.sock&quot;</code></td></tr>
       <tr><td><code>passkeys.verify</code></td><td>enum</td><td><code>&quot;unlock&quot;</code></td></tr>
+      <tr><td><code>session.signed_in_target</code></td><td>bool</td><td><code>true</code></td></tr>
       <tr><td><code>ssh.ask</code></td><td>enum</td><td><code>&quot;sheet&quot;</code></td></tr>
       <tr><td><code>ssh.confirm</code></td><td>enum</td><td><code>&quot;always&quot;</code></td></tr>
       <tr><td><code>ssh.enable</code></td><td>bool</td><td><code>false</code></td></tr>
@@ -244,6 +248,9 @@ Spectra</a>
       <tr><td><code>type.delay_ms</code></td><td>int 100–5000</td><td><code>300</code></td></tr>
       <tr><td><code>type.enable</code></td><td>bool</td><td><code>false</code></td></tr>
       <tr><td><code>type.enter</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>unlock.fingerprint.enable</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>unlock.fingerprint.forget_on_suspend</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>unlock.fingerprint.max_age_h</code></td><td>int 1–168</td><td><code>24</code></td></tr>
       <tr><td><code>unlock.keyring</code></td><td>bool</td><td><code>false</code></td></tr>
       <tr><td><code>window.close</code></td><td>enum</td><td><code>&quot;hide&quot;</code></td></tr>
       <tr><td><code>window.window</code></td><td>enum</td><td><code>&quot;float&quot;</code></td></tr>
@@ -277,6 +284,8 @@ Spectra</a>
       <tr><td><code>mgr.sort_reverse</code></td><td>bool</td><td><code>false</code></td></tr>
       <tr><td><code>mgr.sort_sensitive</code></td><td>bool</td><td><code>false</code></td></tr>
       <tr><td><code>modes.sharing</code></td><td>enum</td><td><code>&quot;hide&quot;</code></td></tr>
+      <tr><td><code>nextcloud.client</code></td><td>string</td><td><code>&quot;Nextcloud&quot;</code></td></tr>
+      <tr><td><code>nextcloud.emblems</code></td><td>enum</td><td><code>&quot;all&quot;</code></td></tr>
       <tr><td><code>notify.failed</code></td><td>bool</td><td><code>true</code></td></tr>
       <tr><td><code>notify.mounted</code></td><td>bool</td><td><code>true</code></td></tr>
       <tr><td><code>notify.safe_to_remove</code></td><td>bool</td><td><code>true</code></td></tr>
@@ -287,6 +296,7 @@ Spectra</a>
       <tr><td><code>open.rules</code></td><td>list of table</td><td><code>unset</code></td></tr>
       <tr><td><code>opener</code></td><td>table</td><td><code>{}</code></td></tr>
       <tr><td><code>picker.remember</code></td><td>enum</td><td><code>&quot;app&quot;</code></td></tr>
+      <tr><td><code>places.nextcloud</code></td><td>bool</td><td><code>true</code></td></tr>
       <tr><td><code>places.recent_max</code></td><td>int 0–50</td><td><code>5</code></td></tr>
       <tr><td><code>places.ssh_hosts</code></td><td>enum</td><td><code>&quot;suggest&quot;</code></td></tr>
       <tr><td><code>remote.poll_secs</code></td><td>int 1–600</td><td><code>5</code></td></tr>
@@ -296,6 +306,7 @@ Spectra</a>
       <tr><td><code>tasks.file_workers</code></td><td>int 1–16</td><td><code>3</code></td></tr>
       <tr><td><code>terminal</code></td><td>list of string</td><td><code>[&quot;xdg-terminal-exec&quot;]</code></td></tr>
       <tr><td><code>window.close</code></td><td>enum</td><td><code>&quot;hide&quot;</code></td></tr>
+      <tr><td><code>window.decorations</code></td><td>enum</td><td><code>&quot;auto&quot;</code></td></tr>
       <tr><td><code>window.window</code></td><td>enum</td><td><code>&quot;float&quot;</code></td></tr>
       <tr><td><code>yazi_config</code></td><td>enum</td><td><code>&quot;off&quot;</code></td></tr>
       <tr><td><code>zoxide.update_db</code></td><td>bool</td><td><code>true</code></td></tr>
@@ -324,8 +335,12 @@ Spectra</a>
       <tr><td><code>[bar] corners</code></td><td>enum</td><td><code>&quot;all&quot;</code></td></tr>
       <tr><td><code>[bar] enable</code></td><td>bool</td><td><code>true</code></td></tr>
       <tr><td><code>[bar] entries</code></td><td>list of string</td><td><code>[&quot;workspaces&quot;, &quot;spacer&quot;, &quot;tray&quot;, &quot;clock&quot;, &quot;audio…</code></td></tr>
+      <tr><td><code>[bar] nextcloud.show</code></td><td>enum</td><td><code>&quot;active&quot;</code></td></tr>
       <tr><td><code>[bar] position</code></td><td>enum</td><td><code>&quot;left&quot;</code></td></tr>
       <tr><td><code>[bar] privacy.show</code></td><td>enum</td><td><code>&quot;used&quot;</code></td></tr>
+      <tr><td><code>[bar] status.discover</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>[bar] status.icons</code></td><td>list of string</td><td><code>[&quot;wifi&quot;, &quot;bluetooth&quot;, &quot;battery&quot;]</code></td></tr>
+      <tr><td><code>[bar] status.portal_url</code></td><td>string</td><td><code>&quot;http://neverssl.com&quot;</code></td></tr>
       <tr><td><code>[bar] tray.look</code></td><td>enum</td><td><code>&quot;pills&quot;</code></td></tr>
       <tr><td><code>[bar] tray.menu_icons</code></td><td>enum</td><td><code>&quot;glyphs&quot;</code></td></tr>
       <tr><td><code>[bar] tray.move_menu</code></td><td>bool</td><td><code>false</code></td></tr>
@@ -382,12 +397,14 @@ Spectra</a>
       <tr><td><code>[lock] animation_look</code></td><td>enum</td><td><code>&quot;blur&quot;</code></td></tr>
       <tr><td><code>[lock] at_start</code></td><td>bool</td><td><code>false</code></td></tr>
       <tr><td><code>[lock] background</code></td><td>string</td><td><code>&quot;wallpaper&quot;</code></td></tr>
+      <tr><td><code>[lock] battery.look</code></td><td>enum</td><td><code>&quot;devices&quot;</code></td></tr>
       <tr><td><code>[lock] before_sleep</code></td><td>bool</td><td><code>true</code></td></tr>
       <tr><td><code>[lock] blur</code></td><td>int</td><td><code>32</code></td></tr>
       <tr><td><code>[lock] color</code></td><td>string</td><td><code>&quot;#000000&quot;</code></td></tr>
       <tr><td><code>[lock] debug</code></td><td>bool</td><td><code>false</code></td></tr>
       <tr><td><code>[lock] enable</code></td><td>bool</td><td><code>true</code></td></tr>
       <tr><td><code>[lock] entries</code></td><td>list of string</td><td><code>[&quot;clock&quot;, &quot;date&quot;, &quot;password&quot;]</code></td></tr>
+      <tr><td><code>[lock] fingerprint</code></td><td>enum</td><td><code>&quot;auto&quot;</code></td></tr>
       <tr><td><code>[lock] input</code></td><td>string</td><td><code>&quot;main&quot;</code></td></tr>
       <tr><td><code>[lock] layout</code></td><td>enum</td><td><code>&quot;split&quot;</code></td></tr>
       <tr><td><code>[lock] lock_from</code></td><td>enum</td><td><code>&quot;desktop&quot;</code></td></tr>
@@ -409,12 +426,14 @@ Spectra</a>
       <tr><td><code>[notifications] default_timeout_ms</code></td><td>int</td><td><code>5000</code></td></tr>
       <tr><td><code>[notifications] enable</code></td><td>bool</td><td><code>false</code></td></tr>
       <tr><td><code>[notifications] focus</code></td><td>enum</td><td><code>&quot;switch&quot;</code></td></tr>
+      <tr><td><code>[notifications] history.actions</code></td><td>enum</td><td><code>&quot;always&quot;</code></td></tr>
       <tr><td><code>[notifications] history.keep_clicked</code></td><td>bool</td><td><code>false</code></td></tr>
       <tr><td><code>[notifications] history.keep_dismissed</code></td><td>bool</td><td><code>false</code></td></tr>
       <tr><td><code>[notifications] history.look</code></td><td>enum</td><td><code>&quot;stacks&quot;</code></td></tr>
       <tr><td><code>[notifications] history.no_split</code></td><td>list of string</td><td><code>[]</code></td></tr>
       <tr><td><code>[notifications] history.place</code></td><td>enum</td><td><code>&quot;drawer&quot;</code></td></tr>
       <tr><td><code>[notifications] history.split_by_image</code></td><td>list of string</td><td><code>[]</code></td></tr>
+      <tr><td><code>[notifications] reply</code></td><td>bool</td><td><code>true</code></td></tr>
     </tbody>
   </table>
 </section>
@@ -440,6 +459,7 @@ Spectra</a>
       <tr><td><code>[media] widget.position</code></td><td>enum</td><td><code>&quot;bottom-right&quot;</code></td></tr>
       <tr><td><code>[media] widget.show_idle</code></td><td>bool</td><td><code>false</code></td></tr>
       <tr><td><code>[media] widget.shuffle</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>[media] widget.single_monitor</code></td><td>enum</td><td><code>&quot;show&quot;</code></td></tr>
       <tr><td><code>[media] widget.size</code></td><td>int 160–1200</td><td><code>360</code></td></tr>
       <tr><td><code>[media] widget.spoken_bar</code></td><td>enum</td><td><code>&quot;chapter&quot;</code></td></tr>
       <tr><td><code>[media] widget.switcher</code></td><td>enum</td><td><code>&quot;bubbles&quot;</code></td></tr>
@@ -468,6 +488,7 @@ Spectra</a>
       <tr><td><code>[weather] widget.monitor</code></td><td>string</td><td><code>&quot;main&quot;</code></td></tr>
       <tr><td><code>[weather] widget.place</code></td><td>enum</td><td><code>&quot;float&quot;</code></td></tr>
       <tr><td><code>[weather] widget.position</code></td><td>enum</td><td><code>&quot;top-right&quot;</code></td></tr>
+      <tr><td><code>[weather] widget.single_monitor</code></td><td>enum</td><td><code>&quot;show&quot;</code></td></tr>
       <tr><td><code>[weather] widget.size</code></td><td>int 160–1200</td><td><code>360</code></td></tr>
     </tbody>
   </table>
@@ -478,11 +499,12 @@ Spectra</a>
     <thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead>
     <tbody>
       <tr><td><code>[clock] modes</code></td><td>table</td><td><code>unset</code></td></tr>
-      <tr><td><code>[clock] widget.drift</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>[clock] widget.drift</code></td><td>bool</td><td><code>false</code></td></tr>
       <tr><td><code>[clock] widget.enable</code></td><td>bool</td><td><code>false</code></td></tr>
       <tr><td><code>[clock] widget.follow</code></td><td>enum</td><td><code>&quot;busy&quot;</code></td></tr>
       <tr><td><code>[clock] widget.follow_monitors</code></td><td>list of string</td><td><code>[]</code></td></tr>
       <tr><td><code>[clock] widget.monitor</code></td><td>string</td><td><code>&quot;main&quot;</code></td></tr>
+      <tr><td><code>[clock] widget.single_monitor</code></td><td>enum</td><td><code>&quot;show&quot;</code></td></tr>
     </tbody>
   </table>
 </section>
@@ -492,7 +514,7 @@ Spectra</a>
     <thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead>
     <tbody>
       <tr><td><code>[osd] enable</code></td><td>bool</td><td><code>true</code></td></tr>
-      <tr><td><code>[osd] entries</code></td><td>list of string</td><td><code>[&quot;volume&quot;, &quot;brightness&quot;]</code></td></tr>
+      <tr><td><code>[osd] entries</code></td><td>list of string</td><td><code>[&quot;volume&quot;, &quot;brightness&quot;, &quot;keyboard&quot;]</code></td></tr>
       <tr><td><code>[osd] hide_delay_ms</code></td><td>int 200–30000</td><td><code>2000</code></td></tr>
       <tr><td><code>[osd] hover</code></td><td>bool</td><td><code>true</code></td></tr>
       <tr><td><code>[osd] look</code></td><td>enum</td><td><code>&quot;drawer&quot;</code></td></tr>
@@ -537,6 +559,8 @@ Spectra</a>
       <tr><td><code>[theme] variant</code></td><td>enum</td><td><code>&quot;auto&quot;</code></td></tr>
       <tr><td><code>[theme] wallpapers</code></td><td>enum</td><td><code>&quot;main&quot;</code></td></tr>
       <tr><td><code>[theme] weight</code></td><td>enum</td><td><code>&quot;equal&quot;</code></td></tr>
+      <tr><td><code>[look] compact_below</code></td><td>string</td><td><code>&quot;1600x1000&quot;</code></td></tr>
+      <tr><td><code>[look] density</code></td><td>enum</td><td><code>&quot;comfortable&quot;</code></td></tr>
       <tr><td><code>[look] font</code></td><td>enum</td><td><code>&quot;rubik&quot;</code></td></tr>
       <tr><td><code>[look] style</code></td><td>enum</td><td><code>&quot;filled&quot;</code></td></tr>
     </tbody>
@@ -645,11 +669,17 @@ Spectra</a>
   <table class="opts">
     <thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead>
     <tbody>
+      <tr><td><code>[idle] battery.dim_after</code></td><td>int 0–86400</td><td><code>unset</code></td></tr>
+      <tr><td><code>[idle] battery.dim_hint</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>[idle] battery.dim_percent</code></td><td>int 0–100</td><td><code>30</code></td></tr>
+      <tr><td><code>[idle] battery.lock_after</code></td><td>int 0–86400</td><td><code>unset</code></td></tr>
+      <tr><td><code>[idle] battery.screens_off_after</code></td><td>int 0–86400</td><td><code>unset</code></td></tr>
+      <tr><td><code>[idle] battery.suspend_after</code></td><td>int 0–86400</td><td><code>unset</code></td></tr>
       <tr><td><code>[idle] except_modes</code></td><td>list of string</td><td><code>[&quot;gaming&quot;, &quot;sharing&quot;]</code></td></tr>
-      <tr><td><code>[idle] lock_after_min</code></td><td>int</td><td><code>10</code></td></tr>
+      <tr><td><code>[idle] lock_after_min</code></td><td>int 0–1440</td><td><code>10</code></td></tr>
       <tr><td><code>[idle] mode</code></td><td>enum</td><td><code>&quot;off&quot;</code></td></tr>
       <tr><td><code>[idle] respect_inhibitors</code></td><td>bool</td><td><code>true</code></td></tr>
-      <tr><td><code>[idle] screens_off_after_min</code></td><td>int</td><td><code>15</code></td></tr>
+      <tr><td><code>[idle] screens_off_after_min</code></td><td>int 0–1440</td><td><code>15</code></td></tr>
     </tbody>
   </table>
 </section>
@@ -660,7 +690,30 @@ Spectra</a>
     <tbody>
       <tr><td><code>[brightness] enable</code></td><td>bool</td><td><code>true</code></td></tr>
       <tr><td><code>[brightness] ignore</code></td><td>list of string</td><td><code>[]</code></td></tr>
+      <tr><td><code>[brightness] keys</code></td><td>enum</td><td><code>unset</code></td></tr>
       <tr><td><code>[brightness] step_percent</code></td><td>int 1–50</td><td><code>5</code></td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="c ref">
+  <h3><a href="https://spectra-org.github.io/master/configure/power">Battery and power</a> <span class="pill">config.toml</span></h3>
+  <table class="opts">
+    <thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>[power] battery_mode.enable</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>[power] critical</code></td><td>int 0–100</td><td><code>5</code></td></tr>
+      <tr><td><code>[power] enable</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>[power] low</code></td><td>int 1–100</td><td><code>15</code></td></tr>
+      <tr><td><code>[power] notify</code></td><td>bool</td><td><code>true</code></td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="c ref">
+  <h3><a href="https://spectra-org.github.io/master/configure/radios">Wi-Fi, Bluetooth and airplane mode</a> <span class="pill">config.toml</span></h3>
+  <table class="opts">
+    <thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>[radios] enable</code></td><td>bool</td><td><code>true</code></td></tr>
     </tbody>
   </table>
 </section>
@@ -670,6 +723,7 @@ Spectra</a>
     <thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead>
     <tbody>
       <tr><td><code>[monitors] comms</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>[monitors] layouts</code></td><td>bool</td><td><code>unset</code></td></tr>
       <tr><td><code>[monitors] main</code></td><td>string</td><td><code>unset</code></td></tr>
       <tr><td><code>[monitors] media</code></td><td>string</td><td><code>unset</code></td></tr>
       <tr><td><code>[monitors] widget_menu</code></td><td>bool</td><td><code>false</code></td></tr>
@@ -696,9 +750,29 @@ Spectra</a>
   <table class="opts">
     <thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead>
     <tbody>
+      <tr><td><code>[apps] calendar.no_account</code></td><td>enum</td><td><code>&quot;hide&quot;</code></td></tr>
+      <tr><td><code>[apps] home.no_account</code></td><td>enum</td><td><code>&quot;hide&quot;</code></td></tr>
+      <tr><td><code>[apps] music.no_account</code></td><td>enum</td><td><code>&quot;hide&quot;</code></td></tr>
+      <tr><td><code>[apps] nextcloud.no_account</code></td><td>enum</td><td><code>&quot;hide&quot;</code></td></tr>
       <tr><td><code>[compat] caelestia_shortcuts</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>[connect] bar.look</code></td><td>enum</td><td><code>&quot;devices&quot;</code></td></tr>
+      <tr><td><code>[connect] devices</code></td><td>list of string</td><td><code>[&quot;*&quot;]</code></td></tr>
+      <tr><td><code>[connect] enable</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>[connect] menu.away</code></td><td>enum</td><td><code>&quot;show&quot;</code></td></tr>
+      <tr><td><code>[connect] menu.max_rows</code></td><td>int 1–20</td><td><code>6</code></td></tr>
+      <tr><td><code>[connect] sms.messages</code></td><td>int 1–500</td><td><code>30</code></td></tr>
+      <tr><td><code>[dock] open</code></td><td>enum</td><td><code>&quot;reserve&quot;</code></td></tr>
+      <tr><td><code>[dock] retract</code></td><td>enum</td><td><code>&quot;main&quot;</code></td></tr>
       <tr><td><code>[dock] separate</code></td><td>enum</td><td><code>&quot;spaced&quot;</code></td></tr>
+      <tr><td><code>[dock] stay_open</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>[fingerprint] enable</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>[lid] alone</code></td><td>enum</td><td><code>unset</code></td></tr>
+      <tr><td><code>[lid] docked</code></td><td>enum</td><td><code>unset</code></td></tr>
+      <tr><td><code>[polkit] details</code></td><td>enum</td><td><code>&quot;collapsed&quot;</code></td></tr>
+      <tr><td><code>[polkit] enable</code></td><td>bool</td><td><code>false</code></td></tr>
       <tr><td><code>[shell] renderer</code></td><td>enum</td><td><code>&quot;gl&quot;</code></td></tr>
+      <tr><td><code>[welcome] enable</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>[welcome] signed_in_timeout_min</code></td><td>int 0–1440</td><td><code>10</code></td></tr>
     </tbody>
   </table>
 </section>
@@ -707,26 +781,32 @@ Spectra</a>
   <pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>Usage: spectra &lt;COMMAND&gt;</span></span>
 <span class="giallo-l"></span>
 <span class="giallo-l"><span>Commands:</span></span>
-<span class="giallo-l"><span>  daemon      Run the daemon</span></span>
-<span class="giallo-l"><span>  shell       Run the daemon and the Quickshell shell together (058)</span></span>
-<span class="giallo-l"><span>  status      Print the daemon&#39;s current state as JSON</span></span>
-<span class="giallo-l"><span>  mode        Set a mode: gaming, sharing or one of your `[modes.&lt;name&gt;]`</span></span>
-<span class="giallo-l"><span>  history     List notification history, newest first</span></span>
-<span class="giallo-l"><span>  clear       Clear popups and notification history</span></span>
-<span class="giallo-l"><span>  dnd         Do not disturb (061): no popups but critical ones. Without a setting: print on or off</span></span>
-<span class="giallo-l"><span>  delete      Delete one notification history entry</span></span>
-<span class="giallo-l"><span>  lock        Lock the screen</span></span>
-<span class="giallo-l"><span>  record      Start or stop a screen recording (the focused monitor by default)</span></span>
-<span class="giallo-l"><span>  wallpaper   Show, set or randomize the wallpaper</span></span>
-<span class="giallo-l"><span>  brightness  Change monitor brightness (all controllable monitors unless --monitor)</span></span>
-<span class="giallo-l"><span>  game        Game detection (057). Without a subcommand: the interactive window list</span></span>
-<span class="giallo-l"><span>  music       The music app (083): runs `spectra-music` with these arguments (`spectra music --help`)</span></span>
-<span class="giallo-l"><span>  home        The Home Assistant app (088): runs `spectra-home` with these arguments (`spectra home --help`)</span></span>
-<span class="giallo-l"><span>  calendar    The calendar app (067, 090): runs `spectra-calendar` with these arguments (app, login, logout, list, sync, status, show, hide, quit; `spectra calendar --help`)</span></span>
-<span class="giallo-l"><span>  config      The config files&#39; schema (107)</span></span>
-<span class="giallo-l"><span>  rules       Modes and rules (127): list, check, explain</span></span>
-<span class="giallo-l"><span>  privacy     What a screen share hides (130): without a subcommand, what is hidden now and why; show/hide/reset change it for this share only</span></span>
-<span class="giallo-l"><span>  help        Print this message or the help of the given subcommand(s)</span></span>
+<span class="giallo-l"><span>  daemon        Run the daemon</span></span>
+<span class="giallo-l"><span>  shell         Run the daemon and the Quickshell shell together (058)</span></span>
+<span class="giallo-l"><span>  status        Print the daemon&#39;s current state as JSON</span></span>
+<span class="giallo-l"><span>  mode          Set a mode: gaming, sharing or one of your `[modes.&lt;name&gt;]`</span></span>
+<span class="giallo-l"><span>  history       List notification history, newest first</span></span>
+<span class="giallo-l"><span>  clear         Clear popups and notification history</span></span>
+<span class="giallo-l"><span>  dnd           Do not disturb (061): no popups but critical ones. Without a setting: print on or off</span></span>
+<span class="giallo-l"><span>  delete        Delete one notification history entry</span></span>
+<span class="giallo-l"><span>  lock          Lock the screen</span></span>
+<span class="giallo-l"><span>  record        Start or stop a screen recording (the focused monitor by default)</span></span>
+<span class="giallo-l"><span>  wallpaper     Show, set or randomize the wallpaper</span></span>
+<span class="giallo-l"><span>  airplane      Airplane mode: rfkill blocks (on) or unblocks (off) every radio</span></span>
+<span class="giallo-l"><span>  monitors      Monitors: the remembered dock layouts (`monitors layouts`)</span></span>
+<span class="giallo-l"><span>  brightness    Change monitor brightness (all controllable monitors unless --monitor)</span></span>
+<span class="giallo-l"><span>  fingerprint   Settings › Fingerprints (171, 178): without a subcommand it opens; enroll starts a finger&#39;s scan there; list prints the fingers</span></span>
+<span class="giallo-l"><span>  game          Game detection (057). Without a subcommand: the interactive window list</span></span>
+<span class="giallo-l"><span>  music         The music app (083): runs `spectra-music` with these arguments (`spectra music --help`)</span></span>
+<span class="giallo-l"><span>  home          The Home Assistant app (088): runs `spectra-home` with these arguments (`spectra home --help`)</span></span>
+<span class="giallo-l"><span>  calendar      The calendar app (067, 090): runs `spectra-calendar` with these arguments (app, login, logout, list, sync, status, show, hide, quit; `spectra calendar --help`)</span></span>
+<span class="giallo-l"><span>  config        The config files&#39; schema (107)</span></span>
+<span class="giallo-l"><span>  rules         Modes and rules (127): list, check, explain</span></span>
+<span class="giallo-l"><span>  settings      Open the settings window (178), at a page if named</span></span>
+<span class="giallo-l"><span>  welcome       The welcome (173): without a subcommand, open it</span></span>
+<span class="giallo-l"><span>  after-unlock  Run a command once `spectra-signed-in.target` is active (after the vault&#39;s first unlock or the welcome), e.g. an exec line in hyprland.lua: `spectra after-unlock -- signal-desktop`</span></span>
+<span class="giallo-l"><span>  privacy       What a screen share hides (130): without a subcommand, what is hidden now and why; show/hide/reset change it for this share only</span></span>
+<span class="giallo-l"><span>  help          Print this message or the help of the given subcommand(s)</span></span>
 <span class="giallo-l"></span>
 <span class="giallo-l"><span>Options:</span></span>
 <span class="giallo-l"><span>  -h, --help     Print help</span></span>

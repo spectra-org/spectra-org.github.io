@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="https://spectra-org.github.io/master/apple-touch-icon.png?h=de038782777649a35874"><style>
 @font-face{font-family:Rubik;src:url("https://spectra-org.github.io/master/fonts/rubik.woff2?h=8f1000896190661bcbbe") format("woff2");font-weight:300 700;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url("https://spectra-org.github.io/master/fonts/jetbrains-mono.woff2?h=17f8439a32b0cf236a80") format("woff2");font-weight:400 700;font-display:swap}
-@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/master/fonts/material-symbols.woff2?h=3d30e601e50c96b6ca10") format("woff2");font-display:block}
+@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/master/fonts/material-symbols.woff2?h=536ac5f35cf0ee703208") format("woff2");font-display:block}
 </style>
 <noscript><style>.ms{visibility:visible!important}</style></noscript>
 <script>document.fonts&&document.fonts.load('20px "Material Symbols Rounded"',"home").then(function(f){if(f.length)document.documentElement.classList.add("icons")})</script>
@@ -87,7 +87,7 @@ Flatpak apps open as a Files window.</p>
 </div><div class="bento">
   <div class="c w6" id="alone">
     <h3><span class="ms" aria-hidden="true">deployed_code</span>On its own</h3>
-    <ul class="list"><li>The window (<code>spectra-files app</code>): yazi's three columns, tabs, selection and visual mode, yank, cut, paste, links, trash and delete, create and rename, undo and redo, the task list (<code>w</code>) and help (<code>~</code>).</li><li>Search by name (fd) or content (ripgrep), jumps with zoxide; each folder keeps its own sort, Downloads newest first in date groups.</li><li>Drives, phones and servers (sftp, smb, WebDAV, ftp) through GVfs (<code>services.gvfs.enable</code> on NixOS); root over ssh and sudo.</li><li>Every app's Open and Save dialog as a Files window, with the NixOS module's <code>programs.spectra.files.portal.enable</code>.</li><li>Your yazi keys work: yazi's default keymap is the default table, and <code>[keymap]</code> takes yazi's own <code>prepend_keymap</code> / <code>append_keymap</code> entries.</li></ul>
+    <ul class="list"><li>The window (<code>spectra-files app</code>): yazi's three columns, tabs, selection and visual mode, yank, cut, paste, links, trash and delete, create and rename, undo and redo, the task list (<code>w</code>) and help (<code>~</code>).</li><li>Search by name (fd) or content (ripgrep), jumps with zoxide; each folder keeps its own sort, Downloads newest first in date groups.</li><li>Drives, phones and servers (sftp, smb, WebDAV, ftp) through GVfs (<code>services.gvfs.enable</code> on NixOS); root over ssh and sudo.</li><li>With Spectra Connect running (KDE Connect): "Send to <phone>" (<code>g s</code>, the right-click menu) and each phone's storage in Places.</li><li>Every app's Open and Save dialog as a Files window, with the NixOS module's <code>programs.spectra.files.portal.enable</code>.</li><li>Your yazi keys work: yazi's default keymap is the default table, and <code>[keymap]</code> takes yazi's own <code>prepend_keymap</code> / <code>append_keymap</code> entries.</li></ul>
     <pre class="giallo z-code" ><code data-lang="nix"><span class="giallo-l"><span class="z-5 z-i"># alone, or beside the shell (the flake input as in Get started)</span></span>
 <span class="giallo-l"><span>home-manager</span><span class="z-3">.</span><span>sharedModules =</span><span class="z-5"> [</span></span>
 <span class="giallo-l"><span>  inputs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>homeManagerModules</span><span class="z-3">.</span><span>spectra-files</span></span>
@@ -685,6 +685,43 @@ sharing = &quot;hide&quot;</code></pre><button class="copy" type="button" title=
       </details>
     </div>
   </details>
+  <details class="grp" id="grp-nextcloud" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[nextcloud]</code><span class="pill">2</span></summary>
+    <div class="klist">
+      <details class="k" id="s-nextcloud-client" data-q="nextcloud.client the official nextcloud desktop client&#39;s name, used while spectra&#39;s
+sync service does not answer: its socket is
+`$xdg_runtime_dir/&lt;client&gt;/socket` (a branded client has its own
+name). read when files&#39; service starts.">
+        <summary><code class="key">nextcloud.client</code><span class="def">&quot;Nextcloud&quot;</span><span class="one">The official Nextcloud desktop client's name, used while Spectra's sync service does not answer: its socket is <code>$XDG_RUNTIME_DIR/&lt;client&gt;/socket</code> (a branded client has its own name).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The official Nextcloud desktop client's name, used while Spectra's
+sync service does not answer: its socket is
+<code>$XDG_RUNTIME_DIR/&lt;client&gt;/socket</code> (a branded client has its own
+name). Read when Files' service starts.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[nextcloud]
+client = &quot;Nextcloud&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.nextcloud.client = &quot;Nextcloud&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-nextcloud-emblems" data-q="nextcloud.emblems which files in a synced folder carry a badge on their icon.">
+        <summary><code class="key">nextcloud.emblems</code><span class="def">&quot;all&quot;</span><span class="one">Which files in a synced folder carry a badge on their icon.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Which files in a synced folder carry a badge on their icon.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">all</span><span class="pill">problems</span><span class="pill">off</span>
+          </div>
+          <ul class="valdocs"><li><code>all</code> Every file in a synced folder, synced ones with a check (Nautilus).</li><li><code>problems</code> Only what needs you (syncing, pending, conflict, error) and shared
+files.</li><li><code>off</code> None (the menu and the details stay).</li></ul>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[nextcloud]
+emblems = &quot;all&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.nextcloud.emblems = &quot;all&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
   <details class="grp" id="grp-notify" open data-open>
     <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[notify]</code><span class="pill">7</span></summary>
     <div class="klist">
@@ -839,7 +876,7 @@ remember = &quot;app&quot;</code></pre><button class="copy" type="button" title=
     </div>
   </details>
   <details class="grp" id="grp-places" open data-open>
-    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[places]</code><span class="pill">4</span></summary>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[places]</code><span class="pill">5</span></summary>
     <div class="klist">
       <details class="k" id="s-places-bookmarks" data-q="places.bookmarks ">
         <summary><code class="key">places.bookmarks</code><span class="def">list of tables</span><span class="one"></span><span class="ms" aria-hidden="true">expand_more</span></summary>
@@ -848,6 +885,22 @@ remember = &quot;app&quot;</code></pre><button class="copy" type="button" title=
           <div class="vals"><span class="pill">list of tables</span>
           </div>
           <ul class="valdocs"><li><code>[].name</code> <span class="pill">string</span> Shown instead of the folder's name.</li><li><code>[].path</code> <span class="pill">string</span> <code>~/…</code> or an absolute path.</li></ul>
+        </div>
+      </details>
+      <details class="k" id="s-places-nextcloud" data-q="places.nextcloud the nextcloud section (174): the shared nextcloud account to browse
+over webdav and the synced folders, while the nextcloud sync service
+runs.">
+        <summary><code class="key">places.nextcloud</code><span class="def">true</span><span class="one">The NEXTCLOUD section (174): the shared Nextcloud account to browse over WebDAV and the synced folders, while the Nextcloud sync service runs.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The NEXTCLOUD section (174): the shared Nextcloud account to browse
+over WebDAV and the synced folders, while the Nextcloud sync service
+runs.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[places]
+nextcloud = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.places.nextcloud = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
         </div>
       </details>
       <details class="k" id="s-places-recent-max" data-q="places.recent_max how many recent servers network lists (`g n` suggests them all).">
@@ -984,7 +1037,7 @@ file_workers = 3</code></pre><button class="copy" type="button" title="Copy" ari
     </div>
   </details>
   <details class="grp" id="grp-window" open data-open>
-    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[window]</code><span class="pill">2</span></summary>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[window]</code><span class="pill">3</span></summary>
     <div class="klist">
       <details class="k" id="s-window-close" data-q="window.close closing hides the window (the process stays) or ends the app.">
         <summary><code class="key">window.close</code><span class="def">&quot;hide&quot;</span><span class="one">Closing hides the window (the process stays) or ends the app.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
@@ -996,6 +1049,28 @@ file_workers = 3</code></pre><button class="copy" type="button" title="Copy" ari
           <div class="copyline"><span class="muted">files.toml</span><pre><code>[window]
 close = &quot;hide&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
           <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.window.close = &quot;hide&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-window-decorations" data-q="window.decorations the window&#39;s title bar and buttons (179 wc1): `auto` draws the
+window&#39;s own minimize, maximize and close in its header on a
+floating desktop (kde, gnome) and nothing on a tiling one (hyprland,
+sway, niri, river); `app` always the window&#39;s own buttons (no
+desktop title bar); `system` the desktop&#39;s title bar; `none`
+neither (the header still moves the window, the edges resize).">
+        <summary><code class="key">window.decorations</code><span class="def">&quot;auto&quot;</span><span class="one">The window's title bar and buttons (179 WC1): <code>auto</code> draws the window's own minimize, maximize and close in its header on a floating desktop (KDE, GNOME) and nothing on a tiling one (Hyprland, sway, niri, river); <code>app</code> always the window's own buttons (no desktop title bar); <code>system</code> the desktop's title bar; <code>none</code> neither (the header still moves the window, the edges resize).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The window's title bar and buttons (179 WC1): <code>auto</code> draws the
+window's own minimize, maximize and close in its header on a
+floating desktop (KDE, GNOME) and nothing on a tiling one (Hyprland,
+sway, niri, river); <code>app</code> always the window's own buttons (no
+desktop title bar); <code>system</code> the desktop's title bar; <code>none</code>
+neither (the header still moves the window, the edges resize).</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">auto</span><span class="pill">app</span><span class="pill">system</span><span class="pill">none</span>
+          </div>
+          <div class="copyline"><span class="muted">files.toml</span><pre><code>[window]
+decorations = &quot;auto&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.files.settings.window.decorations = &quot;auto&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
         </div>
       </details>
       <details class="k" id="s-window-window" data-q="window.window how the window is placed: opened at its size so hyprland floats and
@@ -1140,6 +1215,10 @@ update_db = true</code></pre><button class="copy" type="button" title="Copy" ari
 <span class="giallo-l"><span class="z-5">[</span><span>modes</span><span class="z-5">]</span></span>
 <span class="giallo-l"><span>sharing</span><span class="z-3"> =</span><span class="z-7"> &quot;hide&quot;</span></span>
 <span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>nextcloud</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>client</span><span class="z-3"> =</span><span class="z-7"> &quot;Nextcloud&quot;</span></span>
+<span class="giallo-l"><span>emblems</span><span class="z-3"> =</span><span class="z-7"> &quot;all&quot;</span></span>
+<span class="giallo-l"></span>
 <span class="giallo-l"><span class="z-5">[</span><span>notify</span><span class="z-5">]</span></span>
 <span class="giallo-l"><span>failed</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
 <span class="giallo-l"><span>mounted</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
@@ -1153,6 +1232,7 @@ update_db = true</code></pre><button class="copy" type="button" title="Copy" ari
 <span class="giallo-l"><span>remember</span><span class="z-3"> =</span><span class="z-7"> &quot;app&quot;</span></span>
 <span class="giallo-l"></span>
 <span class="giallo-l"><span class="z-5">[</span><span>places</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>nextcloud</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
 <span class="giallo-l"><span>recent_max</span><span class="z-3"> =</span><span class="z-15"> 5</span></span>
 <span class="giallo-l"><span>ssh_hosts</span><span class="z-3"> =</span><span class="z-7"> &quot;suggest&quot;</span></span>
 <span class="giallo-l"></span>
@@ -1169,6 +1249,7 @@ update_db = true</code></pre><button class="copy" type="button" title="Copy" ari
 <span class="giallo-l"></span>
 <span class="giallo-l"><span class="z-5">[</span><span>window</span><span class="z-5">]</span></span>
 <span class="giallo-l"><span>close</span><span class="z-3"> =</span><span class="z-7"> &quot;hide&quot;</span></span>
+<span class="giallo-l"><span>decorations</span><span class="z-3"> =</span><span class="z-7"> &quot;auto&quot;</span></span>
 <span class="giallo-l"><span>window</span><span class="z-3"> =</span><span class="z-7"> &quot;float&quot;</span></span>
 <span class="giallo-l"></span>
 <span class="giallo-l"><span class="z-5">[</span><span>zoxide</span><span class="z-5">]</span></span>
@@ -1187,6 +1268,8 @@ update_db = true</code></pre><button class="copy" type="button" title="Copy" ari
 <span class="giallo-l"><span class="z-2">  mgr</span><span>.</span><span class="z-2">sort_reverse</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  mgr</span><span>.</span><span class="z-2">sort_sensitive</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  modes</span><span>.</span><span class="z-2">sharing</span><span class="z-3"> =</span><span class="z-7"> &quot;hide&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  nextcloud</span><span>.</span><span class="z-2">client</span><span class="z-3"> =</span><span class="z-7"> &quot;Nextcloud&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  nextcloud</span><span>.</span><span class="z-2">emblems</span><span class="z-3"> =</span><span class="z-7"> &quot;all&quot;</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  notify</span><span>.</span><span class="z-2">failed</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  notify</span><span>.</span><span class="z-2">mounted</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  notify</span><span>.</span><span class="z-2">safe_to_remove</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
@@ -1196,6 +1279,7 @@ update_db = true</code></pre><button class="copy" type="button" title="Copy" ari
 <span class="giallo-l"><span class="z-2">  notify</span><span>.</span><span class="z-2">tasks_focused</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  opener</span><span class="z-3"> =</span><span class="z-5"> { };</span></span>
 <span class="giallo-l"><span class="z-2">  picker</span><span>.</span><span class="z-2">remember</span><span class="z-3"> =</span><span class="z-7"> &quot;app&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  places</span><span>.</span><span class="z-2">nextcloud</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  places</span><span>.</span><span class="z-2">recent_max</span><span class="z-3"> =</span><span class="z-15"> 5</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  places</span><span>.</span><span class="z-2">ssh_hosts</span><span class="z-3"> =</span><span class="z-7"> &quot;suggest&quot;</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  remote</span><span>.</span><span class="z-2">poll_secs</span><span class="z-3"> =</span><span class="z-15"> 5</span><span class="z-5">;</span></span>
@@ -1205,6 +1289,7 @@ update_db = true</code></pre><button class="copy" type="button" title="Copy" ari
 <span class="giallo-l"><span class="z-2">  tasks</span><span>.</span><span class="z-2">file_workers</span><span class="z-3"> =</span><span class="z-15"> 3</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  terminal</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7"> &quot;xdg-terminal-exec&quot;</span><span class="z-5"> ];</span></span>
 <span class="giallo-l"><span class="z-2">  window</span><span>.</span><span class="z-2">close</span><span class="z-3"> =</span><span class="z-7"> &quot;hide&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  window</span><span>.</span><span class="z-2">decorations</span><span class="z-3"> =</span><span class="z-7"> &quot;auto&quot;</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  window</span><span>.</span><span class="z-2">window</span><span class="z-3"> =</span><span class="z-7"> &quot;float&quot;</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  yazi_config</span><span class="z-3"> =</span><span class="z-7"> &quot;off&quot;</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  zoxide</span><span>.</span><span class="z-2">update_db</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
@@ -1214,7 +1299,7 @@ update_db = true</code></pre><button class="copy" type="button" title="Copy" ari
   </main><nav class="toc" aria-label="On this page">
   <b>On this page</b>
   <a href="#alone">On its own</a><a href="#shell">With the shell</a><a href="#accounts">Accounts</a><a href="#providers">Services it talks to</a>
-  <a href="#settings">Settings</a><a class="in" href="#grp-general">General</a><a class="in" href="#grp-keymap-cmp">[keymap.cmp]</a><a class="in" href="#grp-keymap-confirm">[keymap.confirm]</a><a class="in" href="#grp-keymap-help">[keymap.help]</a><a class="in" href="#grp-keymap-input">[keymap.input]</a><a class="in" href="#grp-keymap-list">[keymap.list]</a><a class="in" href="#grp-keymap-mgr">[keymap.mgr]</a><a class="in" href="#grp-keymap-pick">[keymap.pick]</a><a class="in" href="#grp-keymap-spot">[keymap.spot]</a><a class="in" href="#grp-keymap-tasks">[keymap.tasks]</a><a class="in" href="#grp-mgr">[mgr]</a><a class="in" href="#grp-modes">[modes]</a><a class="in" href="#grp-notify">[notify]</a><a class="in" href="#grp-open">[open]</a><a class="in" href="#grp-picker">[picker]</a><a class="in" href="#grp-places">[places]</a><a class="in" href="#grp-remote">[remote]</a><a class="in" href="#grp-sort">[sort]</a><a class="in" href="#grp-tasks">[tasks]</a><a class="in" href="#grp-window">[window]</a><a class="in" href="#grp-zoxide">[zoxide]</a><a class="in" href="#grp-nixos-options">NixOS options</a><a class="in" href="#grp-home-manager-options">Home Manager options</a>
+  <a href="#settings">Settings</a><a class="in" href="#grp-general">General</a><a class="in" href="#grp-keymap-cmp">[keymap.cmp]</a><a class="in" href="#grp-keymap-confirm">[keymap.confirm]</a><a class="in" href="#grp-keymap-help">[keymap.help]</a><a class="in" href="#grp-keymap-input">[keymap.input]</a><a class="in" href="#grp-keymap-list">[keymap.list]</a><a class="in" href="#grp-keymap-mgr">[keymap.mgr]</a><a class="in" href="#grp-keymap-pick">[keymap.pick]</a><a class="in" href="#grp-keymap-spot">[keymap.spot]</a><a class="in" href="#grp-keymap-tasks">[keymap.tasks]</a><a class="in" href="#grp-mgr">[mgr]</a><a class="in" href="#grp-modes">[modes]</a><a class="in" href="#grp-nextcloud">[nextcloud]</a><a class="in" href="#grp-notify">[notify]</a><a class="in" href="#grp-open">[open]</a><a class="in" href="#grp-picker">[picker]</a><a class="in" href="#grp-places">[places]</a><a class="in" href="#grp-remote">[remote]</a><a class="in" href="#grp-sort">[sort]</a><a class="in" href="#grp-tasks">[tasks]</a><a class="in" href="#grp-window">[window]</a><a class="in" href="#grp-zoxide">[zoxide]</a><a class="in" href="#grp-nixos-options">NixOS options</a><a class="in" href="#grp-home-manager-options">Home Manager options</a>
   <a href="#defaults">All defaults</a>
 </nav>
 </div>

@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="https://spectra-org.github.io/master/apple-touch-icon.png?h=de038782777649a35874"><style>
 @font-face{font-family:Rubik;src:url("https://spectra-org.github.io/master/fonts/rubik.woff2?h=8f1000896190661bcbbe") format("woff2");font-weight:300 700;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url("https://spectra-org.github.io/master/fonts/jetbrains-mono.woff2?h=17f8439a32b0cf236a80") format("woff2");font-weight:400 700;font-display:swap}
-@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/master/fonts/material-symbols.woff2?h=3d30e601e50c96b6ca10") format("woff2");font-display:block}
+@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/master/fonts/material-symbols.woff2?h=536ac5f35cf0ee703208") format("woff2");font-display:block}
 </style>
 <noscript><style>.ms{visibility:visible!important}</style></noscript>
 <script>document.fonts&&document.fonts.load('20px "Material Symbols Rounded"',"home").then(function(f){if(f.length)document.documentElement.classList.add("icons")})</script>
@@ -431,7 +431,7 @@ clear_s = 30</code></pre><button class="copy" type="button" title="Copy" aria-la
     </div>
   </details>
   <details class="grp" id="grp-fill" open data-open>
-    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[fill]</code><span class="pill">2</span></summary>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[fill]</code><span class="pill">4</span></summary>
     <div class="klist">
       <details class="k" id="s-fill-atspi" data-q="fill.atspi ask the accessibility bus (at-spi) about the focused field.">
         <summary><code class="key">fill.atspi</code><span class="def">true</span><span class="one">Ask the accessibility bus (AT-SPI) about the focused field.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
@@ -455,6 +455,42 @@ atspi = true</code></pre><button class="copy" type="button" title="Copy" aria-la
           <div class="copyline"><span class="muted">vault.toml</span><pre><code>[fill]
 enable = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
           <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.fill.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-fill-request" data-q="fill.request apps&#39; &quot;fill from vault&quot; buttons (`fill_request`): the vault&#39;s sheet
+opens for the app&#39;s server and types user name, tab, password into
+the app&#39;s window once you confirm (also with `[type] enable` off).">
+        <summary><code class="key">fill.request</code><span class="def">true</span><span class="one">Apps' "Fill from vault" buttons (<code>fill_request</code>): the vault's sheet opens for the app's server and types user name, Tab, password into the app's window once you confirm (also with <code>[type] enable</code> off).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Apps' "Fill from vault" buttons (<code>fill_request</code>): the vault's sheet
+opens for the app's server and types user name, Tab, password into
+the app's window once you confirm (also with <code>[type] enable</code> off).</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[fill]
+request = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.fill.request = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-fill-request-classes" data-q="fill.request_classes the window classes whose apps may ask (any case); one ending in `*`
+is a prefix. `spectra-*`: each spectra app&#39;s own class (its
+`//@ pragma appid`, e.g. `spectra-calendar`); `spectra`: the shell&#39;s
+windows. the asker must also be the focused window&#39;s process, and
+you confirm in the sheet.">
+        <summary><code class="key">fill.request_classes</code><span class="def">[&quot;spectra&quot;, &quot;spectra-*&quot;]</span><span class="one">The window classes whose apps may ask (any case); one ending in <code>*</code> is a prefix.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The window classes whose apps may ask (any case); one ending in <code>*</code>
+is a prefix. <code>spectra-*</code>: each Spectra app's own class (its
+<code>//@ pragma AppId</code>, e.g. <code>spectra-calendar</code>); <code>spectra</code>: the shell's
+windows. The asker must also be the focused window's process, and
+you confirm in the sheet.</p>
+
+          <div class="vals"><span class="pill">list of string</span>
+          </div>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[fill]
+request_classes = [&quot;spectra&quot;, &quot;spectra-*&quot;]</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.fill.request_classes = [ &quot;spectra&quot; &quot;spectra-*&quot; ];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
         </div>
       </details>
     </div>
@@ -581,6 +617,27 @@ verify = &quot;unlock&quot;</code></pre><button class="copy" type="button" title
       </details>
     </div>
   </details>
+  <details class="grp" id="grp-session" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[session]</code><span class="pill">1</span></summary>
+    <div class="klist">
+      <details class="k" id="s-session-signed-in-target" data-q="session.signed_in_target start the systemd user target `spectra-signed-in.target` on the
+first unlock of a session, so apps behind it (`wantedby` it) start
+once you&#39;re signed in. nothing happens without a systemd user manager.">
+        <summary><code class="key">session.signed_in_target</code><span class="def">true</span><span class="one">Start the systemd user target <code>spectra-signed-in.target</code> on the first unlock of a session, so apps behind it (<code>WantedBy</code> it) start once you're signed in.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Start the systemd user target <code>spectra-signed-in.target</code> on the
+first unlock of a session, so apps behind it (<code>WantedBy</code> it) start
+once you're signed in. Nothing happens without a systemd user manager.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[session]
+signed_in_target = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.session.signed_in_target = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
   <details class="grp" id="grp-ssh" open data-open>
     <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[ssh]</code><span class="pill">3</span></summary>
     <div class="klist">
@@ -679,6 +736,51 @@ enable = false</code></pre><button class="copy" type="button" title="Copy" aria-
           <div class="copyline"><span class="muted">vault.toml</span><pre><code>[type]
 enter = false</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
           <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.type.enter = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-unlock-fingerprint" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[unlock.fingerprint]</code><span class="pill">3</span></summary>
+    <div class="klist">
+      <details class="k" id="s-unlock-fingerprint-enable" data-q="unlock.fingerprint.enable a finger unlocks (also in the autofill bubble) and verifies passkey sign-ins and saves with `[passkeys] verify = &quot;always&quot;`.">
+        <summary><code class="key">unlock.fingerprint.enable</code><span class="def">false</span><span class="one">A finger unlocks (also in the autofill bubble) and verifies passkey sign-ins and saves with <code>[passkeys] verify = "always"</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>A finger unlocks (also in the autofill bubble) and verifies passkey sign-ins and saves with <code>[passkeys] verify = "always"</code>.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[unlock.fingerprint]
+enable = false</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.unlock.fingerprint.enable = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-unlock-fingerprint-forget-on-suspend" data-q="unlock.fingerprint.forget_on_suspend forget the held keys before every suspend too, not only before a
+hibernate (a machine that can hibernate always forgets them: logind
+does not say which sleep comes).">
+        <summary><code class="key">unlock.fingerprint.forget_on_suspend</code><span class="def">false</span><span class="one">Forget the held keys before every suspend too, not only before a hibernate (a machine that can hibernate always forgets them: logind does not say which sleep comes).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Forget the held keys before every suspend too, not only before a
+hibernate (a machine that can hibernate always forgets them: logind
+does not say which sleep comes).</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[unlock.fingerprint]
+forget_on_suspend = false</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.unlock.fingerprint.forget_on_suspend = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-unlock-fingerprint-max-age-h" data-q="unlock.fingerprint.max_age_h hours a held key lasts after the unlock that kept it (suspended time counts).">
+        <summary><code class="key">unlock.fingerprint.max_age_h</code><span class="def">24</span><span class="one">Hours a held key lasts after the unlock that kept it (suspended time counts).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Hours a held key lasts after the unlock that kept it (suspended time counts).</p>
+
+          <div class="vals"><span class="pill">int 1–168</span>
+          </div>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[unlock.fingerprint]
+max_age_h = 24</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.unlock.fingerprint.max_age_h = 24;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
         </div>
       </details>
     </div>
@@ -979,6 +1081,8 @@ window = &quot;float&quot;</code></pre><button class="copy" type="button" title=
 <span class="giallo-l"><span class="z-5">[</span><span>fill</span><span class="z-5">]</span></span>
 <span class="giallo-l"><span>atspi</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
 <span class="giallo-l"><span>enable</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>request</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>request_classes</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7">&quot;spectra&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;spectra-*&quot;</span><span class="z-5">]</span></span>
 <span class="giallo-l"></span>
 <span class="giallo-l"><span class="z-5">[</span><span>lock</span><span class="z-5">]</span></span>
 <span class="giallo-l"><span>idle_min</span><span class="z-3"> =</span><span class="z-15"> 15</span></span>
@@ -994,6 +1098,9 @@ window = &quot;float&quot;</code></pre><button class="copy" type="button" title=
 <span class="giallo-l"><span>socket</span><span class="z-3"> =</span><span class="z-7"> &quot;/run/spectra-fido/helper.sock&quot;</span></span>
 <span class="giallo-l"><span>verify</span><span class="z-3"> =</span><span class="z-7"> &quot;unlock&quot;</span></span>
 <span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>session</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>signed_in_target</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"></span>
 <span class="giallo-l"><span class="z-5">[</span><span>ssh</span><span class="z-5">]</span></span>
 <span class="giallo-l"><span>ask</span><span class="z-3"> =</span><span class="z-7"> &quot;sheet&quot;</span></span>
 <span class="giallo-l"><span>confirm</span><span class="z-3"> =</span><span class="z-7"> &quot;always&quot;</span></span>
@@ -1006,6 +1113,11 @@ window = &quot;float&quot;</code></pre><button class="copy" type="button" title=
 <span class="giallo-l"><span>delay_ms</span><span class="z-3"> =</span><span class="z-15"> 300</span></span>
 <span class="giallo-l"><span>enable</span><span class="z-3"> =</span><span class="z-15"> false</span></span>
 <span class="giallo-l"><span>enter</span><span class="z-3"> =</span><span class="z-15"> false</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>unlock.fingerprint</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>enable</span><span class="z-3"> =</span><span class="z-15"> false</span></span>
+<span class="giallo-l"><span>forget_on_suspend</span><span class="z-3"> =</span><span class="z-15"> false</span></span>
+<span class="giallo-l"><span>max_age_h</span><span class="z-3"> =</span><span class="z-15"> 24</span></span>
 <span class="giallo-l"></span>
 <span class="giallo-l"><span class="z-5">[</span><span>unlock</span><span class="z-5">]</span></span>
 <span class="giallo-l"><span>keyring</span><span class="z-3"> =</span><span class="z-15"> false</span></span>
@@ -1031,6 +1143,8 @@ window = &quot;float&quot;</code></pre><button class="copy" type="button" title=
 <span class="giallo-l"><span class="z-2">  enable</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  fill</span><span>.</span><span class="z-2">atspi</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  fill</span><span>.</span><span class="z-2">enable</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  fill</span><span>.</span><span class="z-2">request</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  fill</span><span>.</span><span class="z-2">request_classes</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7"> &quot;spectra&quot; &quot;spectra-*&quot;</span><span class="z-5"> ];</span></span>
 <span class="giallo-l"><span class="z-2">  lock</span><span>.</span><span class="z-2">idle_min</span><span class="z-3"> =</span><span class="z-15"> 15</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  lock</span><span>.</span><span class="z-2">on_screen_lock</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  lock</span><span>.</span><span class="z-2">on_suspend</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
@@ -1039,6 +1153,7 @@ window = &quot;float&quot;</code></pre><button class="copy" type="button" title=
 <span class="giallo-l"><span class="z-2">  passkeys</span><span>.</span><span class="z-2">enable</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  passkeys</span><span>.</span><span class="z-2">socket</span><span class="z-3"> =</span><span class="z-7"> &quot;/run/spectra-fido/helper.sock&quot;</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  passkeys</span><span>.</span><span class="z-2">verify</span><span class="z-3"> =</span><span class="z-7"> &quot;unlock&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  session</span><span>.</span><span class="z-2">signed_in_target</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  ssh</span><span>.</span><span class="z-2">ask</span><span class="z-3"> =</span><span class="z-7"> &quot;sheet&quot;</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  ssh</span><span>.</span><span class="z-2">confirm</span><span class="z-3"> =</span><span class="z-7"> &quot;always&quot;</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  ssh</span><span>.</span><span class="z-2">enable</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
@@ -1046,6 +1161,9 @@ window = &quot;float&quot;</code></pre><button class="copy" type="button" title=
 <span class="giallo-l"><span class="z-2">  type</span><span>.</span><span class="z-2">delay_ms</span><span class="z-3"> =</span><span class="z-15"> 300</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  type</span><span>.</span><span class="z-2">enable</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  type</span><span>.</span><span class="z-2">enter</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  unlock</span><span>.</span><span class="z-2">fingerprint</span><span>.</span><span class="z-2">enable</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  unlock</span><span>.</span><span class="z-2">fingerprint</span><span>.</span><span class="z-2">forget_on_suspend</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  unlock</span><span>.</span><span class="z-2">fingerprint</span><span>.</span><span class="z-2">max_age_h</span><span class="z-3"> =</span><span class="z-15"> 24</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  unlock</span><span>.</span><span class="z-2">keyring</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  window</span><span>.</span><span class="z-2">close</span><span class="z-3"> =</span><span class="z-7"> &quot;hide&quot;</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  window</span><span>.</span><span class="z-2">window</span><span class="z-3"> =</span><span class="z-7"> &quot;float&quot;</span><span class="z-5">;</span></span>
@@ -1055,7 +1173,7 @@ window = &quot;float&quot;</code></pre><button class="copy" type="button" title=
   </main><nav class="toc" aria-label="On this page">
   <b>On this page</b>
   <a href="#alone">On its own</a><a href="#shell">With the shell</a><a href="#accounts">Accounts</a><a href="#supported">Supported</a><a href="#providers">Services it talks to</a>
-  <a href="#settings">Settings</a><a class="in" href="#grp-general">General</a><a class="in" href="#grp-autofill">[autofill]</a><a class="in" href="#grp-browser">[browser]</a><a class="in" href="#grp-clipboard">[clipboard]</a><a class="in" href="#grp-fill">[fill]</a><a class="in" href="#grp-lock">[lock]</a><a class="in" href="#grp-modes">[modes]</a><a class="in" href="#grp-passkeys">[passkeys]</a><a class="in" href="#grp-ssh">[ssh]</a><a class="in" href="#grp-sync">[sync]</a><a class="in" href="#grp-type">[type]</a><a class="in" href="#grp-unlock">[unlock]</a><a class="in" href="#grp-window">[window]</a><a class="in" href="#grp-nixos-options">NixOS options</a><a class="in" href="#grp-home-manager-options">Home Manager options</a>
+  <a href="#settings">Settings</a><a class="in" href="#grp-general">General</a><a class="in" href="#grp-autofill">[autofill]</a><a class="in" href="#grp-browser">[browser]</a><a class="in" href="#grp-clipboard">[clipboard]</a><a class="in" href="#grp-fill">[fill]</a><a class="in" href="#grp-lock">[lock]</a><a class="in" href="#grp-modes">[modes]</a><a class="in" href="#grp-passkeys">[passkeys]</a><a class="in" href="#grp-session">[session]</a><a class="in" href="#grp-ssh">[ssh]</a><a class="in" href="#grp-sync">[sync]</a><a class="in" href="#grp-type">[type]</a><a class="in" href="#grp-unlock-fingerprint">[unlock.fingerprint]</a><a class="in" href="#grp-unlock">[unlock]</a><a class="in" href="#grp-window">[window]</a><a class="in" href="#grp-nixos-options">NixOS options</a><a class="in" href="#grp-home-manager-options">Home Manager options</a>
   <a href="#defaults">All defaults</a>
 </nav>
 </div>

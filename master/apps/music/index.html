@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="https://spectra-org.github.io/master/apple-touch-icon.png?h=de038782777649a35874"><style>
 @font-face{font-family:Rubik;src:url("https://spectra-org.github.io/master/fonts/rubik.woff2?h=8f1000896190661bcbbe") format("woff2");font-weight:300 700;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url("https://spectra-org.github.io/master/fonts/jetbrains-mono.woff2?h=17f8439a32b0cf236a80") format("woff2");font-weight:400 700;font-display:swap}
-@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/master/fonts/material-symbols.woff2?h=3d30e601e50c96b6ca10") format("woff2");font-display:block}
+@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/master/fonts/material-symbols.woff2?h=536ac5f35cf0ee703208") format("woff2");font-display:block}
 </style>
 <noscript><style>.ms{visibility:visible!important}</style></noscript>
 <script>document.fonts&&document.fonts.load('20px "Material Symbols Rounded"',"home").then(function(f){if(f.length)document.documentElement.classList.add("icons")})</script>
@@ -841,7 +841,7 @@ smart_rewind = true</code></pre><button class="copy" type="button" title="Copy" 
     </div>
   </details>
   <details class="grp" id="grp-more" open data-open>
-    <summary><span class="ms" aria-hidden="true">chevron_right</span>More<span class="pill">1</span></summary>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>More<span class="pill">2</span></summary>
     <div class="klist">
       <details class="k" id="s-accounts" data-q="accounts optional: accounts live in the app (its accounts page or
 `spectra-music login`). one declared here is read-only in the app;
@@ -857,6 +857,19 @@ number, names unique; the first is the default.</p>
           <div class="vals"><span class="pill">list of tables</span>
           </div>
           <ul class="valdocs"><li><code>[].api_key_command</code> <span class="pill">string</span> A shell command that prints the API key (Audiobookshelf: its API token); <code>api_key_file</code> goes first, then this, then the keyring.</li><li><code>[].api_key_file</code> <span class="pill">string</span> OpenSubsonic API key (Navidrome 0.55+), used instead of the password.</li><li><code>[].format</code> <span class="pill">string</span> Stream format (Subsonic <code>format</code>, e.g. "opus", "mp3", "raw").</li><li><code>[].hide_libraries</code> <span class="pill">list of string</span> Audiobookshelf libraries (names or ids) left out entirely: never synced or listed; their stored items go at the next sync.</li><li><code>[].kind</code> <span class="pill">enum</span> The server type: only Subsonic/OpenSubsonic is built; the others parse so the error can say "not yet" instead of "unknown".</li><li><code>[].max_bit_rate</code> <span class="pill">int</span> Stream transcoding (Subsonic <code>maxBitRate</code>, kbit/s; 0 = as stored).</li><li><code>[].name</code> <span class="pill">string</span> The account's name: unique, used in ids and the keyring key (<code>music/&lt;name&gt;</code>).</li><li><code>[].password_command</code> <span class="pill">string</span> A shell command (<code>sh -c</code>) that prints the server password.</li><li><code>[].password_file</code> <span class="pill">string</span> A file holding the server password (trimmed); else <code>password_command</code>, else the keyring.</li><li><code>[].proxy_auth</code> <span class="pill">enum</span> A proxy in front of the server: <code>basic</code> sends HTTP Basic with every request (Authelia forward-auth on <code>/rest</code>).</li><li><code>[].proxy_password_command</code> <span class="pill">string</span> A shell command that prints the proxy password.</li><li><code>[].proxy_password_file</code> <span class="pill">string</span> A file holding the proxy password (with <code>proxy_auth = "basic"</code>).</li><li><code>[].proxy_same</code> <span class="pill">bool</span> The proxy takes the server's password (one secret, not two).</li><li><code>[].proxy_username</code> <span class="pill">string</span> The proxy's user (default: <code>username</code>).</li><li><code>[].separate_libraries</code> <span class="pill">list of string</span> Audiobookshelf libraries (names or ids) kept apart: their own sidebar entry and page, left out of the merged pages and Home.</li><li><code>[].url</code> <span class="pill">string</span> The server's base address (the one the web UI has), https.</li><li><code>[].username</code> <span class="pill">string</span> Subsonic user; not needed with an API key.</li></ul>
+        </div>
+      </details>
+      <details class="k" id="s-decorations" data-q="decorations with place = &quot;window&quot;: the desktop&#39;s title bar or the window&#39;s own
+buttons.">
+        <summary><code class="key">decorations</code><span class="def">&quot;auto&quot;</span><span class="one">With place = "window": the desktop's title bar or the window's own buttons.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>With place = "window": the desktop's title bar or the window's own
+buttons.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">auto</span><span class="pill">app</span><span class="pill">system</span><span class="pill">none</span>
+          </div>
+          <div class="copyline"><span class="muted">music.toml</span><pre><code>decorations = &quot;auto&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.music.settings.decorations = &quot;auto&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
         </div>
       </details>
     </div>
@@ -911,6 +924,7 @@ number, names unique; the first is the default.</p>
 <span class="giallo-l"><span>audio_rate</span><span class="z-3"> =</span><span class="z-15"> 0</span></span>
 <span class="giallo-l"><span>close</span><span class="z-3"> =</span><span class="z-7"> &quot;hide&quot;</span></span>
 <span class="giallo-l"><span>cover_cache_mb</span><span class="z-3"> =</span><span class="z-15"> 500</span></span>
+<span class="giallo-l"><span>decorations</span><span class="z-3"> =</span><span class="z-7"> &quot;auto&quot;</span></span>
 <span class="giallo-l"><span>enable</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
 <span class="giallo-l"><span>explicit</span><span class="z-3"> =</span><span class="z-7"> &quot;hide&quot;</span></span>
 <span class="giallo-l"><span>home</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7">&quot;recent&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;newest&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;starred&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;random&quot;</span><span class="z-5">]</span></span>
@@ -964,6 +978,7 @@ number, names unique; the first is the default.</p>
 <span class="giallo-l"><span class="z-2">  autoplay</span><span>.</span><span class="z-2">source</span><span class="z-3"> =</span><span class="z-7"> &quot;subsonic&quot;</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  close</span><span class="z-3"> =</span><span class="z-7"> &quot;hide&quot;</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  cover_cache_mb</span><span class="z-3"> =</span><span class="z-15"> 500</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  decorations</span><span class="z-3"> =</span><span class="z-7"> &quot;auto&quot;</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  enable</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  explicit</span><span class="z-3"> =</span><span class="z-7"> &quot;hide&quot;</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  home</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7"> &quot;recent&quot; &quot;newest&quot; &quot;starred&quot; &quot;random&quot;</span><span class="z-5"> ];</span></span>
