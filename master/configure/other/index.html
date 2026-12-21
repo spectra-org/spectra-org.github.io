@@ -89,7 +89,7 @@ Spectra</a>
   <h1>Other settings</h1>
   <p>Settings no feature page claims yet, straight from the schema.</p>
   <div class="where">
-    <span>Settings in</span><span class="pill">config.toml</span><code>[apps]</code><code>[compat]</code><code>[connect]</code><code>[dock]</code><code>[fingerprint]</code><code>[lid]</code><code>[polkit]</code><code>[shell]</code><code>[welcome]</code>
+    <span>Settings in</span><span class="pill">config.toml</span><code>[apps]</code><code>[compat]</code><code>[connect]</code><code>[displays]</code><code>[dock]</code><code>[fingerprint]</code><code>[lid]</code><code>[polkit]</code><code>[shell]</code><code>[welcome]</code>
   </div>
 </div>
 
@@ -300,6 +300,68 @@ max_rows = 6</code></pre><button class="copy" type="button" title="Copy" aria-la
           <div class="copyline"><span class="muted">config.toml</span><pre><code>[connect.sms]
 messages = 30</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
           <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.connect.sms.messages = 30;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-displays" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[displays]</code><span class="pill">4</span></summary>
+    <div class="klist">
+      <details class="k" id="s-displays-confirm-s" data-q="confirm_s seconds a tried layout waits for keep before it goes back.">
+        <summary><code class="key">confirm_s</code><span class="def">15</span><span class="one">Seconds a tried layout waits for Keep before it goes back.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Seconds a tried layout waits for Keep before it goes back.</p>
+
+          <div class="vals"><span class="pill">int 5–120</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[displays]
+confirm_s = 15</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.displays.confirm_s = 15;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-displays-enable" data-q="enable changing displays from spectra (the page, super+p, `spectra
+displays`); off: spectra only reads them.">
+        <summary><code class="key">enable</code><span class="def">true</span><span class="one">Changing displays from Spectra (the page, Super+P, <code>spectra displays</code>); off: Spectra only reads them.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Changing displays from Spectra (the page, Super+P, <code>spectra displays</code>); off: Spectra only reads them.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[displays]
+enable = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.displays.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-displays-profiles" data-q="profiles apply a kept layout again whenever its set of monitors is
+connected (hotplug, login).">
+        <summary><code class="key">profiles</code><span class="def">true</span><span class="one">Apply a kept layout again whenever its set of monitors is connected (hotplug, login).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Apply a kept layout again whenever its set of monitors is
+connected (hotplug, login).</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[displays]
+profiles = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.displays.profiles = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-displays-rescue" data-q="rescue windows come back: what was on an unplugged monitor goes to the main
+one and returns when it is plugged in again (any port). `auto`: each
+window into the same slot when workspaces are per monitor (hyprsplit),
+else whole workspaces; `true` is `auto`, `false` is `off`.">
+        <summary><code class="key">rescue</code><span class="def">&quot;auto&quot;</span><span class="one">Windows come back: what was on an unplugged monitor goes to the main one and returns when it is plugged in again (any port).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Windows come back: what was on an unplugged monitor goes to the main
+one and returns when it is plugged in again (any port). <code>auto</code>: each
+window into the same slot when workspaces are per monitor (hyprsplit),
+else whole workspaces; <code>true</code> is <code>auto</code>, <code>false</code> is <code>off</code>.</p>
+
+          <div class="vals"><span class="pill">enum or bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[displays]
+rescue = &quot;auto&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.displays.rescue = &quot;auto&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
         </div>
       </details>
     </div>
@@ -1087,6 +1149,12 @@ extraConfig = config.programs.spectra.theming.files.kitty.includeLine;;</code></
 <span class="giallo-l"><span class="z-5">[</span><span>connect.sms</span><span class="z-5">]</span></span>
 <span class="giallo-l"><span>messages</span><span class="z-3"> =</span><span class="z-15"> 30</span></span>
 <span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>displays</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>confirm_s</span><span class="z-3"> =</span><span class="z-15"> 15</span></span>
+<span class="giallo-l"><span>enable</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>profiles</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>rescue</span><span class="z-3"> =</span><span class="z-7"> &quot;auto&quot;</span></span>
+<span class="giallo-l"></span>
 <span class="giallo-l"><span class="z-5">[</span><span>dock</span><span class="z-5">]</span></span>
 <span class="giallo-l"><span>open</span><span class="z-3"> =</span><span class="z-7"> &quot;reserve&quot;</span></span>
 <span class="giallo-l"><span>retract</span><span class="z-3"> =</span><span class="z-7"> &quot;main&quot;</span></span>
@@ -1123,6 +1191,12 @@ extraConfig = config.programs.spectra.theming.files.kitty.includeLine;;</code></
 <span class="giallo-l"><span class="z-2">  menu</span><span>.</span><span class="z-2">max_rows</span><span class="z-3"> =</span><span class="z-15"> 6</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  sms</span><span>.</span><span class="z-2">messages</span><span class="z-3"> =</span><span class="z-15"> 30</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-5">}</span><span>;</span></span>
+<span class="giallo-l"><span>programs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>shell</span><span class="z-3">.</span><span>settings</span><span class="z-3">.</span><span>displays =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">  confirm_s</span><span class="z-3"> =</span><span class="z-15"> 15</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  enable</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  profiles</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  rescue</span><span class="z-3"> =</span><span class="z-7"> &quot;auto&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-5">}</span><span>;</span></span>
 <span class="giallo-l"><span>programs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>shell</span><span class="z-3">.</span><span>settings</span><span class="z-3">.</span><span>dock =</span><span class="z-5"> {</span></span>
 <span class="giallo-l"><span class="z-2">  open</span><span class="z-3"> =</span><span class="z-7"> &quot;reserve&quot;</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  retract</span><span class="z-3"> =</span><span class="z-7"> &quot;main&quot;</span><span class="z-5">;</span></span>
@@ -1147,7 +1221,7 @@ extraConfig = config.programs.spectra.theming.files.kitty.includeLine;;</code></
 </div>
   </main><nav class="toc" aria-label="On this page">
   <b>On this page</b>
-  <a href="#settings">Settings</a><a class="in" href="#grp-apps-calendar">[apps.calendar]</a><a class="in" href="#grp-apps-home">[apps.home]</a><a class="in" href="#grp-apps-music">[apps.music]</a><a class="in" href="#grp-apps-nextcloud">[apps.nextcloud]</a><a class="in" href="#grp-compat">[compat]</a><a class="in" href="#grp-connect-bar">[connect.bar]</a><a class="in" href="#grp-connect">[connect]</a><a class="in" href="#grp-connect-menu">[connect.menu]</a><a class="in" href="#grp-connect-sms">[connect.sms]</a><a class="in" href="#grp-dock">[dock]</a><a class="in" href="#grp-fingerprint">[fingerprint]</a><a class="in" href="#grp-lid">[lid]</a><a class="in" href="#grp-polkit">[polkit]</a><a class="in" href="#grp-shell">[shell]</a><a class="in" href="#grp-welcome">[welcome]</a><a class="in" href="#grp-nixos-options">NixOS options</a><a class="in" href="#grp-home-manager-options">Home Manager options</a>
+  <a href="#settings">Settings</a><a class="in" href="#grp-apps-calendar">[apps.calendar]</a><a class="in" href="#grp-apps-home">[apps.home]</a><a class="in" href="#grp-apps-music">[apps.music]</a><a class="in" href="#grp-apps-nextcloud">[apps.nextcloud]</a><a class="in" href="#grp-compat">[compat]</a><a class="in" href="#grp-connect-bar">[connect.bar]</a><a class="in" href="#grp-connect">[connect]</a><a class="in" href="#grp-connect-menu">[connect.menu]</a><a class="in" href="#grp-connect-sms">[connect.sms]</a><a class="in" href="#grp-displays">[displays]</a><a class="in" href="#grp-dock">[dock]</a><a class="in" href="#grp-fingerprint">[fingerprint]</a><a class="in" href="#grp-lid">[lid]</a><a class="in" href="#grp-polkit">[polkit]</a><a class="in" href="#grp-shell">[shell]</a><a class="in" href="#grp-welcome">[welcome]</a><a class="in" href="#grp-nixos-options">NixOS options</a><a class="in" href="#grp-home-manager-options">Home Manager options</a>
   <a href="#defaults">All defaults</a>
 </nav>
 </div>

@@ -761,6 +761,10 @@ Spectra</a>
       <tr><td><code>[connect] menu.away</code></td><td>enum</td><td><code>&quot;show&quot;</code></td></tr>
       <tr><td><code>[connect] menu.max_rows</code></td><td>int 1–20</td><td><code>6</code></td></tr>
       <tr><td><code>[connect] sms.messages</code></td><td>int 1–500</td><td><code>30</code></td></tr>
+      <tr><td><code>[displays] confirm_s</code></td><td>int 5–120</td><td><code>15</code></td></tr>
+      <tr><td><code>[displays] enable</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>[displays] profiles</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>[displays] rescue</code></td><td>enum or bool</td><td><code>&quot;auto&quot;</code></td></tr>
       <tr><td><code>[dock] open</code></td><td>enum</td><td><code>&quot;reserve&quot;</code></td></tr>
       <tr><td><code>[dock] retract</code></td><td>enum</td><td><code>&quot;main&quot;</code></td></tr>
       <tr><td><code>[dock] separate</code></td><td>enum</td><td><code>&quot;spaced&quot;</code></td></tr>
@@ -793,6 +797,7 @@ Spectra</a>
 <span class="giallo-l"><span>  record        Start or stop a screen recording (the focused monitor by default)</span></span>
 <span class="giallo-l"><span>  wallpaper     Show, set or randomize the wallpaper</span></span>
 <span class="giallo-l"><span>  airplane      Airplane mode: rfkill blocks (on) or unblocks (off) every radio</span></span>
+<span class="giallo-l"><span>  displays      Displays (182): list, try extend/mirror/only, keep or revert, the main monitor, saved layouts, export</span></span>
 <span class="giallo-l"><span>  monitors      Monitors: the remembered dock layouts (`monitors layouts`)</span></span>
 <span class="giallo-l"><span>  brightness    Change monitor brightness (all controllable monitors unless --monitor)</span></span>
 <span class="giallo-l"><span>  fingerprint   Settings › Fingerprints (171, 178): without a subcommand it opens; enroll starts a finger&#39;s scan there; list prints the fingers</span></span>
