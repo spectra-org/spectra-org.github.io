@@ -33,7 +33,12 @@
                 style = s.style or "filled";
                 inherit (s) shot;
             }) (c.shot or []))
-        (p.card or []);
+        (p.card or [])
+        # The Plugins page's examples.
+        ++ map (shot: {
+            style = "filled";
+            inherit shot;
+        }) (lib.concatMap (e: e.shot or []) (p.example or []));
 
     all =
         lib.concatMap (d: shotsOf (read d)) (lib.attrValues fragments)

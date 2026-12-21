@@ -44,6 +44,8 @@ def load(fragments):
             "modes": pics.get("modes", {}),
             "app": app or None,
             "providers": provs,
+            # The Plugins page's example plugins (plugins.py): name, shot, caption.
+            "examples": pics.get("example", []),
         })
     # A group sits where its first page would; pages keep their order inside it.
     first = {}
@@ -74,4 +76,6 @@ def shots_of(unit):
         if c.get("motion"):
             ids.append(shot_id(c["motion"]))
         ids += [shot_id(s["shot"], s.get("style", "filled")) for s in c.get("shot", [])]
+    for e in unit.get("examples", []):
+        ids += [shot_id(s) for s in e.get("shot", [])]
     return ids

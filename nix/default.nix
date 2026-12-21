@@ -12,6 +12,9 @@
 #               nix-options package, a JSON list), shown on their pages
 #   docVersion  which docs version this is (v0.7, master; empty: no picker)
 #   baseUrl     Zola's base_url, with the version's subpath (…/v0.7)
+#   plugins     optional: the example plugins (spectra-org/plugins' lib.examples:
+#               name, kind, description, src, files, config), for the Plugins
+#               page; the gallery renders them from their folders
 #   demoVideo   optional: a folder with demo.webm, demo.mp4, poster.png (149;
 #               recorded on a host, never in git: see 149 for how it gets here)
 {
@@ -24,6 +27,7 @@
     example,
     brand,
     nixOptions ? null,
+    plugins ? null,
     version ? "",
     docVersion ? "",
     demoVideo ? null,
@@ -46,7 +50,8 @@
     fragmentDir = pkgs.linkFarm "docs-fragments" (lib.mapAttrsToList (name: path: {inherit name path;}) fragments);
 
     pics = import ./pictures.nix {inherit lib fragments;};
-    renders = gallery {inherit (pics) jobs;};
+    renders = gallery ({inherit (pics) jobs;} // lib.optionalAttrs (plugins != null) {inherit plugins;});
+    examples = pkgs.writeText "plugin-examples.json" (builtins.toJSON (map (e: e // {src = "${e.src}";}) plugins));
     fonts = pkgs.callPackage ./fonts.nix {};
     fonttools = pkgs.python3.withPackages (p: [p.fonttools p.brotli]);
 
@@ -54,7 +59,8 @@
         python3 ${src}/gen --site ${src} --schemas ${schemas} --colours ${colours} \
           --fragments ${fragmentDir} --gallery ${renders} --example ${example} \
           --version ${lib.escapeShellArg version} --doc-version ${lib.escapeShellArg docVersion} ${lib.optionalString (demoVideo != null) "--video ${demoVideo}"} \
-          ${lib.optionalString (nixOptions != null) "--nix-options ${nixOptions}"} ${extra}
+          ${lib.optionalString (nixOptions != null) "--nix-options ${nixOptions}"} \
+          ${lib.optionalString (plugins != null) "--plugins ${examples}"} ${extra}
     '';
     # The Zola project: the site's sources with the generated pages, data,
     # scheme CSS, fonts and pictures (tools/site/serve previews it).

@@ -4,7 +4,7 @@
     parts (a picture each, its visual settings as chips), the services it
     talks to (docs/providers.toml), the other settings
     as lines grouped by purpose, the defaults. All from data/units/<unit>.json
-    (gen). -#}
+    (gen); the Plugins page adds its examples and reference (templates/plugins/). -#}
 {% block title %}{{ page.title }} · {{ config.title }}{% endblock title %}
 {% block main -%}
 {%- set u = load_data(path="data/units/" ~ page.extra.unit ~ ".json") -%}
@@ -36,6 +36,7 @@
 <div class="scene">{{<shot id={u.showcase} alt={page.title}/>}}</div>
 {%- endif %}
 
+{%- if u.plugins %}{% include "plugins/examples.html" %}{% include "plugins/reference.html" %}{% endif %}
 {%- if u.app %}{% include "configure/app.html" %}{% endif %}
 {%- if u.providers %}{% include "configure/providers.html" %}{% endif %}
 
@@ -58,6 +59,12 @@
   <a href="#alone">On its own</a><a href="#shell">With the shell</a>
   {%- if u.app.accounts %}<a href="#accounts">Accounts</a>{% endif %}
   {%- if u.app.services %}<a href="#supported">Supported</a>{% endif %}
+  {%- endif %}
+  {%- if u.plugins %}
+  <a href="#examples">Examples</a>{% for e in u.plugins.examples %}<a class="in" href="#ex-{{ e.name }}">{{ e.name }}</a>{% endfor %}
+  {%- if u.plugins.protocol or u.plugins.qml %}<a href="#reference">Reference</a>{% endif %}
+  {%- if u.plugins.protocol %}<a class="in" href="#protocol">Process protocol</a>{% endif %}
+  {%- if u.plugins.qml %}<a class="in" href="#qml-api">QML api</a>{% endif %}
   {%- endif %}
   {%- if u.providers %}<a href="#providers">Services it talks to</a>{% endif %}
   <a href="#settings">{% if u.parts %}Other settings{% else %}Settings{% endif %}</a>

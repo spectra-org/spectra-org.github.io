@@ -69,6 +69,19 @@ code, so a config change can't miss its docs.
     and one per shipped mode (`gen/modes.py`; the modes and what they hold
     come from the shell's `reactions.json`), shown on that unit's page and the
     Overview; the check wants a picture per shown mode, no two alike.
+  - `[[example]]` in pictures.toml (the plugins unit's): one per example
+    plugin of [spectra-org/plugins](https://github.com/spectra-org/plugins)
+    (its `name`, `shot`s and `caption`s). `gen/plugins.py` takes the
+    examples from that repo's `lib.examples` (the flake input `plugins`,
+    passed to `nix/default.nix` as `plugins`): each one's pictures (the
+    gallery's `PluginExamplesClose`, rendered with the real daemon's state of
+    the plugins), its `example.toml` as the config to add, its files as
+    code and links to its folder and its guide. After them the reference:
+    the process protocol from `plugin-protocol.json` (the JSON Schema of
+    `spectra plugin schema`) and the QML api from `plugin-qml-api.json`
+    (the comments on the api's QML files), both in the shell's
+    config-schemas. A shell whose gallery can't render the examples gets
+    the page without them.
   - an app's `docs/app.toml`: its Home Manager `module`, what it does on its
     own and with the shell, its `accounts`, its `[services]` table (facts
     from the code; the Apps matrix and the app's page read it).

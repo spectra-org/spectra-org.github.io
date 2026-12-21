@@ -1,0 +1,137 @@
+// The Plugins page: the examples (pictures, config, files) and the
+// reference (protocol messages, QML members).
+@use "../parts/scale" as *;
+
+.ex-lead,
+.ex-what {
+    font-size: $body;
+    color: var(--on-surface-variant);
+    max-width: 72ch;
+}
+.example,
+.ref {
+    display: flex;
+    flex-direction: column;
+    gap: $md;
+    margin-bottom: $xxl;
+    .sub-sect {
+        display: flex;
+        align-items: center;
+        gap: $sm;
+    }
+}
+.ex-shots {
+    display: grid;
+    gap: $md;
+    &.two {
+        grid-template-columns: 1fr 1fr;
+    }
+    figure {
+        margin: 0;
+    }
+    figcaption {
+        margin-top: $xs;
+        font-size: $label;
+        color: var(--on-surface-variant);
+    }
+}
+.ex-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $sm $lg;
+    font-size: $body;
+    a {
+        display: inline-flex;
+        align-items: center;
+        gap: $xs;
+    }
+}
+.ex-h {
+    font-size: $title;
+    small {
+        margin-left: $sm;
+        font-size: $label;
+        font-weight: 400;
+        color: var(--on-surface-variant);
+    }
+}
+.ex-files {
+    display: flex;
+    flex-direction: column;
+    gap: $sm;
+}
+.ex-file {
+    border-radius: $radius-normal;
+    background: var(--surface-container);
+    summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: $sm $lg;
+        cursor: pointer;
+        font-size: $body;
+    }
+    pre.z-code {
+        border-radius: 0 0 $radius-normal $radius-normal;
+    }
+}
+.ref h4 {
+    margin: $md 0 0;
+    font-size: $title;
+    small {
+        margin-left: $sm;
+        font-size: $label;
+        font-weight: 400;
+        color: var(--on-surface-variant);
+    }
+}
+.msgs {
+    display: flex;
+    flex-direction: column;
+    border-radius: $radius-normal;
+    background: var(--surface-container);
+}
+.msg {
+    display: grid;
+    grid-template-columns: calc(5 * #{$control-md}) 1fr;
+    gap: $md;
+    padding: $md $lg;
+    font-size: $body;
+    border-bottom: 1px solid var(--outline-variant);
+    &:last-child {
+        border-bottom: 0;
+    }
+    p {
+        margin: 0;
+    }
+}
+.msg-t {
+    align-self: start;
+    justify-self: start;
+    font-weight: 500;
+    color: var(--primary);
+}
+.fields {
+    margin: $sm 0 0;
+    padding-left: $lg;
+    display: flex;
+    flex-direction: column;
+    gap: $xs;
+    color: var(--on-surface-variant);
+    code {
+        color: var(--on-surface);
+    }
+}
+.ty {
+    font-size: $label;
+    color: var(--outline);
+}
+@media (max-width: $phone) {
+    .ex-shots.two {
+        grid-template-columns: 1fr;
+    }
+    .msg {
+        grid-template-columns: 1fr;
+        gap: $xs;
+    }
+}

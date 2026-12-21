@@ -59,6 +59,11 @@ in {
             # Shells before the docs' Nix options had no such package.
             nixOptions = inputs'.shell.packages.nix-options or null;
             gallery = shell.gallery pkgs;
+            # A shell whose gallery renders the example plugins (its Plugins page).
+            plugins =
+                if (builtins.functionArgs (shell.gallery pkgs)) ? plugins
+                then inputs.plugins.lib.examples
+                else null;
         };
     in {
         packages = {

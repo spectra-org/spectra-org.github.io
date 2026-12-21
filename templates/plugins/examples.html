@@ -1,0 +1,37 @@
+{#- The Plugins page's examples (gen/plugins.py): one per folder of the
+    plugins repo, its pictures from the gallery (the real plugin as the
+    shell runs it), its config (example.toml), its files as code straight
+    from the repo, and links to its folder and the guide of its kind. -#}
+{%- set pl = u.plugins %}
+<h2 class="sect" id="examples">Examples</h2>
+<p class="ex-lead">Three plugins, one of each kind, written to be read and copied. They live in
+<a href="{{ pl.repo }}">spectra-org/plugins</a>; the pictures are the shell running them. To write
+your own, start from the <a href="{{ pl.guides }}">plugin guides</a>. A command module's settings
+are <code>[[bar.custom]]</code> on the <a href="{{ get_url(path='@/configure/bar.md') }}#settings">Bar</a> page.</p>
+{%- for e in pl.examples %}
+<section class="example" id="ex-{{ e.name }}">
+  <h3 class="sub-sect">{{<icon name={e.icon}/>}}{{ e.name }} <span class="pill">{{ e.kind }}</span></h3>
+  <p class="ex-what">{{ e.description }}</p>
+  <div class="ex-shots{% if e.shots | length > 1 %} two{% endif %}">
+    {%- for s in e.shots %}
+    <figure>{{<shot id={s.id} alt={e.name ~ ": " ~ s.caption}/>}}<figcaption>{{ s.caption }}</figcaption></figure>
+    {%- endfor %}
+  </div>
+  <div class="ex-links">
+    <a href="{{ e.folder }}">{{<icon name="folder_open"/>}}Its folder on GitHub</a>
+    <a href="{{ e.guide }}">{{<icon name="menu_book"/>}}How {{ e.kinds }} work</a>
+  </div>
+  <div class="c">
+    <b class="ex-h">config.toml <small>with the repo cloned to <code>~/code/plugins</code></small></b>
+    {{ e.config | markdown | safe }}
+  </div>
+  <div class="ex-files">
+    {%- for f in e.files %}
+    <details class="ex-file"{% if f.open %} open{% endif %}>
+      <summary><code>{{ f.path }}</code><a href="{{ f.url }}" aria-label="{{ f.path }} on GitHub">{{<icon name="open_in_new"/>}}</a></summary>
+      {{ f.md | markdown | safe }}
+    </details>
+    {%- endfor %}
+  </div>
+</section>
+{%- endfor %}

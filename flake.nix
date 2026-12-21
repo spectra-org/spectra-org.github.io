@@ -28,6 +28,14 @@
                 files.follows = "files";
             };
         };
+        # The example plugins (the Plugins page), at master like every pin between releases.
+        plugins = {
+            url = "git+https://github.com/spectra-org/plugins?ref=master";
+            inputs = {
+                nixpkgs.follows = "nixpkgs";
+                treefmt-nix.follows = "treefmt-nix";
+            };
+        };
         music = {
             url = "git+https://github.com/spectra-org/music?ref=refs/tags/v0.4.3";
             inputs = {

@@ -23,6 +23,7 @@ import nixopts  # noqa: E402
 import colours  # noqa: E402
 import modes  # noqa: E402
 import parts  # noqa: E402
+import plugins  # noqa: E402
 import pages  # noqa: E402
 import units  # noqa: E402
 import write  # noqa: E402
@@ -41,6 +42,8 @@ def main():
     ap.add_argument("--video", default="")
     # The NixOS and home-manager options (the shell's nix-options package), optional.
     ap.add_argument("--nix-options", default="")
+    # The example plugins (spectra-org/plugins' lib.examples as JSON), optional.
+    ap.add_argument("--plugins", default="")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--compare", action="store_true")
     a = ap.parse_args()
@@ -71,13 +74,14 @@ def main():
                    "showcase": None, "cards": [], "app": None, "nix": [], "nix_rest": True})
     claimed_opts = nixopts.claimed_names(us, options)
     ps = [pages.page(u, schemas, nix=nixopts.groups(u, options, u.get("nix_rest", False), claimed_opts)) for u in us]
+    errors_plugins = plugins.attach(us, ps, a.plugins, a.schemas)
     # The pictures' folders (the shell's schemes) and the site's own palette.
     schemes = colours.load(a.colours)
     palette = colours.load(os.path.join(a.site, "schemes"))
     switch, mode_errors = modes.build(us, modes.load(a.schemas))
 
     errors, warnings = check(us, ps, show, a.gallery, [s["name"] for s in schemes])
-    errors += mode_errors + [e for s in palette for e in colours.contrast(s)]
+    errors += mode_errors + errors_plugins + [e for s in palette for e in colours.contrast(s)]
     if not switch:
         warnings.append("no mode switch: the shell exports no reactions.json, or no unit names [modes] pictures")
     if a.compare and not errors:
