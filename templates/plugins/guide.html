@@ -1,0 +1,25 @@
+{#- The Plugins page's guide: the first sections of the shell's
+    docs/plugins/README.md (gen/guide.py), as written there; the parts of a
+    section that show files (the smallest plugin of each kind) as tabs. -#}
+{%- for s in u.plugins.guide %}{% set n = loop.index %}
+<section class="guide" id="{{ s.id }}">
+<h2 class="sect">{{ s.title }}</h2>
+{{ s.md | markdown | safe }}
+{%- if s.tabs %}
+<div class="guide-tabs tabs">
+  <div class="chips" role="tablist">
+    {%- for t in s.tabs %}
+    <input type="radio" name="g{{ n }}" id="g{{ n }}-{{ loop.index }}" class="t{{ loop.index }}"{% if loop.first %} checked{% endif %}><label for="g{{ n }}-{{ loop.index }}">{{ t.title }}</label>
+    {%- endfor %}
+  </div>
+  {%- for t in s.tabs %}
+  <div class="pane p{{ loop.index }}">{{ t.md | markdown | safe }}</div>
+  {%- endfor %}
+</div>
+{%- endif %}
+{%- for a in s.after %}
+<h3 class="sub-sect">{{ a.title }}</h3>
+{{ a.md | markdown | safe }}
+{%- endfor %}
+</section>
+{%- endfor %}

@@ -13,8 +13,10 @@
 #   docVersion  which docs version this is (v0.7, master; empty: no picker)
 #   baseUrl     Zola's base_url, with the version's subpath (…/v0.7)
 #   plugins     optional: the example plugins (spectra-org/plugins' lib.examples:
-#               name, kind, description, src, files, config), for the Plugins
+#               name, kind, description, src, excerpt, config), for the Plugins
 #               page; the gallery renders them from their folders
+#   guide       optional: the shell's plugin guide ({root, page}: its docs
+#               folder, plugins/README.md), its first sections on that page
 #   demoVideo   optional: a folder with demo.webm, demo.mp4, poster.png (149;
 #               recorded on a host, never in git: see 149 for how it gets here)
 {
@@ -28,6 +30,7 @@
     brand,
     nixOptions ? null,
     plugins ? null,
+    guide ? null,
     version ? "",
     docVersion ? "",
     demoVideo ? null,
@@ -60,7 +63,8 @@
           --fragments ${fragmentDir} --gallery ${renders} --example ${example} \
           --version ${lib.escapeShellArg version} --doc-version ${lib.escapeShellArg docVersion} ${lib.optionalString (demoVideo != null) "--video ${demoVideo}"} \
           ${lib.optionalString (nixOptions != null) "--nix-options ${nixOptions}"} \
-          ${lib.optionalString (plugins != null) "--plugins ${examples}"} ${extra}
+          ${lib.optionalString (plugins != null) "--plugins ${examples}"} \
+          ${lib.optionalString (guide != null) "--plugin-guide ${guide.root} ${guide.page}"} ${extra}
     '';
     # The Zola project: the site's sources with the generated pages, data,
     # scheme CSS, fonts and pictures (tools/site/serve previews it).

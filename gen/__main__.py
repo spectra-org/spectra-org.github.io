@@ -44,6 +44,8 @@ def main():
     ap.add_argument("--nix-options", default="")
     # The example plugins (spectra-org/plugins' lib.examples as JSON), optional.
     ap.add_argument("--plugins", default="")
+    # The plugin guide (the shell's lib.docs.plugins: its docs folder and the page), optional.
+    ap.add_argument("--plugin-guide", nargs=2, default=None)
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--compare", action="store_true")
     a = ap.parse_args()
@@ -74,7 +76,7 @@ def main():
                    "showcase": None, "cards": [], "app": None, "nix": [], "nix_rest": True})
     claimed_opts = nixopts.claimed_names(us, options)
     ps = [pages.page(u, schemas, nix=nixopts.groups(u, options, u.get("nix_rest", False), claimed_opts)) for u in us]
-    errors_plugins = plugins.attach(us, ps, a.plugins, a.schemas)
+    errors_plugins = plugins.attach(us, ps, a.plugins, a.schemas, a.plugin_guide)
     # The pictures' folders (the shell's schemes) and the site's own palette.
     schemes = colours.load(a.colours)
     palette = colours.load(os.path.join(a.site, "schemes"))

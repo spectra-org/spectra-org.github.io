@@ -1,74 +1,149 @@
-// The Plugins page: the examples (laid out as a feature's parts, _try.scss;
-// here the picture chips and the code box) and the reference (protocol
-// messages, QML members).
+// The Plugins page: the guide, the examples (cards) and the reference
+// (protocol messages, QML members).
 @use "../parts/scale" as *;
 
-.ex-lead,
-.ex-what {
+.ex-lead {
     margin: 0;
     font-size: $body;
     color: var(--on-surface-variant);
     max-width: 72ch;
 }
-.example .sub-sect .pill {
-    margin-left: $xs;
-}
-// The first picture shows until a chip picks another (CSS only: the chips sit
-// in the panel, the pictures in the stack).
-.example .try {
-    .stack > .view:first-child,
-    .caps > .view:first-child {
-        visibility: visible;
-        opacity: 1;
-        z-index: 1;
+// The guide (the shell's plugin README): its table scrolls on a phone, its
+// files (the smallest plugins) sit in tabs.
+.guide {
+    margin-bottom: $xxl;
+    max-width: 100%;
+    > p,
+    > ul,
+    > ol {
+        max-width: 80ch;
     }
-    @for $i from 2 through 3 {
-        &:has(.chips input:nth-of-type(#{$i}):checked) {
-            .stack > .view,
-            .caps > .view {
-                visibility: hidden;
-                opacity: 0;
-                z-index: 0;
-            }
-            .stack > .view:nth-child(#{$i}),
-            .caps > .view:nth-child(#{$i}) {
-                visibility: visible;
-                opacity: 1;
-                z-index: 1;
+    li {
+        margin-bottom: $xs;
+    }
+    table {
+        display: block;
+        overflow-x: auto;
+        border-collapse: collapse;
+        font-size: $label;
+        th,
+        td {
+            padding: $sm $md;
+            text-align: left;
+            vertical-align: top;
+            border-bottom: 1px solid var(--outline-variant);
+        }
+        td:first-child {
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        // A phone scrolls it sideways rather than squeezing the columns.
+        @media (max-width: $phone) {
+            td:not(:first-child),
+            th:not(:first-child) {
+                min-width: 11em;
             }
         }
     }
-}
-.ex-links {
-    display: flex;
-    flex-direction: column;
-    gap: $sm;
-    font-size: $body;
-    a {
-        display: inline-flex;
-        align-items: center;
-        gap: $xs;
+    :not(pre) > code {
+        overflow-wrap: anywhere;
     }
 }
-.ex-code {
+.tabs:has(.t3:checked) .p3 {
+    display: block;
+}
+.guide-tabs {
     padding: $md $lg $lg;
     border-radius: $radius-large;
     background: var(--surface-container);
+    .pane > p:first-child {
+        margin-top: 0;
+    }
+    .file {
+        margin: $md 0 $xs;
+        font-size: $label;
+    }
     pre.z-code {
         font-size: $label;
         line-height: 1.6;
         padding: $md $lg;
     }
-    .more {
+}
+// The examples: a card each, three abreast.
+.ex-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: $lg;
+    align-items: start;
+    margin-bottom: $xxl;
+}
+.ex-card {
+    overflow: hidden;
+    border-radius: $radius-large;
+    background: var(--surface-container);
+    .pic {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border-radius: 0;
+    }
+    .ex-body {
+        display: flex;
+        flex-direction: column;
+        gap: $sm;
+        padding: $md $lg $lg;
+    }
+    h3 {
+        margin: 0;
+        font-size: $title;
+    }
+    p {
+        margin: 0;
+        font-size: $label;
+        color: var(--on-surface-variant);
+    }
+}
+.ex-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $xs $md;
+    font-size: $label;
+    a {
         display: inline-flex;
         align-items: center;
         gap: $xs;
-        margin: $sm 0 0;
-        font-size: $label;
+    }
+    .ms {
+        font-size: 18px;
+    }
+}
+.ex-code {
+    font-size: $label;
+    summary {
+        cursor: pointer;
+        color: var(--primary);
+    }
+    .tabs {
+        margin-top: $sm;
+    }
+    pre.z-code {
+        font-size: $caption;
+        line-height: 1.55;
+        padding: $sm $md;
+    }
+    .more {
+        display: block;
+        margin-top: $xs;
+        font-size: $caption;
         color: var(--on-surface-variant);
-        .ms {
-            font-size: 16px;
-        }
+    }
+}
+// A picked example's code is wider than its card: the card takes the row.
+.ex-card:has(.ex-code[open]) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    @media (max-width: $phone) {
+        display: block;
     }
 }
 .ref {

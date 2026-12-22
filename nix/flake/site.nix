@@ -64,6 +64,8 @@ in {
                 if (builtins.functionArgs (shell.gallery pkgs)) ? plugins
                 then inputs.plugins.lib.examples
                 else null;
+            # The plugin guide's first sections (shells before it had none).
+            guide = shell.plugins or null;
         };
     in {
         packages = {

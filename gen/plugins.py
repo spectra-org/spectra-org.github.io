@@ -8,6 +8,7 @@ import json
 import os
 import re
 
+import guide
 import units
 from write import fence
 
@@ -22,7 +23,7 @@ KINDS = {
 CLONE = "~/code/plugins"
 
 
-def attach(us, ps, examples_json, schemas_dir):
+def attach(us, ps, examples_json, schemas_dir, guide_at=None):
     """Adds `plugins` to the page data of the unit with `[[example]]`s; the
     errors (an example the pictures name that the plugins repo lacks)."""
     errors = []
@@ -46,7 +47,9 @@ def attach(us, ps, examples_json, schemas_dir):
                 errors.append(f"{u['name']}/pictures.toml: example {x['name']!r} is not in the plugins repo")
                 continue
             out.append(example(e, x))
-        p["plugins"] = {"examples": out, "repo": REPO, "guides": f"{GUIDES}/README.md",
+        sections, missing = guide.load(*guide_at) if guide_at else ([], [])
+        errors += missing
+        p["plugins"] = {"examples": out, "repo": REPO, "guides": f"{GUIDES}/README.md", "guide": sections,
                         "protocol": protocol(schemas_dir), "qml": qml_api(schemas_dir)}
     return errors
 
