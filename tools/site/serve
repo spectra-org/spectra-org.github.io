@@ -37,4 +37,4 @@ for p in templates sass/parts sass/overview sass/configure sass/plugins static/j
     ln -s "$site/$p" "$dir/$p"
 done
 cd "$dir"
-nix develop "$repo" -c zola serve --interface 127.0.0.1 --port "$port" --base-url 127.0.0.1
+nix develop ${SITE_NIX_ARGS:-} "$repo" -c zola serve --interface 127.0.0.1 --port "$port" --base-url 127.0.0.1
