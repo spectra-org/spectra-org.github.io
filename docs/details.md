@@ -71,7 +71,7 @@ code, so a config change can't miss its docs.
     Overview; the check wants a picture per shown mode, no two alike.
   - `[[example]]` in pictures.toml (the plugins unit's): one per example
     plugin of [spectra-org/plugins](https://github.com/spectra-org/plugins)
-    (its `name`), and its `showcase` above the guide. The guide:
+    (its `name` and `shot`). The guide:
     `gen/guide.py` takes the sections "What plugins are", "Using a plugin"
     and "Making a plugin" of the shell's `docs/plugins/README.md` (its
     `lib.docs.plugins`, passed as `guide`): each a heading, its first
@@ -80,8 +80,9 @@ code, so a config change can't miss its docs.
     that is only a link to a file becomes that file as code (the smallest
     plugins, checked by the shell's `plugin-check`). Then `gen/plugins.py`'s
     examples from that repo's `lib.examples` (the flake input `plugins`,
-    passed to `nix/default.nix` as `plugins`), a card each like the
-    overview's apps. After them the reference, laid out like the settings:
+    passed to `nix/default.nix` as `plugins`), each laid out like a part: its
+    picture beside its sentence and links, then the lines its excerpt file
+    marks with `docs:start` / `docs:end` and its `example.toml` as tabs. After them the reference, laid out like the settings:
     the process protocol from `plugin-protocol.json` (the JSON Schema of
     `spectra plugin schema`) and the QML api from `plugin-qml-api.json`
     (the comments on the api's QML files), both in the shell's

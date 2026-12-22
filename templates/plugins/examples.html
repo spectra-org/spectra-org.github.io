@@ -1,13 +1,26 @@
-{#- The Plugins page's examples (gen/plugins.py): a card each, like the
-    overview's apps, linking to its folder in spectra-org/plugins. -#}
+{#- The Plugins page's examples (gen/plugins.py), laid out like a page's
+    parts: the picture of the shell running it beside its sentence and
+    links, then the part of its code it marks and its config as tabs. -#}
 {%- set pl = u.plugins %}
 <h2 class="sect" id="examples">Examples</h2>
 <p class="muted">Complete plugins to read and copy, from <a href="{{ pl.repo }}">spectra-org/plugins</a>.</p>
-<div class="app-row">
-  {%- for e in pl.examples %}
-  <a class="c" href="{{ e.folder }}" id="ex-{{ e.name }}">
-    <h3>{{<icon name={e.icon}/>}}{{ e.name }}</h3>
-    <p>{{ e.description }}</p>
-  </a>
-  {%- endfor %}
+<div class="parts-list">
+{%- for e in pl.examples %}
+<section class="part" id="ex-{{ e.name }}">
+  <h3 class="sub-sect">{{<icon name={e.icon}/>}}{{ e.name }}<span class="pill">{{ e.kind }}</span></h3>
+  <div class="try">
+    <div class="big">
+      <div class="stack"><div class="view on">{{<shot id={e.shot} alt={e.name}/>}}</div></div>
+    </div>
+    <div class="panel">
+      <p class="muted">{{ e.description }}</p>
+      <a class="btn" href="{{ e.folder }}">{{<icon name="code"/>}}Source</a>
+      <a class="btn" href="{{ e.guide }}">{{<icon name="menu_book"/>}}How {{ e.kinds }} work</a>
+    </div>
+  </div>
+  {%- if e.excerpt %}
+  <div class="c">{{<tabs id={"ex-" ~ e.name} a={e.excerpt.path} a_md={e.excerpt.md} b="config.toml" b_md={e.config}/>}}</div>
+  {%- endif %}
+</section>
+{%- endfor %}
 </div>
