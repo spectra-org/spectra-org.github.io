@@ -1,16 +1,30 @@
 {#- The Plugins page's examples (gen/plugins.py), laid out like a page's
     parts: the picture of the shell running it beside its sentence and
-    links, then the part of its code it marks and its config as tabs. -#}
+    links, then the part of its code it marks and its config as tabs. More
+    than one picture (the bar, its window, Settings › Plugins): a chip each
+    over them, as the mode switch (js/settings.js). -#}
 {%- set pl = u.plugins %}
 <h2 class="sect" id="examples">Examples</h2>
 <p class="muted">Complete plugins to read and copy, from <a href="{{ pl.repo }}">spectra-org/plugins</a>.</p>
 <div class="parts-list">
 {%- for e in pl.examples %}
-<section class="part" id="ex-{{ e.name }}">
+<section class="part" id="ex-{{ e.name }}" data-part>
   <h3 class="sub-sect">{{<icon name={e.icon}/>}}{{ e.name }}<span class="pill">{{ e.kind }}</span></h3>
   <div class="try">
     <div class="big">
-      <div class="stack"><div class="view on">{{<shot id={e.shot} alt={e.name}/>}}</div></div>
+      {%- if e.shots | length > 1 %}
+      <div class="seg chips knob" role="radiogroup" aria-label="Picture">
+        {%- for s in e.shots %}
+        <input type="radio" name="ex-{{ e.name }}-view" id="ex-{{ e.name }}-{{ loop.index0 }}" value="{{ loop.index0 }}" data-view="{{ loop.index0 }}"{% if loop.first %} checked{% endif %}>
+        <label for="ex-{{ e.name }}-{{ loop.index0 }}">{{<icon name={s.icon}/>}}{{ s.label }}</label>
+        {%- endfor %}
+      </div>
+      {%- endif %}
+      <div class="stack">
+        {%- for s in e.shots %}
+        <div class="view{% if loop.first %} on{% endif %}" data-view="{{ loop.index0 }}">{{<shot id={s.id} alt={e.name ~ ": " ~ s.label}/>}}</div>
+        {%- endfor %}
+      </div>
     </div>
     <div class="panel">
       <p class="muted">{{ e.description }}</p>

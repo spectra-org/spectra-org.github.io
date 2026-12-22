@@ -22,6 +22,8 @@ PARTS = {
     ("look", "program"): {"title": "Program and look", "icon": "extension", "guide": "README.md",
                           "how": "How plugins work"},
 }
+# A picture's chip by its label (pictures.toml `views`).
+VIEW_ICONS = {"Bar": "toolbar", "Window": "web_asset", "Settings": "settings"}
 # Where the shown config says the repo is cloned (the examples' READMEs say the same).
 CLONE = "~/code/plugins"
 
@@ -71,6 +73,9 @@ def example(e, x):
         "description": e.get("description", ""),
         "folder": f"{REPO}/tree/master/{e['name']}",
         "shot": units.shot_id(x["shot"][0]) if x.get("shot") else None,
+        # Every picture with its label (pictures.toml `views`): chips when more than one.
+        "shots": [{"id": units.shot_id(s), "label": label, "icon": VIEW_ICONS.get(label, "image")}
+                  for s, label in zip(x.get("shot", []), x.get("views", []) or ["Bar"] * len(x.get("shot", [])))],
         "config": fence("toml", config(e)),
         "excerpt": {"path": path, "md": fence(lang, excerpt(read(e["src"], path), lang))} if path else None,
     }
