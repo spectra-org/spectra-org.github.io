@@ -16,12 +16,12 @@ SHELL = "https://github.com/spectra-org/shell/blob/master/docs"
 SECTIONS = [("What plugins are", "what"), ("Using a plugin", "use"), ("Making a plugin", "make")]
 # The cards' icons, by their heading in the README.
 ICONS = {
-    "Command module": "terminal",
-    "QML plugin": "code_blocks",
-    "Process plugin": "memory",
+    "A program": "terminal",
+    "A look": "code_blocks",
+    "Both": "extension",
     "Add one": "add_circle",
     "If one breaks": "healing",
-    "The smallest of each kind": "description",
+    "The smallest ones": "description",
     "Try it": "play_arrow",
 }
 LANGS = {".toml": "toml", ".qml": "qml", ".py": "python", ".sh": "sh", ".nix": "nix"}

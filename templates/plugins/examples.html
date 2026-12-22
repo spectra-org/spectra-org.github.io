@@ -15,7 +15,7 @@
     <div class="panel">
       <p class="muted">{{ e.description }}</p>
       <a class="btn" href="{{ e.folder }}">{{<icon name="code"/>}}Source</a>
-      <a class="btn" href="{{ e.guide }}">{{<icon name="menu_book"/>}}How {{ e.kinds }} work</a>
+      <a class="btn" href="{{ e.guide }}">{{<icon name="menu_book"/>}}{{ e.how }}</a>
     </div>
   </div>
   {%- if e.excerpt %}

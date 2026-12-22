@@ -5,7 +5,7 @@
 {%- set pl = u.plugins %}
 {%- if pl.protocol or pl.qml %}
 <h2 class="sect" id="reference">Reference</h2>
-<p class="muted">What a process plugin and Spectra send each other, one JSON object per line, and what a QML plugin can use.</p>
+<p class="muted">What a running program and Spectra send each other, one JSON object per line, and what a look can use.</p>
 <div class="others">
   {%- if pl.protocol %}{% for d in pl.protocol.directions %}
   <details class="grp" id="{{ d.id }}">

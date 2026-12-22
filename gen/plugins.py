@@ -15,10 +15,12 @@ from write import fence
 
 REPO = "https://github.com/spectra-org/plugins"
 GUIDES = "https://github.com/spectra-org/shell/blob/master/docs/plugins"
-KINDS = {
-    "command": {"title": "Command module", "many": "command modules", "icon": "terminal", "guide": "command.md"},
-    "qml": {"title": "QML plugin", "many": "QML plugins", "icon": "code_blocks", "guide": "qml.md"},
-    "process": {"title": "Process plugin", "many": "process plugins", "icon": "memory", "guide": "process.md"},
+# What an example has (lib.examples' `parts`): its pill, icon and guide.
+PARTS = {
+    ("program",): {"title": "Program", "icon": "terminal", "guide": "program.md", "how": "How programs work"},
+    ("look",): {"title": "Look", "icon": "code_blocks", "guide": "look.md", "how": "How looks work"},
+    ("look", "program"): {"title": "Program and look", "icon": "extension", "guide": "README.md",
+                          "how": "How plugins work"},
 }
 # Where the shown config says the repo is cloned (the examples' READMEs say the same).
 CLONE = "~/code/plugins"
@@ -56,13 +58,14 @@ def attach(us, ps, examples_json, schemas_dir, guide_at=None):
 
 
 def example(e, x):
-    kind = KINDS.get(e["kind"], {"title": e["kind"], "icon": "extension", "guide": "README.md"})
+    kind = PARTS.get(tuple(sorted(e.get("parts", []))),
+                     {"title": "Plugin", "icon": "extension", "guide": "README.md", "how": "How plugins work"})
     path = e.get("excerpt", {}).get("path", "")
     lang = e.get("excerpt", {}).get("lang", "")
     return {
         "name": e["name"],
         "kind": kind["title"],
-        "kinds": kind.get("many", "plugins"),
+        "how": kind["how"],
         "icon": kind["icon"],
         "guide": f"{GUIDES}/{kind['guide']}",
         "description": e.get("description", ""),
@@ -124,9 +127,9 @@ def protocol(schemas_dir):
     with open(path, encoding="utf-8") as f:
         s = json.load(f)
     return {"api": s.get("api", ""), "directions": [
-        {"id": "from-plugin", "title": "What a process plugin sends", "where": "stdout",
+        {"id": "from-plugin", "title": "What a running program sends", "where": "stdout",
          "messages": messages(s["from_plugin"])},
-        {"id": "to-plugin", "title": "What a process plugin gets", "where": "stdin",
+        {"id": "to-plugin", "title": "What a running program gets", "where": "stdin",
          "messages": messages(s["to_plugin"])},
     ]}
 
