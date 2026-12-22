@@ -1,54 +1,48 @@
 {#- The Plugins page's reference, generated from the shell: the process
     protocol's messages (its JSON Schema) and the QML api (the comments on
-    the api's QML files). -#}
+    the api's QML files), laid out like the settings: a group each, a line
+    per message or member that opens to its fields. -#}
 {%- set pl = u.plugins %}
 {%- if pl.protocol or pl.qml %}
 <h2 class="sect" id="reference">Reference</h2>
-{%- endif %}
-{%- if pl.protocol %}
-<section class="ref" id="protocol">
-  <h3 class="sub-sect">{{<icon name="swap_horiz"/>}}Process plugin protocol <span class="pill">api {{ pl.protocol.api }}</span></h3>
-  <p class="ex-what">One JSON object per line, <code>type</code> says which. Both sides ignore types and fields they don't know.</p>
-  {%- for d in pl.protocol.directions %}
-  <h4 id="{{ d.id }}">{{ d.title }} <small>on its {{ d.where }}</small></h4>
-  <div class="msgs">
+<p class="muted">What a process plugin and Spectra send each other, one JSON object per line, and what a QML plugin can use.</p>
+<div class="others">
+  {%- if pl.protocol %}{% for d in pl.protocol.directions %}
+  <details class="grp" id="{{ d.id }}">
+    <summary>{{<icon name="chevron_right"/>}}{{ d.title }}<span class="muted where">on its {{ d.where }}</span><span class="pill">{{ d.messages | length }}</span></summary>
+    <div class="klist">
     {%- for m in d.messages %}
-    <div class="msg">
-      <code class="msg-t">{{ m.type }}</code>
-      <div>
-        <p>{{ m.doc | markdown(inline=true) | safe }}</p>
-        {%- if m.fields %}
-        <ul class="fields">
-          {%- for f in m.fields %}
-          <li><code>{{ f.name }}</code> <span class="ty">{{ f.type }}{% if not f.required %}, optional{% endif %}</span>{% if f.doc %}: {{ f.doc | markdown(inline=true) | safe }}{% endif %}
-            {%- if f.fields %}
-            <ul class="fields">{% for g in f.fields %}<li><code>{{ g.name }}</code> <span class="ty">{{ g.type }}</span>{% if g.doc %}: {{ g.doc | markdown(inline=true) | safe }}{% endif %}</li>{% endfor %}</ul>
-            {%- endif %}
-          </li>
-          {%- endfor %}
-        </ul>
-        {%- endif %}
-      </div>
-    </div>
+      <details class="k" id="msg-{{ d.id }}-{{ m.type }}">
+        <summary><code class="key">{{ m.type }}</code><span class="def"></span><span class="one">{{ m.doc | markdown(inline=true) | safe }}</span>{{<icon name="expand_more"/>}}</summary>
+        <div class="more">
+          <p>{{ m.doc | markdown(inline=true) | safe }}</p>
+          {%- if m.fields %}
+          <ul class="valdocs">
+            {%- for f in m.fields %}
+            <li><code>{{ f.name }}</code> <span class="pill">{{ f.type }}{% if not f.required %}, optional{% endif %}</span> {{ f.doc | markdown(inline=true) | safe }}
+              {%- if f.fields %}<ul class="valdocs">{% for g in f.fields %}<li><code>{{ g.name }}</code> <span class="pill">{{ g.type }}</span> {{ g.doc | markdown(inline=true) | safe }}</li>{% endfor %}</ul>{% endif %}
+            </li>
+            {%- endfor %}
+          </ul>
+          {%- endif %}
+        </div>
+      </details>
     {%- endfor %}
-  </div>
-  {%- endfor %}
-</section>
-{%- endif %}
-{%- if pl.qml %}
-<section class="ref" id="qml-api">
-  <h3 class="sub-sect">{{<icon name="code_blocks"/>}}QML api</h3>
-  <p class="ex-what">A QML plugin's slots see the <code>Spectra</code> singleton (<code>import Spectra</code>) and their own <code>plugin</code> object (each slot's root declares <code>property var plugin</code>).</p>
-  {%- for o in pl.qml.objects %}
-  <h4 id="qml-{{ o.name | slugify }}"><code>{{ o.name }}</code> <small><code>{{ o.use }}</code></small></h4>
-  <div class="msgs">
+    </div>
+  </details>
+  {%- endfor %}{% endif %}
+  {%- if pl.qml %}{% for o in pl.qml.objects %}
+  <details class="grp" id="qml-{{ o.name | slugify }}">
+    <summary>{{<icon name="chevron_right"/>}}<code>{{ o.name }}</code><span class="muted where">{{ o.use }}</span><span class="pill">{{ o.members | length }}</span></summary>
+    <div class="klist">
     {%- for m in o.members %}
-    <div class="msg">
-      <code class="msg-t">{{ m.head }}</code>
-      <p>{{ m.doc | markdown(inline=true) | safe }}</p>
-    </div>
+      <details class="k">
+        <summary><code class="key">{{ m.head }}</code><span class="def"></span><span class="one">{{ m.doc | markdown(inline=true) | safe }}</span>{{<icon name="expand_more"/>}}</summary>
+        <div class="more"><p>{{ m.doc | markdown(inline=true) | safe }}</p></div>
+      </details>
     {%- endfor %}
-  </div>
-  {%- endfor %}
-</section>
+    </div>
+  </details>
+  {%- endfor %}{% endif %}
+</div>
 {%- endif %}

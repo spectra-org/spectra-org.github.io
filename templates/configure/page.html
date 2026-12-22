@@ -64,8 +64,6 @@
   {%- for g in u.plugins.guide %}<a href="#{{ g.id }}">{{ g.title }}</a>{% endfor %}
   <a href="#examples">Examples</a>
   {%- if u.plugins.protocol or u.plugins.qml %}<a href="#reference">Reference</a>{% endif %}
-  {%- if u.plugins.protocol %}<a class="in" href="#protocol">Process protocol</a>{% endif %}
-  {%- if u.plugins.qml %}<a class="in" href="#qml-api">QML api</a>{% endif %}
   {%- endif %}
   {%- if u.providers %}<a href="#providers">Services it talks to</a>{% endif %}
   <a href="#settings">{% if u.parts %}Other settings{% else %}Settings{% endif %}</a>

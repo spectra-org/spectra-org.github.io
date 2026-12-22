@@ -87,7 +87,8 @@
         display: none;
     }
     &:has(.t1:checked) .p1,
-    &:has(.t2:checked) .p2 {
+    &:has(.t2:checked) .p2,
+    &:has(.t3:checked) .p3 {
         display: block;
     }
 }

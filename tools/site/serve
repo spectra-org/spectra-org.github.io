@@ -32,7 +32,7 @@ fi
 dir=$(mktemp -d "${TMPDIR:-/tmp}/spectra-site.XXXXXX")
 trap 'rm -rf -- "${dir:?}"' EXIT
 cp -r --no-preserve=mode "$project/." "$dir/"
-for p in templates sass/parts sass/overview sass/configure sass/plugins static/js; do
+for p in templates sass/parts sass/overview sass/configure static/js; do
     rm -rf -- "${dir:?}/$p"
     ln -s "$site/$p" "$dir/$p"
 done

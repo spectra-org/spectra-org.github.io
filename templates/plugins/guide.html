@@ -1,25 +1,20 @@
 {#- The Plugins page's guide: the first sections of the shell's
-    docs/plugins/README.md (gen/guide.py), as written there; the parts of a
-    section that show files (the smallest plugin of each kind) as tabs. -#}
-{%- for s in u.plugins.guide %}{% set n = loop.index %}
-<section class="guide" id="{{ s.id }}">
-<h2 class="sect">{{ s.title }}</h2>
-{{ s.md | markdown | safe }}
-{%- if s.tabs %}
-<div class="guide-tabs tabs">
-  <div class="chips" role="tablist">
-    {%- for t in s.tabs %}
-    <input type="radio" name="g{{ n }}" id="g{{ n }}-{{ loop.index }}" class="t{{ loop.index }}"{% if loop.first %} checked{% endif %}><label for="g{{ n }}-{{ loop.index }}">{{ t.title }}</label>
-    {%- endfor %}
+    docs/plugins/README.md (gen/guide.py), each a heading, its lead and a
+    bento row of cards like an app's page; a card's parts as tabs. -#}
+{%- for s in u.plugins.guide %}
+<h2 class="sect" id="{{ s.id }}">{{ s.title }}</h2>
+<p class="muted">{{ s.lead | markdown(inline=true) | safe }}</p>
+<div class="bento">
+  {%- for c in s.cards %}
+  <div class="c w{{ c.w }}">
+    <h3>{{<icon name={c.icon}/>}}{{ c.title }}</h3>
+    {%- if c.md %}{{ c.md | markdown | replace(from="<ul>", to='<ul class="list">') | replace(from="<ol>", to='<ol class="list">') | safe }}{% endif %}
+    {%- if c.tabs | length == 3 %}
+    {{<tabs id={s.id ~ "-" ~ loop.index} a={c.tabs[0].title} a_md={c.tabs[0].md} b={c.tabs[1].title} b_md={c.tabs[1].md} c={c.tabs[2].title} c_md={c.tabs[2].md}/>}}
+    {%- elif c.tabs | length == 2 %}
+    {{<tabs id={s.id ~ "-" ~ loop.index} a={c.tabs[0].title} a_md={c.tabs[0].md} b={c.tabs[1].title} b_md={c.tabs[1].md}/>}}
+    {%- endif %}
   </div>
-  {%- for t in s.tabs %}
-  <div class="pane p{{ loop.index }}">{{ t.md | markdown | safe }}</div>
   {%- endfor %}
 </div>
-{%- endif %}
-{%- for a in s.after %}
-<h3 class="sub-sect">{{ a.title }}</h3>
-{{ a.md | markdown | safe }}
-{%- endfor %}
-</section>
 {%- endfor %}

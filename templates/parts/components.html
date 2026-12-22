@@ -19,14 +19,16 @@
 <a href="{{ get_url(path=url) }}"{% if here == url %} class="on" aria-current="page"{% endif %}>{{<icon name={icon} fill={here == url}/>}}{{ title }}</a>
 {%- endcomponent side_link %}
 
-{#- Two code panes (Markdown code blocks, highlighted) behind radio chips: no JS. -#}
-{% component tabs(id: string, a: string, a_md: string, b: string, b_md: string) -%}
+{#- Two or three panes (Markdown, code highlighted) behind radio chips: no JS. -#}
+{% component tabs(id: string, a: string, a_md: string, b: string, b_md: string, c: string = "", c_md: string = "") -%}
 <div class="tabs">
   <div class="chips">
     <input type="radio" name="{{ id }}" id="{{ id }}-a" class="t1" checked><label for="{{ id }}-a">{{ a }}</label>
     <input type="radio" name="{{ id }}" id="{{ id }}-b" class="t2"><label for="{{ id }}-b">{{ b }}</label>
+    {%- if c %}<input type="radio" name="{{ id }}" id="{{ id }}-c" class="t3"><label for="{{ id }}-c">{{ c }}</label>{% endif %}
   </div>
   <div class="pane p1">{{ a_md | markdown | safe }}</div>
   <div class="pane p2">{{ b_md | markdown | safe }}</div>
+  {%- if c %}<div class="pane p3">{{ c_md | markdown | safe }}</div>{% endif %}
 </div>
 {%- endcomponent tabs %}

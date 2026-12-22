@@ -1,32 +1,13 @@
-{#- The Plugins page's examples (gen/plugins.py), after the guide: a card
-    each (its picture, kind, one line, links); its code (the lines its source
-    marks with docs:start / docs:end) and its config behind a click. -#}
+{#- The Plugins page's examples (gen/plugins.py): a card each, like the
+    overview's apps, linking to its folder in spectra-org/plugins. -#}
 {%- set pl = u.plugins %}
 <h2 class="sect" id="examples">Examples</h2>
-<p class="ex-lead">Complete plugins to read and copy, from <a href="{{ pl.repo }}">spectra-org/plugins</a>.</p>
-<div class="ex-cards">
-{%- for e in pl.examples %}{% set n = loop.index %}
-<section class="ex-card" id="ex-{{ e.name }}">
-  {%- if e.shots %}{{<shot id={e.shots[0].id} alt={e.name ~ ": " ~ e.shots[0].caption}/>}}{% endif %}
-  <div class="ex-body">
-    <h3>{{ e.name }} <span class="pill">{{ e.kind }}</span></h3>
+<p class="muted">Complete plugins to read and copy, from <a href="{{ pl.repo }}">spectra-org/plugins</a>.</p>
+<div class="app-row">
+  {%- for e in pl.examples %}
+  <a class="c" href="{{ e.folder }}" id="ex-{{ e.name }}">
+    <h3>{{<icon name={e.icon}/>}}{{ e.name }}</h3>
     <p>{{ e.description }}</p>
-    <div class="ex-links">
-      <a href="{{ e.folder }}">{{<icon name="code"/>}}Source</a>
-      <a href="{{ e.guide }}">{{<icon name="menu_book"/>}}How {{ e.kinds }} work</a>
-    </div>
-    <details class="ex-code">
-      <summary>Code and config</summary>
-      <div class="tabs">
-        <div class="chips">
-          {%- if e.excerpt %}<input type="radio" name="code{{ n }}" id="code{{ n }}-a" class="t1" checked><label for="code{{ n }}-a">{{ e.excerpt.path }}</label>{% endif %}
-          <input type="radio" name="code{{ n }}" id="code{{ n }}-b" class="{% if e.excerpt %}t2{% else %}t1{% endif %}"{% if not e.excerpt %} checked{% endif %}><label for="code{{ n }}-b">config.toml</label>
-        </div>
-        {%- if e.excerpt %}<div class="pane p1">{{ e.excerpt.md | markdown | safe }}<a class="more" href="{{ e.excerpt.url }}">The whole file</a></div>{% endif %}
-        <div class="pane {% if e.excerpt %}p2{% else %}p1{% endif %}">{{ e.config | markdown | safe }}<p class="more">With the repo cloned to <code>~/code/plugins</code>.</p></div>
-      </div>
-    </details>
-  </div>
-</section>
-{%- endfor %}
+  </a>
+  {%- endfor %}
 </div>

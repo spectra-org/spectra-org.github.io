@@ -44,7 +44,7 @@ def load(fragments):
             "modes": pics.get("modes", {}),
             "app": app or None,
             "providers": provs,
-            # The Plugins page's example plugins (plugins.py): name, shot, caption.
+            # The Plugins page's example plugins (plugins.py): their names.
             "examples": pics.get("example", []),
         })
     # A group sits where its first page would; pages keep their order inside it.
