@@ -71,12 +71,12 @@ code, so a config change can't miss its docs.
     Overview; the check wants a picture per shown mode, no two alike.
   - `[[example]]` in pictures.toml (the plugins unit's): one per example
     plugin of [spectra-org/plugins](https://github.com/spectra-org/plugins)
-    (its `name`, `shot`s and `caption`s). `gen/plugins.py` takes the
+    (its `name`, `shot`s, `caption`s and, for more than one picture, `label`s). `gen/plugins.py` takes the
     examples from that repo's `lib.examples` (the flake input `plugins`,
     passed to `nix/default.nix` as `plugins`): each one's pictures (the
     gallery's `PluginExamplesClose`, rendered with the real daemon's state of
-    the plugins), its `example.toml` as the config to add, its files as
-    code and links to its folder and its guide. After them the reference:
+    the plugins), its `example.toml` as the config to add, the lines its
+    excerpt file marks with `docs:start` / `docs:end` comments, links to its folder and its guide. After them the reference:
     the process protocol from `plugin-protocol.json` (the JSON Schema of
     `spectra plugin schema`) and the QML api from `plugin-qml-api.json`
     (the comments on the api's QML files), both in the shell's

@@ -1,14 +1,76 @@
-// The Plugins page: the examples (pictures, config, files) and the
-// reference (protocol messages, QML members).
+// The Plugins page: the examples (laid out as a feature's parts, _try.scss;
+// here the picture chips and the code box) and the reference (protocol
+// messages, QML members).
 @use "../parts/scale" as *;
 
 .ex-lead,
 .ex-what {
+    margin: 0;
     font-size: $body;
     color: var(--on-surface-variant);
     max-width: 72ch;
 }
-.example,
+.example .sub-sect .pill {
+    margin-left: $xs;
+}
+// The first picture shows until a chip picks another (CSS only: the chips sit
+// in the panel, the pictures in the stack).
+.example .try {
+    .stack > .view:first-child,
+    .caps > .view:first-child {
+        visibility: visible;
+        opacity: 1;
+        z-index: 1;
+    }
+    @for $i from 2 through 3 {
+        &:has(.chips input:nth-of-type(#{$i}):checked) {
+            .stack > .view,
+            .caps > .view {
+                visibility: hidden;
+                opacity: 0;
+                z-index: 0;
+            }
+            .stack > .view:nth-child(#{$i}),
+            .caps > .view:nth-child(#{$i}) {
+                visibility: visible;
+                opacity: 1;
+                z-index: 1;
+            }
+        }
+    }
+}
+.ex-links {
+    display: flex;
+    flex-direction: column;
+    gap: $sm;
+    font-size: $body;
+    a {
+        display: inline-flex;
+        align-items: center;
+        gap: $xs;
+    }
+}
+.ex-code {
+    padding: $md $lg $lg;
+    border-radius: $radius-large;
+    background: var(--surface-container);
+    pre.z-code {
+        font-size: $label;
+        line-height: 1.6;
+        padding: $md $lg;
+    }
+    .more {
+        display: inline-flex;
+        align-items: center;
+        gap: $xs;
+        margin: $sm 0 0;
+        font-size: $label;
+        color: var(--on-surface-variant);
+        .ms {
+            font-size: 16px;
+        }
+    }
+}
 .ref {
     display: flex;
     flex-direction: column;
@@ -18,61 +80,6 @@
         display: flex;
         align-items: center;
         gap: $sm;
-    }
-}
-.ex-shots {
-    display: grid;
-    gap: $md;
-    &.two {
-        grid-template-columns: 1fr 1fr;
-    }
-    figure {
-        margin: 0;
-    }
-    figcaption {
-        margin-top: $xs;
-        font-size: $label;
-        color: var(--on-surface-variant);
-    }
-}
-.ex-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: $sm $lg;
-    font-size: $body;
-    a {
-        display: inline-flex;
-        align-items: center;
-        gap: $xs;
-    }
-}
-.ex-h {
-    font-size: $title;
-    small {
-        margin-left: $sm;
-        font-size: $label;
-        font-weight: 400;
-        color: var(--on-surface-variant);
-    }
-}
-.ex-files {
-    display: flex;
-    flex-direction: column;
-    gap: $sm;
-}
-.ex-file {
-    border-radius: $radius-normal;
-    background: var(--surface-container);
-    summary {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: $sm $lg;
-        cursor: pointer;
-        font-size: $body;
-    }
-    pre.z-code {
-        border-radius: 0 0 $radius-normal $radius-normal;
     }
 }
 .ref h4 {
@@ -127,9 +134,6 @@
     color: var(--outline);
 }
 @media (max-width: $phone) {
-    .ex-shots.two {
-        grid-template-columns: 1fr;
-    }
     .msg {
         grid-template-columns: 1fr;
         gap: $xs;

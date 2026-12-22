@@ -1,6 +1,6 @@
 """The Plugins page's generated parts: the example plugins (spectra-org/plugins'
 lib.examples: their pictures from the unit's pictures.toml `[[example]]`,
-their config from example.toml, their files as code) and the reference (the
+their config from example.toml, the excerpt its source marks) and the reference (the
 process protocol's JSON Schema and the QML api, from the shell's
 config-schemas: plugin-protocol.json, plugin-qml-api.json)."""
 
@@ -52,11 +52,10 @@ def attach(us, ps, examples_json, schemas_dir):
 
 
 def example(e, x):
-    caps = x.get("caption", [])
+    caps, labels = x.get("caption", []), x.get("label", [])
     kind = KINDS.get(e["kind"], {"title": e["kind"], "many": "plugins", "icon": "extension", "guide": f"{GUIDES}/README.md"})
-    files = e.get("files", [])
-    # Open the first file that is more than the manifest.
-    first = next((f["path"] for f in files if f["path"] != "plugin.toml"), files[0]["path"] if files else "")
+    x_path = e.get("excerpt", {}).get("path", "")
+    lang = e.get("excerpt", {}).get("lang", "")
     return {
         "name": e["name"],
         "kind": kind["title"],
@@ -65,13 +64,39 @@ def example(e, x):
         "guide": kind["guide"],
         "description": e.get("description", ""),
         "folder": f"{REPO}/tree/master/{e['name']}",
-        "shots": [{"id": units.shot_id(s), "caption": caps[i] if i < len(caps) else ""}
+        "shots": [{"id": units.shot_id(s), "caption": caps[i] if i < len(caps) else "",
+                   "label": labels[i] if i < len(labels) else str(i + 1)}
                   for i, s in enumerate(x.get("shot", []))],
         "config": fence("toml", config(e)),
-        "files": [{"path": f["path"], "md": fence(f.get("lang", ""), read(e["src"], f["path"])),
-                   "url": f"{REPO}/blob/master/{e['name']}/{f['path']}", "open": f["path"] == first}
-                  for f in files],
+        "excerpt": {"path": x_path, "md": fence(lang, excerpt(read(e["src"], x_path), lang)),
+                    "url": f"{REPO}/blob/master/{e['name']}/{x_path}"} if x_path else None,
     }
+
+
+def excerpt(text, lang):
+    """The lines between `docs:start` and `docs:end` comments (every such
+    region, joined by an ellipsis line), each region dedented; the whole
+    file when it has no marks."""
+    regions, cur = [], None
+    for line in text.splitlines():
+        if "docs:start" in line:
+            cur = []
+        elif "docs:end" in line and cur is not None:
+            regions.append(cur)
+            cur = None
+        elif cur is not None:
+            cur.append(line)
+    if not regions:
+        return text
+    gap = "# …" if lang in ("python", "toml", "sh") else "// …"
+    return f"\n{gap}\n".join(dedent(r) for r in regions)
+
+
+def dedent(lines):
+    while lines and not lines[-1].strip():
+        lines.pop()
+    pad = min((len(x) - len(x.lstrip()) for x in lines if x.strip()), default=0)
+    return "\n".join(x[pad:] for x in lines)
 
 
 def read(src, rel):
