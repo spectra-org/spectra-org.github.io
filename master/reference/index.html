@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="https://spectra-org.github.io/master/apple-touch-icon.png?h=de038782777649a35874"><style>
 @font-face{font-family:Rubik;src:url("https://spectra-org.github.io/master/fonts/rubik.woff2?h=8f1000896190661bcbbe") format("woff2");font-weight:300 700;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url("https://spectra-org.github.io/master/fonts/jetbrains-mono.woff2?h=17f8439a32b0cf236a80") format("woff2");font-weight:400 700;font-display:swap}
-@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/master/fonts/material-symbols.woff2?h=536ac5f35cf0ee703208") format("woff2");font-display:block}
+@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/master/fonts/material-symbols.woff2?h=542cd5089ceb5d951059") format("woff2");font-display:block}
 </style>
 <noscript><style>.ms{visibility:visible!important}</style></noscript>
 <script>document.fonts&&document.fonts.load('20px "Material Symbols Rounded"',"home").then(function(f){if(f.length)document.documentElement.classList.add("icons")})</script>
@@ -350,7 +350,10 @@ Spectra</a>
       <tr><td><code>[bar] tray.submenu</code></td><td>enum</td><td><code>&quot;title&quot;</code></td></tr>
       <tr><td><code>[bar] tray.tint</code></td><td>enum</td><td><code>&quot;spread&quot;</code></td></tr>
       <tr><td><code>[bar] tray.tint_strength</code></td><td>number 0.0–1.0</td><td><code>0.6</code></td></tr>
+      <tr><td><code>[bar] workspaces.focused</code></td><td>bool</td><td><code>true</code></td></tr>
       <tr><td><code>[bar] workspaces.look</code></td><td>enum</td><td><code>&quot;dots&quot;</code></td></tr>
+      <tr><td><code>[bar] workspaces.max_windows</code></td><td>int 0–30</td><td><code>0</code></td></tr>
+      <tr><td><code>[bar] workspaces.only</code></td><td>enum</td><td><code>&quot;all&quot;</code></td></tr>
       <tr><td><code>[bar] workspaces.per_monitor</code></td><td>int</td><td><code>10</code></td></tr>
       <tr><td><code>[bar] workspaces.shown</code></td><td>int 1–30</td><td><code>5</code></td></tr>
       <tr><td><code>[bar] workspaces.special.icons</code></td><td>table</td><td><code>{}</code></td></tr>
@@ -359,6 +362,7 @@ Spectra</a>
       <tr><td><code>[bar] workspaces.special.show</code></td><td>enum</td><td><code>&quot;all&quot;</code></td></tr>
       <tr><td><code>[bar] workspaces.special.when</code></td><td>enum</td><td><code>&quot;open&quot;</code></td></tr>
       <tr><td><code>[bar] workspaces.special.windows</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>[bar] workspaces.windows</code></td><td>bool</td><td><code>true</code></td></tr>
     </tbody>
   </table>
 </section>
@@ -746,6 +750,28 @@ Spectra</a>
   </table>
 </section>
 <section class="c ref">
+  <h3><a href="https://spectra-org.github.io/master/configure/plugins">Plugins</a> <span class="pill">config.toml</span></h3>
+  <table class="opts">
+    <thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>[plugins] &lt;name&gt;.args</code></td><td>list of string</td><td><code>[]</code></td></tr>
+      <tr><td><code>[plugins] &lt;name&gt;.enable</code></td><td>bool</td><td><code>true</code></td></tr>
+      <tr><td><code>[plugins] &lt;name&gt;.env</code></td><td>table</td><td><code>{}</code></td></tr>
+      <tr><td><code>[plugins] &lt;name&gt;.exec</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>[plugins] &lt;name&gt;.on_demand</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>[plugins] &lt;name&gt;.settings</code></td><td>table</td><td><code>{}</code></td></tr>
+      <tr><td><code>[plugins] &lt;name&gt;.src</code></td><td>string</td><td><code>unset</code></td></tr>
+      <tr><td><code>[plugins] &lt;name&gt;.unsafe_imports</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>[plugins] &lt;name&gt;.widget.follow</code></td><td>enum</td><td><code>&quot;covered&quot;</code></td></tr>
+      <tr><td><code>[plugins] &lt;name&gt;.widget.monitor</code></td><td>string</td><td><code>&quot;&quot;</code></td></tr>
+      <tr><td><code>[plugins] &lt;name&gt;.widget.position</code></td><td>enum</td><td><code>unset</code></td></tr>
+      <tr><td><code>[plugins] &lt;name&gt;.widget.size</code></td><td>int</td><td><code>unset</code></td></tr>
+      <tr><td><code>[plugins] &lt;name&gt;.window.mode</code></td><td>enum</td><td><code>&quot;float&quot;</code></td></tr>
+      <tr><td><code>[plugins] &lt;name&gt;.window.size</code></td><td>list of int</td><td><code>unset</code></td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="c ref">
   <h3><a href="https://spectra-org.github.io/master/configure/other">Other settings</a> <span class="pill">config.toml</span></h3>
   <table class="opts">
     <thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead>
@@ -807,6 +833,7 @@ Spectra</a>
 <span class="giallo-l"><span>  calendar      The calendar app (067, 090): runs `spectra-calendar` with these arguments (app, login, logout, list, sync, status, show, hide, quit; `spectra calendar --help`)</span></span>
 <span class="giallo-l"><span>  config        The config files&#39; schema (107)</span></span>
 <span class="giallo-l"><span>  rules         Modes and rules (127): list, check, explain</span></span>
+<span class="giallo-l"><span>  plugin        Plugins (184): list them, or start one again</span></span>
 <span class="giallo-l"><span>  settings      Open the settings window (178), at a page if named</span></span>
 <span class="giallo-l"><span>  welcome       The welcome (173): without a subcommand, open it</span></span>
 <span class="giallo-l"><span>  after-unlock  Run a command once `spectra-signed-in.target` is active (after the vault&#39;s first unlock or the welcome), e.g. an exec line in hyprland.lua: `spectra after-unlock -- signal-desktop`</span></span>

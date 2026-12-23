@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en" data-spectra-docs>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plugins · Spectra</title>
+<meta name="description" content="A context-aware desktop shell for Hyprland: every setting, generated from the code.">
+<link rel="stylesheet" href="https://spectra-org.github.io/master/main.css?h=cafe5a27f01df6df9eef">
+<link rel="icon" href="https://spectra-org.github.io/master/favicon.svg?h=a299a0a76ea6b7788783" type="image/svg+xml">
+<link rel="icon" href="https://spectra-org.github.io/master/favicon-32.png?h=a1d7cd50e079eb4b78dc" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://spectra-org.github.io/master/apple-touch-icon.png?h=de038782777649a35874"><style>
+@font-face{font-family:Rubik;src:url("https://spectra-org.github.io/master/fonts/rubik.woff2?h=8f1000896190661bcbbe") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("https://spectra-org.github.io/master/fonts/jetbrains-mono.woff2?h=17f8439a32b0cf236a80") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/master/fonts/material-symbols.woff2?h=542cd5089ceb5d951059") format("woff2");font-display:block}
+</style>
+<noscript><style>.ms{visibility:visible!important}</style></noscript>
+<script>document.fonts&&document.fonts.load('20px "Material Symbols Rounded"',"home").then(function(f){if(f.length)document.documentElement.classList.add("icons")})</script>
+<script>(function(d){var t="auto";try{t=localStorage.getItem("spectra-docs-theme")||"auto"}catch(e){}var s={light:"neutral-light",dark:"neutral-dark"}[t];if(s){d.dataset.scheme=s;d.dataset.mode=t}else{t="auto"}d.dataset.theme=t})(document.documentElement)</script>
+</head>
+<body><input type="checkbox" id="menu" class="menu-toggle" aria-hidden="true" hidden>
+<header class="top">
+  <a class="logo" href="https://spectra-org.github.io/master"><svg class="mark" viewBox="0 0 128 128" width="28" height="28" aria-hidden="true">
+  <rect x="8" y="8" width="112" height="112" rx="28" class="m-tile"/>
+  <g transform="translate(64 64) scale(0.64) translate(-64 -64)">
+    <path d="M57.3 63.0 A23 23 0 1 1 83.9 29.5" class="accent" fill="none" stroke-width="22"/>
+    <circle cx="83.9" cy="29.5" r="11" class="accent-f"/>
+    <path d="M70.7 65.0 A23 23 0 1 1 44.1 98.5" class="ink" fill="none" stroke-width="22"/>
+    <circle cx="44.1" cy="98.5" r="11" class="ink-f"/>
+  </g>
+</svg>
+Spectra</a>
+  <nav class="parts" aria-label="Sections">
+    <a href="https://spectra-org.github.io/master">Overview</a>
+    <a href="https://spectra-org.github.io/master/start">Get started</a>
+    <a href="https://spectra-org.github.io/master/configure" class="on" aria-current="page">Configure</a>
+    <a href="https://spectra-org.github.io/master/apps">Apps</a>
+    <a href="https://spectra-org.github.io/master/reference">Reference</a>
+  </nav>
+  <div class="search" role="search">
+    <span class="ms" aria-hidden="true">search</span>
+    <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+    <kbd>/</kbd>
+    <div class="hits" id="hits" hidden></div>
+  </div>
+  
+<div class="vp" data-version="master" data-base="https://spectra-org.github.io/master" hidden>
+  <button type="button" class="vp-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="vmenu" aria-label="Docs version master" title="Docs version">master<span class="ms" aria-hidden="true">expand_more</span></button>
+  <div class="vm" id="vmenu" role="menu" aria-label="Docs version" hidden></div>
+  <template id="vitem"><a role="menuitemradio" tabindex="-1"><span class="vl"></span><span class="ms" aria-hidden="true">check</span></a></template>
+</div>
+
+  
+<div class="sw" role="radiogroup" aria-label="Colours" data-light="neutral-light" data-dark="neutral-dark">
+  <button type="button" role="radio" data-t="light" title="Light" aria-label="Light"><span class="ms" aria-hidden="true">light_mode</span><span>Light</span></button>
+  <button type="button" role="radio" data-t="dark" title="Dark" aria-label="Dark"><span class="ms" aria-hidden="true">dark_mode</span><span>Dark</span></button>
+  <button type="button" role="radio" data-t="auto" title="Follow the system" aria-label="Auto: follow the system"><span class="ms" aria-hidden="true">contrast</span><span>Auto</span></button>
+</div>
+
+  <a class="src" href="https://github.com/spectra-org/shell" title="Source code" aria-label="Source code"><span class="ms" aria-hidden="true">code</span></a>
+  <label class="menu" for="menu" title="Menu" aria-label="Menu"><span class="ms" aria-hidden="true">menu</span></label>
+</header>
+<nav class="drawer" aria-label="Menu">
+  <a class="sec" href="https://spectra-org.github.io/master"><span class="ms" aria-hidden="true">home</span>Overview</a>
+  <a class="sec" href="https://spectra-org.github.io/master/start"><span class="ms" aria-hidden="true">rocket_launch</span>Get started</a>
+  <a class="sec on" href="https://spectra-org.github.io/master/configure"><span class="ms f" aria-hidden="true">tune</span>Configure</a>
+  <div class="nest">
+<a href="https://spectra-org.github.io/master/configure"><span class="ms" aria-hidden="true">tune</span>All features</a>
+<h5>On your desktop</h5><a href="https://spectra-org.github.io/master/configure/bar"><span class="ms" aria-hidden="true">side_navigation</span>Bar</a><a href="https://spectra-org.github.io/master/configure/launcher"><span class="ms" aria-hidden="true">search</span>Launcher</a><a href="https://spectra-org.github.io/master/configure/lock"><span class="ms" aria-hidden="true">lock</span>Lock screen</a><a href="https://spectra-org.github.io/master/configure/notifications"><span class="ms" aria-hidden="true">notifications</span>Notifications</a><a href="https://spectra-org.github.io/master/configure/media"><span class="ms" aria-hidden="true">album</span>Media</a><a href="https://spectra-org.github.io/master/configure/weather"><span class="ms" aria-hidden="true">partly_cloudy_day</span>Weather</a><a href="https://spectra-org.github.io/master/configure/clock"><span class="ms" aria-hidden="true">schedule</span>Big clock</a><a href="https://spectra-org.github.io/master/configure/osd"><span class="ms" aria-hidden="true">volume_up</span>On-screen display</a>
+<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/master/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/master/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a><a href="https://spectra-org.github.io/master/configure/theming"><span class="ms" aria-hidden="true">format_paint</span>Other programs</a>
+<h5>Modes: games, sharing, away</h5><a href="https://spectra-org.github.io/master/configure/rules"><span class="ms" aria-hidden="true">contrast</span>Modes and rules</a><a href="https://spectra-org.github.io/master/configure/sharing"><span class="ms" aria-hidden="true">screen_share</span>Screen sharing</a><a href="https://spectra-org.github.io/master/configure/gaming"><span class="ms" aria-hidden="true">sports_esports</span>Gaming</a><a href="https://spectra-org.github.io/master/configure/stats"><span class="ms" aria-hidden="true">monitoring</span>System stats</a><a href="https://spectra-org.github.io/master/configure/idle"><span class="ms" aria-hidden="true">bedtime</span>Idle</a>
+<h5>Screens and devices</h5><a href="https://spectra-org.github.io/master/configure/brightness"><span class="ms" aria-hidden="true">brightness_6</span>Brightness</a><a href="https://spectra-org.github.io/master/configure/power"><span class="ms" aria-hidden="true">battery_full</span>Battery and power</a><a href="https://spectra-org.github.io/master/configure/radios"><span class="ms" aria-hidden="true">wifi</span>Wi-Fi, Bluetooth and airplane mode</a><a href="https://spectra-org.github.io/master/configure/monitors"><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</a><a href="https://spectra-org.github.io/master/configure/capture"><span class="ms" aria-hidden="true">screenshot_region</span>Screenshots and recording</a>
+<h5>Extend</h5><a href="https://spectra-org.github.io/master/configure/plugins" class="on" aria-current="page"><span class="ms f" aria-hidden="true">extension</span>Plugins</a>
+<h5>More</h5><a href="https://spectra-org.github.io/master/configure/other"><span class="ms" aria-hidden="true">more_horiz</span>Other settings</a>
+</div>
+  <a class="sec" href="https://spectra-org.github.io/master/apps"><span class="ms" aria-hidden="true">apps</span>Apps</a>
+  <a class="sec" href="https://spectra-org.github.io/master/reference"><span class="ms" aria-hidden="true">menu_book</span>Reference</a>
+</nav>
+
+<div class="doc"><aside class="side" aria-label="Pages">
+<a href="https://spectra-org.github.io/master/configure"><span class="ms" aria-hidden="true">tune</span>All features</a>
+<h5>On your desktop</h5><a href="https://spectra-org.github.io/master/configure/bar"><span class="ms" aria-hidden="true">side_navigation</span>Bar</a><a href="https://spectra-org.github.io/master/configure/launcher"><span class="ms" aria-hidden="true">search</span>Launcher</a><a href="https://spectra-org.github.io/master/configure/lock"><span class="ms" aria-hidden="true">lock</span>Lock screen</a><a href="https://spectra-org.github.io/master/configure/notifications"><span class="ms" aria-hidden="true">notifications</span>Notifications</a><a href="https://spectra-org.github.io/master/configure/media"><span class="ms" aria-hidden="true">album</span>Media</a><a href="https://spectra-org.github.io/master/configure/weather"><span class="ms" aria-hidden="true">partly_cloudy_day</span>Weather</a><a href="https://spectra-org.github.io/master/configure/clock"><span class="ms" aria-hidden="true">schedule</span>Big clock</a><a href="https://spectra-org.github.io/master/configure/osd"><span class="ms" aria-hidden="true">volume_up</span>On-screen display</a>
+<h5>Colours and wallpaper</h5><a href="https://spectra-org.github.io/master/configure/wallpaper"><span class="ms" aria-hidden="true">wallpaper</span>Wallpaper</a><a href="https://spectra-org.github.io/master/configure/theme"><span class="ms" aria-hidden="true">palette</span>Theme and look</a><a href="https://spectra-org.github.io/master/configure/theming"><span class="ms" aria-hidden="true">format_paint</span>Other programs</a>
+<h5>Modes: games, sharing, away</h5><a href="https://spectra-org.github.io/master/configure/rules"><span class="ms" aria-hidden="true">contrast</span>Modes and rules</a><a href="https://spectra-org.github.io/master/configure/sharing"><span class="ms" aria-hidden="true">screen_share</span>Screen sharing</a><a href="https://spectra-org.github.io/master/configure/gaming"><span class="ms" aria-hidden="true">sports_esports</span>Gaming</a><a href="https://spectra-org.github.io/master/configure/stats"><span class="ms" aria-hidden="true">monitoring</span>System stats</a><a href="https://spectra-org.github.io/master/configure/idle"><span class="ms" aria-hidden="true">bedtime</span>Idle</a>
+<h5>Screens and devices</h5><a href="https://spectra-org.github.io/master/configure/brightness"><span class="ms" aria-hidden="true">brightness_6</span>Brightness</a><a href="https://spectra-org.github.io/master/configure/power"><span class="ms" aria-hidden="true">battery_full</span>Battery and power</a><a href="https://spectra-org.github.io/master/configure/radios"><span class="ms" aria-hidden="true">wifi</span>Wi-Fi, Bluetooth and airplane mode</a><a href="https://spectra-org.github.io/master/configure/monitors"><span class="ms" aria-hidden="true">desktop_windows</span>Monitors</a><a href="https://spectra-org.github.io/master/configure/capture"><span class="ms" aria-hidden="true">screenshot_region</span>Screenshots and recording</a>
+<h5>Extend</h5><a href="https://spectra-org.github.io/master/configure/plugins" class="on" aria-current="page"><span class="ms f" aria-hidden="true">extension</span>Plugins</a>
+<h5>More</h5><a href="https://spectra-org.github.io/master/configure/other"><span class="ms" aria-hidden="true">more_horiz</span>Other settings</a>
+</aside>
+  <main class="page" id="top">
+    <p class="vbanner" id="vbanner" role="note" hidden></p>
+    <div class="hello">
+  <h1>Plugins</h1>
+  <p>Your own entries in the bar, with a popout and a desktop widget, next to
+Spectra's own. A plugin has a program in any language that gives the data,
+QML files that draw it your way, or both: Spectra runs it, draws it in the
+shell's look and keeps it from taking the shell down when it fails.</p>
+  <div class="where">
+    <span>Settings in</span><span class="pill">config.toml</span><code>[plugins]</code>
+  </div>
+</div>
+
+<h2 class="sect" id="settings">Settings</h2>
+<div class="others" data-others>
+  <div class="others-head">
+    <label class="find"><span class="ms" aria-hidden="true">search</span><input type="search" placeholder="Find a setting on this page" aria-label="Find a setting on this page" data-find></label>
+    <p class="muted">Each goes into <code>config.toml</code>; in Nix under <code class="nixpath">programs.spectra.shell.settings</code>.</p>
+  </div>
+  <details class="grp" id="grp-plugins-name" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[plugins.&quot;&lt;name&gt;&quot;]</code><span class="pill">8</span></summary>
+    <div class="klist">
+      <details class="k" id="s-plugins-name-args" data-q="&lt;name&gt;.args words added to `exec` (each quoted for the shell; a leading `~/` is
+still the home).">
+        <summary><code class="key">&lt;name&gt;.args</code><span class="def">[]</span><span class="one">Words added to <code>exec</code> (each quoted for the shell; a leading <code>~/</code> is still the home).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Words added to <code>exec</code> (each quoted for the shell; a leading <code>~/</code> is
+still the home).</p>
+
+          <div class="vals"><span class="pill">list of string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[plugins.&quot;&lt;name&gt;&quot;]
+args = []</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.plugins.&lt;name&gt;.args = [ ];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-plugins-name-enable" data-q="&lt;name&gt;.enable load it (default true).">
+        <summary><code class="key">&lt;name&gt;.enable</code><span class="def">true</span><span class="one">Load it (default true).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Load it (default true).</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[plugins.&quot;&lt;name&gt;&quot;]
+enable = true</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.plugins.&lt;name&gt;.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-plugins-name-env" data-q="&lt;name&gt;.env added to its program&#39;s environment.">
+        <summary><code class="key">&lt;name&gt;.env</code><span class="def">{}</span><span class="one">Added to its program's environment.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Added to its program's environment.</p>
+
+          <div class="vals"><span class="pill">table</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[plugins.&quot;&lt;name&gt;&quot;]
+env = {}</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.plugins.&lt;name&gt;.env = { };</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-plugins-name-exec" data-q="&lt;name&gt;.exec its program&#39;s command (`sh -c`), over the folder&#39;s `[program] exec`;
+without a folder, a program in `running` mode.">
+        <summary><code class="key">&lt;name&gt;.exec</code><span class="def">unset</span><span class="one">Its program's command (<code>sh -c</code>), over the folder's <code>[program] exec</code>; without a folder, a program in <code>running</code> mode.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Its program's command (<code>sh -c</code>), over the folder's <code>[program] exec</code>;
+without a folder, a program in <code>running</code> mode.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[plugins.&quot;&lt;name&gt;&quot;]
+exec = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.plugins.&lt;name&gt;.exec = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-plugins-name-on-demand" data-q="&lt;name&gt;.on_demand start a `running` program only while a `plugin:&lt;name&gt;` bar entry
+places it (default: it runs while enabled, placed or not, e.g. one
+that only notifies).">
+        <summary><code class="key">&lt;name&gt;.on_demand</code><span class="def">false</span><span class="one">Start a <code>running</code> program only while a <code>plugin:&lt;name&gt;</code> bar entry places it (default: it runs while enabled, placed or not, e.g. one that only notifies).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Start a <code>running</code> program only while a <code>plugin:&lt;name&gt;</code> bar entry
+places it (default: it runs while enabled, placed or not, e.g. one
+that only notifies).</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[plugins.&quot;&lt;name&gt;&quot;]
+on_demand = false</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.plugins.&lt;name&gt;.on_demand = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-plugins-name-settings" data-q="&lt;name&gt;.settings its own settings: `plugin.settings` in its look; its program gets
+them in `welcome` (running) and as json in `spectra_settings`.">
+        <summary><code class="key">&lt;name&gt;.settings</code><span class="def">{}</span><span class="one">Its own settings: <code>plugin.settings</code> in its look; its program gets them in <code>welcome</code> (running) and as JSON in <code>SPECTRA_SETTINGS</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Its own settings: <code>plugin.settings</code> in its look; its program gets
+them in <code>welcome</code> (running) and as JSON in <code>SPECTRA_SETTINGS</code>.</p>
+
+          <div class="vals"><span class="pill">table</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[plugins.&quot;&lt;name&gt;&quot;]
+settings = {}</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.plugins.&lt;name&gt;.settings = { };</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-plugins-name-src" data-q="&lt;name&gt;.src its folder (with `plugin.toml`); default
+`$xdg_config_home/spectra/plugins/&lt;name&gt;`.">
+        <summary><code class="key">&lt;name&gt;.src</code><span class="def">unset</span><span class="one">Its folder (with <code>plugin.toml</code>); default <code>$XDG_CONFIG_HOME/spectra/plugins/&lt;name&gt;</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Its folder (with <code>plugin.toml</code>); default
+<code>$XDG_CONFIG_HOME/spectra/plugins/&lt;name&gt;</code>.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[plugins.&quot;&lt;name&gt;&quot;]
+src = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.plugins.&lt;name&gt;.src = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-plugins-name-unsafe-imports" data-q="&lt;name&gt;.unsafe_imports let it import what the lint refuses (`quickshell.hyprland`,
+`quickshell.services.mpris`, `quickshell.services.notifications`,
+`quickshell.io`): a guardrail against accidents, not a sandbox.">
+        <summary><code class="key">&lt;name&gt;.unsafe_imports</code><span class="def">false</span><span class="one">Let it import what the lint refuses (<code>Quickshell.Hyprland</code>, <code>Quickshell.Services.Mpris</code>, <code>Quickshell.Services.Notifications</code>, <code>Quickshell.Io</code>): a guardrail against accidents, not a sandbox.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Let it import what the lint refuses (<code>Quickshell.Hyprland</code>,
+<code>Quickshell.Services.Mpris</code>, <code>Quickshell.Services.Notifications</code>,
+<code>Quickshell.Io</code>): a guardrail against accidents, not a sandbox.</p>
+
+          <div class="vals"><span class="pill">bool</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[plugins.&quot;&lt;name&gt;&quot;]
+unsafe_imports = false</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.plugins.&lt;name&gt;.unsafe_imports = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-plugins-name-widget" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[plugins.&quot;&lt;name&gt;&quot;.widget]</code><span class="pill">4</span></summary>
+    <div class="klist">
+      <details class="k" id="s-plugins-name-widget-follow" data-q="&lt;name&gt;.widget.follow moves away when windows cover its spot.">
+        <summary><code class="key">&lt;name&gt;.widget.follow</code><span class="def">&quot;covered&quot;</span><span class="one">Moves away when windows cover its spot.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Moves away when windows cover its spot.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">covered</span><span class="pill">busy</span><span class="pill">off</span>
+          </div>
+          <ul class="valdocs"><li><code>covered</code> A window overlaps the widget's area on that monitor's workspace.</li><li><code>busy</code> Any window on that monitor's workspace.</li><li><code>off</code> It stays put.</li></ul>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[plugins.&quot;&lt;name&gt;&quot;.widget]
+follow = &quot;covered&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.plugins.&lt;name&gt;.widget.follow = &quot;covered&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-plugins-name-widget-monitor" data-q="&lt;name&gt;.widget.monitor the connector, e.g. `dp-1` (no role or `desc:` selector yet);
+empty: the first monitor.">
+        <summary><code class="key">&lt;name&gt;.widget.monitor</code><span class="def">&quot;&quot;</span><span class="one">The connector, e.g. <code>DP-1</code> (no role or <code>desc:</code> selector yet); empty: the first monitor.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The connector, e.g. <code>DP-1</code> (no role or <code>desc:</code> selector yet);
+empty: the first monitor.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[plugins.&quot;&lt;name&gt;&quot;.widget]
+monitor = &quot;&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.plugins.&lt;name&gt;.widget.monitor = &quot;&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-plugins-name-widget-position" data-q="&lt;name&gt;.widget.position its corner (or `center`).">
+        <summary><code class="key">&lt;name&gt;.widget.position</code><span class="def">unset</span><span class="one">Its corner (or <code>center</code>).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Its corner (or <code>center</code>).</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill">top-left</span><span class="pill">top-right</span><span class="pill">bottom-left</span><span class="pill">bottom-right</span><span class="pill">center</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[plugins.&quot;&lt;name&gt;&quot;.widget]
+position = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.plugins.&lt;name&gt;.widget.position = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-plugins-name-widget-size" data-q="&lt;name&gt;.widget.size the card&#39;s width in px (default 320).">
+        <summary><code class="key">&lt;name&gt;.widget.size</code><span class="def">unset</span><span class="one">The card's width in px (default 320).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The card's width in px (default 320).</p>
+
+          <div class="vals"><span class="pill">int</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[plugins.&quot;&lt;name&gt;&quot;.widget]
+size = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.plugins.&lt;name&gt;.widget.size = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-plugins-name-window" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[plugins.&quot;&lt;name&gt;&quot;.window]</code><span class="pill">2</span></summary>
+    <div class="klist">
+      <details class="k" id="s-plugins-name-window-mode" data-q="&lt;name&gt;.window.mode `float` (default) or `tile`.">
+        <summary><code class="key">&lt;name&gt;.window.mode</code><span class="def">&quot;float&quot;</span><span class="one"><code>float</code> (default) or <code>tile</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p><code>float</code> (default) or <code>tile</code>.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">float</span><span class="pill">tile</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[plugins.&quot;&lt;name&gt;&quot;.window]
+mode = &quot;float&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.plugins.&lt;name&gt;.window.mode = &quot;float&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-plugins-name-window-size" data-q="&lt;name&gt;.window.size its size, `[w, h]`, over the plugin&#39;s own (at least 480 × 360).">
+        <summary><code class="key">&lt;name&gt;.window.size</code><span class="def">unset</span><span class="one">Its size, <code>[w, h]</code>, over the plugin's own (at least 480 × 360).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Its size, <code>[w, h]</code>, over the plugin's own (at least 480 × 360).</p>
+
+          <div class="vals"><span class="pill">list of int</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[plugins.&quot;&lt;name&gt;&quot;.window]
+size = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.plugins.&lt;name&gt;.window.size = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-home-manager-options">
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>Home Manager options<span class="muted where">in <code>home.nix</code></span><span class="pill">10</span></summary>
+    <div class="klist">
+      <details class="k" id="s-programs-spectra-plugins" data-q="plugins plugins (a program, a look of qml files, or both), each written as `[plugins.&lt;name&gt;]` in config.toml and placed with a `plugin:&lt;name&gt;` bar entry. a small one defined in config.toml (a command in the bar, like waybar&#39;s `custom`) is `programs.spectra.shell.settings.bar.custom`.">
+        <summary><code class="key">plugins</code><span class="def">{ }</span><span class="one">Plugins (a program, a look of QML files, or both), each written as <code>[plugins.&lt;name&gt;]</code> in config.toml and placed with a <code>plugin:&lt;name&gt;</code> bar entry.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Plugins (a program, a look of QML files, or both), each written as <code>[plugins.&lt;name&gt;]</code> in config.toml and placed with a <code>plugin:&lt;name&gt;</code> bar entry. A small one defined in config.toml (a command in the bar, like Waybar's <code>custom</code>) is <code>programs.spectra.shell.settings.bar.custom</code>.</p>
+
+          <div class="vals"><span class="pill">attribute set of (submodule)</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.plugins = {
+  ws-windows = { src = ./plugins/ws-windows; settings.max = 5; };
+  disk-usage = { package = plugins.packages.${pkgs.system}.disk-usage; };
+};</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-plugins-name-args" data-q="plugins.&lt;name&gt;.args words added to its program&#39;s command (each quoted for the shell).">
+        <summary><code class="key">plugins.&lt;name&gt;.args</code><span class="def">[ ]</span><span class="one">Words added to its program's command (each quoted for the shell).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Words added to its program's command (each quoted for the shell).</p>
+
+          <div class="vals"><span class="pill">list of string</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.plugins.&lt;name&gt;.args = [ ];</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-plugins-name-enable" data-q="plugins.&lt;name&gt;.enable load it.">
+        <summary><code class="key">plugins.&lt;name&gt;.enable</code><span class="def">true</span><span class="one">Load it.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Load it.</p>
+
+          <div class="vals"><span class="pill">boolean</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.plugins.&lt;name&gt;.enable = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-plugins-name-env" data-q="plugins.&lt;name&gt;.env added to its program&#39;s environment.">
+        <summary><code class="key">plugins.&lt;name&gt;.env</code><span class="def">{ }</span><span class="one">Added to its program's environment.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Added to its program's environment.</p>
+
+          <div class="vals"><span class="pill">attribute set of string</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.plugins.&lt;name&gt;.env = { };</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-plugins-name-exec" data-q="plugins.&lt;name&gt;.exec its program&#39;s command (`sh -c`), over the folder&#39;s `[program] exec`; without a folder, a program in `running` mode.">
+        <summary><code class="key">plugins.&lt;name&gt;.exec</code><span class="def">null</span><span class="one">Its program's command (<code>sh -c</code>), over the folder's <code>[program] exec</code>; without a folder, a program in <code>running</code> mode.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Its program's command (<code>sh -c</code>), over the folder's <code>[program] exec</code>; without a folder, a program in <code>running</code> mode.</p>
+
+          <div class="vals"><span class="pill">null or string</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.plugins.&lt;name&gt;.exec = &quot;${pkgs.my-plugin}/bin/my-plugin&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-plugins-name-on-demand" data-q="plugins.&lt;name&gt;.on_demand start a `running` program only while a `plugin:&lt;name&gt;` bar entry places it.">
+        <summary><code class="key">plugins.&lt;name&gt;.on_demand</code><span class="def">false</span><span class="one">Start a <code>running</code> program only while a <code>plugin:&lt;name&gt;</code> bar entry places it.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Start a <code>running</code> program only while a <code>plugin:&lt;name&gt;</code> bar entry places it.</p>
+
+          <div class="vals"><span class="pill">boolean</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.plugins.&lt;name&gt;.on_demand = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-plugins-name-package" data-q="plugins.&lt;name&gt;.package the plugin as a package whose output is its folder (with `plugin.toml`), e.g. the examples repo&#39;s `packages.&lt;system&gt;.disk-usage`; instead of `src`.">
+        <summary><code class="key">plugins.&lt;name&gt;.package</code><span class="def">null</span><span class="one">The plugin as a package whose output is its folder (with <code>plugin.toml</code>), e.g. the examples repo's <code>packages.&lt;system&gt;.disk-usage</code>; instead of <code>src</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The plugin as a package whose output is its folder (with <code>plugin.toml</code>), e.g. the examples repo's <code>packages.&lt;system&gt;.disk-usage</code>; instead of <code>src</code>.</p>
+
+          <div class="vals"><span class="pill">null or package</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.plugins.&lt;name&gt;.package = null;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-plugins-name-src" data-q="plugins.&lt;name&gt;.src the plugin&#39;s folder (with `plugin.toml`), e.g. `./plugins/ws-windows`; checked (`spectra plugin check`) and copied to the nix store. default: `~/.config/spectra/plugins/&lt;name&gt;`.">
+        <summary><code class="key">plugins.&lt;name&gt;.src</code><span class="def">null</span><span class="one">The plugin's folder (with <code>plugin.toml</code>), e.g. <code>./plugins/ws-windows</code>; checked (<code>spectra plugin check</code>) and copied to the Nix store.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The plugin's folder (with <code>plugin.toml</code>), e.g. <code>./plugins/ws-windows</code>; checked (<code>spectra plugin check</code>) and copied to the Nix store. Default: <code>~/.config/spectra/plugins/&lt;name&gt;</code>.</p>
+
+          <div class="vals"><span class="pill">null or absolute path</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.plugins.&lt;name&gt;.src = null;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-plugins-name-unsafe-imports" data-q="plugins.&lt;name&gt;.unsafe_imports let it import what the lint refuses (quickshell.hyprland, mpris, notifications, io): a guardrail against accidents, not a sandbox.">
+        <summary><code class="key">plugins.&lt;name&gt;.unsafe_imports</code><span class="def">false</span><span class="one">Let it import what the lint refuses (Quickshell.Hyprland, Mpris, Notifications, Io): a guardrail against accidents, not a sandbox.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Let it import what the lint refuses (Quickshell.Hyprland, Mpris, Notifications, Io): a guardrail against accidents, not a sandbox.</p>
+
+          <div class="vals"><span class="pill">boolean</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.plugins.&lt;name&gt;.unsafe_imports = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-programs-spectra-plugins-name-widget" data-q="plugins.&lt;name&gt;.widget where its look&#39;s desktop widget goes (`position`, `monitor`, `follow`, `size`); null: no widget.">
+        <summary><code class="key">plugins.&lt;name&gt;.widget</code><span class="def">null</span><span class="one">Where its look's desktop widget goes (<code>position</code>, <code>monitor</code>, <code>follow</code>, <code>size</code>); null: no widget.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Where its look's desktop widget goes (<code>position</code>, <code>monitor</code>, <code>follow</code>, <code>size</code>); null: no widget.</p>
+
+          <div class="vals"><span class="pill">null or (attribute set of anything)</span>
+          </div>
+          <div class="copyline"><span class="muted">home.nix</span><pre><code>programs.spectra.plugins.&lt;name&gt;.widget = {
+  position = &quot;top-right&quot;;
+};</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <p class="muted none" hidden>No setting on this page matches.</p>
+</div>
+
+
+<h2 class="sect" id="defaults">All defaults</h2>
+<div class="c">
+  <div class="tabs">
+  <div class="chips">
+    <input type="radio" name="defaults-tabs" id="defaults-tabs-a" class="t1" checked><label for="defaults-tabs-a">config.toml</label>
+    <input type="radio" name="defaults-tabs" id="defaults-tabs-b" class="t2"><label for="defaults-tabs-b">Nix (home-manager)</label>
+  </div>
+  <div class="pane p1"><pre class="giallo z-code" ><code data-lang="toml"><span class="giallo-l"><span class="z-5 z-i"># config.toml</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>plugins.&quot;&lt;name&gt;&quot;</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>args</span><span class="z-3"> =</span><span class="z-5"> []</span></span>
+<span class="giallo-l"><span>enable</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
+<span class="giallo-l"><span>env</span><span class="z-3"> =</span><span class="z-5"> {}</span></span>
+<span class="giallo-l"><span>on_demand</span><span class="z-3"> =</span><span class="z-15"> false</span></span>
+<span class="giallo-l"><span>settings</span><span class="z-3"> =</span><span class="z-5"> {}</span></span>
+<span class="giallo-l"><span>unsafe_imports</span><span class="z-3"> =</span><span class="z-15"> false</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>plugins.&quot;&lt;name&gt;&quot;.widget</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>follow</span><span class="z-3"> =</span><span class="z-7"> &quot;covered&quot;</span></span>
+<span class="giallo-l"><span>monitor</span><span class="z-3"> =</span><span class="z-7"> &quot;&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>plugins.&quot;&lt;name&gt;&quot;.window</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>mode</span><span class="z-3"> =</span><span class="z-7"> &quot;float&quot;</span></span></code></pre></div>
+  <div class="pane p2"><pre class="giallo z-code" ><code data-lang="nix"><span class="giallo-l"><span>programs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>shell</span><span class="z-3">.</span><span>settings</span><span class="z-3">.</span><span>plugins =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span>  &lt;</span><span class="z-11 z-i">name</span><span>&gt;.</span><span class="z-2">args</span><span class="z-3"> =</span><span class="z-5"> [ ];</span></span>
+<span class="giallo-l"><span>  &lt;</span><span class="z-2">name</span><span>&gt;.</span><span class="z-2">enable</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span>  &lt;</span><span class="z-2">name</span><span>&gt;.</span><span class="z-2">env</span><span class="z-3"> =</span><span class="z-5"> { };</span></span>
+<span class="giallo-l"><span>  &lt;</span><span class="z-2">name</span><span>&gt;.</span><span class="z-2">on_demand</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span>  &lt;</span><span class="z-2">name</span><span>&gt;.</span><span class="z-2">settings</span><span class="z-3"> =</span><span class="z-5"> { };</span></span>
+<span class="giallo-l"><span>  &lt;</span><span class="z-2">name</span><span>&gt;.</span><span class="z-2">unsafe_imports</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span>  &lt;</span><span class="z-2">name</span><span>&gt;.</span><span class="z-2">widget</span><span>.</span><span class="z-2">follow</span><span class="z-3"> =</span><span class="z-7"> &quot;covered&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span>  &lt;</span><span class="z-2">name</span><span>&gt;.</span><span class="z-2">widget</span><span>.</span><span class="z-2">monitor</span><span class="z-3"> =</span><span class="z-7"> &quot;&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span>  &lt;</span><span class="z-2">name</span><span>&gt;.</span><span class="z-2">window</span><span>.</span><span class="z-2">mode</span><span class="z-3"> =</span><span class="z-7"> &quot;float&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-5">}</span><span>;</span></span></code></pre></div>
+</div>
+</div>
+  </main><nav class="toc" aria-label="On this page">
+  <b>On this page</b>
+  <a href="#settings">Settings</a><a class="in" href="#grp-plugins-name">[plugins.&quot;&lt;name&gt;&quot;]</a><a class="in" href="#grp-plugins-name-widget">[plugins.&quot;&lt;name&gt;&quot;.widget]</a><a class="in" href="#grp-plugins-name-window">[plugins.&quot;&lt;name&gt;&quot;.window]</a><a class="in" href="#grp-home-manager-options">Home Manager options</a>
+  <a href="#defaults">All defaults</a>
+</nav>
+</div>
+<footer class="foot">
+  <span>GPL-3.0 · generated from the code at shell v0.10.0</span>
+  <a href="https://github.com/spectra-org">github.com/spectra-org</a>
+</footer>
+
+<script src="https://spectra-org.github.io/master/js/theme.js" defer></script>
+<script src="https://spectra-org.github.io/master/js/settings.js" defer></script>
+<script src="https://spectra-org.github.io/master/js/versions.js" defer></script>
+<script src="https://spectra-org.github.io/master/js/search.js" data-index="https://spectra-org.github.io/master/search_index.en.js" data-lunr="https://spectra-org.github.io/master/elasticlunr.min.js" defer></script>
+</body>
+</html>
