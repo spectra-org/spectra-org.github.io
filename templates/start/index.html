@@ -28,6 +28,13 @@
     <h3><span class="num">4</span>Add the keys</h3>
     <p>Optional: Spectra's binds (launcher, lock, screenshots, …) as a Lua file your <code>hyprland.lua</code> loads; nothing else of your Hyprland config is changed.</p>
     {{ st.keys.nix | markdown | safe }}
+    <p>Then load it from your <code>hyprland.lua</code>:</p>
+    {{ st.keys.lua | markdown | safe }}
+  </div>
+  <div class="c w6">
+    <h3>{{<icon name="deployed_code"/>}}The NixOS parts</h3>
+    <p>Brightness over DDC, screen recording and passkeys need system settings. Import the NixOS module, then turn each on (<code>programs.spectra.brightness.enable</code>, <code>programs.spectra.recording.enable</code>, …).</p>
+    {{ st.nixos.nix | markdown | safe }}
   </div>
   <div class="c w6">
     <h3>{{<icon name="apps"/>}}Only an app?</h3>

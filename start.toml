@@ -35,3 +35,13 @@ nix = '''
 # Spectra's binds and layer rules, written to ~/.config/spectra/hyprland.lua
 programs.spectra.hyprland.enable = true;
 '''
+lua = '''
+-- in your hyprland.lua
+dofile(os.getenv("HOME") .. "/.config/spectra/hyprland.lua")
+'''
+
+[nixos]
+nix = '''
+# configuration.nix
+imports = [ inputs.spectra.nixosModules.default ];
+'''
