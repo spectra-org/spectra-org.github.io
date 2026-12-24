@@ -750,6 +750,30 @@
         "type": "github"
       }
     },
+    "plugins": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "treefmt-nix": [
+          "treefmt-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798024879,
+        "narHash": "sha256-V/rYfhnicNT+4GdG/wJqJwv//vj7IlWnyEI8IwJfejw=",
+        "ref": "master",
+        "rev": "9e3bd86c8320a8708c9bcb8507e0297949232bff",
+        "revCount": 16,
+        "type": "git",
+        "url": "https://github.com/spectra-org/plugins"
+      },
+      "original": {
+        "ref": "master",
+        "type": "git",
+        "url": "https://github.com/spectra-org/plugins"
+      }
+    },
     "root": {
       "inputs": {
         "calendar": "calendar",
@@ -759,6 +783,7 @@
         "import-tree": "import-tree",
         "music": "music",
         "nixpkgs": "nixpkgs",
+        "plugins": "plugins",
         "shell": "shell",
         "theming": "theming",
         "treefmt-nix": "treefmt-nix",
