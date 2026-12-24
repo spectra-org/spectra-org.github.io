@@ -91,7 +91,7 @@ Spectra</a>
   <h1>Other settings</h1>
   <p>Settings no feature page claims yet, straight from the schema.</p>
   <div class="where">
-    <span>Settings in</span><span class="pill">config.toml</span><code>[apps]</code><code>[compat]</code><code>[connect]</code><code>[displays]</code><code>[dock]</code><code>[fingerprint]</code><code>[lid]</code><code>[polkit]</code><code>[shell]</code><code>[welcome]</code>
+    <span>Settings in</span><span class="pill">config.toml</span><code>[apps]</code><code>[compat]</code><code>[connect]</code><code>[displays]</code><code>[dock]</code><code>[fingerprint]</code><code>[lid]</code><code>[polkit]</code><code>[shell]</code><code>[welcome]</code><code>[window]</code>
   </div>
 </div>
 
@@ -302,6 +302,28 @@ max_rows = 6</code></pre><button class="copy" type="button" title="Copy" aria-la
           <div class="copyline"><span class="muted">config.toml</span><pre><code>[connect.sms]
 messages = 30</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
           <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.connect.sms.messages = 30;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-connect-window" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[connect.window]</code><span class="pill">1</span></summary>
+    <div class="klist">
+      <details class="k" id="s-connect-window-decorations" data-q="window.decorations the window&#39;s title bar and buttons (`auto`: its own buttons on a
+floating desktop, none on a tiling one).">
+        <summary><code class="key">window.decorations</code><span class="def">&quot;auto&quot;</span><span class="one">The window's title bar and buttons (<code>auto</code>: its own buttons on a floating desktop, none on a tiling one).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The window's title bar and buttons (<code>auto</code>: its own buttons on a
+floating desktop, none on a tiling one).</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">auto</span><span class="pill">app</span><span class="pill">system</span><span class="pill">none</span>
+          </div>
+          <ul class="valdocs"><li><code>auto</code> The window's own minimize, maximize and close in its header on a
+floating desktop (KDE, GNOME) and nothing on a tiling one
+(Hyprland, sway, niri, river).</li><li><code>app</code> Always the window's own buttons (no desktop title bar).</li><li><code>system</code> The desktop's title bar.</li><li><code>none</code> Neither (the header still moves the window, the edges resize).</li></ul>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[connect.window]
+decorations = &quot;auto&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.connect.window.decorations = &quot;auto&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
         </div>
       </details>
     </div>
@@ -598,6 +620,30 @@ welcome started it; 0: never.</p>
           <div class="copyline"><span class="muted">config.toml</span><pre><code>[welcome]
 signed_in_timeout_min = 10</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
           <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.welcome.signed_in_timeout_min = 10;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-window" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[window]</code><span class="pill">1</span></summary>
+    <div class="klist">
+      <details class="k" id="s-window-decorations" data-q="decorations the title bar and buttons: `auto` is the windows&#39; own minimize,
+maximize and close on a floating desktop (kde, gnome) and none on
+a tiling one.">
+        <summary><code class="key">decorations</code><span class="def">&quot;auto&quot;</span><span class="one">The title bar and buttons: <code>auto</code> is the windows' own minimize, maximize and close on a floating desktop (KDE, GNOME) and none on a tiling one.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The title bar and buttons: <code>auto</code> is the windows' own minimize,
+maximize and close on a floating desktop (KDE, GNOME) and none on
+a tiling one.</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">auto</span><span class="pill">app</span><span class="pill">system</span><span class="pill">none</span>
+          </div>
+          <ul class="valdocs"><li><code>auto</code> The window's own minimize, maximize and close in its header on a
+floating desktop (KDE, GNOME) and nothing on a tiling one
+(Hyprland, sway, niri, river).</li><li><code>app</code> Always the window's own buttons (no desktop title bar).</li><li><code>system</code> The desktop's title bar.</li><li><code>none</code> Neither (the header still moves the window, the edges resize).</li></ul>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[window]
+decorations = &quot;auto&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.window.decorations = &quot;auto&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
         </div>
       </details>
     </div>
@@ -1151,6 +1197,9 @@ extraConfig = config.programs.spectra.theming.files.kitty.includeLine;;</code></
 <span class="giallo-l"><span class="z-5">[</span><span>connect.sms</span><span class="z-5">]</span></span>
 <span class="giallo-l"><span>messages</span><span class="z-3"> =</span><span class="z-15"> 30</span></span>
 <span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>connect.window</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>decorations</span><span class="z-3"> =</span><span class="z-7"> &quot;auto&quot;</span></span>
+<span class="giallo-l"></span>
 <span class="giallo-l"><span class="z-5">[</span><span>displays</span><span class="z-5">]</span></span>
 <span class="giallo-l"><span>confirm_s</span><span class="z-3"> =</span><span class="z-15"> 15</span></span>
 <span class="giallo-l"><span>enable</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
@@ -1175,7 +1224,10 @@ extraConfig = config.programs.spectra.theming.files.kitty.includeLine;;</code></
 <span class="giallo-l"></span>
 <span class="giallo-l"><span class="z-5">[</span><span>welcome</span><span class="z-5">]</span></span>
 <span class="giallo-l"><span>enable</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
-<span class="giallo-l"><span>signed_in_timeout_min</span><span class="z-3"> =</span><span class="z-15"> 10</span></span></code></pre></div>
+<span class="giallo-l"><span>signed_in_timeout_min</span><span class="z-3"> =</span><span class="z-15"> 10</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>window</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>decorations</span><span class="z-3"> =</span><span class="z-7"> &quot;auto&quot;</span></span></code></pre></div>
   <div class="pane p2"><pre class="giallo z-code" ><code data-lang="nix"><span class="giallo-l"><span>programs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>shell</span><span class="z-3">.</span><span>settings</span><span class="z-3">.</span><span>apps =</span><span class="z-5"> {</span></span>
 <span class="giallo-l"><span class="z-2">  calendar</span><span>.</span><span class="z-2">no_account</span><span class="z-3"> =</span><span class="z-7"> &quot;hide&quot;</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  home</span><span>.</span><span class="z-2">no_account</span><span class="z-3"> =</span><span class="z-7"> &quot;hide&quot;</span><span class="z-5">;</span></span>
@@ -1192,6 +1244,7 @@ extraConfig = config.programs.spectra.theming.files.kitty.includeLine;;</code></
 <span class="giallo-l"><span class="z-2">  menu</span><span>.</span><span class="z-2">away</span><span class="z-3"> =</span><span class="z-7"> &quot;show&quot;</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  menu</span><span>.</span><span class="z-2">max_rows</span><span class="z-3"> =</span><span class="z-15"> 6</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  sms</span><span>.</span><span class="z-2">messages</span><span class="z-3"> =</span><span class="z-15"> 30</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  window</span><span>.</span><span class="z-2">decorations</span><span class="z-3"> =</span><span class="z-7"> &quot;auto&quot;</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-5">}</span><span>;</span></span>
 <span class="giallo-l"><span>programs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>shell</span><span class="z-3">.</span><span>settings</span><span class="z-3">.</span><span>displays =</span><span class="z-5"> {</span></span>
 <span class="giallo-l"><span class="z-2">  confirm_s</span><span class="z-3"> =</span><span class="z-15"> 15</span><span class="z-5">;</span></span>
@@ -1218,12 +1271,15 @@ extraConfig = config.programs.spectra.theming.files.kitty.includeLine;;</code></
 <span class="giallo-l"><span>programs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>shell</span><span class="z-3">.</span><span>settings</span><span class="z-3">.</span><span>welcome =</span><span class="z-5"> {</span></span>
 <span class="giallo-l"><span class="z-2">  enable</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  signed_in_timeout_min</span><span class="z-3"> =</span><span class="z-15"> 10</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-5">}</span><span>;</span></span>
+<span class="giallo-l"><span>programs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>shell</span><span class="z-3">.</span><span>settings</span><span class="z-3">.</span><span>window =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">  decorations</span><span class="z-3"> =</span><span class="z-7"> &quot;auto&quot;</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-5">}</span><span>;</span></span></code></pre></div>
 </div>
 </div>
   </main><nav class="toc" aria-label="On this page">
   <b>On this page</b>
-  <a href="#settings">Settings</a><a class="in" href="#grp-apps-calendar">[apps.calendar]</a><a class="in" href="#grp-apps-home">[apps.home]</a><a class="in" href="#grp-apps-music">[apps.music]</a><a class="in" href="#grp-apps-nextcloud">[apps.nextcloud]</a><a class="in" href="#grp-compat">[compat]</a><a class="in" href="#grp-connect-bar">[connect.bar]</a><a class="in" href="#grp-connect">[connect]</a><a class="in" href="#grp-connect-menu">[connect.menu]</a><a class="in" href="#grp-connect-sms">[connect.sms]</a><a class="in" href="#grp-displays">[displays]</a><a class="in" href="#grp-dock">[dock]</a><a class="in" href="#grp-fingerprint">[fingerprint]</a><a class="in" href="#grp-lid">[lid]</a><a class="in" href="#grp-polkit">[polkit]</a><a class="in" href="#grp-shell">[shell]</a><a class="in" href="#grp-welcome">[welcome]</a><a class="in" href="#grp-nixos-options">NixOS options</a><a class="in" href="#grp-home-manager-options">Home Manager options</a>
+  <a href="#settings">Settings</a><a class="in" href="#grp-apps-calendar">[apps.calendar]</a><a class="in" href="#grp-apps-home">[apps.home]</a><a class="in" href="#grp-apps-music">[apps.music]</a><a class="in" href="#grp-apps-nextcloud">[apps.nextcloud]</a><a class="in" href="#grp-compat">[compat]</a><a class="in" href="#grp-connect-bar">[connect.bar]</a><a class="in" href="#grp-connect">[connect]</a><a class="in" href="#grp-connect-menu">[connect.menu]</a><a class="in" href="#grp-connect-sms">[connect.sms]</a><a class="in" href="#grp-connect-window">[connect.window]</a><a class="in" href="#grp-displays">[displays]</a><a class="in" href="#grp-dock">[dock]</a><a class="in" href="#grp-fingerprint">[fingerprint]</a><a class="in" href="#grp-lid">[lid]</a><a class="in" href="#grp-polkit">[polkit]</a><a class="in" href="#grp-shell">[shell]</a><a class="in" href="#grp-welcome">[welcome]</a><a class="in" href="#grp-window">[window]</a><a class="in" href="#grp-nixos-options">NixOS options</a><a class="in" href="#grp-home-manager-options">Home Manager options</a>
   <a href="#defaults">All defaults</a>
 </nav>
 </div>

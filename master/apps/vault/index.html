@@ -803,7 +803,7 @@ keyring = false</code></pre><button class="copy" type="button" title="Copy" aria
     </div>
   </details>
   <details class="grp" id="grp-window" open data-open>
-    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[window]</code><span class="pill">2</span></summary>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[window]</code><span class="pill">3</span></summary>
     <div class="klist">
       <details class="k" id="s-window-close" data-q="window.close what closing it does.">
         <summary><code class="key">window.close</code><span class="def">&quot;hide&quot;</span><span class="one">What closing it does.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
@@ -816,6 +816,23 @@ keyring = false</code></pre><button class="copy" type="button" title="Copy" aria
           <div class="copyline"><span class="muted">vault.toml</span><pre><code>[window]
 close = &quot;hide&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
           <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.window.close = &quot;hide&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-window-decorations" data-q="window.decorations the window&#39;s title bar and buttons (`auto`: its own buttons on a
+floating desktop, none on a tiling one).">
+        <summary><code class="key">window.decorations</code><span class="def">&quot;auto&quot;</span><span class="one">The window's title bar and buttons (<code>auto</code>: its own buttons on a floating desktop, none on a tiling one).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The window's title bar and buttons (<code>auto</code>: its own buttons on a
+floating desktop, none on a tiling one).</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">auto</span><span class="pill">app</span><span class="pill">system</span><span class="pill">none</span>
+          </div>
+          <ul class="valdocs"><li><code>auto</code> The window's own minimize, maximize and close in its header on a
+floating desktop (KDE, GNOME) and nothing on a tiling one
+(Hyprland, sway, niri, river).</li><li><code>app</code> Always the window's own buttons (no desktop title bar).</li><li><code>system</code> The desktop's title bar.</li><li><code>none</code> Neither (the header still moves the window, the edges resize).</li></ul>
+          <div class="copyline"><span class="muted">vault.toml</span><pre><code>[window]
+decorations = &quot;auto&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.vault.settings.window.decorations = &quot;auto&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
         </div>
       </details>
       <details class="k" id="s-window-window" data-q="window.window how it opens (it reopens as left per monitor, except with &quot;rules&quot;).">
@@ -1124,6 +1141,7 @@ window = &quot;float&quot;</code></pre><button class="copy" type="button" title=
 <span class="giallo-l"></span>
 <span class="giallo-l"><span class="z-5">[</span><span>window</span><span class="z-5">]</span></span>
 <span class="giallo-l"><span>close</span><span class="z-3"> =</span><span class="z-7"> &quot;hide&quot;</span></span>
+<span class="giallo-l"><span>decorations</span><span class="z-3"> =</span><span class="z-7"> &quot;auto&quot;</span></span>
 <span class="giallo-l"><span>window</span><span class="z-3"> =</span><span class="z-7"> &quot;float&quot;</span></span></code></pre></div>
   <div class="pane p2"><pre class="giallo z-code" ><code data-lang="nix"><span class="giallo-l"><span>programs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>vault</span><span class="z-3">.</span><span>settings =</span><span class="z-5"> {</span></span>
 <span class="giallo-l"><span class="z-2">  autofill</span><span>.</span><span class="z-2">accessibility</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
@@ -1166,6 +1184,7 @@ window = &quot;float&quot;</code></pre><button class="copy" type="button" title=
 <span class="giallo-l"><span class="z-2">  unlock</span><span>.</span><span class="z-2">fingerprint</span><span>.</span><span class="z-2">max_age_h</span><span class="z-3"> =</span><span class="z-15"> 24</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  unlock</span><span>.</span><span class="z-2">keyring</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  window</span><span>.</span><span class="z-2">close</span><span class="z-3"> =</span><span class="z-7"> &quot;hide&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  window</span><span>.</span><span class="z-2">decorations</span><span class="z-3"> =</span><span class="z-7"> &quot;auto&quot;</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  window</span><span>.</span><span class="z-2">window</span><span class="z-3"> =</span><span class="z-7"> &quot;float&quot;</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-5">}</span><span>;</span></span></code></pre></div>
 </div>

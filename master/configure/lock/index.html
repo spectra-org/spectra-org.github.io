@@ -219,16 +219,16 @@ enable = true</code></pre><button class="copy" type="button" title="Copy" aria-l
           <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.lock.enable = true;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
         </div>
       </details>
-      <details class="k" id="s-lock-sleep-wait-ms" data-q="sleep_wait_ms how long sleep waits for the lock, in ms (0-4500, default 2000).">
-        <summary><code class="key">sleep_wait_ms</code><span class="def">2000</span><span class="one">How long sleep waits for the lock, in ms (0-4500, default 2000).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+      <details class="k" id="s-lock-sleep-wait-ms" data-q="sleep_wait_ms how long sleep waits for the whole lock, in ms (0-4500, default 4000).">
+        <summary><code class="key">sleep_wait_ms</code><span class="def">4000</span><span class="one">How long sleep waits for the whole lock, in ms (0-4500, default 4000).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
         <div class="more">
-          <p>How long sleep waits for the lock, in ms (0-4500, default 2000).</p>
+          <p>How long sleep waits for the whole lock, in ms (0-4500, default 4000).</p>
 
           <div class="vals"><span class="pill">int</span>
           </div>
           <div class="copyline"><span class="muted">config.toml</span><pre><code>[lock]
-sleep_wait_ms = 2000</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
-          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.lock.sleep_wait_ms = 2000;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+sleep_wait_ms = 4000</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.lock.sleep_wait_ms = 4000;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
         </div>
       </details>
     </div>
@@ -499,7 +499,7 @@ fingerprint = &quot;auto&quot;</code></pre><button class="copy" type="button" ti
 <span class="giallo-l"><span>on_lock</span><span class="z-3"> =</span><span class="z-5"> []</span></span>
 <span class="giallo-l"><span>on_unlock</span><span class="z-3"> =</span><span class="z-5"> []</span></span>
 <span class="giallo-l"><span>privacy</span><span class="z-3"> =</span><span class="z-5"> {}</span></span>
-<span class="giallo-l"><span>sleep_wait_ms</span><span class="z-3"> =</span><span class="z-15"> 2000</span></span>
+<span class="giallo-l"><span>sleep_wait_ms</span><span class="z-3"> =</span><span class="z-15"> 4000</span></span>
 <span class="giallo-l"><span>unlock_to</span><span class="z-3"> =</span><span class="z-7"> &quot;desktop&quot;</span></span>
 <span class="giallo-l"><span>widgets</span><span class="z-3"> =</span><span class="z-7"> &quot;cards&quot;</span></span>
 <span class="giallo-l"></span>
@@ -524,7 +524,7 @@ fingerprint = &quot;auto&quot;</code></pre><button class="copy" type="button" ti
 <span class="giallo-l"><span class="z-2">  on_lock</span><span class="z-3"> =</span><span class="z-5"> [ ];</span></span>
 <span class="giallo-l"><span class="z-2">  on_unlock</span><span class="z-3"> =</span><span class="z-5"> [ ];</span></span>
 <span class="giallo-l"><span class="z-2">  privacy</span><span class="z-3"> =</span><span class="z-5"> { };</span></span>
-<span class="giallo-l"><span class="z-2">  sleep_wait_ms</span><span class="z-3"> =</span><span class="z-15"> 2000</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  sleep_wait_ms</span><span class="z-3"> =</span><span class="z-15"> 4000</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  unlock_to</span><span class="z-3"> =</span><span class="z-7"> &quot;desktop&quot;</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  widgets</span><span class="z-3"> =</span><span class="z-7"> &quot;cards&quot;</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-5">}</span><span>;</span></span></code></pre></div>

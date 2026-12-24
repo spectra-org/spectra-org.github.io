@@ -328,7 +328,7 @@ sharing = &quot;busy&quot;</code></pre><button class="copy" type="button" title=
     </div>
   </details>
   <details class="grp" id="grp-the-window" open data-open>
-    <summary><span class="ms" aria-hidden="true">chevron_right</span>The window<span class="pill">2</span></summary>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>The window<span class="pill">3</span></summary>
     <div class="klist">
       <details class="k" id="s-window-close" data-q="window.close closing hides the window (the process stays) or ends the app.">
         <summary><code class="key">window.close</code><span class="def">&quot;hide&quot;</span><span class="one">Closing hides the window (the process stays) or ends the app.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
@@ -340,6 +340,28 @@ sharing = &quot;busy&quot;</code></pre><button class="copy" type="button" title=
           <div class="copyline"><span class="muted">calendar.toml</span><pre><code>[window]
 close = &quot;hide&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
           <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.calendar.settings.window.close = &quot;hide&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-window-decorations" data-q="window.decorations the window&#39;s title bar and buttons: `auto` is its own minimize,
+maximize and close in the header on a floating desktop (kde, gnome)
+and nothing on a tiling one (hyprland, sway, niri, river); `app`
+always its own buttons (no desktop title bar); `system` the
+desktop&#39;s title bar; `none` neither (the header still moves the
+window, the edges resize).">
+        <summary><code class="key">window.decorations</code><span class="def">&quot;auto&quot;</span><span class="one">The window's title bar and buttons: <code>auto</code> is its own minimize, maximize and close in the header on a floating desktop (KDE, GNOME) and nothing on a tiling one (Hyprland, sway, niri, river); <code>app</code> always its own buttons (no desktop title bar); <code>system</code> the desktop's title bar; <code>none</code> neither (the header still moves the window, the edges resize).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The window's title bar and buttons: <code>auto</code> is its own minimize,
+maximize and close in the header on a floating desktop (KDE, GNOME)
+and nothing on a tiling one (Hyprland, sway, niri, river); <code>app</code>
+always its own buttons (no desktop title bar); <code>system</code> the
+desktop's title bar; <code>none</code> neither (the header still moves the
+window, the edges resize).</p>
+
+          <div class="vals"><span class="pill">enum</span><span class="pill on">auto</span><span class="pill">app</span><span class="pill">system</span><span class="pill">none</span>
+          </div>
+          <div class="copyline"><span class="muted">calendar.toml</span><pre><code>[window]
+decorations = &quot;auto&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.calendar.settings.window.decorations = &quot;auto&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
         </div>
       </details>
       <details class="k" id="s-window-window" data-q="window.window how the window is placed: opened about 1760x1040 so hyprland floats
@@ -690,6 +712,7 @@ app; with <code>password_file</code> / <code>password_command</code> it needs no
 <span class="giallo-l"></span>
 <span class="giallo-l"><span class="z-5">[</span><span>window</span><span class="z-5">]</span></span>
 <span class="giallo-l"><span>close</span><span class="z-3"> =</span><span class="z-7"> &quot;hide&quot;</span></span>
+<span class="giallo-l"><span>decorations</span><span class="z-3"> =</span><span class="z-7"> &quot;auto&quot;</span></span>
 <span class="giallo-l"><span>sidebar</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
 <span class="giallo-l"><span>view</span><span class="z-3"> =</span><span class="z-7"> &quot;week&quot;</span></span>
 <span class="giallo-l"><span>window</span><span class="z-3"> =</span><span class="z-7"> &quot;float&quot;</span></span></code></pre></div>
@@ -718,6 +741,7 @@ app; with <code>password_file</code> / <code>password_command</code> it needs no
 <span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">toggles</span><span class="z-3"> =</span><span class="z-7"> &quot;sheet&quot;</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  widget</span><span>.</span><span class="z-2">view</span><span class="z-3"> =</span><span class="z-7"> &quot;agenda&quot;</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  window</span><span>.</span><span class="z-2">close</span><span class="z-3"> =</span><span class="z-7"> &quot;hide&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  window</span><span>.</span><span class="z-2">decorations</span><span class="z-3"> =</span><span class="z-7"> &quot;auto&quot;</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  window</span><span>.</span><span class="z-2">sidebar</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  window</span><span>.</span><span class="z-2">view</span><span class="z-3"> =</span><span class="z-7"> &quot;week&quot;</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  window</span><span>.</span><span class="z-2">window</span><span class="z-3"> =</span><span class="z-7"> &quot;float&quot;</span><span class="z-5">;</span></span>

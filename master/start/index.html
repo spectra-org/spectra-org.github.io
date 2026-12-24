@@ -120,6 +120,15 @@ them at build time) or by hand in TOML; every page shows both.</p>
     <p>Optional: Spectra's binds (launcher, lock, screenshots, …) as a Lua file your <code>hyprland.lua</code> loads; nothing else of your Hyprland config is changed.</p>
     <pre class="giallo z-code" ><code data-lang="nix"><span class="giallo-l"><span class="z-5 z-i"># Spectra&#39;s binds and layer rules, written to ~/.config/spectra/hyprland.lua</span></span>
 <span class="giallo-l"><span>programs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>hyprland</span><span class="z-3">.</span><span>enable =</span><span class="z-10"> true</span><span>;</span></span></code></pre>
+    <p>Then load it from your <code>hyprland.lua</code>:</p>
+    <pre class="giallo z-code" ><code data-lang="lua"><span class="giallo-l"><span class="z-5 z-i">-- in your hyprland.lua</span></span>
+<span class="giallo-l"><span class="z-2 z-i">dofile</span><span>(</span><span class="z-2 z-i">os.getenv</span><span>(</span><span class="z-7">&quot;HOME&quot;</span><span>) </span><span class="z-3">..</span><span class="z-7"> &quot;/.config/spectra/hyprland.lua&quot;</span><span>)</span></span></code></pre>
+  </div>
+  <div class="c w6">
+    <h3><span class="ms" aria-hidden="true">deployed_code</span>The NixOS parts</h3>
+    <p>Brightness over DDC, screen recording and passkeys need system settings. Import the NixOS module, then turn each on (<code>programs.spectra.brightness.enable</code>, <code>programs.spectra.recording.enable</code>, …).</p>
+    <pre class="giallo z-code" ><code data-lang="nix"><span class="giallo-l"><span class="z-5 z-i"># configuration.nix</span></span>
+<span class="giallo-l"><span>imports =</span><span class="z-5"> [</span><span> inputs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>nixosModules</span><span class="z-3">.</span><span>default</span><span class="z-5"> ]</span><span>;</span></span></code></pre>
   </div>
   <div class="c w6">
     <h3><span class="ms" aria-hidden="true">apps</span>Only an app?</h3>
