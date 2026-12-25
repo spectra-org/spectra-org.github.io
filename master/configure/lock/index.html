@@ -433,7 +433,7 @@ pam_dir = …</code></pre><button class="copy" type="button" title="Copy" aria-l
     </div>
   </details>
   <details class="grp" id="grp-more" open data-open>
-    <summary><span class="ms" aria-hidden="true">chevron_right</span>More<span class="pill">2</span></summary>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>More<span class="pill">3</span></summary>
     <div class="klist">
       <details class="k" id="s-lock-battery-look" data-q="battery.look `devices` (a devices card with a row per device, default) or `power`
 (a power card with a ring per device).">
@@ -466,6 +466,22 @@ fingerprint = &quot;auto&quot;</code></pre><button class="copy" type="button" ti
           <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.lock.fingerprint = &quot;auto&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
         </div>
       </details>
+      <details class="k" id="s-lock-fingerprint-fresh-ms" data-q="fingerprint_fresh_ms a finger match this soon (ms, 0-10000) after the reader first asks,
+after a lock or a wake, is ignored and the reader asked again: a reader
+in the power button keeps the press that woke the machine. 0: off.">
+        <summary><code class="key">fingerprint_fresh_ms</code><span class="def">1500</span><span class="one">A finger match this soon (ms, 0-10000) after the reader first asks, after a lock or a wake, is ignored and the reader asked again: a reader in the power button keeps the press that woke the machine.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>A finger match this soon (ms, 0-10000) after the reader first asks,
+after a lock or a wake, is ignored and the reader asked again: a reader
+in the power button keeps the press that woke the machine. 0: off.</p>
+
+          <div class="vals"><span class="pill">int 0–10000</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[lock]
+fingerprint_fresh_ms = 1500</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.lock.fingerprint_fresh_ms = 1500;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
     </div>
   </details>
   <p class="muted none" hidden>No setting on this page matches.</p>
@@ -493,6 +509,7 @@ fingerprint = &quot;auto&quot;</code></pre><button class="copy" type="button" ti
 <span class="giallo-l"><span>enable</span><span class="z-3"> =</span><span class="z-15"> true</span></span>
 <span class="giallo-l"><span>entries</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7">&quot;clock&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;date&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;password&quot;</span><span class="z-5">]</span></span>
 <span class="giallo-l"><span>fingerprint</span><span class="z-3"> =</span><span class="z-7"> &quot;auto&quot;</span></span>
+<span class="giallo-l"><span>fingerprint_fresh_ms</span><span class="z-3"> =</span><span class="z-15"> 1500</span></span>
 <span class="giallo-l"><span>input</span><span class="z-3"> =</span><span class="z-7"> &quot;main&quot;</span></span>
 <span class="giallo-l"><span>layout</span><span class="z-3"> =</span><span class="z-7"> &quot;split&quot;</span></span>
 <span class="giallo-l"><span>lock_from</span><span class="z-3"> =</span><span class="z-7"> &quot;desktop&quot;</span></span>
@@ -518,6 +535,7 @@ fingerprint = &quot;auto&quot;</code></pre><button class="copy" type="button" ti
 <span class="giallo-l"><span class="z-2">  enable</span><span class="z-3"> =</span><span class="z-10"> true</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  entries</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7"> &quot;clock&quot; &quot;date&quot; &quot;password&quot;</span><span class="z-5"> ];</span></span>
 <span class="giallo-l"><span class="z-2">  fingerprint</span><span class="z-3"> =</span><span class="z-7"> &quot;auto&quot;</span><span class="z-5">;</span></span>
+<span class="giallo-l"><span class="z-2">  fingerprint_fresh_ms</span><span class="z-3"> =</span><span class="z-15"> 1500</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  input</span><span class="z-3"> =</span><span class="z-7"> &quot;main&quot;</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  layout</span><span class="z-3"> =</span><span class="z-7"> &quot;split&quot;</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  lock_from</span><span class="z-3"> =</span><span class="z-7"> &quot;desktop&quot;</span><span class="z-5">;</span></span>
