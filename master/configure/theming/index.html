@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Other programs · Spectra</title>
 <meta name="description" content="A context-aware desktop shell for Hyprland: every setting, generated from the code.">
-<link rel="stylesheet" href="https://spectra-org.github.io/master/main.css?h=cafe5a27f01df6df9eef">
+<link rel="stylesheet" href="https://spectra-org.github.io/master/main.css?h=96c9bb82d07465fdd8fd">
 <link rel="icon" href="https://spectra-org.github.io/master/favicon.svg?h=a299a0a76ea6b7788783" type="image/svg+xml">
 <link rel="icon" href="https://spectra-org.github.io/master/favicon-32.png?h=a1d7cd50e079eb4b78dc" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="https://spectra-org.github.io/master/apple-touch-icon.png?h=de038782777649a35874"><style>
 @font-face{font-family:Rubik;src:url("https://spectra-org.github.io/master/fonts/rubik.woff2?h=8f1000896190661bcbbe") format("woff2");font-weight:300 700;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url("https://spectra-org.github.io/master/fonts/jetbrains-mono.woff2?h=17f8439a32b0cf236a80") format("woff2");font-weight:400 700;font-display:swap}
-@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/master/fonts/material-symbols.woff2?h=542cd5089ceb5d951059") format("woff2");font-display:block}
+@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/master/fonts/material-symbols.woff2?h=34c2218142e5dee182fc") format("woff2");font-display:block}
 </style>
 <noscript><style>.ms{visibility:visible!important}</style></noscript>
 <script>document.fonts&&document.fonts.load('20px "Material Symbols Rounded"',"home").then(function(f){if(f.length)document.documentElement.classList.add("icons")})</script>
@@ -148,6 +148,69 @@ back with one command.</p>
     <label class="find"><span class="ms" aria-hidden="true">search</span><input type="search" placeholder="Find a setting on this page" aria-label="Find a setting on this page" data-find></label>
     <p class="muted">Each goes into <code>theming.toml</code>; in Nix under <code class="nixpath">programs.spectra.theming.settings</code>.</p>
   </div>
+  <details class="grp" id="grp-cursor" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[cursor]</code><span class="pill">4</span></summary>
+    <div class="klist">
+      <details class="k" id="s-cursor-fallback" data-q="cursor.fallback the cursor theme hyprland gets back at `off` and a revert (a name for
+`hyprctl setcursor`); none: hyprland keeps theming&#39;s until its
+restart. home manager: stylix&#39;s cursor name.">
+        <summary><code class="key">cursor.fallback</code><span class="def">unset</span><span class="one">The cursor theme Hyprland gets back at <code>off</code> and a revert (a name for <code>hyprctl setcursor</code>); none: Hyprland keeps theming's until its restart.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The cursor theme Hyprland gets back at <code>off</code> and a revert (a name for
+<code>hyprctl setcursor</code>); none: Hyprland keeps theming's until its
+restart. Home Manager: Stylix's cursor name.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">theming.toml</span><pre><code>[cursor]
+fallback = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.theming.settings.cursor.fallback = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-cursor-hyprctl" data-q="cursor.hyprctl the hyprctl command. default: `hyprctl` from path.">
+        <summary><code class="key">cursor.hyprctl</code><span class="def">unset</span><span class="one">The hyprctl command.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The hyprctl command. Default: <code>hyprctl</code> from PATH.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">theming.toml</span><pre><code>[cursor]
+hyprctl = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.theming.settings.cursor.hyprctl = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-cursor-size" data-q="cursor.size the cursor size in px (hyprland&#39;s; the xcursor files hold it, 1.5×
+and 2×). default 24; home manager: stylix&#39;s.">
+        <summary><code class="key">cursor.size</code><span class="def">unset</span><span class="one">The cursor size in px (Hyprland's; the XCursor files hold it, 1.5× and 2×).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The cursor size in px (Hyprland's; the XCursor files hold it, 1.5×
+and 2×). Default 24; Home Manager: Stylix's.</p>
+
+          <div class="vals"><span class="pill">int 8–256</span>
+          </div>
+          <div class="copyline"><span class="muted">theming.toml</span><pre><code>[cursor]
+size = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.theming.settings.cursor.size = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-cursor-source" data-q="cursor.source the cursor theme to recolour: its folder, with svg cursors in
+`cursors_scalable/` (catppuccin-cursors, any flavour). needed by the
+`cursor` target. home manager: stylix&#39;s cursor.">
+        <summary><code class="key">cursor.source</code><span class="def">unset</span><span class="one">The cursor theme to recolour: its folder, with SVG cursors in <code>cursors_scalable/</code> (catppuccin-cursors, any flavour).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The cursor theme to recolour: its folder, with SVG cursors in
+<code>cursors_scalable/</code> (catppuccin-cursors, any flavour). Needed by the
+<code>cursor</code> target. Home Manager: Stylix's cursor.</p>
+
+          <div class="vals"><span class="pill">string</span>
+          </div>
+          <div class="copyline"><span class="muted">theming.toml</span><pre><code>[cursor]
+source = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.theming.settings.cursor.source = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
   <details class="grp" id="grp-dconf" open data-open>
     <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[dconf]</code><span class="pill">1</span></summary>
     <div class="klist">
@@ -232,7 +295,7 @@ in ms. Default 300.</p>
 `vesktop`, `fish`, `nvim`, `starship`, `obsidian`, `gtk`, `zen`,
 `zen-web`, `vimium`, `icons`, `palette` (palette.yaml and palette.json, the
 base16 colours for other tools), `kvantum` (a kvantum theme `spectra`,
-for qt apps at their start), `dconf` (only the ones listed and enabled run; `starship` needs
+for qt apps at their start), `cursor` (the `cursor` table), `dconf` (only the ones listed and enabled run; `starship` needs
 `template`, your starship.toml with `palette = &quot;spectra&quot;`; `zen-web`
 needs `web`); any other name is your own and needs `template` and `file`.">
         <summary><code class="key">targets</code><span class="def">table of tables</span><span class="one">Targets by name.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
@@ -241,7 +304,7 @@ needs `web`); any other name is your own and needs `template` and `file`.">
 <code>vesktop</code>, <code>fish</code>, <code>nvim</code>, <code>starship</code>, <code>obsidian</code>, <code>gtk</code>, <code>zen</code>,
 <code>zen-web</code>, <code>vimium</code>, <code>icons</code>, <code>palette</code> (palette.yaml and palette.json, the
 base16 colours for other tools), <code>kvantum</code> (a Kvantum theme <code>Spectra</code>,
-for Qt apps at their start), <code>dconf</code> (only the ones listed and enabled run; <code>starship</code> needs
+for Qt apps at their start), <code>cursor</code> (the <code>cursor</code> table), <code>dconf</code> (only the ones listed and enabled run; <code>starship</code> needs
 <code>template</code>, your starship.toml with <code>palette = "spectra"</code>; <code>zen-web</code>
 needs <code>web</code>); any other name is your own and needs <code>template</code> and <code>file</code>.</p>
 
@@ -575,7 +638,7 @@ light_frames = []</code></pre><button class="copy" type="button" title="Copy" ar
   </main><nav class="toc" aria-label="On this page">
   <b>On this page</b>
   <a href="#alone">On its own</a><a href="#shell">With the shell</a><a href="#supported">Supported</a>
-  <a href="#settings">Settings</a><a class="in" href="#grp-dconf">[dconf]</a><a class="in" href="#grp-general">General</a><a class="in" href="#grp-icons">[icons]</a><a class="in" href="#grp-icons-variants">[icons.variants]</a><a class="in" href="#grp-kvantum">[kvantum]</a><a class="in" href="#grp-obsidian">[obsidian]</a><a class="in" href="#grp-prism">[prism]</a><a class="in" href="#grp-vesktop">[vesktop]</a><a class="in" href="#grp-web">[web]</a><a class="in" href="#grp-zen">[zen]</a>
+  <a href="#settings">Settings</a><a class="in" href="#grp-cursor">[cursor]</a><a class="in" href="#grp-dconf">[dconf]</a><a class="in" href="#grp-general">General</a><a class="in" href="#grp-icons">[icons]</a><a class="in" href="#grp-icons-variants">[icons.variants]</a><a class="in" href="#grp-kvantum">[kvantum]</a><a class="in" href="#grp-obsidian">[obsidian]</a><a class="in" href="#grp-prism">[prism]</a><a class="in" href="#grp-vesktop">[vesktop]</a><a class="in" href="#grp-web">[web]</a><a class="in" href="#grp-zen">[zen]</a>
   <a href="#defaults">All defaults</a>
 </nav>
 </div>

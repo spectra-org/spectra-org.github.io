@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plugins · Spectra</title>
 <meta name="description" content="A context-aware desktop shell for Hyprland: every setting, generated from the code.">
-<link rel="stylesheet" href="https://spectra-org.github.io/master/main.css?h=cafe5a27f01df6df9eef">
+<link rel="stylesheet" href="https://spectra-org.github.io/master/main.css?h=96c9bb82d07465fdd8fd">
 <link rel="icon" href="https://spectra-org.github.io/master/favicon.svg?h=a299a0a76ea6b7788783" type="image/svg+xml">
 <link rel="icon" href="https://spectra-org.github.io/master/favicon-32.png?h=a1d7cd50e079eb4b78dc" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="https://spectra-org.github.io/master/apple-touch-icon.png?h=de038782777649a35874"><style>
 @font-face{font-family:Rubik;src:url("https://spectra-org.github.io/master/fonts/rubik.woff2?h=8f1000896190661bcbbe") format("woff2");font-weight:300 700;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url("https://spectra-org.github.io/master/fonts/jetbrains-mono.woff2?h=17f8439a32b0cf236a80") format("woff2");font-weight:400 700;font-display:swap}
-@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/master/fonts/material-symbols.woff2?h=542cd5089ceb5d951059") format("woff2");font-display:block}
+@font-face{font-family:"Material Symbols Rounded";src:url("https://spectra-org.github.io/master/fonts/material-symbols.woff2?h=34c2218142e5dee182fc") format("woff2");font-display:block}
 </style>
 <noscript><style>.ms{visibility:visible!important}</style></noscript>
 <script>document.fonts&&document.fonts.load('20px "Material Symbols Rounded"',"home").then(function(f){if(f.length)document.documentElement.classList.add("icons")})</script>
@@ -97,6 +97,759 @@ shell's look and keeps it from taking the shell down when it fails.</p>
     <span>Settings in</span><span class="pill">config.toml</span><code>[plugins]</code>
   </div>
 </div>
+<h2 class="sect" id="what">What plugins are</h2>
+<p class="muted">A plugin adds your own entry to the bar. It is a folder with a <code>plugin.toml</code> and one or both of two parts.</p>
+<div class="bento">
+  <div class="c w2">
+    <h3><span class="ms" aria-hidden="true">terminal</span>A program</h3><p>Any command or program, in any language. It gives the data: the entry's text and icon, popup rows, notifications. Spectra draws them in its own style.</p>
+
+  </div>
+  <div class="c w2">
+    <h3><span class="ms" aria-hidden="true">code_blocks</span>A look</h3><p>QML files that draw the entry, popup or widget your own way.</p>
+
+  </div>
+  <div class="c w2">
+    <h3><span class="ms" aria-hidden="true">extension</span>Both</h3><p>The program gives the data, the look draws it and sends the program messages.</p>
+
+  </div>
+</div>
+<h2 class="sect" id="use">Using a plugin</h2>
+<p class="muted">Add it to the bar, and Spectra runs it.</p>
+<div class="bento">
+  <div class="c w3">
+    <h3><span class="ms" aria-hidden="true">add_circle</span>Add one</h3><ol class="list">
+<li>Put its folder in <code>~/.config/spectra/plugins/</code>.</li>
+<li>Add <code>plugin:&lt;name&gt;</code> to the bar's entries.</li>
+<li>Save the config.</li>
+</ol>
+<pre class="giallo z-code" ><code data-lang="toml"><span class="giallo-l"><span class="z-5">[</span><span>bar</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>entries</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7">&quot;workspaces&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;plugin:world-clock&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;clock&quot;</span><span class="z-5">]</span></span></code></pre>
+  </div>
+  <div class="c w3">
+    <h3><span class="ms" aria-hidden="true">healing</span>If one breaks</h3><p>Spectra restarts it a few times, then stops it and tells you. The rest of the shell keeps running. Settings › Plugins shows its log and a Restart button.</p>
+
+  </div>
+</div>
+<h2 class="sect" id="make">Making a plugin</h2>
+<p class="muted">Start from the smallest one. The guides go step by step.</p>
+<div class="bento">
+  <div class="c w6">
+    <h3><span class="ms" aria-hidden="true">description</span>The smallest ones</h3>
+    <div class="tabs">
+  <div class="chips">
+    <input type="radio" name="make-1" id="make-1-a" class="t1" checked><label for="make-1-a">A program</label>
+    <input type="radio" name="make-1" id="make-1-b" class="t2"><label for="make-1-b">A look</label><input type="radio" name="make-1" id="make-1-c" class="t3"><label for="make-1-c">Both</label>
+  </div>
+  <div class="pane p1"><p>A folder with this one file. Guide: <a rel="external" href="https://github.com/spectra-org/shell/blob/master/docs/plugins/program.md">the program</a>.</p>
+<p><a rel="external" href="https://github.com/spectra-org/shell/blob/master/docs/examples/plugins/free-space/plugin.toml"><code>free-space/plugin.toml</code></a></p>
+<pre class="giallo z-code" ><code data-lang="toml"><span class="giallo-l"><span class="z-5 z-i"># The smallest plugin with a program: free space on /, every minute.</span></span>
+<span class="giallo-l"><span>name</span><span class="z-3"> =</span><span class="z-7"> &quot;free-space&quot;</span></span>
+<span class="giallo-l"><span>version</span><span class="z-3"> =</span><span class="z-7"> &quot;0.1.0&quot;</span></span>
+<span class="giallo-l"><span>api</span><span class="z-3"> =</span><span class="z-7"> &quot;1&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>program</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>exec</span><span class="z-3"> =</span><span class="z-7"> &quot;df -h --output=avail / | tail -n 1 | tr -d &#39; &#39;&quot;</span></span>
+<span class="giallo-l"><span>interval</span><span class="z-3"> =</span><span class="z-15"> 60</span></span>
+<span class="giallo-l"><span>icon</span><span class="z-3"> =</span><span class="z-7"> &quot;hard_drive&quot;</span></span></code></pre></div>
+  <div class="pane p2"><p>A folder with these two files. Guide: <a rel="external" href="https://github.com/spectra-org/shell/blob/master/docs/plugins/look.md">the look</a>.</p>
+<p><a rel="external" href="https://github.com/spectra-org/shell/blob/master/docs/examples/plugins/window-count/plugin.toml"><code>window-count/plugin.toml</code></a></p>
+<pre class="giallo z-code" ><code data-lang="toml"><span class="giallo-l"><span class="z-5 z-i"># The smallest plugin with a look: how many windows are open.</span></span>
+<span class="giallo-l"><span>name</span><span class="z-3"> =</span><span class="z-7"> &quot;window-count&quot;</span></span>
+<span class="giallo-l"><span>version</span><span class="z-3"> =</span><span class="z-7"> &quot;0.1.0&quot;</span></span>
+<span class="giallo-l"><span>api</span><span class="z-3"> =</span><span class="z-7"> &quot;1&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>look</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>bar</span><span class="z-3"> =</span><span class="z-7"> &quot;Bar.qml&quot;</span></span></code></pre>
+<p><a rel="external" href="https://github.com/spectra-org/shell/blob/master/docs/examples/plugins/window-count/Bar.qml"><code>window-count/Bar.qml</code></a></p>
+<pre class="giallo z-code" ><code data-lang="qml"><span class="giallo-l"><span class="z-9">import</span><span class="z-11 z-i"> QtQuick</span></span>
+<span class="giallo-l"><span class="z-9">import</span><span class="z-11 z-i"> Spectra</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5 z-i">// How many windows are open, in a pill.</span></span>
+<span class="giallo-l"><span class="z-12 z-i">Rectangle</span><span> {</span></span>
+<span class="giallo-l"><span class="z-9">    property var</span><span class="z-11 z-i"> plugin</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-11 z-i">    implicitWidth</span><span>: Spectra</span><span class="z-3">.</span><span>look</span><span class="z-3">.</span><span>barPillWidth</span></span>
+<span class="giallo-l"><span class="z-11 z-i">    implicitHeight</span><span>: Spectra</span><span class="z-3">.</span><span>look</span><span class="z-3">.</span><span>control</span><span class="z-3">.</span><span>sm</span></span>
+<span class="giallo-l"><span class="z-11 z-i">    radius</span><span>: width</span><span class="z-3"> /</span><span class="z-15"> 2</span></span>
+<span class="giallo-l"><span class="z-11 z-i">    color</span><span>: Spectra</span><span class="z-3">.</span><span>theme</span><span class="z-3">.</span><span>surfaceContainerHigh</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-12 z-i">    Text</span><span> {</span></span>
+<span class="giallo-l"><span class="z-11 z-i">        anchors</span><span>.</span><span class="z-11 z-i">centerIn</span><span>: parent</span></span>
+<span class="giallo-l"><span class="z-11 z-i">        text</span><span>: Spectra</span><span class="z-3">.</span><span>windows</span><span class="z-3">.</span><span>length</span></span>
+<span class="giallo-l"><span class="z-11 z-i">        color</span><span>: Spectra</span><span class="z-3">.</span><span>theme</span><span class="z-3">.</span><span>primary</span></span>
+<span class="giallo-l"><span class="z-11 z-i">        font</span><span>.</span><span class="z-11 z-i">pixelSize</span><span>: Spectra</span><span class="z-3">.</span><span>look</span><span class="z-3">.</span><span>type</span><span class="z-3">.</span><span>title</span><span class="z-3">.</span><span>size</span></span>
+<span class="giallo-l"><span class="z-11 z-i">        font</span><span>.</span><span class="z-11 z-i">family</span><span>: Spectra</span><span class="z-3">.</span><span>look</span><span class="z-3">.</span><span>fontFamily</span></span>
+<span class="giallo-l"><span>    }</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre></div><div class="pane p3"><p>The program counts, the look draws the count and sends a click.</p>
+<p><a rel="external" href="https://github.com/spectra-org/shell/blob/master/docs/examples/plugins/counter/plugin.toml"><code>counter/plugin.toml</code></a></p>
+<pre class="giallo z-code" ><code data-lang="toml"><span class="giallo-l"><span class="z-5 z-i"># A program and a look together: the program counts, the look draws it.</span></span>
+<span class="giallo-l"><span>name</span><span class="z-3"> =</span><span class="z-7"> &quot;counter&quot;</span></span>
+<span class="giallo-l"><span>version</span><span class="z-3"> =</span><span class="z-7"> &quot;0.1.0&quot;</span></span>
+<span class="giallo-l"><span>api</span><span class="z-3"> =</span><span class="z-7"> &quot;1.1&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>program</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>exec</span><span class="z-3"> =</span><span class="z-7"> &quot;./counter&quot;</span></span>
+<span class="giallo-l"><span>mode</span><span class="z-3"> =</span><span class="z-7"> &quot;running&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>look</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>bar</span><span class="z-3"> =</span><span class="z-7"> &quot;Bar.qml&quot;</span></span></code></pre>
+<p><a rel="external" href="https://github.com/spectra-org/shell/blob/master/docs/examples/plugins/counter/counter"><code>counter/counter</code></a></p>
+<pre class="giallo z-code" ><code data-lang="python"><span class="giallo-l"><span class="z-5 z-i">#!/usr/bin/env python3</span></span>
+<span class="giallo-l"><span class="z-7">&quot;&quot;&quot;Counts what its look sends; the look draws the count.&quot;&quot;&quot;</span></span>
+<span class="giallo-l"><span class="z-9">import</span><span> json</span></span>
+<span class="giallo-l"><span class="z-9">import</span><span> sys</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">def</span><span class="z-2 z-i"> send</span><span class="z-5">(</span><span class="z-3">**</span><span class="z-11 z-i">message</span><span class="z-5">):</span></span>
+<span class="giallo-l"><span class="z-15 z-i">    print</span><span class="z-5">(</span><span>json</span><span class="z-5">.</span><span class="z-2">dumps</span><span class="z-5">(</span><span>message</span><span class="z-5">),</span><span class="z-11 z-i"> flush</span><span class="z-3">=</span><span class="z-15">True</span><span class="z-5">)</span><span class="z-5 z-i">  # unflushed lines never arrive</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2">send</span><span class="z-5">(</span><span class="z-11 z-i">type</span><span class="z-3">=</span><span class="z-7">&quot;hello&quot;</span><span class="z-5">,</span><span class="z-11 z-i"> name</span><span class="z-3">=</span><span class="z-7">&quot;counter&quot;</span><span class="z-5">,</span><span class="z-11 z-i"> version</span><span class="z-3">=</span><span class="z-7">&quot;0.1.0&quot;</span><span class="z-5">,</span><span class="z-11 z-i"> api</span><span class="z-3">=</span><span class="z-7">&quot;1.1&quot;</span><span class="z-5">)</span></span>
+<span class="giallo-l"><span>count</span><span class="z-3"> =</span><span class="z-15"> 0</span></span>
+<span class="giallo-l"><span class="z-9">for</span><span> line</span><span class="z-9"> in</span><span> sys</span><span class="z-5">.</span><span>stdin</span><span class="z-5">:</span></span>
+<span class="giallo-l"><span>    message</span><span class="z-3"> =</span><span> json</span><span class="z-5">.</span><span class="z-2">loads</span><span class="z-5">(</span><span>line</span><span class="z-5">)</span></span>
+<span class="giallo-l"><span>    kind</span><span class="z-3"> =</span><span> message</span><span class="z-5">.</span><span class="z-2">get</span><span class="z-5">(</span><span class="z-7">&quot;type&quot;</span><span class="z-5">)</span></span>
+<span class="giallo-l"><span class="z-9">    if</span><span> kind</span><span class="z-3"> ==</span><span class="z-7"> &quot;welcome&quot;</span><span class="z-5">:</span></span>
+<span class="giallo-l"><span>        count</span><span class="z-3"> =</span><span class="z-11 z-i"> message</span><span class="z-5">[</span><span class="z-7">&quot;</span><span class="z-7 z-i">settings</span><span class="z-7">&quot;</span><span class="z-5">].</span><span class="z-2">get</span><span class="z-5">(</span><span class="z-7">&quot;start&quot;</span><span class="z-5">,</span><span class="z-15"> 0</span><span class="z-5">)</span></span>
+<span class="giallo-l"><span class="z-9">    elif</span><span> kind</span><span class="z-3"> ==</span><span class="z-7"> &quot;message&quot;</span><span class="z-5">:</span><span class="z-5 z-i">  # from the look: plugin.send(1)</span></span>
+<span class="giallo-l"><span>        count</span><span class="z-3"> +=</span><span class="z-11 z-i"> message</span><span class="z-5">[</span><span class="z-7">&quot;</span><span class="z-7 z-i">data</span><span class="z-7">&quot;</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span class="z-9">    elif</span><span> kind</span><span class="z-3"> ==</span><span class="z-7"> &quot;stop&quot;</span><span class="z-5">:</span></span>
+<span class="giallo-l"><span class="z-9">        break</span></span>
+<span class="giallo-l"><span class="z-9">    else</span><span class="z-5">:</span></span>
+<span class="giallo-l"><span class="z-9">        continue</span><span class="z-5 z-i">  # newer Spectras may send more types</span></span>
+<span class="giallo-l"><span class="z-2">    send</span><span class="z-5">(</span><span class="z-11 z-i">type</span><span class="z-3">=</span><span class="z-7">&quot;state&quot;</span><span class="z-5">,</span><span class="z-11 z-i"> text</span><span class="z-3">=</span><span class="z-9 z-i">str</span><span class="z-5">(</span><span>count</span><span class="z-5">),</span><span class="z-11 z-i"> data</span><span class="z-3">=</span><span class="z-5">{</span><span class="z-7">&quot;count&quot;</span><span class="z-5">:</span><span> count</span><span class="z-5">})</span></span></code></pre>
+<p><a rel="external" href="https://github.com/spectra-org/shell/blob/master/docs/examples/plugins/counter/Bar.qml"><code>counter/Bar.qml</code></a></p>
+<pre class="giallo z-code" ><code data-lang="qml"><span class="giallo-l"><span class="z-9">import</span><span class="z-11 z-i"> QtQuick</span></span>
+<span class="giallo-l"><span class="z-9">import</span><span class="z-11 z-i"> Spectra</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5 z-i">// The program&#39;s count in a pill; a click sends it one more.</span></span>
+<span class="giallo-l"><span class="z-12 z-i">Rectangle</span><span> {</span></span>
+<span class="giallo-l"><span class="z-9">    id</span><span>: root</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">    property var</span><span class="z-11 z-i"> plugin</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-11 z-i">    implicitWidth</span><span>: Spectra</span><span class="z-3">.</span><span>look</span><span class="z-3">.</span><span>barPillWidth</span></span>
+<span class="giallo-l"><span class="z-11 z-i">    implicitHeight</span><span>: Spectra</span><span class="z-3">.</span><span>look</span><span class="z-3">.</span><span>control</span><span class="z-3">.</span><span>sm</span></span>
+<span class="giallo-l"><span class="z-11 z-i">    radius</span><span>: width</span><span class="z-3"> /</span><span class="z-15"> 2</span></span>
+<span class="giallo-l"><span class="z-11 z-i">    color</span><span>: Spectra</span><span class="z-3">.</span><span>theme</span><span class="z-3">.</span><span>surfaceContainerHigh</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-12 z-i">    Text</span><span> {</span></span>
+<span class="giallo-l"><span class="z-11 z-i">        anchors</span><span>.</span><span class="z-11 z-i">centerIn</span><span>: parent</span></span>
+<span class="giallo-l"><span class="z-11 z-i">        text</span><span>: root</span><span class="z-3">.</span><span>plugin</span><span class="z-3">.</span><span>data</span><span class="z-3">?.</span><span>count</span><span class="z-3"> ??</span><span class="z-7"> &quot;…&quot;</span></span>
+<span class="giallo-l"><span class="z-11 z-i">        color</span><span>: Spectra</span><span class="z-3">.</span><span>theme</span><span class="z-3">.</span><span>primary</span></span>
+<span class="giallo-l"><span class="z-11 z-i">        font</span><span>.</span><span class="z-11 z-i">pixelSize</span><span>: Spectra</span><span class="z-3">.</span><span>look</span><span class="z-3">.</span><span>type</span><span class="z-3">.</span><span>title</span><span class="z-3">.</span><span>size</span></span>
+<span class="giallo-l"><span class="z-11 z-i">        font</span><span>.</span><span class="z-11 z-i">family</span><span>: Spectra</span><span class="z-3">.</span><span>look</span><span class="z-3">.</span><span>fontFamily</span></span>
+<span class="giallo-l"><span>    }</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-12 z-i">    MouseArea</span><span> {</span></span>
+<span class="giallo-l"><span class="z-11 z-i">        anchors</span><span>.</span><span class="z-11 z-i">fill</span><span>: parent</span></span>
+<span class="giallo-l"><span class="z-9">        onClicked</span><span>: root</span><span class="z-3">.</span><span>plugin</span><span class="z-3">.</span><span class="z-2 z-i">send</span><span>(</span><span class="z-15">1</span><span>)</span></span>
+<span class="giallo-l"><span>    }</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre></div>
+</div>
+  </div>
+  <div class="c w6">
+    <h3><span class="ms" aria-hidden="true">play_arrow</span>Try it</h3><ol class="list">
+<li><code>spectra plugin check &lt;folder&gt;</code> finds mistakes first.</li>
+<li><code>spectra plugin list</code> shows if it runs, and why not.</li>
+<li><code>spectra plugin restart &lt;name&gt;</code> loads your changes.</li>
+</ol>
+
+  </div>
+</div>
+
+<h2 class="sect" id="examples">Examples</h2>
+<p class="muted">Complete plugins to read and copy, from <a href="https://github.com/spectra-org/plugins">spectra-org/plugins</a>.</p>
+<div class="parts-list">
+<section class="part" id="ex-git-repos" data-part>
+  <h3 class="sub-sect"><span class="ms" aria-hidden="true">terminal</span>git-repos<span class="pill">Program</span></h3>
+  <div class="try">
+    <div class="big">
+      <div class="seg chips knob" role="radiogroup" aria-label="Picture">
+        <input type="radio" name="ex-git-repos-view" id="ex-git-repos-0" value="0" data-view="0" checked>
+        <label for="ex-git-repos-0"><span class="ms" aria-hidden="true">toolbar</span>Bar</label>
+        <input type="radio" name="ex-git-repos-view" id="ex-git-repos-1" value="1" data-view="1">
+        <label for="ex-git-repos-1"><span class="ms" aria-hidden="true">settings</span>Settings</label>
+      </div>
+      <div class="stack">
+        <div class="view on" data-view="0"><img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/PluginExamplesClose-filled--git-repos.webp" alt="git-repos: Bar" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/PluginExamplesClose-filled--git-repos.webp" alt="git-repos: Bar" loading="lazy"></div>
+        <div class="view" data-view="1"><img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/PluginExamplesPlaces-filled--settings-git-repos.webp" alt="git-repos: Settings" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/PluginExamplesPlaces-filled--settings-git-repos.webp" alt="git-repos: Settings" loading="lazy"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <p class="muted">Counts your git repos with unsaved or unpushed work; the popup lists them.</p>
+      <a class="btn" href="https://github.com/spectra-org/plugins/tree/master/git-repos"><span class="ms" aria-hidden="true">code</span>Source</a>
+      <a class="btn" href="https://github.com/spectra-org/shell/blob/master/docs/plugins/program.md"><span class="ms" aria-hidden="true">menu_book</span>How programs work</a>
+    </div>
+  </div>
+  <div class="c"><div class="tabs">
+  <div class="chips">
+    <input type="radio" name="ex-git-repos" id="ex-git-repos-a" class="t1" checked><label for="ex-git-repos-a">git-repos</label>
+    <input type="radio" name="ex-git-repos" id="ex-git-repos-b" class="t2"><label for="ex-git-repos-b">config.toml</label>
+  </div>
+  <div class="pane p1"><pre class="giallo z-code" ><code data-lang="python"><span class="giallo-l"><span class="z-9">def</span><span class="z-2 z-i"> print_status</span><span class="z-5">(</span><span class="z-11 z-i">args</span><span class="z-5">):</span></span>
+<span class="giallo-l"><span>    repos</span><span class="z-3"> =</span><span class="z-2"> repos_needing_attention</span><span class="z-5">(</span><span>args</span><span class="z-5">.</span><span>root</span><span class="z-5">,</span><span> args</span><span class="z-5">.</span><span>depth</span><span class="z-5">)</span></span>
+<span class="giallo-l"><span class="z-15 z-i">    print</span><span class="z-5">(</span><span>json</span><span class="z-5">.</span><span class="z-2">dumps</span><span class="z-5">({</span><span class="z-7">&quot;icon&quot;</span><span class="z-5">:</span><span class="z-7"> &quot;commit&quot;</span><span class="z-5">,</span><span class="z-3"> **</span><span class="z-2">bar_value</span><span class="z-5">(</span><span>args</span><span class="z-5">.</span><span>root</span><span class="z-5">,</span><span> repos</span><span class="z-5">)}))</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">def</span><span class="z-2 z-i"> print_menu</span><span class="z-5">(</span><span class="z-11 z-i">args</span><span class="z-5">):</span></span>
+<span class="giallo-l"><span class="z-9">    for</span><span> repo</span><span class="z-9"> in</span><span class="z-2"> repos_needing_attention</span><span class="z-5">(</span><span>args</span><span class="z-5">.</span><span>root</span><span class="z-5">,</span><span> args</span><span class="z-5">.</span><span>depth</span><span class="z-5">):</span></span>
+<span class="giallo-l"><span>        row</span><span class="z-3"> =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-7">            &quot;label&quot;</span><span class="z-5">:</span><span> os</span><span class="z-5">.</span><span>path</span><span class="z-5">.</span><span class="z-2">relpath</span><span class="z-5">(</span><span>repo</span><span class="z-5">.</span><span>path</span><span class="z-5">,</span><span> args</span><span class="z-5">.</span><span>root</span><span class="z-5">),</span></span>
+<span class="giallo-l"><span class="z-7">            &quot;sub&quot;</span><span class="z-5">:</span><span> repo</span><span class="z-5">.</span><span class="z-2">summary</span><span class="z-5">(),</span></span>
+<span class="giallo-l"><span class="z-7">            &quot;icon&quot;</span><span class="z-5">:</span><span class="z-7"> &quot;folder_open&quot;</span><span class="z-5">,</span></span>
+<span class="giallo-l"><span class="z-5 z-i">            # Run by Spectra with sh -c in this folder: every part quoted.</span></span>
+<span class="giallo-l"><span class="z-7">            &quot;exec&quot;</span><span class="z-5">:</span><span> shlex</span><span class="z-5">.</span><span class="z-2">join</span><span class="z-5">([</span><span class="z-7">&quot;./git-repos&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;--terminal&quot;</span><span class="z-5">,</span><span> args</span><span class="z-5">.</span><span>terminal</span><span class="z-5">,</span><span class="z-7"> &quot;open&quot;</span><span class="z-5">,</span><span> repo</span><span class="z-5">.</span><span>path</span><span class="z-5">]),</span></span>
+<span class="giallo-l"><span class="z-5">        }</span></span>
+<span class="giallo-l"><span class="z-15 z-i">        print</span><span class="z-5">(</span><span>json</span><span class="z-5">.</span><span class="z-2">dumps</span><span class="z-5">(</span><span>row</span><span class="z-5">))</span></span></code></pre></div>
+  <div class="pane p2"><pre class="giallo z-code" ><code data-lang="toml"><span class="giallo-l"><span class="z-5">[</span><span>bar</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>entries</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7">&quot;plugin:git-repos&quot;</span><span class="z-5">]</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>plugins.git-repos</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>src</span><span class="z-3"> =</span><span class="z-7"> &quot;~/code/plugins/git-repos&quot;</span></span>
+<span class="giallo-l"><span>settings</span><span class="z-3"> =</span><span class="z-5"> {</span><span> root</span><span class="z-3"> =</span><span class="z-7"> &quot;~/Projects&quot;</span><span class="z-5">,</span><span> terminal</span><span class="z-3"> =</span><span class="z-7"> &quot;kitty&quot;</span><span class="z-5"> }</span></span></code></pre></div>
+</div></div>
+</section>
+<section class="part" id="ex-vpn-switch" data-part>
+  <h3 class="sub-sect"><span class="ms" aria-hidden="true">terminal</span>vpn-switch<span class="pill">Program</span></h3>
+  <div class="try">
+    <div class="big">
+      <div class="seg chips knob" role="radiogroup" aria-label="Picture">
+        <input type="radio" name="ex-vpn-switch-view" id="ex-vpn-switch-0" value="0" data-view="0" checked>
+        <label for="ex-vpn-switch-0"><span class="ms" aria-hidden="true">toolbar</span>Bar</label>
+        <input type="radio" name="ex-vpn-switch-view" id="ex-vpn-switch-1" value="1" data-view="1">
+        <label for="ex-vpn-switch-1"><span class="ms" aria-hidden="true">settings</span>Settings</label>
+      </div>
+      <div class="stack">
+        <div class="view on" data-view="0"><img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/PluginExamplesClose-filled--vpn-switch.webp" alt="vpn-switch: Bar" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/PluginExamplesClose-filled--vpn-switch.webp" alt="vpn-switch: Bar" loading="lazy"></div>
+        <div class="view" data-view="1"><img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/PluginExamplesPlaces-filled--settings-vpn-switch.webp" alt="vpn-switch: Settings" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/PluginExamplesPlaces-filled--settings-vpn-switch.webp" alt="vpn-switch: Settings" loading="lazy"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <p class="muted">A pretend VPN switch: pick a connection in the popup. It connects nothing.</p>
+      <a class="btn" href="https://github.com/spectra-org/plugins/tree/master/vpn-switch"><span class="ms" aria-hidden="true">code</span>Source</a>
+      <a class="btn" href="https://github.com/spectra-org/shell/blob/master/docs/plugins/program.md"><span class="ms" aria-hidden="true">menu_book</span>How programs work</a>
+    </div>
+  </div>
+  <div class="c"><div class="tabs">
+  <div class="chips">
+    <input type="radio" name="ex-vpn-switch" id="ex-vpn-switch-a" class="t1" checked><label for="ex-vpn-switch-a">vpn-switch</label>
+    <input type="radio" name="ex-vpn-switch" id="ex-vpn-switch-b" class="t2"><label for="ex-vpn-switch-b">config.toml</label>
+  </div>
+  <div class="pane p1"><pre class="giallo z-code" ><code data-lang="python"><span class="giallo-l"><span class="z-9">def</span><span class="z-2 z-i"> main</span><span class="z-5">():</span></span>
+<span class="giallo-l"><span class="z-5 z-i">    # No click actions: every click on the entry opens the popout.</span></span>
+<span class="giallo-l"><span>    spectra</span><span class="z-5">.</span><span class="z-2">send</span><span class="z-5">(</span><span class="z-7">&quot;hello&quot;</span><span class="z-5">,</span><span class="z-11 z-i"> name</span><span class="z-3">=</span><span class="z-7">&quot;vpn-switch&quot;</span><span class="z-5">,</span><span class="z-11 z-i"> version</span><span class="z-3">=</span><span class="z-7">&quot;0.3.0&quot;</span><span class="z-5">,</span><span class="z-11 z-i"> api</span><span class="z-3">=</span><span class="z-7">&quot;1.2&quot;</span><span class="z-5">,</span><span class="z-11 z-i"> actions</span><span class="z-3">=</span><span class="z-5">[])</span></span>
+<span class="giallo-l"><span>    switch</span><span class="z-3"> =</span><span class="z-15"> None</span></span>
+<span class="giallo-l"><span class="z-9">    for</span><span> message</span><span class="z-9"> in</span><span> spectra</span><span class="z-5">.</span><span class="z-2">messages</span><span class="z-5">():</span></span>
+<span class="giallo-l"><span>        kind</span><span class="z-3"> =</span><span> message</span><span class="z-5">.</span><span class="z-2">get</span><span class="z-5">(</span><span class="z-7">&quot;type&quot;</span><span class="z-5">)</span></span>
+<span class="giallo-l"><span class="z-9">        if</span><span> kind</span><span class="z-3"> ==</span><span class="z-7"> &quot;welcome&quot;</span><span class="z-5">:</span></span>
+<span class="giallo-l"><span>            settings</span><span class="z-3"> =</span><span> message</span><span class="z-5">.</span><span class="z-2">get</span><span class="z-5">(</span><span class="z-7">&quot;settings&quot;</span><span class="z-5">, {})</span></span>
+<span class="giallo-l"><span>            switch</span><span class="z-3"> =</span><span class="z-2"> Switch</span><span class="z-5">(</span></span>
+<span class="giallo-l"><span class="z-11 z-i">                names</span><span class="z-3">=</span><span>settings</span><span class="z-5">.</span><span class="z-2">get</span><span class="z-5">(</span><span class="z-7">&quot;connections&quot;</span><span class="z-5">, [</span><span class="z-7">&quot;Home&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;Work&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;Mullvad SE&quot;</span><span class="z-5">]),</span></span>
+<span class="giallo-l"><span class="z-11 z-i">                connect_seconds</span><span class="z-3">=</span><span>settings</span><span class="z-5">.</span><span class="z-2">get</span><span class="z-5">(</span><span class="z-7">&quot;connect_seconds&quot;</span><span class="z-5">,</span><span class="z-15"> 1</span><span class="z-5">),</span></span>
+<span class="giallo-l"><span class="z-5">            )</span></span>
+<span class="giallo-l"><span>            switch</span><span class="z-5">.</span><span class="z-2">show</span><span class="z-5">()</span></span>
+<span class="giallo-l"><span class="z-9">        elif</span><span> kind</span><span class="z-3"> ==</span><span class="z-7"> &quot;open&quot;</span><span class="z-9"> and</span><span> switch</span><span class="z-5">:</span></span>
+<span class="giallo-l"><span>            spectra</span><span class="z-5">.</span><span class="z-2">send</span><span class="z-5">(</span><span class="z-7">&quot;menu&quot;</span><span class="z-5">,</span><span class="z-11 z-i"> rows</span><span class="z-3">=</span><span>switch</span><span class="z-5">.</span><span class="z-2">rows</span><span class="z-5">())</span></span>
+<span class="giallo-l"><span class="z-9">        elif</span><span> kind</span><span class="z-3"> ==</span><span class="z-7"> &quot;pick&quot;</span><span class="z-9"> and</span><span> switch</span><span class="z-5">:</span></span>
+<span class="giallo-l"><span>            switch</span><span class="z-5">.</span><span class="z-2">pick</span><span class="z-5">(</span><span>message</span><span class="z-5">.</span><span class="z-2">get</span><span class="z-5">(</span><span class="z-7">&quot;id&quot;</span><span class="z-5">))</span></span>
+<span class="giallo-l"><span class="z-9">        elif</span><span> kind</span><span class="z-3"> ==</span><span class="z-7"> &quot;command&quot;</span><span class="z-9"> and</span><span> switch</span><span class="z-5">:</span></span>
+<span class="giallo-l"><span>            switch</span><span class="z-5">.</span><span class="z-2">command</span><span class="z-5">(</span><span>message</span><span class="z-5">.</span><span class="z-2">get</span><span class="z-5">(</span><span class="z-7">&quot;id&quot;</span><span class="z-5">))</span></span>
+<span class="giallo-l"><span class="z-9">        elif</span><span> kind</span><span class="z-3"> ==</span><span class="z-7"> &quot;message&quot;</span><span class="z-9"> and</span><span> switch</span><span class="z-9"> and</span><span> message</span><span class="z-5">.</span><span class="z-2">get</span><span class="z-5">(</span><span class="z-7">&quot;data&quot;</span><span class="z-5">, {}).</span><span class="z-2">get</span><span class="z-5">(</span><span class="z-7">&quot;disconnect&quot;</span><span class="z-5">)</span><span class="z-9"> and</span><span> switch</span><span class="z-5">.</span><span>active</span><span class="z-5">:</span></span>
+<span class="giallo-l"><span>            switch</span><span class="z-5">.</span><span class="z-2">disconnect</span><span class="z-5">()</span></span>
+<span class="giallo-l"><span class="z-9">        elif</span><span> kind</span><span class="z-3"> ==</span><span class="z-7"> &quot;stop&quot;</span><span class="z-5">:</span></span>
+<span class="giallo-l"><span class="z-9">            break</span></span></code></pre></div>
+  <div class="pane p2"><pre class="giallo z-code" ><code data-lang="toml"><span class="giallo-l"><span class="z-5">[</span><span>bar</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>entries</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7">&quot;plugin:vpn-switch&quot;</span><span class="z-5">]</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>plugins.vpn-switch</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>src</span><span class="z-3"> =</span><span class="z-7"> &quot;~/code/plugins/vpn-switch&quot;</span></span>
+<span class="giallo-l"><span>settings</span><span class="z-3"> =</span><span class="z-5"> {</span><span> connections</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7">&quot;Home&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;Work&quot;</span><span class="z-5">,</span><span class="z-7"> &quot;Mullvad SE&quot;</span><span class="z-5">],</span><span> connect_seconds</span><span class="z-3"> =</span><span class="z-15"> 1</span><span class="z-5"> }</span></span></code></pre></div>
+</div></div>
+</section>
+<section class="part" id="ex-world-clock" data-part>
+  <h3 class="sub-sect"><span class="ms" aria-hidden="true">code_blocks</span>world-clock<span class="pill">Look</span></h3>
+  <div class="try">
+    <div class="big">
+      <div class="seg chips knob" role="radiogroup" aria-label="Picture">
+        <input type="radio" name="ex-world-clock-view" id="ex-world-clock-0" value="0" data-view="0" checked>
+        <label for="ex-world-clock-0"><span class="ms" aria-hidden="true">toolbar</span>Bar</label>
+        <input type="radio" name="ex-world-clock-view" id="ex-world-clock-1" value="1" data-view="1">
+        <label for="ex-world-clock-1"><span class="ms" aria-hidden="true">settings</span>Settings</label>
+      </div>
+      <div class="stack">
+        <div class="view on" data-view="0"><img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/PluginExamplesClose-filled--world-clock.webp" alt="world-clock: Bar" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/PluginExamplesClose-filled--world-clock.webp" alt="world-clock: Bar" loading="lazy"></div>
+        <div class="view" data-view="1"><img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/PluginExamplesPlaces-filled--settings-world-clock.webp" alt="world-clock: Settings" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/PluginExamplesPlaces-filled--settings-world-clock.webp" alt="world-clock: Settings" loading="lazy"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <p class="muted">The time in other cities, in the bar, a popup and a desktop widget.</p>
+      <a class="btn" href="https://github.com/spectra-org/plugins/tree/master/world-clock"><span class="ms" aria-hidden="true">code</span>Source</a>
+      <a class="btn" href="https://github.com/spectra-org/shell/blob/master/docs/plugins/look.md"><span class="ms" aria-hidden="true">menu_book</span>How looks work</a>
+    </div>
+  </div>
+  <div class="c"><div class="tabs">
+  <div class="chips">
+    <input type="radio" name="ex-world-clock" id="ex-world-clock-a" class="t1" checked><label for="ex-world-clock-a">Bar.qml</label>
+    <input type="radio" name="ex-world-clock" id="ex-world-clock-b" class="t2"><label for="ex-world-clock-b">config.toml</label>
+  </div>
+  <div class="pane p1"><pre class="giallo z-code" ><code data-lang="qml"><span class="giallo-l"><span class="z-12 z-i">Item</span><span> {</span></span>
+<span class="giallo-l"><span class="z-9">    id</span><span>: root</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">    property var</span><span class="z-11 z-i"> plugin</span></span>
+<span class="giallo-l"><span class="z-9">    readonly property var</span><span class="z-11 z-i"> look</span><span>: Spectra</span><span class="z-3">.</span><span>look</span></span>
+<span class="giallo-l"><span class="z-9">    readonly property var</span><span class="z-11 z-i"> zone</span><span>: clock</span><span class="z-3">.</span><span>zones[</span><span class="z-15">0</span><span>]</span><span class="z-3"> ??</span><span class="z-9"> null</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-12 z-i">    Zones</span><span> {</span></span>
+<span class="giallo-l"><span class="z-9">        id</span><span>: clock</span></span>
+<span class="giallo-l"><span class="z-11 z-i">        plugin</span><span>: root</span><span class="z-3">.</span><span>plugin</span></span>
+<span class="giallo-l"><span>    }</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-11 z-i">    implicitWidth</span><span>: look</span><span class="z-3">.</span><span>barPillWidth</span></span>
+<span class="giallo-l"><span class="z-11 z-i">    implicitHeight</span><span>: column</span><span class="z-3">.</span><span>implicitHeight</span><span class="z-3"> +</span><span class="z-15"> 2</span><span class="z-3"> *</span><span> look</span><span class="z-3">.</span><span>space</span><span class="z-3">.</span><span>sm</span></span>
+<span class="giallo-l"><span class="z-5 z-i">// …</span></span>
+<span class="giallo-l"><span class="z-12 z-i">    MouseArea</span><span> {</span></span>
+<span class="giallo-l"><span class="z-11 z-i">        anchors</span><span>.</span><span class="z-11 z-i">fill</span><span>: parent</span></span>
+<span class="giallo-l"><span class="z-11 z-i">        cursorShape</span><span>: Qt</span><span class="z-3">.</span><span>PointingHandCursor</span></span>
+<span class="giallo-l"><span class="z-9">        onClicked</span><span>: root</span><span class="z-3">.</span><span>plugin</span><span class="z-3">?.</span><span class="z-2 z-i">openPopout</span><span>()</span></span>
+<span class="giallo-l"><span>    }</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre></div>
+  <div class="pane p2"><pre class="giallo z-code" ><code data-lang="toml"><span class="giallo-l"><span class="z-5">[</span><span>bar</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>entries</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7">&quot;plugin:world-clock&quot;</span><span class="z-5">]</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>plugins.world-clock</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>src</span><span class="z-3"> =</span><span class="z-7"> &quot;~/code/plugins/world-clock&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>plugins.world-clock.settings</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>zones</span><span class="z-3"> =</span><span class="z-5"> [</span></span>
+<span class="giallo-l"><span class="z-5">  {</span><span> label</span><span class="z-3"> =</span><span class="z-7"> &quot;Tokyo&quot;</span><span class="z-5">,</span><span> short</span><span class="z-3"> =</span><span class="z-7"> &quot;TYO&quot;</span><span class="z-5">,</span><span> tz</span><span class="z-3"> =</span><span class="z-7"> &quot;Asia/Tokyo&quot;</span><span class="z-5"> },</span></span>
+<span class="giallo-l"><span class="z-5">  {</span><span> label</span><span class="z-3"> =</span><span class="z-7"> &quot;New York&quot;</span><span class="z-5">,</span><span> short</span><span class="z-3"> =</span><span class="z-7"> &quot;NYC&quot;</span><span class="z-5">,</span><span> tz</span><span class="z-3"> =</span><span class="z-7"> &quot;America/New_York&quot;</span><span class="z-5"> },</span></span>
+<span class="giallo-l"><span class="z-5">  {</span><span> label</span><span class="z-3"> =</span><span class="z-7"> &quot;London&quot;</span><span class="z-5">,</span><span> short</span><span class="z-3"> =</span><span class="z-7"> &quot;LON&quot;</span><span class="z-5">,</span><span> tz</span><span class="z-3"> =</span><span class="z-7"> &quot;Europe/London&quot;</span><span class="z-5"> },</span></span>
+<span class="giallo-l"><span class="z-5">]</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>plugins.world-clock.widget</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>position</span><span class="z-3"> =</span><span class="z-7"> &quot;top-right&quot;</span></span></code></pre></div>
+</div></div>
+</section>
+<section class="part" id="ex-disk-usage" data-part>
+  <h3 class="sub-sect"><span class="ms" aria-hidden="true">extension</span>disk-usage<span class="pill">Program and look</span></h3>
+  <div class="try">
+    <div class="big">
+      <div class="seg chips knob" role="radiogroup" aria-label="Picture">
+        <input type="radio" name="ex-disk-usage-view" id="ex-disk-usage-0" value="0" data-view="0" checked>
+        <label for="ex-disk-usage-0"><span class="ms" aria-hidden="true">toolbar</span>Bar</label>
+        <input type="radio" name="ex-disk-usage-view" id="ex-disk-usage-1" value="1" data-view="1">
+        <label for="ex-disk-usage-1"><span class="ms" aria-hidden="true">web_asset</span>Window</label>
+        <input type="radio" name="ex-disk-usage-view" id="ex-disk-usage-2" value="2" data-view="2">
+        <label for="ex-disk-usage-2"><span class="ms" aria-hidden="true">settings</span>Settings</label>
+      </div>
+      <div class="stack">
+        <div class="view on" data-view="0"><img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/PluginExamplesClose-filled--disk-usage.webp" alt="disk-usage: Bar" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/PluginExamplesClose-filled--disk-usage.webp" alt="disk-usage: Bar" loading="lazy"></div>
+        <div class="view" data-view="1"><img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/PluginExamplesPlaces-filled--window-disk-usage.webp" alt="disk-usage: Window" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/PluginExamplesPlaces-filled--window-disk-usage.webp" alt="disk-usage: Window" loading="lazy"></div>
+        <div class="view" data-view="2"><img class="pic pic-d " src="https://spectra-org.github.io/master/shots/catppuccin-macchiato/PluginExamplesPlaces-filled--settings-disk-usage.webp" alt="disk-usage: Settings" loading="lazy"><img class="pic pic-l " src="https://spectra-org.github.io/master/shots/catppuccin-latte/PluginExamplesPlaces-filled--settings-disk-usage.webp" alt="disk-usage: Settings" loading="lazy"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <p class="muted">How full your disks are: a ring in the bar, a bar per disk in the popup. A click opens one.</p>
+      <a class="btn" href="https://github.com/spectra-org/plugins/tree/master/disk-usage"><span class="ms" aria-hidden="true">code</span>Source</a>
+      <a class="btn" href="https://github.com/spectra-org/shell/blob/master/docs/plugins/README.md"><span class="ms" aria-hidden="true">menu_book</span>How plugins work</a>
+    </div>
+  </div>
+  <div class="c"><div class="tabs">
+  <div class="chips">
+    <input type="radio" name="ex-disk-usage" id="ex-disk-usage-a" class="t1" checked><label for="ex-disk-usage-a">disk-usage</label>
+    <input type="radio" name="ex-disk-usage" id="ex-disk-usage-b" class="t2"><label for="ex-disk-usage-b">config.toml</label>
+  </div>
+  <div class="pane p1"><pre class="giallo z-code" ><code data-lang="python"><span class="giallo-l"><span class="z-9">def</span><span class="z-2 z-i"> show</span><span class="z-5">(</span><span class="z-11 z-i">mounts</span><span class="z-5">,</span><span class="z-11 z-i"> folders</span><span class="z-3">=</span><span class="z-15">None</span><span class="z-5">):</span></span>
+<span class="giallo-l"><span>    fullest</span><span class="z-3"> =</span><span class="z-15 z-i"> max</span><span class="z-5">(</span><span>mounts</span><span class="z-5">,</span><span class="z-11 z-i"> key</span><span class="z-3">=</span><span class="z-9">lambda</span><span class="z-11 z-i"> d</span><span class="z-5">:</span><span class="z-11 z-i"> d</span><span class="z-5">[</span><span class="z-7">&quot;</span><span class="z-7 z-i">used</span><span class="z-7">&quot;</span><span class="z-5">]</span><span class="z-3"> /</span><span class="z-11 z-i"> d</span><span class="z-5">[</span><span class="z-7">&quot;</span><span class="z-7 z-i">total</span><span class="z-7">&quot;</span><span class="z-5">],</span><span class="z-11 z-i"> default</span><span class="z-3">=</span><span class="z-15">None</span><span class="z-5">)</span></span>
+<span class="giallo-l"><span>    percent</span><span class="z-3"> =</span><span class="z-15 z-i"> round</span><span class="z-5">(</span><span class="z-15">100</span><span class="z-3"> *</span><span class="z-11 z-i"> fullest</span><span class="z-5">[</span><span class="z-7">&quot;</span><span class="z-7 z-i">used</span><span class="z-7">&quot;</span><span class="z-5">]</span><span class="z-3"> /</span><span class="z-11 z-i"> fullest</span><span class="z-5">[</span><span class="z-7">&quot;</span><span class="z-7 z-i">total</span><span class="z-7">&quot;</span><span class="z-5">])</span><span class="z-9"> if</span><span> fullest</span><span class="z-9"> else</span><span class="z-15"> 0</span></span>
+<span class="giallo-l"><span class="z-2">    send</span><span class="z-5">(</span></span>
+<span class="giallo-l"><span class="z-11 z-i">        type</span><span class="z-3">=</span><span class="z-7">&quot;state&quot;</span><span class="z-5">,</span></span>
+<span class="giallo-l"><span class="z-11 z-i">        text</span><span class="z-3">=</span><span class="z-7 z-i">f</span><span class="z-7">&quot;</span><span class="z-16">{</span><span>percent</span><span class="z-16">}</span><span class="z-7">%&quot;</span><span class="z-5">,</span></span>
+<span class="giallo-l"><span class="z-11 z-i">        icon</span><span class="z-3">=</span><span class="z-7">&quot;hard_drive&quot;</span><span class="z-5">,</span></span>
+<span class="giallo-l"><span class="z-11 z-i">        state</span><span class="z-3">=</span><span class="z-7">&quot;warn&quot;</span><span class="z-9"> if</span><span> percent</span><span class="z-3"> &gt;=</span><span class="z-15"> 90</span><span class="z-9"> else</span><span class="z-7"> &quot;on&quot;</span><span class="z-5">,</span></span>
+<span class="giallo-l"><span class="z-11 z-i">        tooltip</span><span class="z-3">=</span><span class="z-7 z-i">f</span><span class="z-7">&quot;</span><span class="z-16">{</span><span class="z-11 z-i">fullest</span><span class="z-5">[</span><span class="z-7">&#39;</span><span class="z-7 z-i">path</span><span class="z-7">&#39;</span><span class="z-5">]</span><span class="z-16">}</span><span class="z-7"> is </span><span class="z-16">{</span><span>percent</span><span class="z-16">}</span><span class="z-7">% full&quot;</span><span class="z-9"> if</span><span> fullest</span><span class="z-9"> else</span><span class="z-7"> &quot;No disks&quot;</span><span class="z-5">,</span></span>
+<span class="giallo-l"><span class="z-11 z-i">        data</span><span class="z-3">=</span><span class="z-5">{</span><span class="z-7">&quot;mounts&quot;</span><span class="z-5">:</span><span> mounts</span><span class="z-5">,</span><span class="z-7"> &quot;folders&quot;</span><span class="z-5">:</span><span> folders</span><span class="z-5">},</span></span>
+<span class="giallo-l"><span class="z-5">    )</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">def</span><span class="z-2 z-i"> answer</span><span class="z-5">(</span><span class="z-11 z-i">message</span><span class="z-5">,</span><span class="z-11 z-i"> lines</span><span class="z-5">):</span></span>
+<span class="giallo-l"><span class="z-7">    &quot;&quot;&quot;One message from Spectra; False: stop.&quot;&quot;&quot;</span></span>
+<span class="giallo-l"><span>    kind</span><span class="z-3"> =</span><span> message</span><span class="z-5">.</span><span class="z-2">get</span><span class="z-5">(</span><span class="z-7">&quot;type&quot;</span><span class="z-5">)</span></span>
+<span class="giallo-l"><span>    data</span><span class="z-3"> =</span><span> message</span><span class="z-5">.</span><span class="z-2">get</span><span class="z-5">(</span><span class="z-7">&quot;data&quot;</span><span class="z-5">)</span><span class="z-9"> if</span><span class="z-15 z-i"> isinstance</span><span class="z-5">(</span><span>message</span><span class="z-5">.</span><span class="z-2">get</span><span class="z-5">(</span><span class="z-7">&quot;data&quot;</span><span class="z-5">),</span><span class="z-9 z-i"> dict</span><span class="z-5">)</span><span class="z-9"> else</span><span class="z-5"> {}</span></span>
+<span class="giallo-l"><span class="z-9">    if</span><span> kind</span><span class="z-3"> ==</span><span class="z-7"> &quot;message&quot;</span><span class="z-9"> and</span><span class="z-7"> &quot;du&quot;</span><span class="z-9"> in</span><span> data</span><span class="z-5">:</span></span>
+<span class="giallo-l"><span class="z-2">        send</span><span class="z-5">(</span><span class="z-11 z-i">type</span><span class="z-3">=</span><span class="z-7">&quot;log&quot;</span><span class="z-5">,</span><span class="z-11 z-i"> text</span><span class="z-3">=</span><span class="z-7 z-i">f</span><span class="z-7">&quot;du </span><span class="z-16">{</span><span class="z-11 z-i">data</span><span class="z-5">[</span><span class="z-7">&#39;</span><span class="z-7 z-i">du</span><span class="z-7">&#39;</span><span class="z-5">]</span><span class="z-16">}</span><span class="z-7">&quot;</span><span class="z-5">)</span></span>
+<span class="giallo-l"><span>        threading</span><span class="z-5">.</span><span class="z-2">Thread</span><span class="z-5">(</span><span class="z-11 z-i">target</span><span class="z-3">=</span><span>largest</span><span class="z-5">,</span><span class="z-11 z-i"> args</span><span class="z-3">=</span><span class="z-5">(</span><span class="z-11 z-i">data</span><span class="z-5">[</span><span class="z-7">&quot;</span><span class="z-7 z-i">du</span><span class="z-7">&quot;</span><span class="z-5">],</span><span> lines</span><span class="z-5">),</span><span class="z-11 z-i"> daemon</span><span class="z-3">=</span><span class="z-15">True</span><span class="z-5">).</span><span class="z-2">start</span><span class="z-5">()</span></span>
+<span class="giallo-l"><span class="z-9">    if</span><span> kind</span><span class="z-3"> ==</span><span class="z-7"> &quot;message&quot;</span><span class="z-9"> and</span><span class="z-7"> &quot;open&quot;</span><span class="z-9"> in</span><span> data</span><span class="z-5">:</span></span>
+<span class="giallo-l"><span>        path</span><span class="z-3"> =</span><span class="z-11 z-i"> message</span><span class="z-5">[</span><span class="z-7">&quot;</span><span class="z-7 z-i">data</span><span class="z-7">&quot;</span><span class="z-5">][</span><span class="z-7">&quot;open&quot;</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span class="z-2">        send</span><span class="z-5">(</span><span class="z-11 z-i">type</span><span class="z-3">=</span><span class="z-7">&quot;log&quot;</span><span class="z-5">,</span><span class="z-11 z-i"> text</span><span class="z-3">=</span><span class="z-7 z-i">f</span><span class="z-7">&quot;opening </span><span class="z-16">{</span><span>path</span><span class="z-16">}</span><span class="z-7">&quot;</span><span class="z-5">)</span></span>
+<span class="giallo-l"><span>        subprocess</span><span class="z-5">.</span><span class="z-2">Popen</span><span class="z-5">([</span><span class="z-7">&quot;xdg-open&quot;</span><span class="z-5">,</span><span> path</span><span class="z-5">],</span><span class="z-11 z-i"> start_new_session</span><span class="z-3">=</span><span class="z-15">True</span><span class="z-5">,</span></span>
+<span class="giallo-l"><span class="z-11 z-i">                         stdout</span><span class="z-3">=</span><span>subprocess</span><span class="z-5">.</span><span>DEVNULL</span><span class="z-5">,</span><span class="z-11 z-i"> stderr</span><span class="z-3">=</span><span>subprocess</span><span class="z-5">.</span><span>DEVNULL</span><span class="z-5">)</span></span>
+<span class="giallo-l"><span class="z-9">    return</span><span> kind</span><span class="z-3"> !=</span><span class="z-7"> &quot;stop&quot;</span></span></code></pre></div>
+  <div class="pane p2"><pre class="giallo z-code" ><code data-lang="toml"><span class="giallo-l"><span class="z-5">[</span><span>bar</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>entries</span><span class="z-3"> =</span><span class="z-5"> [</span><span class="z-7">&quot;plugin:disk-usage&quot;</span><span class="z-5">]</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>plugins.disk-usage</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>src</span><span class="z-3"> =</span><span class="z-7"> &quot;~/code/plugins/disk-usage&quot;</span></span>
+<span class="giallo-l"><span>settings</span><span class="z-3"> =</span><span class="z-5"> {</span><span> interval</span><span class="z-3"> =</span><span class="z-15"> 60</span><span class="z-5"> }</span></span></code></pre></div>
+</div></div>
+</section>
+</div>
+
+<h2 class="sect" id="reference">Reference</h2>
+<p class="muted">What a running program and Spectra send each other, one JSON object per line, and what a look can use.</p>
+<div class="others">
+  <details class="grp" id="from-plugin">
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>What a running program sends<span class="muted where">on its stdout</span><span class="pill">7</span></summary>
+    <div class="klist">
+      <details class="k" id="msg-from-plugin-hello">
+        <summary><code class="key">hello</code><span class="def"></span><span class="one">The first message, within 10 s of the start. Lines before it are
+logged and skipped.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The first message, within 10 s of the start. Lines before it are
+logged and skipped.</p>
+          <ul class="valdocs">
+            <li><code>actions</code> <span class="pill">list of strings, optional</span> The clicks it answers (<code>click</code>, <code>right_click</code>, <code>middle_click</code>,
+<code>scroll_up</code>, <code>scroll_down</code>); left out: all of them. A right click
+it doesn't answer opens the popout.
+            </li>
+            <li><code>api</code> <span class="pill">any JSON value</span> The api it speaks: <code>1</code>, <code>"1"</code> or <code>"1.0"</code>. Spectra runs it when
+it speaks that major and has that minor.
+            </li>
+            <li><code>name</code> <span class="pill">string, optional</span> Informational: the config's name wins.
+            </li>
+            <li><code>version</code> <span class="pill">string, optional</span> The plugin's own version, for the log.
+            </li>
+          </ul>
+        </div>
+      </details>
+      <details class="k" id="msg-from-plugin-state">
+        <summary><code class="key">state</code><span class="def"></span><span class="one">The bar entry's value; the first one shows the entry. The same keys
+as a command module's line.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The bar entry's value; the first one shows the entry. The same keys
+as a command module's line.</p>
+          <ul class="valdocs">
+            <li><code>alt</code> <span class="pill">string, optional</span> The short form the bar prefers (it fits about four characters).
+            </li>
+            <li><code>class</code> <span class="pill">list of strings, optional</span> Waybar's classes, kept for scripts that print them.
+            </li>
+            <li><code>data</code> <span class="pill">any JSON value, optional</span> Anything, for the plugin's look: its QML reads it as
+<code>plugin.data</code> (api 1.1).
+            </li>
+            <li><code>icon</code> <span class="pill">string, optional</span> A Material Symbols name.
+            </li>
+            <li><code>percentage</code> <span class="pill">number, optional</span> 0 to 100, for an entry that shows a level.
+            </li>
+            <li><code>private</code> <span class="pill">boolean, optional</span> The shell hides the text, the tooltip and the menu's labels while
+a screen share is on.
+            </li>
+            <li><code>state</code> <span class="pill">&quot;on&quot; | &quot;off&quot; | &quot;busy&quot; | &quot;warn&quot; | &quot;error&quot;, optional</span> How the entry is drawn; <code>busy</code> spins its glyph.
+            </li>
+            <li><code>text</code> <span class="pill">string, optional</span> The entry's text.
+            </li>
+            <li><code>tooltip</code> <span class="pill">string, optional</span> Shown on hover.
+            </li>
+          </ul>
+        </div>
+      </details>
+      <details class="k" id="msg-from-plugin-menu">
+        <summary><code class="key">menu</code><span class="def"></span><span class="one">The popout's rows: send it whenever they change, or on <code>open</code>. The
+first one makes a left click open the popout.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The popout's rows: send it whenever they change, or on <code>open</code>. The
+first one makes a left click open the popout.</p>
+          <ul class="valdocs">
+            <li><code>rows</code> <span class="pill">list of objects</span> Top to bottom.<ul class="valdocs"><li><code>checked</code> <span class="pill">boolean</span> Drawn as the current choice.</li><li><code>icon</code> <span class="pill">string</span> A Material Symbols name.</li><li><code>id</code> <span class="pill">string</span> What a <code>pick</code> of this row sends back (never its index).</li><li><code>label</code> <span class="pill">string</span> The row's text.</li><li><code>sub</code> <span class="pill">string</span> A second line under the label.</li></ul>
+            </li>
+          </ul>
+        </div>
+      </details>
+      <details class="k" id="msg-from-plugin-notify">
+        <summary><code class="key">notify</code><span class="def"></span><span class="one">A Spectra notification titled <code>&lt;name&gt;: &lt;summary&gt;</code>; at most 3 a
+minute, more are dropped (and logged).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>A Spectra notification titled <code>&lt;name&gt;: &lt;summary&gt;</code>; at most 3 a
+minute, more are dropped (and logged).</p>
+          <ul class="valdocs">
+            <li><code>body</code> <span class="pill">string, optional</span> The text under it.
+            </li>
+            <li><code>summary</code> <span class="pill">string</span> The title after the plugin's name.
+            </li>
+          </ul>
+        </div>
+      </details>
+      <details class="k" id="msg-from-plugin-log">
+        <summary><code class="key">log</code><span class="def"></span><span class="one">A line in the plugin's log.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>A line in the plugin's log.</p>
+          <ul class="valdocs">
+            <li><code>text</code> <span class="pill">string</span> The line.
+            </li>
+          </ul>
+        </div>
+      </details>
+      <details class="k" id="msg-from-plugin-health">
+        <summary><code class="key">health</code><span class="def"></span><span class="one"><code>ok: false</code> shows <code>reason</code> as a warning in Settings while the plugin
+keeps running; <code>ok: true</code> clears it.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p><code>ok: false</code> shows <code>reason</code> as a warning in Settings while the plugin
+keeps running; <code>ok: true</code> clears it.</p>
+          <ul class="valdocs">
+            <li><code>ok</code> <span class="pill">boolean</span> Healthy again (<code>true</code>) or not.
+            </li>
+            <li><code>reason</code> <span class="pill">string, optional</span> Why not, shown in Settings.
+            </li>
+          </ul>
+        </div>
+      </details>
+      <details class="k" id="msg-from-plugin-commands">
+        <summary><code class="key">commands</code><span class="def"></span><span class="one">Its launcher commands (api 1.2), replacing the ones it sent before:
+rows in the launcher's <code>&gt;</code> mode and keybinds
+<code>spectra:plugin:&lt;name&gt;:&lt;id&gt;</code>. A pick comes back as <code>command</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Its launcher commands (api 1.2), replacing the ones it sent before:
+rows in the launcher's <code>&gt;</code> mode and keybinds
+<code>spectra:plugin:&lt;name&gt;:&lt;id&gt;</code>. A pick comes back as <code>command</code>.</p>
+          <ul class="valdocs">
+            <li><code>commands</code> <span class="pill">list of objects</span> In the order the launcher lists them.<ul class="valdocs"><li><code>description</code> <span class="pill">string</span> A second line under it.</li><li><code>icon</code> <span class="pill">string</span> A Material Symbols name.</li><li><code>id</code> <span class="pill">string</span> Lowercase letters, digits and <code>-</code>; the keybind's last part.</li><li><code>keywords</code> <span class="pill">list of strings</span> More words the search finds it by.</li><li><code>name</code> <span class="pill">string</span> The launcher row's text.</li><li><code>state</code> <span class="pill">string</span> Shown at the row's end: <code>on</code>, <code>off</code> or <code>busy</code>.</li></ul>
+            </li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="to-plugin">
+    <summary><span class="ms" aria-hidden="true">chevron_right</span>What a running program gets<span class="muted where">on its stdin</span><span class="pill">11</span></summary>
+    <div class="klist">
+      <details class="k" id="msg-to-plugin-welcome">
+        <summary><code class="key">welcome</code><span class="def"></span><span class="one">The answer to <code>hello</code>: from here the plugin is Running.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The answer to <code>hello</code>: from here the plugin is Running.</p>
+          <ul class="valdocs">
+            <li><code>api</code> <span class="pill">string</span> The api this Spectra speaks (<code>"1.2"</code>).
+            </li>
+            <li><code>settings</code> <span class="pill">any JSON value</span> The <code>[plugins.&lt;name&gt;.settings]</code> table.
+            </li>
+            <li><code>sharing</code> <span class="pill">boolean</span> A screen share is on now.
+            </li>
+          </ul>
+        </div>
+      </details>
+      <details class="k" id="msg-to-plugin-click">
+        <summary><code class="key">click</code><span class="def"></span><span class="one">The bar entry was clicked.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The bar entry was clicked.</p>
+          <ul class="valdocs">
+            <li><code>button</code> <span class="pill">&quot;left&quot; | &quot;right&quot; | &quot;middle&quot;</span> Which button.
+            </li>
+          </ul>
+        </div>
+      </details>
+      <details class="k" id="msg-to-plugin-scroll">
+        <summary><code class="key">scroll</code><span class="def"></span><span class="one">The wheel on the bar entry.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The wheel on the bar entry.</p>
+          <ul class="valdocs">
+            <li><code>direction</code> <span class="pill">&quot;up&quot; | &quot;down&quot;</span> Which way the wheel turned.
+            </li>
+          </ul>
+        </div>
+      </details>
+      <details class="k" id="msg-to-plugin-open">
+        <summary><code class="key">open</code><span class="def"></span><span class="one">Its popout opened: a good moment for a fresh <code>menu</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Its popout opened: a good moment for a fresh <code>menu</code>.</p>
+        </div>
+      </details>
+      <details class="k" id="msg-to-plugin-pick">
+        <summary><code class="key">pick</code><span class="def"></span><span class="one">A menu row was picked.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>A menu row was picked.</p>
+          <ul class="valdocs">
+            <li><code>id</code> <span class="pill">string</span> The row's <code>id</code>.
+            </li>
+          </ul>
+        </div>
+      </details>
+      <details class="k" id="msg-to-plugin-message">
+        <summary><code class="key">message</code><span class="def"></span><span class="one">The plugin's look sent this (<code>plugin.send(data)</code> in its QML; api 1.1).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The plugin's look sent this (<code>plugin.send(data)</code> in its QML; api 1.1).</p>
+          <ul class="valdocs">
+            <li><code>data</code> <span class="pill">any JSON value</span> What the look sent: any JSON value.
+            </li>
+          </ul>
+        </div>
+      </details>
+      <details class="k" id="msg-to-plugin-sharing">
+        <summary><code class="key">sharing</code><span class="def"></span><span class="one">A screen share started or ended.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>A screen share started or ended.</p>
+          <ul class="valdocs">
+            <li><code>on</code> <span class="pill">boolean</span> A share is on now.
+            </li>
+          </ul>
+        </div>
+      </details>
+      <details class="k" id="msg-to-plugin-settings">
+        <summary><code class="key">settings</code><span class="def"></span><span class="one">The settings changed (reserved: a config change restarts the plugin
+today).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The settings changed (reserved: a config change restarts the plugin
+today).</p>
+          <ul class="valdocs">
+            <li><code>settings</code> <span class="pill">any JSON value</span> The new <code>[plugins.&lt;name&gt;.settings]</code> table.
+            </li>
+          </ul>
+        </div>
+      </details>
+      <details class="k" id="msg-to-plugin-command">
+        <summary><code class="key">command</code><span class="def"></span><span class="one">One of its launcher commands was picked or its keybind pressed (api 1.2).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>One of its launcher commands was picked or its keybind pressed (api 1.2).</p>
+          <ul class="valdocs">
+            <li><code>id</code> <span class="pill">string</span> The command's <code>id</code>.
+            </li>
+          </ul>
+        </div>
+      </details>
+      <details class="k" id="msg-to-plugin-window">
+        <summary><code class="key">window</code><span class="def"></span><span class="one">Its window was shown (<code>open: true</code>) or closed (api 1.2).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>Its window was shown (<code>open: true</code>) or closed (api 1.2).</p>
+          <ul class="valdocs">
+            <li><code>open</code> <span class="pill">boolean</span> Shown now.
+            </li>
+          </ul>
+        </div>
+      </details>
+      <details class="k" id="msg-to-plugin-stop">
+        <summary><code class="key">stop</code><span class="def"></span><span class="one">The daemon stops or restarts the plugin: exit soon. After 1 s (at
+once on a restart) its process group gets SIGTERM.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The daemon stops or restarts the plugin: exit soon. After 1 s (at
+once on a restart) its process group gets SIGTERM.</p>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="qml-spectra">
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>Spectra</code><span class="muted where">import Spectra</span><span class="pill">10</span></summary>
+    <div class="klist">
+      <details class="k">
+        <summary><code class="key">api</code><span class="def"></span><span class="one">The api this Spectra speaks.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more"><p>The api this Spectra speaks.</p></div>
+      </details>
+      <details class="k">
+        <summary><code class="key">workspaces</code><span class="def"></span><span class="one">Every workspace: <code>[{id, name, monitor, active, focused, special}]</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more"><p>Every workspace: <code>[{id, name, monitor, active, focused, special}]</code>.</p></div>
+      </details>
+      <details class="k">
+        <summary><code class="key">windows</code><span class="def"></span><span class="one">Every window: <code>[{id, class, icon, workspace, focused, floating, fullscreen}]</code>; <code>icon</code> a Material Symbols name. Never a title.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more"><p>Every window: <code>[{id, class, icon, workspace, focused, floating, fullscreen}]</code>; <code>icon</code> a Material Symbols name. Never a title.</p></div>
+      </details>
+      <details class="k">
+        <summary><code class="key">now</code><span class="def"></span><span class="one">The time as the bar's clock shows it: a Date, updated every minute (every second while a bar format shows seconds).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more"><p>The time as the bar's clock shows it: a Date, updated every minute (every second while a bar format shows seconds).</p></div>
+      </details>
+      <details class="k">
+        <summary><code class="key">modes</code><span class="def"></span><span class="one">The active modes (<code>"gaming"</code>, <code>"sharing"</code>, …).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more"><p>The active modes (<code>"gaming"</code>, <code>"sharing"</code>, …).</p></div>
+      </details>
+      <details class="k">
+        <summary><code class="key">sharing</code><span class="def"></span><span class="one"><code>{on, hides}</code>: a screen share is on, and what it hides. Hide your private things while <code>on</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more"><p><code>{on, hides}</code>: a screen share is on, and what it hides. Hide your private things while <code>on</code>.</p></div>
+      </details>
+      <details class="k">
+        <summary><code class="key">theme</code><span class="def"></span><span class="one">The colour roles (<code>primary</code>, <code>onSurface</code>, <code>surfaceContainer</code>, …): use these, never colour literals, so the plugin follows the theme.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more"><p>The colour roles (<code>primary</code>, <code>onSurface</code>, <code>surfaceContainer</code>, …): use these, never colour literals, so the plugin follows the theme.</p></div>
+      </details>
+      <details class="k">
+        <summary><code class="key">look</code><span class="def"></span><span class="one">The size, spacing and type scale (<code>space.xs</code>, <code>radiusNormal</code>, <code>barIconSize</code>, <code>type.body.size</code>, <code>fontFamily</code>, …), so the plugin follows the style.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more"><p>The size, spacing and type scale (<code>space.xs</code>, <code>radiusNormal</code>, <code>barIconSize</code>, <code>type.body.size</code>, <code>fontFamily</code>, …), so the plugin follows the style.</p></div>
+      </details>
+      <details class="k">
+        <summary><code class="key">activeWorkspace(monitor)</code><span class="def"></span><span class="one">The id of the workspace shown on a monitor (its connector); <code>0</code>: none.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more"><p>The id of the workspace shown on a monitor (its connector); <code>0</code>: none.</p></div>
+      </details>
+      <details class="k">
+        <summary><code class="key">windowsOn(workspace)</code><span class="def"></span><span class="one">The windows on a workspace id, in opening order.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more"><p>The windows on a workspace id, in opening order.</p></div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="qml-plugin">
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>plugin</code><span class="muted where">property var plugin</span><span class="pill">16</span></summary>
+    <div class="klist">
+      <details class="k">
+        <summary><code class="key">name</code><span class="def"></span><span class="one">The plugin's name (<code>[plugins.&lt;name&gt;]</code>).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more"><p>The plugin's name (<code>[plugins.&lt;name&gt;]</code>).</p></div>
+      </details>
+      <details class="k">
+        <summary><code class="key">slot</code><span class="def"></span><span class="one">This instance's slot: <code>"bar"</code>, <code>"popout"</code>, <code>"widget"</code>, <code>"window"</code> or <code>"settings"</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more"><p>This instance's slot: <code>"bar"</code>, <code>"popout"</code>, <code>"widget"</code>, <code>"window"</code> or <code>"settings"</code>.</p></div>
+      </details>
+      <details class="k">
+        <summary><code class="key">monitor</code><span class="def"></span><span class="one">The connector of the screen this instance is on (<code>"DP-1"</code>).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more"><p>The connector of the screen this instance is on (<code>"DP-1"</code>).</p></div>
+      </details>
+      <details class="k">
+        <summary><code class="key">settings</code><span class="def"></span><span class="one">The <code>[plugins.&lt;name&gt;.settings]</code> table.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more"><p>The <code>[plugins.&lt;name&gt;.settings]</code> table.</p></div>
+      </details>
+      <details class="k">
+        <summary><code class="key">value</code><span class="def"></span><span class="one">Its program's latest value (<code>{text, icon, tooltip, state, ...}</code>), null while it has none (no program, not running yet, failed).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more"><p>Its program's latest value (<code>{text, icon, tooltip, state, ...}</code>), null while it has none (no program, not running yet, failed).</p></div>
+      </details>
+      <details class="k">
+        <summary><code class="key">data</code><span class="def"></span><span class="one">The <code>data</code> of its program's latest value: anything the program sends for the look (null without one). <code>onDataChanged</code> follows each change.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more"><p>The <code>data</code> of its program's latest value: anything the program sends for the look (null without one). <code>onDataChanged</code> follows each change.</p></div>
+      </details>
+      <details class="k">
+        <summary><code class="key">running</code><span class="def"></span><span class="one">Its program runs and has sent a value.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more"><p>Its program runs and has sent a value.</p></div>
+      </details>
+      <details class="k">
+        <summary><code class="key">run(cmd, done)</code><span class="def"></span><span class="one">Runs a command in the daemon and calls <code>done(code, lines, error)</code> once it exits (30 s at most, 1000 lines). <code>cmd</code>: an argv array, or a string for <code>sh -c</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more"><p>Runs a command in the daemon and calls <code>done(code, lines, error)</code> once it exits (30 s at most, 1000 lines). <code>cmd</code>: an argv array, or a string for <code>sh -c</code>.</p></div>
+      </details>
+      <details class="k">
+        <summary><code class="key">stream(cmd, onLine, onExit)</code><span class="def"></span><span class="one">Calls <code>onLine(line)</code> for each line of a command's output until it exits, then <code>onExit(code, error)</code>; returns <code>{stop()}</code>. Stopped when the slot goes away.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more"><p>Calls <code>onLine(line)</code> for each line of a command's output until it exits, then <code>onExit(code, error)</code>; returns <code>{stop()}</code>. Stopped when the slot goes away.</p></div>
+      </details>
+      <details class="k">
+        <summary><code class="key">send(data)</code><span class="def"></span><span class="one">Sends <code>data</code> (any JSON value) to its program: a running one gets <code>{"type": "message", "data": …}</code>, an interval one runs at once with it in <code>SPECTRA_MESSAGE</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more"><p>Sends <code>data</code> (any JSON value) to its program: a running one gets <code>{"type": "message", "data": …}</code>, an interval one runs at once with it in <code>SPECTRA_MESSAGE</code>.</p></div>
+      </details>
+      <details class="k">
+        <summary><code class="key">log(text)</code><span class="def"></span><span class="one">A line in the plugin's log (<code>~/.local/state/spectra/plugins/&lt;name&gt;.log</code>).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more"><p>A line in the plugin's log (<code>~/.local/state/spectra/plugins/&lt;name&gt;.log</code>).</p></div>
+      </details>
+      <details class="k">
+        <summary><code class="key">openPopout()</code><span class="def"></span><span class="one">Opens the plugin's popout beside its bar entry (a bar instance with a popout slot).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more"><p>Opens the plugin's popout beside its bar entry (a bar instance with a popout slot).</p></div>
+      </details>
+      <details class="k">
+        <summary><code class="key">closePopout()</code><span class="def"></span><span class="one">Closes it again.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more"><p>Closes it again.</p></div>
+      </details>
+      <details class="k">
+        <summary><code class="key">windowOpen</code><span class="def"></span><span class="one">Its window shows (a <code>window</code> look part; api 1.2).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more"><p>Its window shows (a <code>window</code> look part; api 1.2).</p></div>
+      </details>
+      <details class="k">
+        <summary><code class="key">openWindow()</code><span class="def"></span><span class="one">Opens the plugin's window (<code>[look] window</code>), or raises it.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more"><p>Opens the plugin's window (<code>[look] window</code>), or raises it.</p></div>
+      </details>
+      <details class="k">
+        <summary><code class="key">closeWindow()</code><span class="def"></span><span class="one">Closes it.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more"><p>Closes it.</p></div>
+      </details>
+    </div>
+  </details>
+</div>
+
 
 <h2 class="sect" id="settings">Settings</h2>
 <div class="others" data-others>
@@ -457,7 +1210,8 @@ size = …</code></pre><button class="copy" type="button" title="Copy" aria-labe
 </div>
 </div>
   </main><nav class="toc" aria-label="On this page">
-  <b>On this page</b>
+  <b>On this page</b><a href="#what">What plugins are</a><a href="#use">Using a plugin</a><a href="#make">Making a plugin</a>
+  <a href="#examples">Examples</a><a class="in" href="#ex-git-repos">git-repos</a><a class="in" href="#ex-vpn-switch">vpn-switch</a><a class="in" href="#ex-world-clock">world-clock</a><a class="in" href="#ex-disk-usage">disk-usage</a><a href="#reference">Reference</a>
   <a href="#settings">Settings</a><a class="in" href="#grp-plugins-name">[plugins.&quot;&lt;name&gt;&quot;]</a><a class="in" href="#grp-plugins-name-widget">[plugins.&quot;&lt;name&gt;&quot;.widget]</a><a class="in" href="#grp-plugins-name-window">[plugins.&quot;&lt;name&gt;&quot;.window]</a><a class="in" href="#grp-home-manager-options">Home Manager options</a>
   <a href="#defaults">All defaults</a>
 </nav>
