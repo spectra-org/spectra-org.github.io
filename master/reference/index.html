@@ -808,6 +808,7 @@ Spectra</a>
       <tr><td><code>[lid] docked</code></td><td>enum</td><td><code>unset</code></td></tr>
       <tr><td><code>[polkit] details</code></td><td>enum</td><td><code>&quot;collapsed&quot;</code></td></tr>
       <tr><td><code>[polkit] enable</code></td><td>bool</td><td><code>false</code></td></tr>
+      <tr><td><code>[router] providers</code></td><td>table</td><td><code>{}</code></td></tr>
       <tr><td><code>[shell] renderer</code></td><td>enum</td><td><code>&quot;gl&quot;</code></td></tr>
       <tr><td><code>[welcome] enable</code></td><td>bool</td><td><code>true</code></td></tr>
       <tr><td><code>[welcome] signed_in_timeout_min</code></td><td>int 0–1440</td><td><code>10</code></td></tr>
@@ -846,6 +847,7 @@ Spectra</a>
 <span class="giallo-l"><span>  settings      Open the settings window (178), at a page if named</span></span>
 <span class="giallo-l"><span>  welcome       The welcome (173): without a subcommand, open it</span></span>
 <span class="giallo-l"><span>  after-unlock  Run a command once `spectra-signed-in.target` is active (after the vault&#39;s first unlock or the welcome), e.g. an exec line in hyprland.lua: `spectra after-unlock -- signal-desktop`</span></span>
+<span class="giallo-l"><span>  graph         The router (196): nodes, contracts, providers and absent needs; `watch &lt;contract&gt;` follows one contract</span></span>
 <span class="giallo-l"><span>  privacy       What a screen share hides (130): without a subcommand, what is hidden now and why; show/hide/reset change it for this share only</span></span>
 <span class="giallo-l"><span>  help          Print this message or the help of the given subcommand(s)</span></span>
 <span class="giallo-l"></span>

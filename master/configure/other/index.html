@@ -91,7 +91,7 @@ Spectra</a>
   <h1>Other settings</h1>
   <p>Settings no feature page claims yet, straight from the schema.</p>
   <div class="where">
-    <span>Settings in</span><span class="pill">config.toml</span><code>[apps]</code><code>[compat]</code><code>[connect]</code><code>[displays]</code><code>[dock]</code><code>[fingerprint]</code><code>[lid]</code><code>[polkit]</code><code>[shell]</code><code>[welcome]</code><code>[window]</code>
+    <span>Settings in</span><span class="pill">config.toml</span><code>[apps]</code><code>[compat]</code><code>[connect]</code><code>[displays]</code><code>[dock]</code><code>[fingerprint]</code><code>[lid]</code><code>[polkit]</code><code>[router]</code><code>[shell]</code><code>[welcome]</code><code>[window]</code>
   </div>
 </div>
 
@@ -546,6 +546,27 @@ and logs it once.</p>
           <div class="copyline"><span class="muted">config.toml</span><pre><code>[polkit]
 enable = false</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
           <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.polkit.enable = false;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-router" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[router]</code><span class="pill">1</span></summary>
+    <div class="klist">
+      <details class="k" id="s-router-providers" data-q="providers the provider of each `single` contract, by node name, e.g.
+`{ &quot;network@1&quot; = &quot;network&quot; }`. unset: the only one (or the first by
+name).">
+        <summary><code class="key">providers</code><span class="def">{}</span><span class="one">The provider of each <code>single</code> contract, by node name, e.g. <code>{ "network@1" = "network" }</code>.</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The provider of each <code>single</code> contract, by node name, e.g.
+<code>{ "network@1" = "network" }</code>. Unset: the only one (or the first by
+name).</p>
+
+          <div class="vals"><span class="pill">table</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[router]
+providers = {}</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.router.providers = { };</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
         </div>
       </details>
     </div>
@@ -1219,6 +1240,9 @@ extraConfig = config.programs.spectra.theming.files.kitty.includeLine;;</code></
 <span class="giallo-l"><span>details</span><span class="z-3"> =</span><span class="z-7"> &quot;collapsed&quot;</span></span>
 <span class="giallo-l"><span>enable</span><span class="z-3"> =</span><span class="z-15"> false</span></span>
 <span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">[</span><span>router</span><span class="z-5">]</span></span>
+<span class="giallo-l"><span>providers</span><span class="z-3"> =</span><span class="z-5"> {}</span></span>
+<span class="giallo-l"></span>
 <span class="giallo-l"><span class="z-5">[</span><span>shell</span><span class="z-5">]</span></span>
 <span class="giallo-l"><span>renderer</span><span class="z-3"> =</span><span class="z-7"> &quot;gl&quot;</span></span>
 <span class="giallo-l"></span>
@@ -1265,6 +1289,9 @@ extraConfig = config.programs.spectra.theming.files.kitty.includeLine;;</code></
 <span class="giallo-l"><span class="z-2">  details</span><span class="z-3"> =</span><span class="z-7"> &quot;collapsed&quot;</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-2">  enable</span><span class="z-3"> =</span><span class="z-10"> false</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-5">}</span><span>;</span></span>
+<span class="giallo-l"><span>programs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>shell</span><span class="z-3">.</span><span>settings</span><span class="z-3">.</span><span>router =</span><span class="z-5"> {</span></span>
+<span class="giallo-l"><span class="z-2">  providers</span><span class="z-3"> =</span><span class="z-5"> { };</span></span>
+<span class="giallo-l"><span class="z-5">}</span><span>;</span></span>
 <span class="giallo-l"><span>programs</span><span class="z-3">.</span><span>spectra</span><span class="z-3">.</span><span>shell</span><span class="z-3">.</span><span>settings</span><span class="z-3">.</span><span>shell =</span><span class="z-5"> {</span></span>
 <span class="giallo-l"><span class="z-2">  renderer</span><span class="z-3"> =</span><span class="z-7"> &quot;gl&quot;</span><span class="z-5">;</span></span>
 <span class="giallo-l"><span class="z-5">}</span><span>;</span></span>
@@ -1279,7 +1306,7 @@ extraConfig = config.programs.spectra.theming.files.kitty.includeLine;;</code></
 </div>
   </main><nav class="toc" aria-label="On this page">
   <b>On this page</b>
-  <a href="#settings">Settings</a><a class="in" href="#grp-apps-calendar">[apps.calendar]</a><a class="in" href="#grp-apps-home">[apps.home]</a><a class="in" href="#grp-apps-music">[apps.music]</a><a class="in" href="#grp-apps-nextcloud">[apps.nextcloud]</a><a class="in" href="#grp-compat">[compat]</a><a class="in" href="#grp-connect-bar">[connect.bar]</a><a class="in" href="#grp-connect">[connect]</a><a class="in" href="#grp-connect-menu">[connect.menu]</a><a class="in" href="#grp-connect-sms">[connect.sms]</a><a class="in" href="#grp-connect-window">[connect.window]</a><a class="in" href="#grp-displays">[displays]</a><a class="in" href="#grp-dock">[dock]</a><a class="in" href="#grp-fingerprint">[fingerprint]</a><a class="in" href="#grp-lid">[lid]</a><a class="in" href="#grp-polkit">[polkit]</a><a class="in" href="#grp-shell">[shell]</a><a class="in" href="#grp-welcome">[welcome]</a><a class="in" href="#grp-window">[window]</a><a class="in" href="#grp-nixos-options">NixOS options</a><a class="in" href="#grp-home-manager-options">Home Manager options</a>
+  <a href="#settings">Settings</a><a class="in" href="#grp-apps-calendar">[apps.calendar]</a><a class="in" href="#grp-apps-home">[apps.home]</a><a class="in" href="#grp-apps-music">[apps.music]</a><a class="in" href="#grp-apps-nextcloud">[apps.nextcloud]</a><a class="in" href="#grp-compat">[compat]</a><a class="in" href="#grp-connect-bar">[connect.bar]</a><a class="in" href="#grp-connect">[connect]</a><a class="in" href="#grp-connect-menu">[connect.menu]</a><a class="in" href="#grp-connect-sms">[connect.sms]</a><a class="in" href="#grp-connect-window">[connect.window]</a><a class="in" href="#grp-displays">[displays]</a><a class="in" href="#grp-dock">[dock]</a><a class="in" href="#grp-fingerprint">[fingerprint]</a><a class="in" href="#grp-lid">[lid]</a><a class="in" href="#grp-polkit">[polkit]</a><a class="in" href="#grp-router">[router]</a><a class="in" href="#grp-shell">[shell]</a><a class="in" href="#grp-welcome">[welcome]</a><a class="in" href="#grp-window">[window]</a><a class="in" href="#grp-nixos-options">NixOS options</a><a class="in" href="#grp-home-manager-options">Home Manager options</a>
   <a href="#defaults">All defaults</a>
 </nav>
 </div>
