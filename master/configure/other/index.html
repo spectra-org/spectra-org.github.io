@@ -91,7 +91,7 @@ Spectra</a>
   <h1>Other settings</h1>
   <p>Settings no feature page claims yet, straight from the schema.</p>
   <div class="where">
-    <span>Settings in</span><span class="pill">config.toml</span><code>[apps]</code><code>[compat]</code><code>[connect]</code><code>[displays]</code><code>[dock]</code><code>[fingerprint]</code><code>[lid]</code><code>[polkit]</code><code>[router]</code><code>[shell]</code><code>[welcome]</code><code>[window]</code>
+    <span>Settings in</span><span class="pill">config.toml</span><code>[apps]</code><code>[compat]</code><code>[connect]</code><code>[designs]</code><code>[displays]</code><code>[dock]</code><code>[fingerprint]</code><code>[lid]</code><code>[polkit]</code><code>[router]</code><code>[shell]</code><code>[welcome]</code><code>[window]</code>
   </div>
 </div>
 
@@ -324,6 +324,56 @@ floating desktop (KDE, GNOME) and nothing on a tiling one
           <div class="copyline"><span class="muted">config.toml</span><pre><code>[connect.window]
 decorations = &quot;auto&quot;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
           <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.connect.window.decorations = &quot;auto&quot;;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="grp" id="grp-designs-minimal-layout" open data-open>
+    <summary><span class="ms" aria-hidden="true">chevron_right</span><code>[designs.minimal.layout]</code><span class="pill">3</span></summary>
+    <div class="klist">
+      <details class="k" id="s-designs-minimal-layout-bar" data-q="minimal.layout.bar the bar, top to bottom: indicator and view ids (`workspaces`, `clock`,
+`audio`, a user node&#39;s id …), `spacer` (takes the free space), and
+groups: an array of ids drawn as one pill (`[&quot;wifi&quot;, &quot;bluetooth&quot;,
+&quot;battery&quot;]`). unset: `[bar] entries`, which it replaces when both are set.">
+        <summary><code class="key">minimal.layout.bar</code><span class="def">unset</span><span class="one">The bar, top to bottom: indicator and view ids (<code>workspaces</code>, <code>clock</code>, <code>audio</code>, a user node's id …), <code>spacer</code> (takes the free space), and groups: an array of ids drawn as one pill (<code>["wifi", "bluetooth", "battery"]</code>).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The bar, top to bottom: indicator and view ids (<code>workspaces</code>, <code>clock</code>,
+<code>audio</code>, a user node's id …), <code>spacer</code> (takes the free space), and
+groups: an array of ids drawn as one pill (<code>["wifi", "bluetooth", "battery"]</code>). Unset: <code>[bar] entries</code>, which it replaces when both are set.</p>
+
+          <div class="vals"><span class="pill">list of string or list of string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[designs.minimal.layout]
+bar = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.designs.minimal.layout.bar = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+        </div>
+      </details>
+      <details class="k" id="s-designs-minimal-layout-monitors" data-q="minimal.layout.monitors `[[designs.&lt;name&gt;.layout.monitors]]`: a monitor&#39;s own slots; the first
+whose `match` fits applies (over `[[bar.monitors]] entries`).">
+        <summary><code class="key">minimal.layout.monitors</code><span class="def">list of tables</span><span class="one"><code>[[designs.&lt;name&gt;.layout.monitors]]</code>: a monitor's own slots; the first whose <code>match</code> fits applies (over <code>[[bar.monitors]] entries</code>).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p><code>[[designs.&lt;name&gt;.layout.monitors]]</code>: a monitor's own slots; the first
+whose <code>match</code> fits applies (over <code>[[bar.monitors]] entries</code>).</p>
+
+          <div class="vals"><span class="pill">list of tables</span>
+          </div>
+          <ul class="valdocs"><li><code>[].bar</code> <span class="pill">list of string or list of string</span> This monitor's bar (replaces the layout's <code>bar</code> whole).</li><li><code>[].match</code> <span class="pill">string</span> The monitor: a role (<code>main</code>, <code>comms</code>, <code>media</code>), a port name (<code>DP-3</code>) or <code>desc:&lt;description prefix&gt;</code>.</li></ul>
+        </div>
+      </details>
+      <details class="k" id="s-designs-minimal-layout-osd" data-q="minimal.layout.osd the osd, in order: level ids (`volume`, `mic`, `brightness`,
+`keyboard`, a user node&#39;s id …). unset: `[osd] entries`, which it
+replaces when both are set.">
+        <summary><code class="key">minimal.layout.osd</code><span class="def">unset</span><span class="one">The OSD, in order: level ids (<code>volume</code>, <code>mic</code>, <code>brightness</code>, <code>keyboard</code>, a user node's id …).</span><span class="ms" aria-hidden="true">expand_more</span></summary>
+        <div class="more">
+          <p>The OSD, in order: level ids (<code>volume</code>, <code>mic</code>, <code>brightness</code>,
+<code>keyboard</code>, a user node's id …). Unset: <code>[osd] entries</code>, which it
+replaces when both are set.</p>
+
+          <div class="vals"><span class="pill">list of string</span>
+          </div>
+          <div class="copyline"><span class="muted">config.toml</span><pre><code>[designs.minimal.layout]
+osd = …</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
+          <div class="copyline"><span class="muted">Nix</span><pre><code>programs.spectra.shell.settings.designs.minimal.layout.osd = …;</code></pre><button class="copy" type="button" title="Copy" aria-label="Copy"><span class="ms" aria-hidden="true">content_copy</span></button></div>
         </div>
       </details>
     </div>
@@ -1306,7 +1356,7 @@ extraConfig = config.programs.spectra.theming.files.kitty.includeLine;;</code></
 </div>
   </main><nav class="toc" aria-label="On this page">
   <b>On this page</b>
-  <a href="#settings">Settings</a><a class="in" href="#grp-apps-calendar">[apps.calendar]</a><a class="in" href="#grp-apps-home">[apps.home]</a><a class="in" href="#grp-apps-music">[apps.music]</a><a class="in" href="#grp-apps-nextcloud">[apps.nextcloud]</a><a class="in" href="#grp-compat">[compat]</a><a class="in" href="#grp-connect-bar">[connect.bar]</a><a class="in" href="#grp-connect">[connect]</a><a class="in" href="#grp-connect-menu">[connect.menu]</a><a class="in" href="#grp-connect-sms">[connect.sms]</a><a class="in" href="#grp-connect-window">[connect.window]</a><a class="in" href="#grp-displays">[displays]</a><a class="in" href="#grp-dock">[dock]</a><a class="in" href="#grp-fingerprint">[fingerprint]</a><a class="in" href="#grp-lid">[lid]</a><a class="in" href="#grp-polkit">[polkit]</a><a class="in" href="#grp-router">[router]</a><a class="in" href="#grp-shell">[shell]</a><a class="in" href="#grp-welcome">[welcome]</a><a class="in" href="#grp-window">[window]</a><a class="in" href="#grp-nixos-options">NixOS options</a><a class="in" href="#grp-home-manager-options">Home Manager options</a>
+  <a href="#settings">Settings</a><a class="in" href="#grp-apps-calendar">[apps.calendar]</a><a class="in" href="#grp-apps-home">[apps.home]</a><a class="in" href="#grp-apps-music">[apps.music]</a><a class="in" href="#grp-apps-nextcloud">[apps.nextcloud]</a><a class="in" href="#grp-compat">[compat]</a><a class="in" href="#grp-connect-bar">[connect.bar]</a><a class="in" href="#grp-connect">[connect]</a><a class="in" href="#grp-connect-menu">[connect.menu]</a><a class="in" href="#grp-connect-sms">[connect.sms]</a><a class="in" href="#grp-connect-window">[connect.window]</a><a class="in" href="#grp-designs-minimal-layout">[designs.minimal.layout]</a><a class="in" href="#grp-displays">[displays]</a><a class="in" href="#grp-dock">[dock]</a><a class="in" href="#grp-fingerprint">[fingerprint]</a><a class="in" href="#grp-lid">[lid]</a><a class="in" href="#grp-polkit">[polkit]</a><a class="in" href="#grp-router">[router]</a><a class="in" href="#grp-shell">[shell]</a><a class="in" href="#grp-welcome">[welcome]</a><a class="in" href="#grp-window">[window]</a><a class="in" href="#grp-nixos-options">NixOS options</a><a class="in" href="#grp-home-manager-options">Home Manager options</a>
   <a href="#defaults">All defaults</a>
 </nav>
 </div>

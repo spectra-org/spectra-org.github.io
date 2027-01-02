@@ -336,7 +336,7 @@ Spectra</a>
       <tr><td><code>[bar] clock.format</code></td><td>string</td><td><code>&quot;hh\nmm&quot;</code></td></tr>
       <tr><td><code>[bar] corners</code></td><td>enum</td><td><code>&quot;all&quot;</code></td></tr>
       <tr><td><code>[bar] enable</code></td><td>bool</td><td><code>true</code></td></tr>
-      <tr><td><code>[bar] entries</code></td><td>list of string</td><td><code>[&quot;workspaces&quot;, &quot;spacer&quot;, &quot;tray&quot;, &quot;clock&quot;, &quot;audio…</code></td></tr>
+      <tr><td><code>[bar] entries</code></td><td>list of string or list of string</td><td><code>[&quot;workspaces&quot;, &quot;spacer&quot;, &quot;tray&quot;, &quot;clock&quot;, &quot;audio…</code></td></tr>
       <tr><td><code>[bar] nextcloud.show</code></td><td>enum</td><td><code>&quot;active&quot;</code></td></tr>
       <tr><td><code>[bar] position</code></td><td>enum</td><td><code>&quot;left&quot;</code></td></tr>
       <tr><td><code>[bar] privacy.show</code></td><td>enum</td><td><code>&quot;used&quot;</code></td></tr>
@@ -357,6 +357,7 @@ Spectra</a>
       <tr><td><code>[bar] workspaces.max_windows</code></td><td>int 0–30</td><td><code>0</code></td></tr>
       <tr><td><code>[bar] workspaces.only</code></td><td>enum</td><td><code>&quot;all&quot;</code></td></tr>
       <tr><td><code>[bar] workspaces.per_monitor</code></td><td>int</td><td><code>10</code></td></tr>
+      <tr><td><code>[bar] workspaces.scroll</code></td><td>bool</td><td><code>true</code></td></tr>
       <tr><td><code>[bar] workspaces.shown</code></td><td>int 1–30</td><td><code>5</code></td></tr>
       <tr><td><code>[bar] workspaces.special.icons</code></td><td>table</td><td><code>{}</code></td></tr>
       <tr><td><code>[bar] workspaces.special.name</code></td><td>bool</td><td><code>false</code></td></tr>
@@ -795,6 +796,8 @@ Spectra</a>
       <tr><td><code>[connect] menu.max_rows</code></td><td>int 1–20</td><td><code>6</code></td></tr>
       <tr><td><code>[connect] sms.messages</code></td><td>int 1–500</td><td><code>30</code></td></tr>
       <tr><td><code>[connect] window.decorations</code></td><td>enum</td><td><code>&quot;auto&quot;</code></td></tr>
+      <tr><td><code>[designs] minimal.layout.bar</code></td><td>list of string or list of string</td><td><code>unset</code></td></tr>
+      <tr><td><code>[designs] minimal.layout.osd</code></td><td>list of string</td><td><code>unset</code></td></tr>
       <tr><td><code>[displays] confirm_s</code></td><td>int 5–120</td><td><code>15</code></td></tr>
       <tr><td><code>[displays] enable</code></td><td>bool</td><td><code>true</code></td></tr>
       <tr><td><code>[displays] profiles</code></td><td>bool</td><td><code>true</code></td></tr>
@@ -847,7 +850,7 @@ Spectra</a>
 <span class="giallo-l"><span>  settings      Open the settings window (178), at a page if named</span></span>
 <span class="giallo-l"><span>  welcome       The welcome (173): without a subcommand, open it</span></span>
 <span class="giallo-l"><span>  after-unlock  Run a command once `spectra-signed-in.target` is active (after the vault&#39;s first unlock or the welcome), e.g. an exec line in hyprland.lua: `spectra after-unlock -- signal-desktop`</span></span>
-<span class="giallo-l"><span>  graph         The router (196): nodes, contracts, providers and absent needs; `watch &lt;contract&gt;` follows one contract</span></span>
+<span class="giallo-l"><span>  graph         The router (196): nodes, contracts, providers and absent needs; `watch &lt;contract&gt;` follows one contract, `schema &lt;contract&gt;` prints its schema</span></span>
 <span class="giallo-l"><span>  privacy       What a screen share hides (130): without a subcommand, what is hidden now and why; show/hide/reset change it for this share only</span></span>
 <span class="giallo-l"><span>  help          Print this message or the help of the given subcommand(s)</span></span>
 <span class="giallo-l"></span>
